@@ -1,4 +1,5 @@
 import { type CDPSession, type Page, expect, test } from "@playwright/test";
+import { waitForEditorHook } from "./helpers/editor-readiness";
 
 // D-226: an IME composition right after an inline atom. React keeps the atom's document text in the
 // line at zero size (`HIDDEN` in atoms.tsx): Chrome loses a composition after an atom whose text is
@@ -42,9 +43,16 @@ const COMPOSED = "漢字";
 async function open(page: Page, atom: keyof typeof ATOMS, tail: string): Promise<void> {
   await page.goto("/#atoms");
   await expect(page.locator("[data-gotipe-content]")).toBeVisible();
+  await waitForEditorHook(
+    page,
+    "__GOTIPE_ATOMS_EDITOR__",
+    "Atoms editor hook must expose setContent before reset",
+  );
   await page.evaluate(
     ({ atom, tail, before }) => {
-      const editor = (window as { __GOTIPE_ATOMS_EDITOR__?: Editor }).__GOTIPE_ATOMS_EDITOR__!;
+      const editor = (window as { __GOTIPE_ATOMS_EDITOR__?: Editor }).__GOTIPE_ATOMS_EDITOR__;
+      if (!editor || typeof editor.setContent !== "function")
+        throw new Error("Atoms editor hook is unavailable for reset");
       const content: Span[] = [
         { text: before, marks: [] },
         { text: atom.text, marks: [atom.mark] },

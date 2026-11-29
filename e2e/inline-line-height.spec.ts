@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { waitForEditorHook } from "./helpers/editor-readiness";
 
 // D-225: inline code and TeX that cannot be read stand in the paragraph's line, as the atoms do
 // after D-200. Their smaller monospace type used to take the paragraph's leading in px and push the
@@ -9,9 +10,16 @@ test.describe("a line with inline code or broken TeX keeps its height (D-225)", 
   test.beforeEach(async ({ page }) => {
     await page.goto("/#atoms");
     await expect(page.locator("[data-gotipe-content]")).toBeVisible();
+    await waitForEditorHook(
+      page,
+      "__GOTIPE_ATOMS_EDITOR__",
+      "Atoms editor hook must expose setContent before reset",
+    );
     await page.evaluate(() => {
       const editor = (window as { __GOTIPE_ATOMS_EDITOR__?: { setContent(doc: unknown): void } })
         .__GOTIPE_ATOMS_EDITOR__;
+      if (!editor || typeof editor.setContent !== "function")
+        throw new Error("Atoms editor hook is unavailable for reset");
       const text = (value: string, marks: object[] = []) => ({ text: value, marks });
       const paragraph = (id: string, content: object[]) => ({
         id,
@@ -20,7 +28,7 @@ test.describe("a line with inline code or broken TeX keeps its height (D-225)", 
         content,
         children: [],
       });
-      editor?.setContent({
+      editor.setContent({
         version: 1,
         blocks: [
           paragraph("plain", [text("A line without inserts")]),

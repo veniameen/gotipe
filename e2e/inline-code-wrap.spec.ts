@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { waitForEditorHook } from "./helpers/editor-readiness";
 
 // Inline code wraps as the text around it does; a host keeps it on one line with
 // `--gt-inline-code-wrap: nowrap`, its spaces kept.
@@ -6,10 +7,17 @@ test.describe("inline code and --gt-inline-code-wrap", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/#atoms");
     await expect(page.locator("[data-gotipe-content]")).toBeVisible();
+    await waitForEditorHook(
+      page,
+      "__GOTIPE_ATOMS_EDITOR__",
+      "Atoms editor hook must expose setContent before reset",
+    );
     await page.evaluate(() => {
       const editor = (window as { __GOTIPE_ATOMS_EDITOR__?: { setContent(doc: unknown): void } })
         .__GOTIPE_ATOMS_EDITOR__;
-      editor?.setContent({
+      if (!editor || typeof editor.setContent !== "function")
+        throw new Error("Atoms editor hook is unavailable for reset");
+      editor.setContent({
         version: 1,
         blocks: [
           {

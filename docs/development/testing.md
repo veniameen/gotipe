@@ -10,6 +10,7 @@ CSS order, keys/mount, subscriptions, and formats. A test does not repeat the im
 | Markdown/clipboard | structure/marks/bytes, nested selection, safe cut, roundtrip |
 | Adapters | StrictMode/late resolve/destroy, creation failure without an unhandled rejection, subscriptions, stable snapshot, SSR |
 | UI/menus/DnD | real gestures, keyboard/focus/read-only, resize/scroll, light/dark |
+| E2E fixture setup | delayed editor-hook publication, failure without mutation when the hook is absent, then the affected interaction specs |
 | CRDT | 2–3 peers, different delivery orders, duplicates/reconnect, convergence |
 | Cloud/SDK | another role/user/scope, malformed payload, storage failure, 204/errors |
 | Export | a consumer/format validator, Unicode, no format substitution |
@@ -52,6 +53,12 @@ For an intermediate run, choose a workspace filter or a file. Run the full check
 final tree. Do not work around skip/timeout errors. Browser matrix: Chromium,
 Firefox, WebKit; 320/375/768/1024/1440 and a resizable container. Check not only the
 page overflow but also the available editor width and interactions.
+
+A visible playground surface does not guarantee that its development editor hook has been
+published. Notion and atoms fixtures use `e2e/helpers/editor-readiness.ts` to wait for a
+callable `setContent` before seeding. Keep the wait read-only and the single guarded mutation
+outside polling. Do not let optional chaining silently skip the seed; a missing hook must
+fail setup without changing the document, focus or selection.
 
 Typing latency on a long page is measured, not asserted:
 `GOTIPE_E2E_CHANNEL=chrome node scripts/perf/typing-latency.mjs --label <name>` builds the
