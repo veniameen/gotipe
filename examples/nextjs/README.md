@@ -33,14 +33,50 @@ the editor exists, `BlockEditor` shows a loading skeleton.
 
 ## Keep the document
 
-`<Editor />` takes the document to open and calls `onChange` after every edit:
+`<Editor />` takes the document to open and calls `onChange` after every edit.
+The starter's `app/page.tsx` is a Server Component: pass serializable document data from it,
+and define the callback inside a Client Component. An ordinary `onChange` function cannot
+cross the [server/client boundary](https://nextjs.org/docs/app/api-reference/directives/use-client).
+
+Create `components/document-editor.tsx`:
 
 ```tsx
-<Editor
-  initialContent={savedDocument}
-  onChange={(editor) => save(editor.getJSON())}
-/>
+"use client";
+
+import type { Document } from "@gotipe/core";
+import { Editor } from "./editor";
+
+export function DocumentEditor({
+  initialContent,
+}: {
+  initialContent: Document | string;
+}) {
+  return (
+    <Editor
+      initialContent={initialContent}
+      onChange={(editor) => console.log(editor.getJSON())}
+    />
+  );
+}
 ```
+
+Then render it from `app/page.tsx`, which can remain a Server Component:
+
+```tsx
+import { DocumentEditor } from "@/components/document-editor";
+
+export default function Home() {
+  return (
+    <main>
+      <DocumentEditor initialContent="<p>Saved document</p>" />
+    </main>
+  );
+}
+```
+
+This example logs changed JSON in the browser console; it does not save it. Replace that
+callback body with your application's saving logic, and pass the document you loaded as
+`initialContent`. Keep storage, request ordering and save-error handling in the host app.
 
 `editor.getJSON()` returns the GoTipe document, `editor.getMarkdown()` returns Markdown and
 `editor.getHTML()` returns HTML. `initialContent` takes GoTipe JSON or an HTML string, and is read

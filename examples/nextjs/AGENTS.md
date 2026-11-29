@@ -2,8 +2,9 @@
 
 A Next.js App Router app with a GoTipe block editor.
 
-- The editor is `components/editor.tsx`, a client component. Pages render `<Editor />` and pass
-  `initialContent` (GoTipe JSON or HTML) and `onChange`.
+- The editor is `components/editor.tsx`, a client component. A server page can pass
+  serializable `initialContent` (GoTipe JSON or HTML). Define `onChange` in a client wrapper;
+  do not pass an ordinary callback from a Server Component. The README shows both files.
 - `onChange` gets the editor: read the document with `editor.getJSON()`, `editor.getMarkdown()`
   or `editor.getHTML()`. The app stores it; GoTipe has no storage of its own.
 - `BlockEditor` props, views and the page head: https://gotipe.com/docs/ui/block-editor.md
