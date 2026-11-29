@@ -1,9 +1,67 @@
+import type { GoTipeEditor } from "@gotipe/core";
 import { expect, test, type Page } from "@playwright/test";
 import { openNotionAndReset, setNotionContent } from "./helpers/notion-checklist";
 
 function spans(text: string) {
   return [{ text, marks: [] as Array<{ type: string; attrs?: Record<string, unknown> }> }];
 }
+
+test.describe("Notion fixture readiness", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/#notion");
+    await expect(page.locator("[data-gotipe-content]")).toBeVisible();
+    await expect.poll(() => page.evaluate(() => {
+      const editor = (window as Window & { __GOTIPE_NOTION_EDITOR__?: GoTipeEditor })
+        .__GOTIPE_NOTION_EDITOR__;
+      return typeof editor?.setContent === "function";
+    })).toBe(true);
+  });
+
+  test("reset waits for the editor hook after the surface is visible", async ({ page }) => {
+    await page.evaluate(() => {
+      const editor = (window as Window & { __GOTIPE_NOTION_EDITOR__?: GoTipeEditor })
+        .__GOTIPE_NOTION_EDITOR__;
+      // Hold publication for one probe, then publish the real editor asynchronously.
+      Object.defineProperty(window, "__GOTIPE_NOTION_EDITOR__", {
+        configurable: true,
+        get() {
+          queueMicrotask(() => Object.defineProperty(window, "__GOTIPE_NOTION_EDITOR__", {
+            configurable: true, writable: true, value: editor,
+          }));
+          return undefined;
+        },
+      });
+    });
+    await setNotionContent(page, [{
+      id: "readiness-root", type: "paragraph", attrs: {},
+      content: spans("Ready after publication"), children: [],
+    }]);
+    await expect(page.locator('[data-block-id="readiness-root"]')).toHaveText("Ready after publication");
+  });
+
+  test("reset fails without changing the document if the editor hook stays absent", async ({ page }) => {
+    const editor = await page.evaluateHandle(() => {
+      const host = window as Window & { __GOTIPE_NOTION_EDITOR__?: GoTipeEditor };
+      const current = host.__GOTIPE_NOTION_EDITOR__;
+      if (!current) throw new Error("Expected the mounted Notion editor");
+      host.__GOTIPE_NOTION_EDITOR__ = undefined;
+      return current;
+    });
+    try {
+      const before = await editor.evaluate(current => current.getJSON());
+      await expect(setNotionContent(page, [{
+        id: "must-not-appear", type: "paragraph", attrs: {},
+        content: spans("Not applied"), children: [],
+      }])).rejects.toThrow();
+      expect(await editor.evaluate(current => current.getJSON())).toEqual(before);
+    } finally {
+      await page.evaluate(current => Object.defineProperty(window, "__GOTIPE_NOTION_EDITOR__", {
+        configurable: true, writable: true, value: current,
+      }), editor);
+      await editor.dispose();
+    }
+  });
+});
 
 async function setSelection(page: Page, blockId: string, offset: number): Promise<void> {
   await page.evaluate(({ blockId, offset }) => {

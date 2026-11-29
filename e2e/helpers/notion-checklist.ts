@@ -104,6 +104,13 @@ export async function openNotionAndReset(page: Page): Promise<void> {
 }
 
 export async function setNotionContent(page: Page, blocks: BlockInput[]): Promise<void> {
+  await expect.poll(() => page.evaluate(() => {
+    const editor = (window as Window & {
+      __GOTIPE_NOTION_EDITOR__?: { setContent?: unknown };
+    }).__GOTIPE_NOTION_EDITOR__;
+    return typeof editor?.setContent === "function";
+  }), { message: "Notion editor hook must expose setContent before reset" }).toBe(true);
+
   const ok = await page.evaluate((payload) => {
     const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
       | { setContent?: (content: unknown) => void; syncSelectionFromDOM?: () => void }
