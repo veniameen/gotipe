@@ -38,6 +38,9 @@ or [try it on the website](https://gotipe.com/).
 · [Run the React starter locally](https://github.com/veniameen/gotipe/tree/main/examples/vite-react)
 · [Run the Markdown byte-preservation example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/)
 
+Stuck on installation, migration or saving? [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Describe what you tried; you do not need to build the GoTipe repository to ask.
+
 If GoTipe would be useful in your project, star the repository to keep it handy.
 
 ## Get started

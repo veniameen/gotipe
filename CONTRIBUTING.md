@@ -2,6 +2,17 @@
 
 Thank you for contributing to GoTipe! This guide covers our development workflow.
 
+## Questions and reports
+
+If you are using GoTipe in an application, [ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+with installation, migration or saving. Describe your goal and where you are stuck; a small
+example and package versions help, but a complete reproduction is not required to ask.
+You do not need to follow the development setup below or build this repository.
+
+For behavior that differs from the docs, [report a bug](https://github.com/veniameen/gotipe/issues/new?template=bug_report.yml).
+Use a small example without private documents, credentials or customer data. Security problems
+go through [private vulnerability reporting](https://github.com/veniameen/gotipe/security/advisories/new).
+
 ## Setup
 
 ```bash

@@ -1,0 +1,34 @@
+name: Integration help
+description: Get help installing GoTipe, migrating content or connecting it to your app.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You do not need to build the GoTipe repository or know whether this is a bug to ask here.
+        Share only a small example without private documents, credentials or customer data.
+        Report security problems through [private vulnerability reporting](https://github.com/veniameen/gotipe/security/advisories/new).
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the integration, framework and content format you want to use.
+      placeholder: I want to load a Markdown file in a React app and save edits back to it.
+    validations:
+      required: true
+  - type: textarea
+    id: blocker
+    attributes:
+      label: Where are you stuck?
+      description: Include what you tried, what you expected and what happened. Link the guide or starter you followed, if any.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions and environment, if known
+      description: GoTipe packages, framework, Node.js, package manager, browser and OS. Include the engine setting if you changed it.
+  - type: textarea
+    id: example
+    attributes:
+      label: Small example or error output
+      description: A public reproduction link, relevant code or error text is enough. For content conversion, include a short input and the expected output. Leave this empty if you do not have an example yet.

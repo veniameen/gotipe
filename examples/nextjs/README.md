@@ -17,6 +17,9 @@ npm run dev
 
 Open http://localhost:3000 and type `/` on an empty line.
 
+If installation or integration gets stuck, [ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Include the step you reached and any error; you do not need to build the GoTipe workspace.
+
 ## What is where
 
 | File | Contents |

@@ -4,6 +4,10 @@ Projects to copy, each a complete app on the published `@gotipe/*` packages from
 the ready block editor with a welcome document; `pnpm check:examples` installs, builds and opens
 them in a browser.
 
+[Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+if installation, content loading or saving gets in the way. Include the starter you used and
+where you are stuck; you do not need to build the GoTipe workspace.
+
 | Starter | Start with | Try online |
 |---|---|---|
 | [Next.js](nextjs) (App Router) | `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs` | [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fveniameen%2Fgotipe%2Ftree%2Fmain%2Fexamples%2Fnextjs&project-name=gotipe-editor&repository-name=gotipe-editor), [StackBlitz](https://stackblitz.com/github/veniameen/gotipe/tree/main/examples/nextjs?file=components%2Feditor.tsx) |
