@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { waitForNotionEditorHook } from "./notion-readiness";
 
 type Mark = { type: string; attrs?: Record<string, unknown> };
 type Span = { text: string; marks?: Mark[] };
@@ -104,12 +105,7 @@ export async function openNotionAndReset(page: Page): Promise<void> {
 }
 
 export async function setNotionContent(page: Page, blocks: BlockInput[]): Promise<void> {
-  await expect.poll(() => page.evaluate(() => {
-    const editor = (window as Window & {
-      __GOTIPE_NOTION_EDITOR__?: { setContent?: unknown };
-    }).__GOTIPE_NOTION_EDITOR__;
-    return typeof editor?.setContent === "function";
-  }), { message: "Notion editor hook must expose setContent before reset" }).toBe(true);
+  await waitForNotionEditorHook(page);
 
   const ok = await page.evaluate((payload) => {
     const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as

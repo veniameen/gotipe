@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForNotionEditorHook } from "./helpers/notion-readiness";
 
 type TopLevelBlock = {
   id: string;
@@ -223,6 +224,7 @@ test.describe("Block toolbar fast-hover reliability", () => {
   }
 
   test("orderedList supports fast hover + plus/drag in custom document", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const ok = await page.evaluate(() => {
       const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
         | { setContent?: (content: unknown) => void }

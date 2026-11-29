@@ -1,6 +1,7 @@
 import type { GoTipeEditor } from "@gotipe/core";
 import { expect, test, type Page } from "@playwright/test";
 import { openNotionAndReset, setNotionContent } from "./helpers/notion-checklist";
+import { waitForNotionEditorHook } from "./helpers/notion-readiness";
 
 function spans(text: string) {
   return [{ text, marks: [] as Array<{ type: string; attrs?: Record<string, unknown> }> }];
@@ -10,11 +11,7 @@ test.describe("Notion fixture readiness", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/#notion");
     await expect(page.locator("[data-gotipe-content]")).toBeVisible();
-    await expect.poll(() => page.evaluate(() => {
-      const editor = (window as Window & { __GOTIPE_NOTION_EDITOR__?: GoTipeEditor })
-        .__GOTIPE_NOTION_EDITOR__;
-      return typeof editor?.setContent === "function";
-    })).toBe(true);
+    await waitForNotionEditorHook(page);
   });
 
   test("reset waits for the editor hook after the surface is visible", async ({ page }) => {

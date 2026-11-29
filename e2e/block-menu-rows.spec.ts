@@ -1,4 +1,5 @@
 import { type Page, expect, test } from "@playwright/test";
+import { waitForNotionEditorHook } from "./helpers/notion-readiness";
 
 /** The document in its blocks: just what the menu changes — types, IDs, text, children. */
 interface Node {
@@ -50,6 +51,7 @@ const DOCUMENT = [
 async function open(page: Page) {
   await page.goto("/#notion");
   await expect(page.locator("[data-gotipe-content]")).toBeVisible();
+  await waitForNotionEditorHook(page);
   await page.evaluate((blocks) => {
     const editor = (window as unknown as { __GOTIPE_NOTION_EDITOR__: Notion })
       .__GOTIPE_NOTION_EDITOR__;
@@ -133,6 +135,7 @@ test.describe("Block menu on a list row", () => {
   test("the handle of a paragraph inside a row acts on that row, not the list", async ({
     page,
   }) => {
+    await waitForNotionEditorHook(page);
     await page.evaluate(() => {
       const editor = (window as unknown as { __GOTIPE_NOTION_EDITOR__: Notion })
         .__GOTIPE_NOTION_EDITOR__;

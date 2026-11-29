@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForNotionEditorHook } from "./helpers/notion-readiness";
 
 type BlockContext = {
   blockType: string | null;
@@ -17,6 +18,7 @@ async function openNotion(page: Page) {
 }
 
 async function setNotionContent(page: Page, content: unknown) {
+  await waitForNotionEditorHook(page);
   const ok = await page.evaluate((doc) => {
     const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
       | { setContent?: (value: unknown) => void }

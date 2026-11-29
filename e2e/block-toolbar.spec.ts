@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForNotionEditorHook } from "./helpers/notion-readiness";
 
 const ADD_BLOCK_LABEL = "Click to add below. Option-click to add a block above";
 const DRAG_HANDLE_LABEL = "Drag to move, click to open menu";
@@ -10,6 +11,7 @@ async function openNotion(page: Page) {
 }
 
 async function setSingleParagraph(page: Page, text: string) {
+  await waitForNotionEditorHook(page);
   const ok = await page.evaluate((value) => {
     const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
       | { setContent?: (content: unknown) => void }
@@ -147,6 +149,7 @@ test.describe("Block toolbar", () => {
   });
 
   test("plus on bullet row inserts item below same row and opens slash menu", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const ok = await page.evaluate(() => {
       const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
         | { setContent?: (content: unknown) => void }
@@ -245,6 +248,7 @@ test.describe("Block toolbar", () => {
   });
 
   test("option-click plus inserts row above target", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const ok = await page.evaluate(() => {
       const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
         | { setContent?: (content: unknown) => void }
@@ -459,6 +463,7 @@ test.describe("Drag and drop", () => {
   });
 
   test("bullet list row drag reorders only list items (not whole list block)", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const ok = await page.evaluate(() => {
       const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
         | { setContent?: (content: unknown) => void }
@@ -571,6 +576,7 @@ test.describe("Drag and drop", () => {
   });
 
   test("bullet list row drag via real pointer gesture reorders without freeze", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const ok = await page.evaluate(() => {
       const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
         | { setContent?: (content: unknown) => void }
@@ -655,6 +661,7 @@ test.describe("Drag and drop", () => {
   });
 
   test("bullet row can be dragged out of list to any top-level position", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const ok = await page.evaluate(() => {
       const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
         | { setContent?: (content: unknown) => void }
@@ -751,6 +758,7 @@ test.describe("Drag and drop", () => {
   });
 
   test("bullet row can be moved into another bullet list", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const ok = await page.evaluate(() => {
       const editor = (window as Record<string, unknown>).__GOTIPE_NOTION_EDITOR__ as
         | { setContent?: (content: unknown) => void }
