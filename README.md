@@ -35,7 +35,7 @@ source side by side. [Watch the MP4](https://github.com/veniameen/gotipe/raw/ref
 or [try it on the website](https://gotipe.com/).
 
 [**Try the React starter in StackBlitz**](https://stackblitz.com/github/veniameen/gotipe/tree/main/examples/vite-react?file=src%2Feditor.tsx)
-· [Run the React starter locally](examples/vite-react)
+· [Run the React starter locally](https://github.com/veniameen/gotipe/tree/main/examples/vite-react)
 · [Run the Markdown byte-preservation example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/)
 
 If GoTipe would be useful in your project, star the repository to keep it handy.
