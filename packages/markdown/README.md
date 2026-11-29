@@ -4,11 +4,25 @@ Lossless GFM Markdown ⇄ GoTipe document codec for editing Markdown files that 
 
 - An unchanged file round-trips **byte-for-byte** (BOM, front matter, CRLF, missing trailing
   newline, odd spacing, HTML, footnotes, link definitions — everything).
-- After an edit only the source of the **changed top-level blocks** is rewritten; every other
-  fragment (and the gaps between untouched neighbours) is copied from the original text.
+- With a source snapshot, untouched blocks retain their source bytes unless the surrounding
+  structure requires a rewrite, such as indented code moved after a list. Changed blocks may
+  use canonical Markdown.
 - Plain JS (ESM and CommonJS builds) without runtime dependencies: GoTipe's own CommonMark/GFM
   grammar (`src/grammar`). No side effects on import, no Node-only APIs, no
   `eval`/`new Function`, no WASM (CSP note below).
+
+## Install and get started
+
+```sh
+npm install @gotipe/markdown
+```
+
+Read the [Markdown guide](https://gotipe.com/docs/conversion/markdown/) for snapshot handling
+and serialization limits, or run the
+[file-editing example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/).
+The codec is MIT-licensed; its [source](https://github.com/veniameen/gotipe/tree/main/packages/markdown)
+is in the GoTipe repository. For installation or integration questions,
+[ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 
 ```ts
 import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
@@ -16,7 +30,7 @@ import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
 const { doc, snapshot } = parseMarkdown(fileText);
 // ... the editor changes `doc` ...
 const { text, snapshot: next, map } = serializeMarkdown(doc, snapshot);
-// `text` differs from `fileText` only inside edited blocks; keep `next` for the next save.
+// Keep `next` for the next save; edited blocks and structural changes may normalize source.
 ```
 
 ## API
