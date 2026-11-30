@@ -5,6 +5,11 @@ The Vue 3 adapter for GoTipe: composables that create and observe an editor, and
 
 [Docs](https://gotipe.com/docs/frameworks/vue/) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
 
+[Try the live example](https://veniameen.github.io/gotipe-vue-headless-example/)
+or [run the source locally](https://github.com/veniameen/gotipe-vue-headless-example).
+It uses the MIT core and Vue adapter with application-owned CSS; the separate commercial
+editor UI and themes are not included.
+
 ## Install
 
 ```sh

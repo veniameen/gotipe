@@ -9,6 +9,12 @@ renders the document. The ready editor UI (formatting bubble, block menu, slash 
 and media controls, `PageEditor`, review) exists only for [React](/docs/frameworks/react) in
 this release; the Vue block editor is in development and not published yet.
 
+[Try the live Vue example](https://veniameen.github.io/gotipe-vue-headless-example/)
+or [run its source locally](https://github.com/veniameen/gotipe-vue-headless-example).
+It demonstrates Bold, Undo/Redo, component cleanup and creation-error handling with
+application-owned CSS. The initial notes use HTML; the displayed Markdown is converted
+output, without a source snapshot.
+
 ## Install
 
 ```sh
