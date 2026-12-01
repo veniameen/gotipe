@@ -186,6 +186,7 @@ export function Editor() {
 import { DefaultPreset } from "@gotipe/core/presets";
 import { EditorContent, useEditor, useEditorState } from "@gotipe/vue";
 
+// useEditor owns creation and cleanup; EditorContent mounts the editable document.
 const editor = useEditor({
   extensions: [DefaultPreset],
   engine: "js",
@@ -236,10 +237,15 @@ What happens here:
 - `EditorContent` mounts the editor on its element and renders the blocks. Toolbar buttons
   call [commands](/docs/concepts/commands); `focus()` returns the caret to the document
   before the command runs.
-- `EditorContent` shows images and files read-only. To upload, resize, crop or caption
-  them, wrap it in `<MediaBlocksContext.Provider value={mediaBlocks}>` with `mediaBlocks`
-  from `@gotipe/react/media` (see [React](/docs/frameworks/react#image-and-file-editing));
-  `BlockEditor` and `PageEditor` already include it.
+- In Vue, `EditorContent` is an editable document surface. `useEditor` owns the editor's
+  creation and destruction; `EditorContent` only mounts and unmounts it. The application
+  supplies its toolbar, styles and media controls; see [Vue](/docs/frameworks/vue).
+- In React, `EditorContent` shows images and files read-only by default. Import
+  `MediaBlocksContext` from `@gotipe/react` and `mediaBlocks` from `@gotipe/react/media`,
+  then wrap the surface in `<MediaBlocksContext.Provider value={mediaBlocks}>` to upload,
+  resize, crop or caption them (see [React](/docs/frameworks/react#image-and-file-editing)).
+  These media APIs are for React and are not part of `@gotipe/vue`.
+  `BlockEditor` and `PageEditor` already include these media controls.
 
 ## Editor options
 
