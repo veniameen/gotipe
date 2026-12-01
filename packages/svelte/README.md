@@ -35,7 +35,14 @@ Svelte 5 or newer.
 ```
 
 `createEditorState(options)` takes the options of `createEditor` from `@gotipe/core` and
-`onError`. It creates the editor only in the browser and returns a store:
+`onError`.
+
+`options` and `options.extensions` are required. `options.engine` is optional and defaults
+to `"auto"`: it tries the WASM loader and uses JS if the loader is unavailable or fails.
+`engine: "js"` skips WASM loading; `engine: "wasm"` reports `WASM_INIT_FAILED` if the loader
+is unavailable or fails, instead of falling back. `onError` is optional.
+
+It creates the editor only in the browser and returns a store:
 
 - `subscribe(fn)`: calls `fn({ editor, state, error })` at once and after every change; works
   with `$store`.
