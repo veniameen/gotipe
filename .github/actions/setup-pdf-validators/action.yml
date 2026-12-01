@@ -1,0 +1,53 @@
+name: Set up independent PDF validators
+description: Install Poppler and the pinned pypdf wheel for PDF acceptance checks.
+
+runs:
+  using: composite
+  steps:
+    - name: Install Poppler
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y poppler-utils
+
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+
+    - name: Install and verify pypdf in an isolated environment
+      shell: bash
+      run: |
+        set -euo pipefail
+        pdf_venv="$(mktemp -d "${RUNNER_TEMP}/gotipe-pdf-validators.XXXXXX")"
+        python -m venv "$pdf_venv"
+        "$pdf_venv/bin/python" -m pip --isolated install \
+          --index-url https://pypi.org/simple \
+          --require-hashes --only-binary=:all: --disable-pip-version-check \
+          -r "$GITHUB_ACTION_PATH/requirements.txt"
+        "$pdf_venv/bin/python" -m pip check
+        "$pdf_venv/bin/python" - "$GITHUB_ACTION_PATH/requirements.txt" <<'PY'
+        import importlib.metadata
+        from pathlib import Path
+        import sys
+        import pypdf
+
+        requirement = next(
+            line for line in Path(sys.argv[1]).read_text().splitlines()
+            if line.startswith("pypdf==")
+        )
+        expected = requirement.removeprefix("pypdf==").split()[0]
+        actual = importlib.metadata.version("pypdf")
+        if actual != expected:
+            raise RuntimeError(f"Expected pypdf {expected}, found {actual}")
+        if sys.prefix == sys.base_prefix or not Path(pypdf.__file__).resolve().is_relative_to(
+            Path(sys.prefix).resolve()
+        ):
+            raise RuntimeError("pypdf must be imported from the validator virtual environment")
+        print(f"PDF validators: Python {sys.version.split()[0]}, pypdf {actual}")
+        print(f"Interpreter: {sys.executable}; module: {pypdf.__file__}")
+        PY
+        for validator in pdfinfo pdftotext pdftohtml; do
+          command -v "$validator"
+        done
+        printf '%s\n' "$pdf_venv/bin" >> "$GITHUB_PATH"

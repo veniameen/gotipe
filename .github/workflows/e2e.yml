@@ -56,9 +56,7 @@ jobs:
         run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
 
       - name: Install independent PDF validators
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils python3-pypdf
+        uses: ./.github/actions/setup-pdf-validators
 
       # -- Playwright Tests --
       - name: Run E2E tests

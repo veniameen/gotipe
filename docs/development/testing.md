@@ -132,7 +132,16 @@ and engine tests do not come from a cache produced against the previous binary.
 them with the real public WASM export. The independent validator uses Poppler
 (`pdfinfo`, `pdftotext`, `pdftohtml`) and Python `pypdf`: Unicode, page geometry,
 pagination, marks, links, images, merged tables, and explicit errors. These tools
-are needed locally; CI installs `poppler-utils` and `python3-pypdf`.
+are needed locally. Hosted CI, E2E and release jobs share
+`.github/actions/setup-pdf-validators/`: apt installs `poppler-utils`, `actions/setup-python`
+selects Python 3.12, and a virtual environment under `RUNNER_TEMP` installs the pypdf 6.9.2
+wheel from PyPI. The action's `requirements.txt` owns the version and SHA256 pin; pip uses
+`--require-hashes --only-binary=:all:`. The environment's `bin` directory is added to
+`GITHUB_PATH`, so the existing `python3` validator calls use that isolated installation.
+For local checks, install Poppler and the same requirements in a Python virtual environment,
+then put its `bin` directory first on `PATH`. Use Python 3.12 to match the hosted interpreter.
+The current corpus needs only the base pypdf wheel, not crypto or image-extraction extras;
+reassess and pin those dependencies if the validators start using such features.
 The browser corpus is in `e2e/pdf-export.spec.ts` and is part of the overall suite.
 
 ## Editor UI geometry

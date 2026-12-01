@@ -165,9 +165,7 @@ jobs:
         run: pnpm check:packages
 
       - name: Install independent PDF validators
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils python3-pypdf
+        uses: ./.github/actions/setup-pdf-validators
 
       - name: Install archives in an isolated consumer
         run: pnpm check:consumer
