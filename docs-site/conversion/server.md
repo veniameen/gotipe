@@ -48,6 +48,12 @@ The `resolveImage` above reads `file:` URLs; return bytes from wherever your ima
 a document object without creating an editor yourself; parse JSON with `JSON.parse` first,
 a string rejects with a `TypeError`. See [Import and export](/docs/conversion/overview).
 
+To render a saved JSON file as HTML and plain text, try the
+[Node rendering example](https://github.com/veniameen/gotipe-node-render-example).
+It pins `@gotipe/core` 0.1.6 and includes a JSON fixture, a CLI that reads the file and
+assertions for the asynchronous renderer contract. The CLI prints the result without
+overwriting the input or saving an output file.
+
 ## gotipe-convert
 
 `gotipe-convert` is the native Rust converter that GoTipe Cloud runs. It reads one input from
