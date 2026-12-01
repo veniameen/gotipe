@@ -51,8 +51,13 @@ export function WordCount({ editor }: { editor: GoTipeEditor }) {
 }
 ```
 
-For values derived from the view state, `useEditorState` from `@gotipe/react` or
-`@gotipe/vue` subscribes to `viewStateChange` for you.
+For values derived from the view state, `useEditorState` subscribes to `viewStateChange`
+in both adapters and requires a `selector: (state: ViewState) => T`. In React,
+`useEditorState(editor, selector, isEqual?)` from `@gotipe/react` accepts
+`GoTipeEditor | null` and returns `T | undefined`; the optional `isEqual` argument has type
+`(a: T, b: T) => boolean`. In Vue, `useEditorState(editor, selector)` from `@gotipe/vue`
+accepts the `ShallowRef<GoTipeEditor | null>` returned by `useEditor` and returns
+`ShallowRef<T | undefined>`.
 
 ## Editor events
 
