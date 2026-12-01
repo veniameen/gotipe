@@ -57,7 +57,7 @@ function toggleBold() {
 |---|---|
 | `useEditor(options)` | `ShallowRef<GoTipeEditor \| null>`. Creates the editor in `onMounted`, destroys it in `onBeforeUnmount`. The options are read once. |
 | `useEditorStatus(options)` | `{ editor, error }`, two `ShallowRef`s: the same editor, and why it could not be created; see [Creation errors](#creation-errors). |
-| `useEditorState(editor, selector)` | `ShallowRef<T \| undefined>` with `selector(viewState)`, updated on every view change. |
+| `useEditorState(editor, selector)` | Accepts the `ShallowRef<GoTipeEditor \| null>` returned by `useEditor` and a required `(state: ViewState) => T` selector. Returns `ShallowRef<T \| undefined>`, updated on every view change. |
 | `EditorContent` | The document surface. Mounts the editor on its element and unmounts it on change; never destroys an editor you pass. |
 | `editorKey`, `useEditorContext()` | Provide an editor to child components and read it; `useEditorContext` throws without one. |
 

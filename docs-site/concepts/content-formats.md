@@ -197,14 +197,16 @@ const text = await renderToText(doc);
 | `renderToHtml(content, options?)` | HTML with the `serializeHtml` options, plus `blockRenderers` |
 | `renderToMarkdown(content)` | Markdown |
 | `renderToText(content)` | Plain text |
-| `createHeadlessEditor({ extensions })` | A full editor on the JS engine with no DOM and no user input |
+| `createHeadlessEditor({ extensions })` | `Promise<GoTipeEditor>`; JS engine, no DOM or user input |
 
 `content` is a document object; parse JSON with `JSON.parse` first. A string rejects with a
 `TypeError`. The render functions use no schema, so they accept any block type. `blockRenderers` maps a block type to a function that returns
 HTML for that block; the string is inserted as is, so escape what you put in it.
 
-`createHeadlessEditor` checks documents against the same extensions as your client and
-runs commands and transactions. It has no `content` option; load with `setContent`:
+`createHeadlessEditor` is an asynchronous JavaScript function imported from
+`@gotipe/core/server`. It runs in the calling process, not through an HTTP endpoint.
+`options.extensions` configures the returned editor's schema. The editor validates documents
+and runs commands and transactions. It has no `content` option; load with `setContent`:
 
 ```ts
 import { DefaultPreset } from "@gotipe/core/presets";

@@ -24,7 +24,14 @@ Svelte 5 or newer; Solid 1.8 or newer.
 ## API
 
 Svelte has one function, `createEditorState(options)`. It takes the `createEditor` options
-and `onError`, and returns a store:
+and `onError`.
+
+`options` and `options.extensions` are required. `options.engine` is optional and defaults
+to `"auto"`: it tries the WASM loader and uses JS if the loader is unavailable or fails.
+`engine: "js"` skips WASM loading; `engine: "wasm"` reports `WASM_INIT_FAILED` if the loader
+is unavailable or fails, instead of falling back. `onError` is optional.
+
+It returns a store:
 
 | Member | Description |
 |---|---|
