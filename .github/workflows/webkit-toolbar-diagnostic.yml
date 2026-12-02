@@ -1,0 +1,85 @@
+name: WebKit Toolbar Diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webkit-toolbar-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+      - name: Install wasm-opt
+        run: npm install -g binaryen
+      - name: Build WASM
+        run: bash scripts/build-wasm.sh
+      - name: Build optional exporter used by public examples
+        run: bash scripts/build-export-wasm.sh
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build all packages
+        run: pnpm build --concurrency=2
+      - name: Install WebKit
+        run: pnpm exec playwright install --with-deps webkit
+      - name: Record diagnostic environment
+        run: |
+          mkdir -p output/webkit-toolbar-diagnostic
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          const metadata = {
+            sha: process.env.GITHUB_SHA,
+            ref: process.env.GITHUB_REF,
+            runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            imageOS: process.env.ImageOS,
+            imageVersion: process.env.ImageVersion,
+            platform: process.platform,
+            architecture: process.arch,
+            node: process.version,
+            repetitions: 5,
+            retries: 0,
+            workers: 1,
+          };
+          console.log(JSON.stringify(metadata, null, 2));
+          writeFileSync('output/webkit-toolbar-diagnostic/environment.json', JSON.stringify(metadata, null, 2));
+          JS
+          pnpm exec playwright --version
+      - name: Run five independent toolbar attempts
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: output/webkit-toolbar-diagnostic/results.json
+        run: >-
+          pnpm exec playwright test e2e/page-editor.spec.ts
+          --project=webkit
+          --grep='the floating page toolbar follows viewport, container, scrolling, and theme$'
+          --repeat-each=5 --retries=0 --workers=1
+          --trace=retain-on-failure --reporter=list,json
+      - name: Upload diagnostic results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: webkit-toolbar-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            output/webkit-toolbar-diagnostic/
+          retention-days: 7
+          if-no-files-found: warn

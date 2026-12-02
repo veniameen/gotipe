@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 import { PAGE_MARKDOWN } from '../apps/playground/src/examples/page-editor-sample';
+import { FloatingToolbarDiagnostics } from './helpers/floating-toolbar-diagnostics';
 
 // The generic public PageEditor showcase in the existing Basic example.
 
@@ -219,7 +220,7 @@ test.describe('PageEditor showcase', () => {
     await expect(heading).toHaveText(original);
   });
 
-  test('the floating page toolbar follows viewport, container, scrolling, and theme', async ({ page }) => {
+  test('the floating page toolbar follows viewport, container, scrolling, and theme', async ({ page }, testInfo) => {
     await caretToEnd(page, '.gotipe-page-title');
     for (let index = 0; index < 5; index++) await page.keyboard.press('Shift+ArrowLeft');
     const menu = page.locator('[data-gotipe-bubble-menu]');
@@ -235,12 +236,23 @@ test.describe('PageEditor showcase', () => {
     await page.locator('.gotipe-page').evaluate((node) => node.style.setProperty('--gt-icon-size', '20px'));
     await expect(menu.getByRole('button', { name: 'Bold', exact: true }).locator('svg')).toHaveCSS('width', '20px');
     await page.locator('.gotipe-page').evaluate((node) => node.style.removeProperty('--gt-icon-size'));
-    for (const width of [320, 375, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 780 });
-      await expect.poll(async () => {
-        const box = await menu.boundingBox();
-        return !!box && box.x >= 7 && box.x + box.width <= width - 7 && box.y >= 7 && box.y + box.height <= 773;
-      }).toBe(true);
+    const diagnostics = new FloatingToolbarDiagnostics();
+    try {
+      for (const width of [320, 375, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 780 });
+        await expect.poll(async () => {
+          const box = await menu.boundingBox();
+          diagnostics.record(width, box);
+          return !!box && box.x >= 7 && box.x + box.width <= width - 7 && box.y >= 7 && box.y + box.height <= 773;
+        }).toBe(true);
+      }
+    } catch (error) {
+      try {
+        await diagnostics.attachFailure(page, testInfo, error);
+      } catch (diagnosticError) {
+        console.error('[floating-toolbar-diagnostics] Capture failed', diagnosticError);
+      }
+      throw error;
     }
     await page.getByRole('banner').getByRole('radio', { name: 'Light theme' }).click();
     const background = await menu.evaluate((node) => getComputedStyle(node).backgroundColor);

@@ -11,6 +11,7 @@ CSS order, keys/mount, subscriptions, and formats. A test does not repeat the im
 | Adapters | StrictMode/late resolve/destroy, creation failure without an unhandled rejection, subscriptions, stable snapshot, SSR |
 | UI/menus/DnD | real gestures, keyboard/focus/read-only, resize/scroll, light/dark |
 | E2E fixture setup | delayed editor-hook publication, failure without mutation when the hook is absent, then the affected interaction specs |
+| E2E failure diagnostics | preserve the assertion and original error, bound capture work, collect the affected test, then inspect hosted results and retained artifacts |
 | CRDT | 2–3 peers, different delivery orders, duplicates/reconnect, convergence |
 | Cloud/SDK | another role/user/scope, malformed payload, storage failure, 204/errors |
 | Export | a consumer/format validator, Unicode, no format substitution |
@@ -59,6 +60,20 @@ published. Notion and atoms fixtures use `e2e/helpers/editor-readiness.ts` to wa
 callable `setContent` before seeding. Keep the wait read-only and the single guarded mutation
 outside polling. Do not let optional chaining silently skip the seed; a missing hook must
 fail setup without changing the document, focus or selection.
+
+The floating PageEditor toolbar viewport assertion records its original bounding-box reads
+through `e2e/helpers/floating-toolbar-diagnostics.ts`. On failure, it attaches the last 32
+samples, predicate results and a later viewport/selection snapshot. The snapshot and screenshot
+each have a two-second capture limit; they do not extend the assertion's five-second timeout
+or change its geometry predicate. Capture errors are logged without replacing the assertion
+error. The normal E2E workflow retains available test artifacts for seven days even when a
+retry recovers the failure.
+
+For a bounded hosted reproduction, dispatch **WebKit Toolbar Diagnostic** at the commit being
+investigated. It runs only that test on Ubuntu 26.04, five times with one worker and zero
+retries, and keeps failed-attempt traces, the JSON result and runner metadata. Its concurrency
+group is separate from the full E2E matrix. A clean diagnostic run means the failure was not
+reproduced in those five attempts; it does not establish that an intermittent failure is fixed.
 
 Typing latency on a long page is measured, not asserted:
 `GOTIPE_E2E_CHANNEL=chrome node scripts/perf/typing-latency.mjs --label <name>` builds the
