@@ -141,6 +141,16 @@ The before/after audit and tool versions are local evidence in ignored `output/`
 The security workflow runs a fresh audit instead of treating a historic zero
 finding count as a permanent guarantee.
 
+### Windows process launching in release tooling
+
+The root Changesets tooling resolves `cross-spawn` 7.1.2 through `spawndamnit` 3.0.1.
+This version includes the Windows command-argument fix for
+[GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+and the subsequent batch-path compatibility fixes. The existing parent range accepts
+it without an override. The dependency belongs to development tooling; published
+editor packages do not depend on it. Darwin and Linux checks do not execute the
+Windows `cmd.exe` path, so record Windows runtime acceptance separately.
+
 ## Release audit (2026-11-17)
 
 The checks of the v0.1.0 release found two Rust advisories, both fixed, and one npm advisory in the
