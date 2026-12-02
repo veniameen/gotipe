@@ -42,6 +42,10 @@ or [try it on the website](https://gotipe.com/).
 or [run it locally](https://github.com/veniameen/gotipe-vue-headless-example).
 It demonstrates Bold, Undo/Redo and creation-error handling with application-owned styles.
 
+[Try the MIT Svelte store example](https://veniameen.github.io/gotipe-svelte-store-example/)
+or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
+It shows live subscriptions, creation errors and cleanup, without an editable renderer.
+
 Stuck on installation, migration or saving? [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 Describe what you tried; you do not need to build the GoTipe repository to ask.
 

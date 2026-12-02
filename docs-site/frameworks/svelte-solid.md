@@ -9,6 +9,12 @@ license: MIT
 They have no renderer component: you render the blocks and mount the editor on your
 element. Commands, events, Markdown and export are the same core API as everywhere else.
 
+[Try the Svelte store example](https://veniameen.github.io/gotipe-svelte-store-example/)
+or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
+It compares a captured `editor` value with a live store subscription, then demonstrates
+document replacement, component cleanup and recovery from a creation error. It uses
+the MIT core and Svelte adapter; it has no editable document renderer.
+
 ## Install
 
 ```sh tab="Svelte"
