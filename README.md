@@ -106,10 +106,12 @@ the supported Markdown constructs, not arbitrary JSON.
 
 ## AI coding agents
 
-GoTipe ships a skill that teaches coding agents to install, configure and debug it:
+GoTipe ships a skill that teaches coding agents to install, configure and debug it.
+The `skills` installer below requires Node.js 22.20 or newer.
+Run it from your application's directory:
 
 ```sh
-npx skills add veniameen/gotipe
+npx skills@1.10.0 add veniameen/gotipe --skill gotipe
 ```
 
 In Claude Code: `/plugin marketplace add veniameen/gotipe`, then `/plugin install gotipe@gotipe`.
