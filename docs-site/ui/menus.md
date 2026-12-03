@@ -164,23 +164,28 @@ it is the top-level block under the pointer. Each action is one undo step.
 
 ## Formatting bubble
 
-The bubble appears over a selection while the editor is editable. From left to right:
+The bubble appears over a selection while the editor is editable and keeps one row.
+The default row shows the block type, Bold, Italic, Underline, Link and More. When the
+available container width is smaller, primary controls move into More instead of wrapping.
 
 - **Improve** asks the AI extension to rewrite the selection. Shown with `showAiCommandBar`
   when the editor has `defineAi` and `defineAiContext`; without them the bubble starts with the
   block type.
 - **Block type**: Paragraph, Heading 1–3, Bullet list, Numbered list, Todo list, Quote, Code.
   Disabled in table cells.
-- **Bold, Italic, Underline, Strikethrough, Code**; each tooltip shows its shortcut.
+- **Bold, Italic, Underline** appear in the row when they fit; each tooltip shows its shortcut.
 - **Link** opens the link editor; Mod+K opens it too. It accepts `http:`, `https:`,
   `mailto:` and relative links, and reports anything else in the field. Enter applies,
   Remove link appears when the selection has a link, and Escape returns the caret to the
   selection.
-- **Colour**: text Gray, Red, Amber, Green, Blue; highlight Yellow, Green, Blue, Red, Gray;
-  and Reset. A mark stores the colour for a light page; the editor draws it through the
-  `--gt-tc-*` and `--gt-bg-*` tokens, so it follows dark mode.
-- **More**: alignment; Superscript and Subscript when the editor has those marks
-  (`FullPreset` does, `DefaultPreset` does not); Clear formatting; Copy as Markdown.
+- **More**: Strikethrough, Code, Text color, alignment, Clear formatting and Copy as Markdown;
+  Superscript and Subscript when the editor has those marks (`FullPreset` does,
+  `DefaultPreset` does not); and any primary controls displaced from the row.
+
+**Text color** inside More offers text Gray, Red, Amber, Green, Blue; highlight Yellow,
+Green, Blue, Red, Gray; and Reset. A mark stores the colour for a light page; the editor
+draws it through the `--gt-tc-*` and `--gt-bg-*` tokens, so it follows dark mode. Mod+K
+still opens the link editor when Link is inside More.
 
 ## Tables
 

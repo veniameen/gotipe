@@ -56,12 +56,69 @@ async function rows(editor: GoTipeEditor) {
   );
   act(() => container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!.click());
   await frame();
-  return [...container.querySelectorAll('[role="menuitem"]')].map(
+  return [...container.querySelectorAll('[role="menuitem"], [role="menuitemcheckbox"]')].map(
     (row) => row.getAttribute("data-mark") ?? row.getAttribute("aria-label") ?? row.textContent,
   );
 }
 
 describe("“More” offers only the marks the editor has", () => {
+  it.each([
+    ["bold", "Control+B"],
+    ["italic", "Control+I"],
+    ["underline", "Control+U"],
+    ["strikethrough", "Control+Shift+X"],
+    ["code", "Control+E"],
+  ])("announces %s for the selected text and toggles only that text", async (mark, shortcut) => {
+    const editor = await editorWith([DefaultPreset]);
+    const original = editor.getJSON().blocks;
+    const select = (from: number, to: number) =>
+      act(() =>
+        editor.setSelection({
+          anchor: { blockId: "p0", offset: from },
+          head: { blockId: "p0", offset: to },
+        }),
+      );
+    const toggleMenu = () =>
+      act(() => container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!.click());
+    const item = () =>
+      container.querySelector<HTMLButtonElement>(`[role="menuitemcheckbox"][data-mark="${mark}"]`)!;
+    act(() =>
+      root.render(<MoreMenu editor={editor} overflow={new Set(["bold", "italic", "underline"])} />),
+    );
+    select(1, 2);
+    toggleMenu();
+    await frame();
+    expect(item().getAttribute("aria-checked")).toBe("false");
+    expect(item().getAttribute("aria-keyshortcuts")).toBe(shortcut);
+    act(() => item().click());
+    expect(editor.getJSON().blocks[0]!.content).toEqual([
+      { text: "H", marks: [] },
+      { text: "2", marks: [{ type: mark, attrs: {} }] },
+      { text: "O", marks: [] },
+    ]);
+    expect(editor.getViewState().selection).toMatchObject({
+      anchor: { blockId: "p0", offset: 1 },
+      head: { blockId: "p0", offset: 2 },
+    });
+    toggleMenu();
+    await frame();
+    expect(item().getAttribute("aria-checked")).toBe("true");
+    expect(item().classList.contains("active")).toBe(true);
+    toggleMenu();
+    select(0, 1);
+    toggleMenu();
+    await frame();
+    expect(item().getAttribute("aria-checked")).toBe("false");
+    expect(item().classList.contains("active")).toBe(false);
+    toggleMenu();
+    select(1, 2);
+    toggleMenu();
+    await frame();
+    expect(item().getAttribute("aria-checked")).toBe("true");
+    act(() => item().click());
+    expect(editor.getJSON().blocks).toEqual(original);
+  });
+
   it("declines a displaced Link on raw text and opens it after returning to rich text", async () => {
     const editor = await editorWith([DefaultPreset]);
     act(() => {
@@ -129,8 +186,18 @@ describe("“More” offers only the marks the editor has", () => {
       "Clear Formatting",
       "Copy as Markdown",
     ]);
-    act(() => container.querySelector<HTMLButtonElement>('[data-mark="subscript"]')!.click());
+    const subscript = () =>
+      container.querySelector<HTMLButtonElement>(
+        '[role="menuitemcheckbox"][data-mark="subscript"]',
+      )!;
+    expect(subscript().getAttribute("aria-checked")).toBe("false");
+    act(() => subscript().click());
     const [, two] = editor.getJSON().blocks[0]!.content as { text: string; marks: unknown[] }[];
     expect(two).toEqual({ text: "2", marks: [{ type: "subscript", attrs: {} }] });
+    act(() => container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!.click());
+    await frame();
+    expect(subscript().getAttribute("aria-checked")).toBe("true");
+    act(() => subscript().click());
+    expect(editor.getJSON().blocks[0]!.content).toEqual([{ text: "H2O", marks: [] }]);
   });
 });

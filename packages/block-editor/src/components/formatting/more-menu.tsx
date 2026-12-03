@@ -6,7 +6,7 @@ import { useBlockEditorI18n } from "../../i18n/strings";
 import { PageIcon, type PageIconName } from "../../page/icons";
 import { AlignOptions, useAlignable, useTextAlign } from "../../text/align";
 import { TextColorPicker } from "../text-color-picker";
-import { MARK_KEYS } from "./keys";
+import { MARK_KEYS, ariaKeys } from "./keys";
 import { LinkEditor } from "./link-editor";
 import { offerLinkField } from "./link-shortcut";
 import { useFormatReason } from "./reasons";
@@ -43,6 +43,7 @@ export function MoreMenu({
   const align = useTextAlign(editor);
   const alignable = useAlignable(editor);
   const scripts = SCRIPTS.filter((mark) => hasMark(editor, mark));
+  const activeMarks = editor.getViewState().toolbar.activeMarks ?? [];
   const hiddenLink = overflow.has("link");
   const reason = useFormatReason(editor);
   const shortcut = useRef<() => boolean>(() => false);
@@ -152,11 +153,11 @@ export function MoreMenu({
             <button
               key={mark}
               type="button"
-              role="menuitem"
+              role="menuitemcheckbox"
+              aria-checked={activeMarks.includes(mark)}
+              aria-keyshortcuts={ariaKeys(MARK_KEYS[mark])}
               data-mark={mark}
-              className={
-                editor.getViewState().toolbar.activeMarks?.includes(mark) ? "active" : undefined
-              }
+              className={activeMarks.includes(mark) ? "active" : undefined}
               onClick={() => menu.run((chain) => chain.toggleMark(mark))}
             >
               <PageIcon name={ICONS[mark]} />
@@ -170,7 +171,8 @@ export function MoreMenu({
             <button
               key={mark}
               type="button"
-              role="menuitem"
+              role="menuitemcheckbox"
+              aria-checked={activeMarks.includes(mark)}
               data-mark={mark}
               onClick={() => menu.run((chain) => chain.toggleMark(mark))}
             >

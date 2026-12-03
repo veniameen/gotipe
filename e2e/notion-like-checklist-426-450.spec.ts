@@ -182,7 +182,8 @@ test.describe("Notion-like checklist batch NL-426..NL-450", () => {
         await selectRangeInBlock(page, "ce-target", raw.length - 1, raw.length);
         const bubble = page.locator("[data-gotipe-bubble-menu]");
         await expect(bubble).toBeVisible();
-        await bubble.locator('[data-mark="code"]').click();
+        await bubble.getByRole("button", { name: "More formatting options", exact: true }).click();
+        await bubble.getByRole("menuitemcheckbox", { name: "Code", exact: true }).click();
         await expect(page.locator('[data-block-id="ce-target"] code')).toHaveCount(1);
         return;
       }

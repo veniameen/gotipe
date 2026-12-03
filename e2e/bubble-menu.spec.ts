@@ -121,11 +121,21 @@ test.describe('Bubble menu', () => {
     await page.keyboard.press('ControlOrMeta+a');
     const toolbar = page.locator('[data-gotipe-bubble-menu]');
     const paragraph = page.locator('[data-block-id="test-body"]');
-    for (const [mark, tag] of [['strikethrough', 's'], ['code', 'code']]) {
+    for (const [mark, tag, label] of [['strikethrough', 's', 'Strikethrough'], ['code', 'code', 'Code']]) {
       await expect(toolbar.locator(`[data-mark="${mark}"]`)).toHaveCount(0);
       await page.getByRole('button', { name: 'More formatting options' }).click();
-      await page.locator(`.gotipe-block-more-menu [data-mark="${mark}"]`).click();
+      const item = page.locator('.gotipe-block-more-menu').getByRole('menuitemcheckbox', { name: label, exact: true });
+      await expect(item).not.toBeChecked();
+      await item.click();
       await expect(paragraph.locator(tag)).toHaveText('Secondary tools');
+      await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe('Secondary tools');
+      await page.getByRole('button', { name: 'More formatting options' }).click();
+      await expect(item).toBeChecked();
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('button', { name: 'More formatting options' })).toBeFocused();
+      const editor = page.getByRole('textbox', { name: 'Document content', exact: true });
+      await editor.focus();
+      await expect(editor).toBeFocused();
       await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe('Secondary tools');
       await page.keyboard.press('ControlOrMeta+z');
       await expect(paragraph.locator(tag)).toHaveCount(0);

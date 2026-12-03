@@ -9,7 +9,7 @@ license: Commercial
 `modern` view is drawn for. It holds undo and redo, the block type, the font and size, bold
 to text colour, alignment and lists, Insert and the ¶ switch. A tool that is on stands on a
 fill. A tool that can't act now keeps its place, and its tooltip says why. When the bar is too
-narrow, the tools that do not fit move to More, a second bar under its button.
+narrow, the tools that do not fit move to More, a labelled menu under its button.
 
 > [!IMPORTANT]
 > `@gotipe/block-editor` and `@gotipe/theme` are under the GoTipe Commercial License. See

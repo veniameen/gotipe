@@ -100,6 +100,11 @@ async function selectAcrossBlocks(page: Page, firstId: string, secondId: string)
 async function runBubble(page: Page, mark: "bold" | "italic" | "underline" | "code") {
   const bubble = page.locator("[data-gotipe-bubble-menu]");
   await expect(bubble).toBeVisible();
+  if (mark === "code") {
+    await bubble.getByRole("button", { name: "More formatting options", exact: true }).click();
+    await bubble.getByRole("menuitemcheckbox", { name: "Code", exact: true }).click();
+    return;
+  }
   await bubble.locator(`[data-mark="${mark}"]`).click();
 }
 
