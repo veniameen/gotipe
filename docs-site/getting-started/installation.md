@@ -179,16 +179,28 @@ Pass documents as JSON in Node: HTML import uses the browser's `DOMParser` and t
 
 ## Starter projects
 
-To begin from a complete project, copy a starter: the ready editor with a welcome document, on
-the published packages.
+Choose one starter to run the ready editor locally. Both use the published GoTipe
+packages and open with a welcome document.
+
+**Next.js (App Router)**
 
 ```sh
-# Next.js (App Router)
 npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs
-
-# Vite and React
-npx degit veniameen/gotipe/examples/vite-react my-editor
+cd my-editor
+npm run dev
 ```
+
+**Vite and React**
+
+```sh
+npx degit veniameen/gotipe/examples/vite-react my-editor
+cd my-editor
+npm install
+npm run dev
+```
+
+Open the local URL printed by the dev server. Type `/` on an empty line in the
+editor to open the block menu.
 
 In a project that uses shadcn/ui, one command writes the editor component to
 `components/editor.tsx` and installs its packages:
