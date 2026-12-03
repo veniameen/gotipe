@@ -151,6 +151,16 @@ it without an override. The dependency belongs to development tooling; published
 editor packages do not depend on it. Darwin and Linux checks do not execute the
 Windows `cmd.exe` path, so record Windows runtime acceptance separately.
 
+### WebSocket handling in test tooling
+
+The jsdom test environment resolves `ws` 8.23.1 within its existing `^8.18.0`
+range, without an override. This includes the automatic Pong queue limit for
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr),
+fixed in 8.23.0, and the subsequent compatibility fixes. The advisory concerns a
+malicious peer that sends Ping frames while no longer reading replies. This graph
+belongs to development tooling; a dependency audit does not establish an exposed
+production endpoint or reproduce the upstream memory-exhaustion issue.
+
 ## Release audit (2026-11-17)
 
 The checks of the v0.1.0 release found two Rust advisories, both fixed, and one npm advisory in the
