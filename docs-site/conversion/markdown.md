@@ -42,6 +42,12 @@ For a long document saved after every edit, `serializeMarkdown(doc, snapshot, { 
 
 ## With an editor
 
+Install the editor core alongside the Markdown codec to open the parsed document in a headless editor.
+
+```sh
+npm install @gotipe/core @gotipe/markdown
+```
+
 The parser emits the node types of `FullPreset` plus a raw block and a raw mark for Markdown the editor cannot edit. Register those two, then serialize the editor's document with the snapshot:
 
 ```ts title="markdown-editor.ts"

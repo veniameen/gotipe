@@ -104,6 +104,8 @@ node check-edit.mjs
 
 The check prints `Only the status changed.` Try changing the spacing of an untouched list marker in the output before running the check again. The byte comparison will catch it even though the list still renders the same way.
 
+Try the byte comparison on an in-memory note where another writer changed the owner. The example also checks what happens when two status lines match. [Run the byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json).
+
 ## Keep the snapshot for the next save
 
 In a longer editing session, store `saved.snapshot` alongside the revised document for the next serialization. Front matter lives in the snapshot. A changed block can be rewritten in the serializer's preferred syntax, so put byte-preservation assertions around the parts your application promises to leave untouched. The same codec can save the document from a live editor with `serializeMarkdown(editor.getJSON(), snapshot)`. [Markdown snapshots and editor integration](/docs/conversion/markdown)

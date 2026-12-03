@@ -3,18 +3,58 @@
 Convert serialized ProseMirror/Tiptap, Lexical and Slate JSON into a GoTipe
 `Document`. No source-editor runtime is loaded.
 
-```ts
-import { defineExtension } from '@gotipe/core';
+## Try a Tiptap export in Node.js
+
+In an empty directory, install the converter and the packages used to validate
+the result in a headless editor.
+
+```sh
+npm init -y
+npm install @gotipe/migration @gotipe/core @gotipe/markdown
+```
+
+Save this as `migrate.mjs`. Its second node is a custom issue reference.
+
+```js
+import { createEditor, defineExtension } from '@gotipe/core';
+import { DefaultPreset } from '@gotipe/core/presets';
 import { markdownRawNodeSpec } from '@gotipe/markdown';
 import { convertProseMirrorToGoTipe } from '@gotipe/migration';
 
-// Register with your extensions: preserved source content arrives in `markdownRaw` blocks.
-export const MarkdownRaw = defineExtension({ name: 'markdownRaw', nodes: [markdownRawNodeSpec] });
-
-const result = convertProseMirrorToGoTipe(sourceJSON);
-if (editor.validate(result.document)) editor.setContent(result.document);
+const source = {
+  type: 'doc',
+  content: [
+    { type: 'paragraph', content: [{ type: 'text', text: 'Release notes' }] },
+    { type: 'issueRef', attrs: { key: 'DOC-7' } },
+  ],
+};
+const result = convertProseMirrorToGoTipe(source);
 console.log(result.warnings, result.preserved, result.unmapped);
+
+const MarkdownRaw = defineExtension({ name: 'markdownRaw', nodes: [markdownRawNodeSpec] });
+const editor = await createEditor({ engine: 'js', extensions: [...DefaultPreset, MarkdownRaw] });
+try {
+  if (!editor.validate(result.document)) throw new Error('Converted document failed validation');
+  editor.setContent(result.document);
+  console.log(editor.getJSON().blocks.map(block => block.type).join(', '));
+} finally {
+  editor.destroy();
+}
 ```
+
+```sh
+node migrate.mjs
+```
+
+The report identifies `issueRef` at `content[1]`. The last line prints
+`paragraph, markdownRaw`. GoTipe keeps an editable paragraph and the original
+issue reference as JSON for review.
+
+The [migration guide](https://gotipe.com/docs/conversion/migration/) covers all
+three input formats. To review real files before importing them, follow the
+[Tiptap JSON audit](https://gotipe.com/docs/guides/audit-tiptap-json-before-migration/).
+
+## What the converter preserves
 
 Common paragraphs, headings, lists (including nested and checked lists), links,
 text marks, raw code, images and tables are mapped to GoTipe's document model.
