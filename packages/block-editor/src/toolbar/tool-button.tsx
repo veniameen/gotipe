@@ -1,7 +1,7 @@
 import { type GoTipeEditor, GoTipeError } from "@gotipe/core";
 import { useId } from "react";
 import { ariaKeys } from "../components/formatting/keys";
-import { Tip } from "../components/formatting/tip";
+import { MenuKey, Tip } from "../components/formatting/tip";
 import { PageIcon, type PageIconName } from "../page/icons";
 
 type Chain = ReturnType<GoTipeEditor["chain"]>;
@@ -39,6 +39,8 @@ export interface ToolButtonProps {
   onRun: () => void;
   /** Marks the button for hosts and tests, e.g. `data-mark="bold"`. */
   data?: Record<`data-${string}`, string>;
+  /** Show the same command as a labelled row in the toolbar's overflow menu. */
+  menuItem?: boolean;
 }
 
 /**
@@ -53,14 +55,17 @@ export function ToolButton({
   reason,
   onRun,
   data,
+  menuItem = false,
 }: ToolButtonProps) {
   const tip = useId();
   return (
     <button
       type="button"
-      className="gotipe-format-tool"
+      className={`gotipe-format-tool${menuItem ? " is-menu-item" : ""}`}
+      role={menuItem ? (pressed === undefined ? "menuitem" : "menuitemcheckbox") : undefined}
       aria-label={label}
-      aria-pressed={pressed}
+      aria-pressed={menuItem ? undefined : pressed}
+      aria-checked={menuItem ? pressed : undefined}
       aria-keyshortcuts={binding ? ariaKeys(binding) : undefined}
       aria-disabled={reason ? true : undefined}
       aria-describedby={reason ? tip : undefined}
@@ -71,6 +76,8 @@ export function ToolButton({
       {...data}
     >
       <PageIcon name={icon} />
+      {menuItem ? <span className="gotipe-menu-text">{label}</span> : null}
+      {menuItem && !reason ? <MenuKey binding={binding} /> : null}
       <Tip id={tip} label={reason ?? label} binding={reason ? undefined : binding} />
     </button>
   );

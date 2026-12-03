@@ -71,14 +71,14 @@ before the editor in that element.
 
 Insert adds the block after the caret's block as one undo step and puts the caret in its
 text, when it has text. On an empty line it does what the `/` menu does there: a quote or a
-code block takes the line.
+code block takes the line. Its compact plus button is named “Insert block” and has a tooltip.
 
 ## Narrow bars
 
-When the bar does not fit, whole groups move to More, the least needed first: ¶, the font
-and size, Insert, the alignment with the task list, the other marks (strikethrough, code,
-link, colour), the lists. Undo and redo, the block type, bold, italic and underline always
-stay. More keeps the bar's order, a row of groups per line, and opens under its button.
+When the bar does not fit, less frequent tools move to More: ¶, font and size, alignment
+with the task list, other marks, and lists. Redo and underline can move on the narrowest
+bars. Undo, block type, bold, italic and the compact Insert control stay on one row.
+More opens under its button and presents labelled commands, with submenus for pickers.
 
 The bar measures its own width and its tools, not the window, so it fits a side panel as well
 as a page, and a longer font name moves a group when it must. If even the tools that always
@@ -104,15 +104,20 @@ opens a tool's list or More; Escape closes it and returns to its button, Escape 
 returns to the text. Pressing a tool with the pointer keeps the text's selection. Mod+K
 over selected text opens the Link field when no formatting bubble is shown (with
 `BlockEditor`'s bubble, the bubble's field opens). See [keyboard](/docs/ui/keyboard).
+Inside More, ↑ and ↓ move between commands, Home and End reach the first and last,
+and → opens a picker. The child popup owns its own navigation and Escape.
 
 ## Styling
 
 `@gotipe/theme` draws the bar in `toolbar.css`, part of `theme.css`: sticky at the top with
 `--gt-z-toolbar`, on `--gt-page-bg` with a hairline under it, tools of `--gt-tool` with
 `--gt-toolbar-gap` between them and `--gt-fixed-toolbar-pad` around them. More is the overlay
-surface with `--gt-toolbar-row-gap` between its rows. The classes are
+surface with labelled menu rows. `--gt-toolbar-type-w` reserves the block-type slot, so a
+heading label does not shift adjacent controls. The classes are
 `.gotipe-fixed-toolbar`, `-track`, `-unit` (with `data-gotipe-unit`), `-sep`, `-more`,
 `-panel` and `-row`; see [theming](/docs/ui/theming).
+The standalone `AlignPicker` and `InvisiblesToggle` accept `menuItem` to render a
+labelled command inside a formatting menu, with the same availability and commands.
 
 ## Limitations
 

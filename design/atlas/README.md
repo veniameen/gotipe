@@ -169,3 +169,17 @@ D-269):
   room the first column gives it;
 - blocks with no text of their own: the handle by the file name, by the table header row, by the top
   edge of the image.
+
+
+33–34. Accepted one-row toolbars:
+- the selection bar keeps stable dimensions across body and title labels, with a fixed block-type
+  slot; Underline stays on the row, while displaced and rare formatting actions, including
+  alignment, remain in More;
+- Insert stays in the fixed toolbar and the existing block-side plus, with an icon-only trigger,
+  an accessible name and a tooltip;
+- the host-width example selects fewer primary controls and draws its overflow menu explicitly;
+- the fixed bar is shown at 320, 375, 768, 1024 and 1440, with separate open More and Insert states.
+
+These frames define the accepted appearance. Atlas coordinates are drawing aids; implementation
+acceptance still requires real commands, keyboard, focus and selection checks, resize and host
+overrides.

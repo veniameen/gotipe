@@ -127,3 +127,77 @@
     transparent
   );
 }
+
+/* Accepted one-row toolbar. Stable slot widths depict the result of a measured overflow plan.
+   These drawings do not implement runtime fixed positioning, selection or command handling. */
+.at-one-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--gt-toolbar-gap);
+  height: calc(var(--gt-tool) + 2 * var(--gt-toolbar-pad));
+  width: min(var(--at-one-width), calc(100% - 2 * var(--at-one-gutter)));
+  max-width: calc(100% - 2 * var(--at-one-gutter));
+  padding: var(--gt-toolbar-pad);
+  bottom: calc(100% - var(--gt-slice-top) + var(--gt-overlay-gap));
+  left: var(--at-one-gutter);
+}
+.at-one-bar.is-host-width {
+  width: var(--at-one-host-width);
+}
+.at-one-bar > *,
+.at-one-fixed-track > * {
+  flex-shrink: 0;
+}
+button.at-one-tool {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+button.at-one-tool.is-text {
+  padding: var(--gt-tool-text-pad);
+}
+.at-one-type {
+  width: var(--at-one-type-width);
+  justify-content: flex-start;
+}
+.at-one-type-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.at-one-space {
+  flex: 1;
+}
+.at-one-popover {
+  top: var(--gt-slice-top);
+  right: var(--at-one-gutter);
+  max-width: calc(100% - 2 * var(--at-one-gutter));
+}
+.at-one-popover.is-host-width {
+  width: var(--at-one-host-width);
+  right: auto;
+  left: var(--at-one-gutter);
+}
+.at-one-fixed-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--gt-toolbar-gap);
+  padding: var(--gt-fixed-toolbar-pad);
+  height: var(--at-one-fixed-height);
+  box-sizing: border-box;
+  font-family: var(--gt-font-ui);
+  font-size: var(--gt-ui-size);
+  line-height: var(--gt-ui-leading);
+}
+.at-one-fixed-popup {
+  top: calc(var(--at-one-fixed-height) + var(--gt-hairline) + var(--gt-overlay-gap));
+  right: var(--at-one-gutter);
+  max-width: calc(100% - 2 * var(--at-one-gutter));
+}

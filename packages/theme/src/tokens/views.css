@@ -236,6 +236,8 @@
   --gt-tool: 28px;
   --gt-toolbar-pad: 4px;
   --gt-toolbar-gap: 2px;
+  --gt-selection-toolbar-w: 292px;
+  --gt-toolbar-type-w: 96px;
   --gt-tool-text-pad: 0 6px 0 8px;
   --gt-tool-sep-h: 16px;
   --gt-tool-sep-gap: 4px;

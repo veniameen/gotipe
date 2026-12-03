@@ -3,28 +3,61 @@ import { setTextAlign } from "@gotipe/core/extensions";
 import { serializeMarkdown } from "@gotipe/markdown";
 import { useEffect, useRef, useState } from "react";
 import { useBlockEditorI18n } from "../../i18n/strings";
-import { PageIcon } from "../../page/icons";
+import { PageIcon, type PageIconName } from "../../page/icons";
 import { AlignOptions, useAlignable, useTextAlign } from "../../text/align";
+import { TextColorPicker } from "../text-color-picker";
+import { MARK_KEYS } from "./keys";
+import { LinkEditor } from "./link-editor";
+import { offerLinkField } from "./link-shortcut";
+import { useFormatReason } from "./reasons";
 import { hasMark } from "./schema";
-import { Tip } from "./tip";
+import type { SelectionTool } from "./selection-layout";
+import { MenuKey, Tip } from "./tip";
 import { useFormattingMenu } from "./use-formatting-menu";
 
 /** Marks “More” offers when the editor has them (`Superscript`, `Subscript`: not in DefaultPreset). */
 const SCRIPTS = ["superscript", "subscript"] as const;
+const EMPTY: ReadonlySet<SelectionTool> = new Set();
+const MARKS = ["bold", "italic", "underline", "strikethrough", "code"] as const;
+const ICONS: Record<(typeof MARKS)[number], PageIconName> = {
+  bold: "bold",
+  italic: "italic",
+  underline: "underline",
+  strikethrough: "strike",
+  code: "inlineCode",
+};
 
-export function MoreMenu({ editor }: { editor: GoTipeEditor }) {
+export function MoreMenu({
+  editor,
+  overflow = EMPTY,
+}: {
+  editor: GoTipeEditor;
+  overflow?: ReadonlySet<SelectionTool>;
+}) {
   const menu = useFormattingMenu(editor);
   const i18n = useBlockEditorI18n();
   const markdown = useRef("");
   const generation = useRef(0);
   const [copying, setCopying] = useState(false);
+  const [requestLink, setRequestLink] = useState(false);
   const align = useTextAlign(editor);
   const alignable = useAlignable(editor);
   const scripts = SCRIPTS.filter((mark) => hasMark(editor, mark));
+  const hiddenLink = overflow.has("link");
+  const reason = useFormatReason(editor);
+  const shortcut = useRef<() => boolean>(() => false);
+  useEffect(() => {
+    if (!hiddenLink) return;
+    return offerLinkField(editor, {
+      atSelection: true,
+      open: () => shortcut.current(),
+    });
+  }, [editor, hiddenLink]);
   useEffect(() => {
     if (!menu.open) {
       generation.current++;
       setCopying(false);
+      setRequestLink(false);
     }
     return () => {
       generation.current++;
@@ -50,6 +83,12 @@ export function MoreMenu({ editor }: { editor: GoTipeEditor }) {
     // to the user's text and must survive copying.
     markdown.current = serializeMarkdown({ version: 0, blocks }).text.replace(/\r?\n$/, "");
     menu.show();
+  };
+  shortcut.current = () => {
+    if (reason || !menu.editable || menu.open) return false;
+    setRequestLink(true);
+    show();
+    return true;
   };
   const copy = async () => {
     if (copying || !menu.editable) return;
@@ -102,18 +141,31 @@ export function MoreMenu({ editor }: { editor: GoTipeEditor }) {
           style={menu.style}
           onKeyDown={menu.keydown}
         >
-          {/* Atlas frame 27: alignment belongs to the block, its keys beside each row */}
-          <div className="gotipe-menu-group" role="group" aria-label={i18n.t("align.label")}>
-            <span className="gotipe-menu-label" aria-hidden="true">
-              {i18n.t("align.label")}
-            </span>
-            <AlignOptions
-              current={align}
-              disabled={!alignable}
-              pick={(value) => menu.apply(() => setTextAlign(editor, value))}
-            />
-          </div>
-          <div className="gotipe-menu-sep" role="separator" />
+          <span className="gotipe-menu-label" aria-hidden="true">
+            {i18n.t("format.more")}
+          </span>
+          {MARKS.filter(
+            (mark) =>
+              hasMark(editor, mark) &&
+              (mark === "strikethrough" || mark === "code" || overflow.has(mark)),
+          ).map((mark) => (
+            <button
+              key={mark}
+              type="button"
+              role="menuitem"
+              data-mark={mark}
+              className={
+                editor.getViewState().toolbar.activeMarks?.includes(mark) ? "active" : undefined
+              }
+              onClick={() => menu.run((chain) => chain.toggleMark(mark))}
+            >
+              <PageIcon name={ICONS[mark]} />
+              <span className="gotipe-menu-text">{i18n.t(`toolbar.${mark}`)}</span>
+              <MenuKey binding={MARK_KEYS[mark]} />
+            </button>
+          ))}
+          {hiddenLink && <LinkEditor editor={editor} atSelection menuItem autoOpen={requestLink} />}
+          <TextColorPicker editor={editor} menuItem />
           {scripts.map((mark) => (
             <button
               key={mark}
@@ -140,6 +192,14 @@ export function MoreMenu({ editor }: { editor: GoTipeEditor }) {
           >
             {i18n.t(copying ? "format.copying" : "format.copyMarkdown")}
           </button>
+          <div className="gotipe-menu-sep" role="separator" />
+          <div className="gotipe-menu-group" role="group" aria-label={i18n.t("align.label")}>
+            <AlignOptions
+              current={align}
+              disabled={!alignable}
+              pick={(value) => menu.apply(() => setTextAlign(editor, value))}
+            />
+          </div>
           {menu.error && (
             <p role="alert" className="gotipe-sr-only">
               {menu.error}

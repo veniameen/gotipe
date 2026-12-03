@@ -88,16 +88,18 @@ const units = () =>
   );
 
 describe("FixedToolbar", () => {
-  it("draws the bar of Atlas frame 31 in its order, one toolbar with its name", async () => {
+  it("draws the bar of Atlas frame 34 in its order, one toolbar with its name", async () => {
     const editor = await editorWith(["Правка без сети"]);
     show(<FixedToolbar editor={editor} />);
     const bar = container.querySelector('[role="toolbar"]')!;
     expect(bar.getAttribute("aria-label")).toBe("Форматирование");
     expect(units()).toEqual([
-      "history",
+      "undo",
+      "redo",
       "blockType",
       "font",
       "marks",
+      "underline",
       "moreMarks",
       "align",
       "lists",
@@ -105,8 +107,8 @@ describe("FixedToolbar", () => {
       "insert",
       "invisibles",
     ]);
-    // a hairline between the six groups before the free space; nothing went to “More”
-    expect(container.querySelectorAll("hr.gotipe-fixed-toolbar-sep")).toHaveLength(5);
+    // a hairline between the five groups before the free space; nothing went to “More”
+    expect(container.querySelectorAll("hr.gotipe-fixed-toolbar-sep")).toHaveLength(4);
     expect(container.querySelector(".gotipe-fixed-toolbar-more")).toBeNull();
   });
 
@@ -124,9 +126,11 @@ describe("FixedToolbar", () => {
       </FixedToolbar>,
     );
     expect(units()).toEqual([
-      "history",
+      "undo",
+      "redo",
       "blockType",
       "marks",
+      "underline",
       "moreMarks",
       "align",
       "lists",
@@ -177,6 +181,8 @@ describe("FixedToolbar", () => {
     act(() => editor.setEditable(false));
     expect(reason(tool('[data-mark="bold"]'))).toBe("Только чтение");
     expect(reason(tool("[data-gotipe-insert]"))).toBe("Только чтение");
+    await click(tool("[data-gotipe-insert]"));
+    expect(container.querySelector(".gotipe-insert-menu")).toBeNull();
     expect(reason(tool('[data-list="bulletList"]'))).toBe("Только чтение");
     expect(tool(".gotipe-invisibles-toggle").getAttribute("aria-disabled")).toBeNull();
   });
@@ -196,7 +202,19 @@ describe("FixedToolbar", () => {
     const editor = await editorWith(["Правка без сети"]);
     show(<FixedToolbar editor={editor} />);
     select(editor, "p0", 3, 3);
-    await click(tool("[data-gotipe-insert]"));
+    const insert = tool("[data-gotipe-insert]");
+    expect(insert.getAttribute("aria-label")).toBe("Вставить блок");
+    expect(insert.querySelector(".gotipe-tip")?.textContent).toBe("Вставить блок");
+    expect(insert.querySelector(".gotipe-format-tool-label")).toBeNull();
+    act(() => insert.focus());
+    await press(insert, "ArrowDown");
+    await frame();
+    const first = container.querySelector(".gotipe-insert-menu button")!;
+    expect(document.activeElement).toBe(first);
+    await press(first, "Escape");
+    expect(container.querySelector(".gotipe-insert-menu")).toBeNull();
+    expect(document.activeElement).toBe(insert);
+    await click(insert);
     await frame();
     const menu = container.querySelector('[role="menu"]')!;
     expect([...menu.querySelectorAll(".gotipe-menu-label")].map((l) => l.textContent)).toEqual([
@@ -251,24 +269,30 @@ describe("FixedToolbar", () => {
     expect(controls.filter((control) => control.tabIndex === 0)).toEqual([first]);
   });
 
-  it("sends what does not fit to “More”, a second bar under its button", async () => {
+  it("keeps compact Insert visible and moves other commands into a labelled menu", async () => {
     // jsdom has no layout: the units measure as the frame draws them on a 375 px phone
     const widths: Record<string, number> = {
-      history: 58,
-      blockType: 65,
+      undo: 28,
+      redo: 28,
+      blockType: 96,
       font: 196,
-      marks: 88,
+      marks: 58,
+      underline: 28,
       moreMarks: 118,
       align: 48,
       lists: 58,
       todo: 28,
-      insert: 108,
+      insert: 28,
       invisibles: 28,
     };
     const rect = HTMLElement.prototype.getBoundingClientRect;
     const client = Object.getOwnPropertyDescriptor(Element.prototype, "clientWidth");
     HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
-      const width = widths[this.getAttribute("data-gotipe-unit") ?? ""] ?? 0;
+      const width = this.classList.contains("gotipe-fixed-toolbar-more")
+        ? 28
+        : this.classList.contains("gotipe-fixed-toolbar-sep")
+          ? 9
+          : (widths[this.getAttribute("data-gotipe-unit") ?? ""] ?? 0);
       return { x: 0, y: 0, left: 0, top: 0, right: width, bottom: 0, width, height: 0 } as DOMRect;
     };
     Object.defineProperty(Element.prototype, "clientWidth", {
@@ -287,9 +311,13 @@ describe("FixedToolbar", () => {
         [...element.querySelectorAll("[data-gotipe-unit]")].map((unit) =>
           unit.getAttribute("data-gotipe-unit"),
         );
-      expect(inside(track)).toEqual(["history", "blockType", "marks", "lists"]);
-      expect(inside(panel)).toEqual(["font", "moreMarks", "align", "todo", "insert", "invisibles"]);
-      expect(panel.querySelectorAll(".gotipe-fixed-toolbar-row")).toHaveLength(2);
+      expect(inside(track)).toEqual(["undo", "redo", "blockType", "marks", "underline", "insert"]);
+      expect(inside(panel)).toEqual(["moreMarks", "lists", "todo", "align", "font", "invisibles"]);
+      expect(panel.getAttribute("role")).toBe("menu");
+      expect(panel.querySelectorAll(".gotipe-fixed-toolbar-row")).toHaveLength(0);
+      expect(
+        panel.querySelector('[data-mark="strikethrough"] .gotipe-menu-text')?.textContent,
+      ).toBe("Зачёркивание");
 
       const more = tool(".gotipe-fixed-toolbar-more");
       expect(more.getAttribute("aria-label")).toBe("Ещё");
@@ -309,6 +337,9 @@ describe("FixedToolbar", () => {
       select(editor, "p0", 0, 6);
       await click(panel.querySelector('[data-mark="strikethrough"]'));
       expect(spans(editor.getJSON().blocks[0])[0]?.marks?.[0]?.type).toBe("strikethrough");
+      expect(more.getAttribute("aria-expanded")).toBe("false");
+      await press(more, "ArrowDown");
+      await frame();
 
       act(() => panel.querySelector<HTMLElement>("button")?.focus());
       await press(panel.querySelector("button")!, "Escape");

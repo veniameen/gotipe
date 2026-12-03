@@ -17,13 +17,14 @@ import { useFormattingMenu } from "./formatting/use-formatting-menu";
 
 export interface TextColorPickerProps {
   editor: GoTipeEditor;
+  menuItem?: boolean;
 }
 
 /**
  * Text and background colours of the document (GoTipe Atlas, frame 6): one row of swatches. A
  * mark stores the palette's light value; the editor renders it through the theme token.
  */
-export function TextColorPicker({ editor }: TextColorPickerProps) {
+export function TextColorPicker({ editor, menuItem = false }: TextColorPickerProps) {
   useEditorState(editor, (value) => value);
   const menu = useFormattingMenu(editor);
   const reason = useFormatReason(editor);
@@ -37,9 +38,10 @@ export function TextColorPicker({ editor }: TextColorPickerProps) {
   const i18n = useBlockEditorI18n();
   const colorName = (name: string) => i18n.t(`color.${name}` as Parameters<typeof i18n.t>[0]);
   return (
-    <div>
+    <div className={menuItem ? "gotipe-menu-control" : undefined}>
       <button
         type="button"
+        role={menuItem ? "menuitem" : undefined}
         ref={menu.trigger}
         className="gotipe-color-trigger gotipe-format-tool"
         aria-disabled={reason ? true : undefined}
@@ -50,13 +52,21 @@ export function TextColorPicker({ editor }: TextColorPickerProps) {
           if (menu.open) menu.close();
           else menu.show();
         }}
+        onKeyDown={(event) => {
+          if (menuItem && event.key === "ArrowRight" && !reason) {
+            event.preventDefault();
+            menu.show();
+          }
+        }}
         aria-haspopup="dialog"
         aria-expanded={menu.open}
         aria-label={i18n.t("editor.textColor")}
         style={current ? ({ "--gt-color-current": current } as React.CSSProperties) : undefined}
       >
         <PageIcon name="letter" />
-        <span className="gotipe-color-bar" aria-hidden="true" />
+        {!menuItem && <span className="gotipe-color-bar" aria-hidden="true" />}
+        {menuItem && <span className="gotipe-menu-text">{i18n.t("editor.textColor")}</span>}
+        {menuItem && <PageIcon name="chevronRight" className="gotipe-menu-end" />}
         <Tip id={tip} label={reason ?? i18n.t("editor.color")} />
       </button>
 

@@ -77,7 +77,7 @@ export function runInsert(editor: GoTipeEditor, cmd: SlashCommandDef): void {
   editor.focus();
 }
 
-/** “Insert” of the fixed toolbar: a list of the blocks and media “/” offers (Atlas frame 31). */
+/** Compact “Insert” of the fixed toolbar; keeps the blocks and media “/” offers (Atlas frame 34). */
 export function InsertMenu({ editor }: { editor: GoTipeEditor }) {
   const i18n = useBlockEditorI18n();
   const menu = useFormattingMenu(editor);
@@ -94,7 +94,8 @@ export function InsertMenu({ editor }: { editor: GoTipeEditor }) {
       <button
         ref={menu.trigger}
         type="button"
-        className="gotipe-format-tool is-text"
+        className="gotipe-format-tool"
+        aria-label={i18n.t("a11y.insertLabel")}
         aria-haspopup="menu"
         aria-expanded={menu.open}
         aria-disabled={reason ? true : undefined}
@@ -114,9 +115,7 @@ export function InsertMenu({ editor }: { editor: GoTipeEditor }) {
         }}
       >
         <PageIcon name="plus" />
-        <span className="gotipe-format-tool-label">{i18n.t("toolbar.insert")}</span>
-        <PageIcon name="chevron" />
-        {reason ? <Tip id={tip} label={reason} /> : null}
+        <Tip id={tip} label={reason ?? i18n.t("a11y.insertLabel")} />
       </button>
       {menu.open && (
         <div

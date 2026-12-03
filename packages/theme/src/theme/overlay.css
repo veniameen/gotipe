@@ -47,11 +47,40 @@
 .gotipe-bubble-menu {
   display: flex;
   flex-wrap: wrap;
+  width: max-content;
   align-items: center;
   gap: var(--gt-toolbar-gap);
   max-width: calc(100vw - 2 * var(--gt-space-2));
   padding: var(--gt-toolbar-pad);
   z-index: var(--gt-z-bubble);
+}
+.gotipe-selection-menu {
+  width: var(--gt-selection-toolbar-w);
+  flex-wrap: nowrap;
+}
+.gotipe-selection-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--gt-toolbar-gap);
+  width: 100%;
+  min-width: 0;
+  height: var(--gt-tool);
+}
+.gotipe-selection-track > * {
+  flex: none;
+}
+.gotipe-selection-track > .gotipe-selection-space {
+  flex: 1;
+  min-width: var(--gt-space-2);
+}
+.gotipe-selection-track .gotipe-block-type-trigger {
+  width: var(--gt-toolbar-type-w);
+  justify-content: space-between;
+}
+.gotipe-selection-track .gotipe-bubble-model {
+  width: var(--gt-tool);
+  padding: 0;
 }
 .gotipe-bubble-menu > * {
   flex-shrink: 0;
@@ -160,7 +189,17 @@
     .gotipe-context-submenu,
     .gotipe-column-menu
   )
-  button {
+  > button,
+:is(
+    .gotipe-block-type-dropdown,
+    .gotipe-block-more-menu,
+    .gotipe-format-menu,
+    .gotipe-block-context-menu,
+    .gotipe-context-submenu,
+    .gotipe-column-menu
+  )
+  > :is(.gotipe-menu-control, .gotipe-menu-group)
+  > button {
   display: flex;
   align-items: center;
   gap: var(--gt-menu-gap);
@@ -184,7 +223,18 @@
     .gotipe-context-submenu,
     .gotipe-column-menu
   )
-  button
+  > button
+  > svg,
+:is(
+    .gotipe-block-type-dropdown,
+    .gotipe-block-more-menu,
+    .gotipe-format-menu,
+    .gotipe-block-context-menu,
+    .gotipe-context-submenu,
+    .gotipe-column-menu
+  )
+  > :is(.gotipe-menu-control, .gotipe-menu-group)
+  > button
   > svg {
   flex: none;
   width: var(--gt-icon-size);

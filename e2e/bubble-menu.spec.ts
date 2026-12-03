@@ -1,4 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
+
+async function openTextColor(page: Page) {
+  await page.getByRole('button', { name: 'More formatting options' }).click();
+  await page.locator('.gotipe-block-more-menu').getByRole('menuitem', { name: 'Text color', exact: true }).click();
+}
 
 test.describe('Bubble menu', () => {
   test.beforeEach(async ({ page }) => {
@@ -77,7 +82,7 @@ test.describe('Bubble menu', () => {
     await page.keyboard.type('Colored text');
     await page.keyboard.press('ControlOrMeta+a');
     await page.waitForSelector('[data-gotipe-bubble-menu]');
-    await page.click('[aria-label="Text color"]');
+    await openTextColor(page);
     await page.waitForSelector('[data-gotipe-color-picker]');
     // Should show 5 highlight color swatches
     const swatches = page.locator('.gotipe-text-color-swatch');
@@ -111,12 +116,21 @@ test.describe('Bubble menu', () => {
     await expect(boldBtn).toHaveAttribute('aria-pressed');
   });
 
-  test('separator elements are visible between groups', async ({ page }) => {
-    await page.keyboard.type('Separator test');
+  test('secondary marks remain reachable through More and undo independently', async ({ page }) => {
+    await page.keyboard.type('Secondary tools');
     await page.keyboard.press('ControlOrMeta+a');
-    await page.waitForSelector('[data-gotipe-bubble-menu]');
-    const separators = page.locator('.gotipe-bubble-menu-separator');
-    expect(await separators.count()).toBeGreaterThanOrEqual(3);
+    const toolbar = page.locator('[data-gotipe-bubble-menu]');
+    const paragraph = page.locator('[data-block-id="test-body"]');
+    for (const [mark, tag] of [['strikethrough', 's'], ['code', 'code']]) {
+      await expect(toolbar.locator(`[data-mark="${mark}"]`)).toHaveCount(0);
+      await page.getByRole('button', { name: 'More formatting options' }).click();
+      await page.locator(`.gotipe-block-more-menu [data-mark="${mark}"]`).click();
+      await expect(paragraph.locator(tag)).toHaveText('Secondary tools');
+      await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe('Secondary tools');
+      await page.keyboard.press('ControlOrMeta+z');
+      await expect(paragraph.locator(tag)).toHaveCount(0);
+      await expect(paragraph).toHaveText('Secondary tools');
+    }
   });
 
   test('edits a safe link without losing the captured selection and undoes once', async ({ page }) => {
@@ -144,16 +158,16 @@ test.describe('Bubble menu', () => {
   test('applies independent text and highlight colors and resets them', async ({ page }) => {
     await page.keyboard.insertText('Color 😀');
     await page.keyboard.press('ControlOrMeta+a');
-    await page.getByRole('button', { name: 'Text color', exact: true }).click();
+    await openTextColor(page);
     await page.getByRole('button', { name: 'Text color Blue', exact: true }).click();
     const paragraph = page.locator('[data-block-id="test-body"]');
     await expect(paragraph.locator('span[style]')).toHaveCSS('color', 'rgb(44, 98, 212)');
-    await page.getByRole('button', { name: 'Text color', exact: true }).click();
+    await openTextColor(page);
     await expect(page.getByRole('button', { name: 'Text color Blue', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Highlight Yellow', exact: true }).click();
     await expect(paragraph.locator('mark')).toHaveCSS('background-color', 'rgba(234, 179, 8, 0.2)');
     await expect(paragraph.locator('span[style]')).toHaveCSS('color', 'rgb(44, 98, 212)');
-    await page.getByRole('button', { name: 'Text color', exact: true }).click();
+    await openTextColor(page);
     await page.getByRole('button', { name: 'Reset color', exact: true }).click();
     await expect(paragraph.locator('mark, span[style]')).toHaveCount(0);
     await expect(paragraph).toHaveText('Color 😀');

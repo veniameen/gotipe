@@ -55,7 +55,7 @@
   background: var(--gt-fill-1);
   color: var(--gt-text);
 }
-.gotipe-format-tool:is([aria-pressed="true"], [aria-expanded="true"]) {
+.gotipe-format-tool:is([aria-pressed="true"], [aria-checked="true"], [aria-expanded="true"]) {
   background: var(--gt-fill-2);
   color: var(--gt-text);
 }

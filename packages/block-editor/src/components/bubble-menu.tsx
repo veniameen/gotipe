@@ -1,6 +1,6 @@
 import { type GoTipeEditor, GoTipeError } from "@gotipe/core";
 import { BubbleMenu } from "@gotipe/react";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useBlockEditorI18n } from "../i18n/strings";
 import { PageIcon, type PageIconName } from "../page/icons";
 import { aiControls } from "./ai-controls";
@@ -8,8 +8,8 @@ import { BlockTypeDropdown } from "./block-type-dropdown";
 import { MARK_KEYS, ariaKeys } from "./formatting/keys";
 import { LinkEditor } from "./formatting/link-editor";
 import { MoreMenu } from "./formatting/more-menu";
+import { PRIMARY_MARKS, useSelectionLayout } from "./formatting/selection-layout";
 import { Tip } from "./formatting/tip";
-import { TextColorPicker } from "./text-color-picker";
 
 export interface BlockEditorBubbleMenuProps {
   editor: GoTipeEditor;
@@ -95,101 +95,70 @@ export function BlockEditorBubbleMenu({ editor, enableAI = false }: BlockEditorB
   const improve = enableAI && aiControls(editor).improve;
 
   return (
-    <BubbleMenu editor={editor} ariaLabel={i18n.t("a11y.toolbarLabel")}>
+    <BubbleMenu
+      editor={editor}
+      ariaLabel={i18n.t("a11y.toolbarLabel")}
+      className="gotipe-selection-menu"
+    >
       {() => (
-        <>
-          {/* AI Improve — only when an AI extension answers it */}
-          {improve && (
-            <>
-              <button
-                type="button"
-                className="gotipe-bubble-model"
-                aria-label={i18n.t("editor.improveLabel")}
-                onClick={handleAIImprove}
-              >
-                <PageIcon name="sparkle" />
-                {i18n.t("editor.improve")}
-              </button>
-              <Separator />
-            </>
-          )}
-
-          {/* Block Type dropdown */}
-          <BlockTypeDropdown editor={editor} />
-          <Separator />
-
-          {/* Formatting buttons */}
-          <FormatButton
-            label={i18n.t("toolbar.bold")}
-            mark="bold"
-            icon="bold"
-            binding={MARK_KEYS.bold}
-            active={isMarkActive(editor, "bold")}
-            onClick={() =>
-              runWithFocus((chain) => {
-                chain.toggleMark("bold");
-              })
-            }
-          />
-          <FormatButton
-            label={i18n.t("toolbar.italic")}
-            mark="italic"
-            icon="italic"
-            binding={MARK_KEYS.italic}
-            active={isMarkActive(editor, "italic")}
-            onClick={() =>
-              runWithFocus((chain) => {
-                chain.toggleMark("italic");
-              })
-            }
-          />
-          <FormatButton
-            label={i18n.t("toolbar.underline")}
-            mark="underline"
-            icon="underline"
-            binding={MARK_KEYS.underline}
-            active={isMarkActive(editor, "underline")}
-            onClick={() =>
-              runWithFocus((chain) => {
-                chain.toggleMark("underline");
-              })
-            }
-          />
-          <FormatButton
-            label={i18n.t("toolbar.strikethrough")}
-            mark="strikethrough"
-            icon="strike"
-            binding={MARK_KEYS.strikethrough}
-            active={isMarkActive(editor, "strikethrough")}
-            onClick={() =>
-              runWithFocus((chain) => {
-                chain.toggleMark("strikethrough");
-              })
-            }
-          />
-          <FormatButton
-            label={i18n.t("toolbar.code")}
-            mark="code"
-            icon="inlineCode"
-            binding={MARK_KEYS.code}
-            active={isMarkActive(editor, "code")}
-            onClick={() =>
-              runWithFocus((chain) => {
-                chain.toggleMark("code");
-              })
-            }
-          />
-          <LinkEditor editor={editor} atSelection />
-          <Separator />
-
-          {/* Text Color picker */}
-          <TextColorPicker editor={editor} />
-          <Separator />
-
-          {/* More menu */}
-          <MoreMenu editor={editor} />
-        </>
+        <SelectionTools
+          editor={editor}
+          improve={improve}
+          run={runWithFocus}
+          onImprove={handleAIImprove}
+        />
       )}
     </BubbleMenu>
+  );
+}
+
+function SelectionTools({
+  editor,
+  improve,
+  run,
+  onImprove,
+}: {
+  editor: GoTipeEditor;
+  improve: boolean;
+  run: (apply: (chain: ReturnType<GoTipeEditor["chain"]>) => void) => void;
+  onImprove: () => void;
+}) {
+  const i18n = useBlockEditorI18n();
+  const row = useRef<HTMLDivElement>(null);
+  const hidden = useSelectionLayout(row, improve);
+  return (
+    <div ref={row} className="gotipe-selection-track">
+      {improve && (
+        <button
+          type="button"
+          className="gotipe-bubble-model"
+          aria-label={i18n.t("editor.improveLabel")}
+          onClick={onImprove}
+        >
+          <PageIcon name="sparkle" />
+          <Tip label={i18n.t("editor.improve")} />
+        </button>
+      )}
+      <BlockTypeDropdown editor={editor} />
+      <Separator />
+      {PRIMARY_MARKS.filter((mark) => !hidden.has(mark)).map((mark) => (
+        <FormatButton
+          key={mark}
+          label={i18n.t(`toolbar.${mark}`)}
+          mark={mark}
+          icon={mark}
+          binding={MARK_KEYS[mark]}
+          active={isMarkActive(editor, mark)}
+          onClick={() =>
+            run((chain) => {
+              chain.toggleMark(mark);
+            })
+          }
+        />
+      ))}
+      {!hidden.has("link") && <LinkEditor editor={editor} atSelection />}
+      <span className="gotipe-selection-space" />
+      <MoreMenu editor={editor} overflow={hidden} />
+    </div>
   );
 }

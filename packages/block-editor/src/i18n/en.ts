@@ -283,6 +283,7 @@ export const blockEditorEn: BlockEditorLocale = {
   // --- the fixed toolbar and why a tool is unavailable (frame 31) ---
   "toolbar.label": "Formatting",
   "toolbar.insert": "Insert",
+  "toolbar.fontAndSize": "Font and size",
   "toolbar.moreTools": "More tools",
   "toolbar.readOnly": "Read only",
   "toolbar.noFormatting": "This block takes no formatting",

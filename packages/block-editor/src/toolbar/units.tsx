@@ -14,6 +14,7 @@ import { FontFamilyPicker, FontSizeStepper } from "../text/font";
 import { InvisiblesToggle } from "../text/invisibles";
 import { InsertMenu } from "./insert-menu";
 import type { ToolUnit } from "./overflow";
+import { OverflowFontMenu } from "./overflow-font-menu";
 import { hasFontMarks, hasInvisibles } from "./support";
 import { ToolButton, runTool } from "./tool-button";
 
@@ -29,20 +30,21 @@ export type FixedToolbarTool =
   | "invisibles";
 
 /**
- * The bar of Atlas frame 31 in its order. When it is too narrow, ¶ leaves first, then the font,
- * “Insert”, the alignment with the task list, the rest of the marks and the lists; history, the
- * block type, bold, italic and underline stay.
+ * The bar of Atlas frame 34 in its order. Less frequent tools leave first; redo and underline
+ * can leave independently on the narrowest row. Undo, block type, bold, italic and Insert stay.
  */
 const UNITS: (ToolUnit & { tool: FixedToolbarTool })[] = [
-  { id: "history", tool: "history", group: "history", priority: Number.POSITIVE_INFINITY },
+  { id: "undo", tool: "history", group: "history", priority: Number.POSITIVE_INFINITY },
+  { id: "redo", tool: "history", group: "history", priority: 7 },
   { id: "blockType", tool: "blockType", group: "blockType", priority: Number.POSITIVE_INFINITY },
   { id: "font", tool: "font", group: "font", priority: 2 },
   { id: "marks", tool: "marks", group: "marks", priority: Number.POSITIVE_INFINITY },
+  { id: "underline", tool: "marks", group: "marks", priority: 7 },
   { id: "moreMarks", tool: "marks", group: "marks", priority: 5 },
   { id: "align", tool: "align", group: "blocks", priority: 4 },
   { id: "lists", tool: "lists", group: "blocks", priority: 6 },
   { id: "todo", tool: "lists", group: "blocks", priority: 4 },
-  { id: "insert", tool: "insert", group: "insert", priority: 3 },
+  { id: "insert", tool: "insert", group: "end", priority: Number.POSITIVE_INFINITY, end: true },
   { id: "invisibles", tool: "invisibles", group: "end", priority: 1, end: true },
 ];
 
@@ -70,6 +72,14 @@ export function toolUnits(
   return units;
 }
 
+/** More starts with displaced common controls; its pickers follow the direct commands. */
+export function overflowMenuUnits(units: readonly ToolUnit[], hidden: ReadonlySet<string>) {
+  const order = ["redo", "underline", "moreMarks", "lists", "todo", "align", "font", "invisibles"];
+  return units
+    .filter((unit) => hidden.has(unit.id))
+    .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+}
+
 type Chain = ReturnType<GoTipeEditor["chain"]>;
 const LISTS = ["bulletList", "orderedList", "todoList"];
 
@@ -79,50 +89,58 @@ function listOf(state: ViewState): string | null {
   return [...path].reverse().find((block) => LISTS.includes(block.type))?.type ?? null;
 }
 
-function HistoryTools({ editor }: { editor: GoTipeEditor }) {
+function HistoryTool({
+  editor,
+  kind,
+  menuItem,
+}: { editor: GoTipeEditor; kind: "undo" | "redo"; menuItem: boolean }) {
   const i18n = useBlockEditorI18n();
   const edit = useEditReason(editor);
   const can = useEditorState(editor, (state) => {
     const { canUndo, canRedo } = state.toolbar;
     return `${canUndo ? "u" : ""}${canRedo ? "r" : ""}`;
   });
+  const available = can?.includes(kind === "undo" ? "u" : "r");
   return (
-    <>
-      <ToolButton
-        icon="undo"
-        label={i18n.t("toolbar.undo")}
-        binding={HISTORY_KEYS.undo}
-        reason={edit ?? (can?.includes("u") ? null : i18n.t("toolbar.nothingToUndo"))}
-        onRun={() => runTool(editor, (chain) => chain.undo())}
-        data={{ "data-history": "undo" }}
-      />
-      <ToolButton
-        icon="redo"
-        label={i18n.t("toolbar.redo")}
-        binding={HISTORY_KEYS.redo}
-        reason={edit ?? (can?.includes("r") ? null : i18n.t("toolbar.nothingToRedo"))}
-        onRun={() => runTool(editor, (chain) => chain.redo())}
-        data={{ "data-history": "redo" }}
-      />
-    </>
+    <ToolButton
+      icon={kind}
+      label={i18n.t(`toolbar.${kind}`)}
+      binding={HISTORY_KEYS[kind]}
+      reason={
+        edit ??
+        (available
+          ? null
+          : i18n.t(kind === "undo" ? "toolbar.nothingToUndo" : "toolbar.nothingToRedo"))
+      }
+      onRun={() => runTool(editor, (chain) => chain[kind]())}
+      data={{ "data-history": kind }}
+      menuItem={menuItem}
+    />
   );
 }
 
 /** The marks with a button of their own; highlight is in the colour picker, link in its tool. */
 type MarkName = Exclude<keyof typeof MARK_KEYS, "highlight" | "link">;
-const MARK_TOOLS: Record<"marks" | "moreMarks", { mark: MarkName; icon: PageIconName }[]> = {
+const MARK_TOOLS: Record<
+  "marks" | "underline" | "moreMarks",
+  { mark: MarkName; icon: PageIconName }[]
+> = {
   marks: [
     { mark: "bold", icon: "bold" },
     { mark: "italic", icon: "italic" },
-    { mark: "underline", icon: "underline" },
   ],
+  underline: [{ mark: "underline", icon: "underline" }],
   moreMarks: [
     { mark: "strikethrough", icon: "strike" },
     { mark: "code", icon: "inlineCode" },
   ],
 };
 
-function MarkTools({ editor, set }: { editor: GoTipeEditor; set: "marks" | "moreMarks" }) {
+function MarkTools({
+  editor,
+  set,
+  menuItem,
+}: { editor: GoTipeEditor; set: keyof typeof MARK_TOOLS; menuItem: boolean }) {
   const i18n = useBlockEditorI18n();
   const reason = useFormatReason(editor);
   const active = useEditorState(editor, (state) => state.toolbar.activeMarks.join(" ")) ?? "";
@@ -139,6 +157,7 @@ function MarkTools({ editor, set }: { editor: GoTipeEditor; set: "marks" | "more
           reason={reason}
           onRun={() => runTool(editor, (chain) => chain.toggleMark(mark))}
           data={{ "data-mark": mark }}
+          menuItem={menuItem}
         />
       ))}
     </>
@@ -166,7 +185,11 @@ const LIST_TOOLS: {
   { type: "todoList", icon: "todo", label: "toolbar.todoList", toggle: (c) => c.toggleTodoList() },
 ];
 
-function ListTools({ editor, types }: { editor: GoTipeEditor; types: string[] }) {
+function ListTools({
+  editor,
+  types,
+  menuItem,
+}: { editor: GoTipeEditor; types: string[]; menuItem: boolean }) {
   const i18n = useBlockEditorI18n();
   const reason = useEditReason(editor);
   const list = useEditorState(editor, listOf) ?? null;
@@ -182,6 +205,7 @@ function ListTools({ editor, types }: { editor: GoTipeEditor; types: string[] })
           reason={reason}
           onRun={() => runTool(editor, tool.toggle)}
           data={{ "data-list": tool.type }}
+          menuItem={menuItem}
         />
       ))}
     </>
@@ -193,17 +217,21 @@ export function UnitTools({
   unit,
   editor,
   host,
+  menuItem = false,
 }: {
   unit: string;
   editor: GoTipeEditor;
   host?: ReactNode;
+  menuItem?: boolean;
 }) {
   switch (unit) {
-    case "history":
-      return <HistoryTools editor={editor} />;
+    case "undo":
+    case "redo":
+      return <HistoryTool editor={editor} kind={unit} menuItem={menuItem} />;
     case "blockType":
       return <BlockTypeDropdown editor={editor} lists={false} />;
     case "font":
+      if (menuItem) return <OverflowFontMenu editor={editor} />;
       return (
         <>
           <FontFamilyPicker editor={editor} />
@@ -211,25 +239,28 @@ export function UnitTools({
         </>
       );
     case "marks":
-      return <MarkTools editor={editor} set="marks" />;
+    case "underline":
+      return <MarkTools editor={editor} set={unit} menuItem={menuItem} />;
     case "moreMarks":
       return (
         <>
-          <MarkTools editor={editor} set="moreMarks" />
-          <LinkEditor editor={editor} />
-          <TextColorPicker editor={editor} />
+          <MarkTools editor={editor} set="moreMarks" menuItem={menuItem} />
+          <LinkEditor editor={editor} menuItem={menuItem} />
+          <TextColorPicker editor={editor} menuItem={menuItem} />
         </>
       );
     case "align":
-      return <AlignPicker editor={editor} />;
+      return <AlignPicker editor={editor} menuItem={menuItem} />;
     case "lists":
-      return <ListTools editor={editor} types={["bulletList", "orderedList"]} />;
+      return (
+        <ListTools editor={editor} types={["bulletList", "orderedList"]} menuItem={menuItem} />
+      );
     case "todo":
-      return <ListTools editor={editor} types={["todoList"]} />;
+      return <ListTools editor={editor} types={["todoList"]} menuItem={menuItem} />;
     case "insert":
       return <InsertMenu editor={editor} />;
     case "invisibles":
-      return <InvisiblesToggle editor={editor} />;
+      return <InvisiblesToggle editor={editor} menuItem={menuItem} />;
     case "host":
       return <>{host}</>;
     default:

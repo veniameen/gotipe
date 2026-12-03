@@ -74,14 +74,23 @@ export function useFormattingMenu(
     };
     const escape = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape" && !isHostKey(event)) {
+        const active = owner.activeElement?.closest("[data-gotipe-formatting-popup]");
+        if (active && active !== popup.current) return;
         event.preventDefault();
         event.stopPropagation();
         close(true);
       }
     };
-    const frame = requestAnimationFrame(() =>
-      popup.current?.querySelector<HTMLElement>("input, button:not(:disabled)")?.focus(),
-    );
+    const frame = requestAnimationFrame(() => {
+      const nested = Array.from(
+        popup.current?.querySelectorAll<HTMLElement>(
+          "[data-gotipe-formatting-popup] input, [data-gotipe-formatting-popup] button:not(:disabled)",
+        ) ?? [],
+      ).find((control) => !control.closest("[inert]"));
+      (
+        nested ?? popup.current?.querySelector<HTMLElement>("input, button:not(:disabled)")
+      )?.focus();
+    });
     owner.addEventListener("mousedown", outside);
     owner.addEventListener("keydown", escape);
     return () => {
@@ -91,6 +100,12 @@ export function useFormattingMenu(
     };
   }, [open, close]);
   const keydown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.defaultPrevented) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest("[data-gotipe-formatting-popup]") !== popup.current
+    )
+      return;
     if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
@@ -100,7 +115,7 @@ export function useFormattingMenu(
     if (!(event.target instanceof HTMLButtonElement)) return;
     const buttons = Array.from(
       popup.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [],
-    );
+    ).filter((button) => button.closest("[data-gotipe-formatting-popup]") === popup.current);
     const index = buttons.indexOf(event.target);
     const delta =
       event.key === "ArrowDown" || event.key === "ArrowRight"

@@ -13,7 +13,10 @@ import { PageIcon } from "../page/icons";
  * The ¶ switch of a fixed toolbar (Atlas frame 28): shows spaces, line breaks and paragraph ends
  * quieter than the text. The document never changes. Needs the `InvisibleCharacters` extension.
  */
-export function InvisiblesToggle({ editor }: { editor: GoTipeEditor }) {
+export function InvisiblesToggle({
+  editor,
+  menuItem = false,
+}: { editor: GoTipeEditor; menuItem?: boolean }) {
   const i18n = useBlockEditorI18n();
   // The layer changes the view state whenever it is shown or hidden, from here or elsewhere.
   const visible =
@@ -22,14 +25,17 @@ export function InvisiblesToggle({ editor }: { editor: GoTipeEditor }) {
   return (
     <button
       type="button"
-      className="gotipe-format-tool gotipe-invisibles-toggle"
+      className={`gotipe-format-tool gotipe-invisibles-toggle${menuItem ? " is-menu-item" : ""}`}
+      role={menuItem ? "menuitemcheckbox" : undefined}
       aria-label={i18n.t("invisibles.toggle")}
-      aria-pressed={visible}
+      aria-pressed={menuItem ? undefined : visible}
+      aria-checked={menuItem ? visible : undefined}
       data-gotipe-layer={INVISIBLES_LAYER}
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => toggleInvisibleCharacters(editor)}
     >
       <PageIcon name="pilcrow" />
+      {menuItem ? <span className="gotipe-menu-text">{i18n.t("invisibles.toggle")}</span> : null}
       <Tip label={i18n.t("invisibles.toggle")} />
     </button>
   );

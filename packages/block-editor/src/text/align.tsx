@@ -87,7 +87,10 @@ export function AlignOptions({
  * glyph and a chevron; the list holds the same rows as “More”. Where a block takes no alignment,
  * or the editor is read-only, the tool stays focusable and its tooltip says why (frame 31).
  */
-export function AlignPicker({ editor }: { editor: GoTipeEditor }) {
+export function AlignPicker({
+  editor,
+  menuItem = false,
+}: { editor: GoTipeEditor; menuItem?: boolean }) {
   const i18n = useBlockEditorI18n();
   const menu = useFormattingMenu(editor);
   const current = useTextAlign(editor);
@@ -104,7 +107,8 @@ export function AlignPicker({ editor }: { editor: GoTipeEditor }) {
       <button
         ref={menu.trigger}
         type="button"
-        className="gotipe-format-tool is-pick"
+        className={`gotipe-format-tool is-pick${menuItem ? " is-menu-item" : ""}`}
+        role={menuItem ? "menuitem" : undefined}
         aria-label={i18n.t("align.label")}
         aria-haspopup="listbox"
         aria-expanded={menu.open}
@@ -117,14 +121,15 @@ export function AlignPicker({ editor }: { editor: GoTipeEditor }) {
           else menu.show();
         }}
         onKeyDown={(event) => {
-          if (event.key === "ArrowDown" && !menu.open && !reason) {
+          if (event.key === (menuItem ? "ArrowRight" : "ArrowDown") && !menu.open && !reason) {
             event.preventDefault();
             menu.show();
           }
         }}
       >
         <PageIcon name={icon} />
-        <PageIcon name="chevron" />
+        {menuItem ? <span className="gotipe-menu-text">{i18n.t("align.label")}</span> : null}
+        <PageIcon name={menuItem ? "chevronRight" : "chevron"} />
         <Tip id={tip} label={reason ?? i18n.t("align.label")} />
       </button>
       {menu.open && (

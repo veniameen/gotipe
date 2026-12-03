@@ -177,3 +177,12 @@
   --at-drag-y: 150px;
   --at-drag-w: 320px;
 }
+
+/* Accepted one-row toolbar: drawing dimensions, not runtime overrides. */
+:root {
+  --at-one-gutter: 8px;
+  --at-one-width: 292px;
+  --at-one-host-width: 240px;
+  --at-one-type-width: 96px;
+  --at-one-fixed-height: 40px;
+}

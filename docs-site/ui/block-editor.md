@@ -190,6 +190,13 @@ reach the `error` event, `host.onError` and, without a listener of yours, the co
 The UI speaks English by default. Wrap the editor in `GoTipeI18nProvider` for other
 languages; see [i18n](/docs/ui/i18n).
 
+The default formatting bubble stays on one row. The block-type slot keeps its width when
+the selection moves between text and headings. Less frequent tools and controls that do
+not fit move to More; Mod+K still opens Link when that tool is in a closed More menu.
+`--gt-selection-toolbar-w` controls its preferred width and `--gt-toolbar-type-w` its
+block-type slot. Ordinary host CSS can override the bubble width. `TextColorPicker` also
+accepts `menuItem` to render a labelled row inside a formatting menu.
+
 ## Limitations
 
 - The block handle is shown in the `notion` and `docs` views, heading anchors only in `docs`.

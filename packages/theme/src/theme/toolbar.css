@@ -1,6 +1,6 @@
-/* The fixed toolbar — Atlas frames 3 and 31: one bar over the document in the view modern. Its
+/* The fixed toolbar — Atlas frames 3 and 34: one bar over the document in the view modern. Its
    tools are the shared format tools (text-style.css); a hairline stands between groups; what does
-   not fit goes to «More», a second bar on the overlay surface under its button. */
+   not fit goes to a labelled More menu under its button. */
 
 .gotipe-fixed-toolbar {
   position: sticky;
@@ -21,6 +21,7 @@
 }
 .gotipe-fixed-toolbar-track {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: var(--gt-toolbar-gap);
   min-width: 0;
@@ -51,14 +52,14 @@
   flex: 1;
 }
 
-/* «More»: the tools that did not fit, in the bar's order, a row of groups per line */
-.gotipe-fixed-toolbar-panel {
+/* More preserves command owners while presenting their overflow as labelled menu rows. */
+.gotipe-fixed-toolbar-panel,
+.gotipe-fixed-toolbar-font-popup {
   z-index: var(--gt-z-slash);
-  display: grid;
-  justify-items: start;
-  row-gap: var(--gt-toolbar-row-gap);
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
-  padding: var(--gt-toolbar-pad);
+  padding: var(--gt-menu-pad);
   border-radius: var(--gt-radius-overlay);
   background: var(--gt-overlay);
   box-shadow: var(--gt-shadow-overlay);
@@ -68,18 +69,55 @@
   line-height: var(--gt-ui-leading);
   letter-spacing: normal;
 }
-.gotipe-fixed-toolbar-row {
+.gotipe-fixed-toolbar-panel {
+  width: var(--gt-menu-w);
+  max-height: min(var(--gt-menu-max-h), calc(100vh - 2 * var(--gt-space-3)));
+  overflow: auto;
+}
+.gotipe-fixed-toolbar-panel > .gotipe-fixed-toolbar-unit,
+.gotipe-fixed-toolbar-panel > .gotipe-fixed-toolbar-unit > div {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+}
+.gotipe-fixed-toolbar-panel :is(.is-menu-item, .gotipe-menu-control > button) {
+  justify-content: flex-start;
+  gap: var(--gt-menu-gap);
+  width: 100%;
+  height: var(--gt-menu-item-h);
+  padding: var(--gt-menu-item-pad);
+  text-align: left;
+}
+.gotipe-fixed-toolbar-panel .is-menu-item .gotipe-color-bar {
+  display: none;
+}
+.gotipe-fixed-toolbar-font-tools {
+  display: inline-flex;
   align-items: center;
   gap: var(--gt-toolbar-gap);
-  white-space: nowrap;
+}
+/* A before-paint, inert measurement copy has toolbar geometry, not menu-row geometry. */
+.gotipe-fixed-toolbar-measure {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gotipe-fixed-toolbar-measure :is(.gotipe-menu-text, .gotipe-menu-key, .gotipe-menu-end) {
+  display: none;
 }
 
 /* the block type is a text tool; a long name ends in an ellipsis */
 .gotipe-fixed-toolbar .gotipe-block-type-trigger {
+  width: var(--gt-toolbar-type-w);
   max-width: var(--gt-menu-w-narrow);
 }
-/* «Insert»: both its glyphs are quieter than its name */
+/* Compact Insert uses the same quiet glyph as the approved Atlas. */
 .gotipe-format-tool[data-gotipe-insert] > svg {
   color: var(--gt-text-3);
 }

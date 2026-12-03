@@ -57,24 +57,73 @@ async function rows(editor: GoTipeEditor) {
   act(() => container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!.click());
   await frame();
   return [...container.querySelectorAll('[role="menuitem"]')].map(
-    (row) => row.getAttribute("data-mark") ?? row.textContent,
+    (row) => row.getAttribute("data-mark") ?? row.getAttribute("aria-label") ?? row.textContent,
   );
 }
 
 describe("“More” offers only the marks the editor has", () => {
+  it("declines a displaced Link on raw text and opens it after returning to rich text", async () => {
+    const editor = await editorWith([DefaultPreset]);
+    act(() => {
+      editor.chain().setBlockType("codeBlock").run();
+      editor.setSelection({
+        anchor: { blockId: "p0", offset: 0 },
+        head: { blockId: "p0", offset: 3 },
+      });
+      root.render(<MoreMenu editor={editor} overflow={new Set(["link"])} />);
+    });
+    const documentBefore = editor.getJSON();
+    const selectionBefore = editor.getViewState().selection;
+    act(() => editor.emit("openLinkDialog"));
+    await frame();
+    expect(container.querySelector('[role="menu"]')).toBeNull();
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(editor.getJSON()).toEqual(documentBefore);
+    expect(editor.getViewState().selection).toEqual(selectionBefore);
+
+    act(() => editor.chain().setBlockType("paragraph").run());
+    act(() => editor.emit("openLinkDialog"));
+    await frame();
+    expect(container.querySelectorAll(".gotipe-link-editor")).toHaveLength(1);
+    expect(container.querySelector<HTMLInputElement>(".gotipe-link-editor input")).toBe(
+      document.activeElement,
+    );
+    const copy = [...container.querySelectorAll<HTMLButtonElement>("button")].find(
+      (button) => button.textContent === "Copy as Markdown",
+    );
+    expect(copy).toBeDefined();
+    expect(copy?.disabled).toBe(false);
+  });
+
   it("leaves out superscript and subscript in DefaultPreset", async () => {
     const editor = await editorWith([DefaultPreset]);
     expect(hasMark(editor, "superscript")).toBe(false);
     expect(hasMark(editor, "bold")).toBe(true);
-    expect(await rows(editor)).toEqual(["Clear Formatting", "Copy as Markdown"]);
+    expect(await rows(editor)).toEqual([
+      "strikethrough",
+      "code",
+      "Text color",
+      "Clear Formatting",
+      "Copy as Markdown",
+    ]);
   });
 
   it("offers each script mark the editor has, and it marks the selection", async () => {
     const only = await editorWith([DefaultPreset, Superscript]);
-    expect(await rows(only)).toEqual(["superscript", "Clear Formatting", "Copy as Markdown"]);
+    expect(await rows(only)).toEqual([
+      "strikethrough",
+      "code",
+      "Text color",
+      "superscript",
+      "Clear Formatting",
+      "Copy as Markdown",
+    ]);
 
     const editor = await editorWith([DefaultPreset, Superscript, Subscript]);
     expect(await rows(editor)).toEqual([
+      "strikethrough",
+      "code",
+      "Text color",
       "superscript",
       "subscript",
       "Clear Formatting",

@@ -7,7 +7,7 @@ import { MARK_KEYS, ariaKeys } from "./keys";
 import { offerLinkField, reachable } from "./link-shortcut";
 import { useFormatReason } from "./reasons";
 import { marksAt } from "./selection";
-import { Tip } from "./tip";
+import { MenuKey, Tip } from "./tip";
 import { useFormattingMenu } from "./use-formatting-menu";
 
 /** The address of the link at the selection's anchor; `null` outside a link. */
@@ -24,7 +24,9 @@ function linkAt(state: ViewState): string | null {
 export function LinkEditor({
   editor,
   atSelection = false,
-}: { editor: GoTipeEditor; atSelection?: boolean }) {
+  menuItem = false,
+  autoOpen = false,
+}: { editor: GoTipeEditor; atSelection?: boolean; menuItem?: boolean; autoOpen?: boolean }) {
   const menu = useFormattingMenu(editor, { returnTo: "text" });
   const [url, setUrl] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -35,10 +37,16 @@ export function LinkEditor({
   const reason = useFormatReason(editor);
   const tip = useId();
   const open = () => {
+    if (reason) return;
     // read now: Mod+K can come right after a selection change, before the tool draws again
     setUrl(linkAt(editor.getViewState()) ?? "");
     menu.show();
   };
+  const requestOpen = useRef(open);
+  requestOpen.current = open;
+  useEffect(() => {
+    if (autoOpen) requestOpen.current();
+  }, [autoOpen]);
   useEffect(() => {
     if (menu.open) input.current?.focus();
   }, [menu.open]);
@@ -64,10 +72,11 @@ export function LinkEditor({
     menu.run((chain) => chain.setMark("link", { href }));
   };
   return (
-    <div>
+    <div className={menuItem ? "gotipe-menu-control" : undefined}>
       <button
         ref={menu.trigger}
         type="button"
+        role={menuItem ? "menuitem" : undefined}
         aria-label={i18n.t("toolbar.link")}
         aria-keyshortcuts={ariaKeys(MARK_KEYS.link)}
         aria-haspopup="dialog"
@@ -83,8 +92,16 @@ export function LinkEditor({
           if (menu.open) menu.close();
           else open();
         }}
+        onKeyDown={(event) => {
+          if (menuItem && event.key === "ArrowRight" && !reason) {
+            event.preventDefault();
+            open();
+          }
+        }}
       >
         <PageIcon name="link" />
+        {menuItem && <span className="gotipe-menu-text">{i18n.t("toolbar.link")}</span>}
+        {menuItem && <MenuKey binding={MARK_KEYS.link} />}
         <Tip
           id={tip}
           label={reason ?? i18n.t("toolbar.link")}

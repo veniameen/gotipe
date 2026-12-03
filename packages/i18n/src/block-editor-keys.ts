@@ -286,6 +286,7 @@ export type BlockEditorTranslationKey =
   // --- the fixed toolbar and why a tool is unavailable (frame 31) ---
   | "toolbar.label"
   | "toolbar.insert"
+  | "toolbar.fontAndSize"
   | "toolbar.moreTools"
   | "toolbar.readOnly"
   | "toolbar.noFormatting"

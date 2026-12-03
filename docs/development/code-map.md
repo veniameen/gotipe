@@ -210,10 +210,17 @@ bar (`find-bar.tsx`, keys in `find-keys.ts`), the counter line and the over-the-
 (`font.tsx`), the ¶ toggle (`invisibles.tsx`), and the right-to-left block handle (`direction.ts`).
 `BlockEditor` only wires them in; the view is `theme/src/theme/{find,status,text-style}.css`.
 
-The fixed toolbar of the modern view (Atlas, frame 31): `block-editor/src/toolbar/`. `fixed-toolbar.tsx`
+The single-row selection toolbar (Atlas, frame 33): `block-editor/src/components/bubble-menu.tsx`
+composes the primary tools; `formatting/selection-layout.ts` measures their available width before
+paint, and `formatting/more-menu.tsx` owns displaced tools and the remaining formatting actions.
+`formatting/link-shortcut.ts` arbitrates one Mod+K destination, including opening a displaced Link.
+The generic React BubbleMenu owns selection and floating placement; its host CSS remains overridable.
+
+The fixed toolbar of the modern view (Atlas, frames 31/34): `block-editor/src/toolbar/`. `fixed-toolbar.tsx`
 (`FixedToolbar`) ties the strip and "More" together; the composition and the order of overflow are in `units.tsx`; what goes into "More" is
 the pure `overflow.ts`, measuring is `measure.ts`; the single Tab stop and arrows are `roving.ts`;
 "Insert" over the "/" commands is `insert-menu.tsx`; what the editor supports (fonts, ¶) is `support.ts`.
+`overflow-font-menu.tsx` owns the font/size submenu of the labelled More menu.
 The reason a tool is unavailable is `components/formatting/reasons.ts`, which is also the tooltip and
 `aria-describedby`; whether a mark is in the schema (the toolbar fonts, the "More" indices) is `formatting/schema.ts`.
 ⌘K (`openLinkDialog`) is handled by one owner per editor, `formatting/link-shortcut.ts`: the field

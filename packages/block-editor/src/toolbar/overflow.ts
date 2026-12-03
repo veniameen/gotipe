@@ -1,7 +1,7 @@
 /**
- * What leaves a narrow fixed toolbar for “More” (Atlas frame 31). The bar keeps its order; when
- * it is too narrow, whole units leave it, the least needed first, and “More” holds them in the
- * bar's order, a row of groups per line. Pure: widths come in, a plan comes out.
+ * What leaves a narrow fixed toolbar for More (Atlas frame 34). The bar keeps its order; when
+ * it is too narrow, whole units leave it, the least needed first. Pure: widths come in, a plan
+ * comes out. The menu presents the hidden commands independently of their toolbar geometry.
  */
 
 /** Tools that stay together: they leave the bar, and come back, as one. */
@@ -25,13 +25,11 @@ export interface BarMetrics {
 export interface OverflowPlan {
   /** Units in “More”. */
   hidden: ReadonlySet<string>;
-  /** “More” line by line: rows of groups of units, in the bar's order. */
-  rows: ToolUnit[][][];
   /** Even the tools that never leave do not fit: the bar scrolls sideways. */
   cramped: boolean;
 }
 
-export const NO_OVERFLOW: OverflowPlan = { hidden: new Set(), rows: [], cramped: false };
+export const NO_OVERFLOW: OverflowPlan = { hidden: new Set(), cramped: false };
 
 const widthOf = (widths: ReadonlyMap<string, number>, unit: ToolUnit) => widths.get(unit.id) ?? 0;
 
@@ -89,46 +87,11 @@ export function hiddenUnits(
   return hidden;
 }
 
-/** The hidden units by group, in the bar's order, packed into rows at most `max` wide. */
-export function packRows(
-  units: readonly ToolUnit[],
-  widths: ReadonlyMap<string, number>,
-  hidden: ReadonlySet<string>,
-  max: number,
-  metrics: BarMetrics,
-): ToolUnit[][][] {
-  const groups: ToolUnit[][] = [];
-  for (const unit of units) {
-    if (!hidden.has(unit.id)) continue;
-    const last = groups.at(-1);
-    if (last && last[0]?.group === unit.group) last.push(unit);
-    else groups.push([unit]);
-  }
-  const rows: ToolUnit[][][] = [];
-  let used = 0;
-  for (const group of groups) {
-    const width =
-      group.reduce((sum, unit) => sum + widthOf(widths, unit), 0) +
-      (group.length - 1) * metrics.gap;
-    const joined = used + 2 * metrics.gap + metrics.separator + width;
-    const row = rows.at(-1);
-    if (row && joined <= max) {
-      row.push(group);
-      used = joined;
-    } else {
-      rows.push([group]);
-      used = width;
-    }
-  }
-  return rows;
-}
-
 export function planOverflow(
   units: readonly ToolUnit[],
   widths: ReadonlyMap<string, number>,
   available: number,
   metrics: BarMetrics,
-  panelPadding = 0,
 ): OverflowPlan {
   const hidden = hiddenUnits(units, widths, available, metrics);
   const shown = new Set(units.filter((unit) => !hidden.has(unit.id)).map((unit) => unit.id));
@@ -136,19 +99,15 @@ export function planOverflow(
   if (hidden.size === 0) return cramped ? { ...NO_OVERFLOW, cramped } : NO_OVERFLOW;
   return {
     hidden,
-    rows: packRows(units, widths, hidden, available - 2 * panelPadding, metrics),
     cramped,
   };
 }
 
 /** Whether two plans put the same units in the same places. */
 export function samePlan(a: OverflowPlan, b: OverflowPlan): boolean {
-  const lines = (plan: OverflowPlan) =>
-    plan.rows.map((row) => row.map((group) => group.map((unit) => unit.id).join()).join("|"));
   return (
     a.cramped === b.cramped &&
     a.hidden.size === b.hidden.size &&
-    [...a.hidden].every((id) => b.hidden.has(id)) &&
-    lines(a).join("/") === lines(b).join("/")
+    [...a.hidden].every((id) => b.hidden.has(id))
   );
 }

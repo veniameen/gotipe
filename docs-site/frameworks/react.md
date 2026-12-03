@@ -129,6 +129,8 @@ provider; see [i18n](/docs/ui/i18n).
 `children` of both menus can be a function `({ editor }) => ReactNode`. `BubbleMenu`
 renders into a layer on `<body>` that copies the editor's `--gt-*` tokens, font and
 direction. Clicks inside both menus keep the document's selection.
+The theme gives the generic bubble intrinsic width; a host may override its width and
+wrapping in CSS. The ready BlockEditor adds its own single-row overflow composition.
 
 ```tsx title="FormattingBubble.tsx"
 import type { GoTipeEditor } from "@gotipe/core";

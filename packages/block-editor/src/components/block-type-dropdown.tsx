@@ -72,6 +72,7 @@ export function BlockTypeDropdown({ editor, lists = true }: BlockTypeDropdownPro
     ? BLOCK_TYPES
     : BLOCK_TYPES.filter((option) => !LIST_TYPES.includes(option.type));
   const tip = useId();
+  const valueId = useId();
   const reason = !menu.editable
     ? i18n.t("toolbar.readOnly")
     : structuralCell
@@ -82,6 +83,8 @@ export function BlockTypeDropdown({ editor, lists = true }: BlockTypeDropdownPro
       ? `Heading ${block.attrs.level ?? 1}`
       : (BLOCK_TYPES.find((option) => option.type === (list?.type ?? block?.type))?.label ??
         "Paragraph");
+  const current = BLOCK_TYPES.find((option) => option.label === label);
+  const displayLabel = current ? i18n.t(current.name) : label;
   const select = (option: BlockTypeOption) => {
     if (label === option.label) {
       menu.close();
@@ -101,7 +104,7 @@ export function BlockTypeDropdown({ editor, lists = true }: BlockTypeDropdownPro
         type="button"
         className="gotipe-block-type-trigger gotipe-format-tool is-text"
         aria-disabled={reason ? true : undefined}
-        aria-describedby={reason ? tip : undefined}
+        aria-describedby={reason ? `${valueId} ${tip}` : valueId}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => {
           if (reason) return;
@@ -121,11 +124,8 @@ export function BlockTypeDropdown({ editor, lists = true }: BlockTypeDropdownPro
           }
         }}
       >
-        <span className="gotipe-block-type-trigger-label">
-          {(() => {
-            const current = BLOCK_TYPES.find((option) => option.label === label);
-            return current ? i18n.t(current.name) : label;
-          })()}
+        <span id={valueId} className="gotipe-block-type-trigger-label">
+          {displayLabel}
         </span>
         <span className="gotipe-block-type-trigger-chevron" aria-hidden="true">
           <PageIcon name="chevron" />

@@ -129,7 +129,6 @@ export function BubbleMenu({
           ...position,
           visibility: position ? "visible" : "hidden",
           overflow: "visible",
-          flexWrap: "wrap",
           animation: "none",
           zIndex: 40,
         }}
