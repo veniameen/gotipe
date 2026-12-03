@@ -158,7 +158,16 @@ Rules for the stored copy:
 
 Without a provider, `applyCollaborationState(editor, state, peerId)` performs the same
 replay for a transport of your own. It applies all stored updates as one: apply them that
-way in your own code too, never one by one.
+way in your own code too, never one by one. Restore before mounting or enabling user input.
+The helper does not validate `state.generation`; your transport or host protocol must
+enforce it.
+
+Run the [MIT collaboration restore example](https://github.com/veniameen/gotipe-collaboration-restore-example)
+to try this with pinned published packages in Node. It saves state to a file, reopens it
+under a new peer ID and checks that two peers converge, without a browser or cloud account.
+File persistence is explicit application code; the example does not implement autosave or
+crash-durable storage. Local document versions can differ even when the blocks and CRDT
+state agree; see [Engines](/docs/getting-started/engines#known-differences).
 
 ## Conflicts during IME input
 
