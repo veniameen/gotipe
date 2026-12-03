@@ -75,19 +75,27 @@ commercial licenses. For headless packages or manual installation, follow the
 <details>
 <summary>Start a new Next.js or Vite app</summary>
 
-For Next.js:
+Choose one starter and run its commands.
+
+**Next.js (App Router)**
 
 ```sh
 npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs
+cd my-editor
+npm run dev
 ```
 
-For Vite:
+**Vite and React**
 
 ```sh
 npx degit veniameen/gotipe/examples/vite-react my-editor
+cd my-editor
+npm install
+npm run dev
 ```
 
-The [starters](examples) use the ready-made React editor and the published packages.
+Open the local URL printed by the dev server. The [starters](examples) use the
+ready-made React editor and the published packages.
 
 </details>
 

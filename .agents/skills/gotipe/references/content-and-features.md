@@ -105,6 +105,15 @@ replica must start from the same baseline. `PageEditor` and `@gotipe/core/js` ca
 session. Comments, suggestions and versions are not replicated. `BlockEditor` draws remote
 cursors from the provider. Details: https://gotipe.com/docs/collaboration/provider.md.
 
+For offline restore with a custom transport, save the original baseline, its generation and
+the replica's collaboration updates together. Have the host check the saved generation
+against the current one before replay. Create a WASM editor from the saved baseline, then
+call `applyCollaborationState(editor, state, peerId)` from `@gotipe/collaboration` with a
+fresh peer ID before enabling input. The helper applies the stored updates as one batch.
+The [offline guide](https://gotipe.com/docs/collaboration/offline.md) shows what to save.
+The [runnable Node example](https://github.com/veniameen/gotipe-collaboration-restore-example)
+saves to a file and checks that two peers converge after one reopens it.
+
 ### Comments, suggestions, versions
 
 | Package (MIT) | Core API | Ready UI in `@gotipe/block-editor` (commercial) |
