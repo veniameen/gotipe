@@ -111,9 +111,11 @@ Both engines add one to `Document.version` for every step they apply, as many as
 transaction has; a rejected transaction leaves it as it was, and undo brings back the
 version from before the change. Listen to `update` to detect changes.
 
-Both engines write the keys of block and mark `attrs`, and of objects inside them, in code
-point order, whatever order they were set in: the same document is the same `getJSON()`
-string on either engine and on every collaboration peer.
+Both engines write the keys of block and mark `attrs`, including nested objects, in code
+point order, so matching block content serializes consistently regardless of attribute
+insertion order. `Document.version` is each editor's local revision counter and can differ
+after collaboration replay, so peers can have identical blocks and CRDT state without
+identical complete `getJSON()` results.
 
 Both engines reject a step for a block that doesn't exist, and nothing of its transaction
 applies or enters the undo history:
