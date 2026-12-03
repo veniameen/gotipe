@@ -46,6 +46,10 @@ It demonstrates Bold, Undo/Redo and creation-error handling with application-own
 or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
 It shows live subscriptions, creation errors and cleanup, without an editable renderer.
 
+[Render saved GoTipe JSON to HTML and plain text in Node.js](https://github.com/veniameen/gotipe-node-render-example).
+The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
+after installing the example's dependencies.
+
 [Run the MIT collaboration restore example](https://github.com/veniameen/gotipe-collaboration-restore-example).
 Two headless WASM peers merge edits after one saves its state to a Node file and reopens
 under a new peer ID. Saving is explicit application code; no browser or cloud account is required.
