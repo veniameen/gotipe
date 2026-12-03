@@ -46,6 +46,10 @@ It demonstrates Bold, Undo/Redo and creation-error handling with application-own
 or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
 It shows live subscriptions, creation errors and cleanup, without an editable renderer.
 
+[Run the MIT collaboration restore example](https://github.com/veniameen/gotipe-collaboration-restore-example).
+Two headless WASM peers merge edits after one saves its state to a Node file and reopens
+under a new peer ID. Saving is explicit application code; no browser or cloud account is required.
+
 Stuck on installation, migration or saving? [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 Describe what you tried; you do not need to build the GoTipe repository to ask.
 
