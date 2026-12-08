@@ -7,14 +7,15 @@ and https://gotipe.com/docs/conversion/overview.md.
 
 ## Content in and out
 
-The document JSON is the only lossless format; store it when every attribute and block ID
-matters. HTML, Markdown and plain text are conversions.
+Store document JSON when every editor attribute and block ID matters. When the source of
+truth is a Markdown file, keep the file's source snapshot alongside the document.
 
 | Format | In | Out |
 | --- | --- | --- |
 | JSON | `createEditor({ content })`, `editor.setContent(doc)` | `editor.getJSON()` |
 | HTML | `content: html`, `editor.setContent(html)`; browser only | `editor.getHTML()`, `serializeHtml(blocks, options)`, `renderToHtml()` |
-| Markdown | `parseMarkdown(text).doc` from `@gotipe/markdown`, then `setContent` | `editor.getMarkdown()`, `renderToMarkdown()` |
+| Existing Markdown file | `parseMarkdown(source)` from `@gotipe/markdown` returns `doc` and `snapshot` | [Save with the file's snapshot](#saving-markdown-files), or use `PageEditor` in React |
+| Canonical Markdown export from editor JSON | `editor.setContent(doc)` | `editor.getMarkdown()` or `await renderToMarkdown(doc)` from `@gotipe/core/server` |
 | Plain text | build paragraphs as JSON | `editor.getText()`, `renderToText()` |
 
 - A string passed to `content` or `setContent` is always read as HTML. Parse stored JSON
@@ -24,12 +25,41 @@ matters. HTML, Markdown and plain text are conversions.
 - Markdown the editor cannot map to blocks (HTML, footnotes, link definitions, inline images)
   parses to `markdownRaw` blocks and `mdRaw` marks. A schema without them rejects such
   documents; the content-formats page shows the `MarkdownRaw` extension to add.
-  `parseMarkdown` also returns a `snapshot`; `serializeMarkdown(doc, snapshot)` writes
-  untouched blocks back byte for byte.
-- For editing Markdown files in React, prefer `PageEditor`, which does all of this.
 - On a server, `@gotipe/core/server` exports `renderToHtml(doc, options)`,
   `renderToMarkdown(doc)`, `renderToText(doc)` and `createHeadlessEditor({ extensions })`;
   they take a document object, not a string.
+
+### Saving Markdown files
+
+For files kept in Git, React's `PageEditor` manages the snapshot and passes updated file text
+to `onChange`. In a headless integration, configure the editor with the
+[Markdown schema](https://gotipe.com/docs/conversion/markdown.md#with-an-editor).
+Call `openMarkdownFile` for each file. The returned function reads that editor and uses that
+file's snapshot. If you reuse the editor for another file, replace the previous save function.
+The host writes the returned text to storage.
+
+```ts
+import type { GoTipeEditor } from "@gotipe/core";
+import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+
+function openMarkdownFile(editor: GoTipeEditor, source: string) {
+  const parsed = parseMarkdown(source);
+  let snapshot = parsed.snapshot;
+  editor.setContent(parsed.doc);
+
+  return function toFileText() {
+    const result = serializeMarkdown(editor.getJSON(), snapshot);
+    snapshot = result.snapshot;
+    return result.text;
+  };
+}
+```
+
+An unchanged file round-trips byte for byte, including front matter and line endings.
+After edits, the serializer reuses untouched source where it still parses the same way.
+A structural edit can also change a neighbouring block. For example, indented code after a
+list may need fences to stay a separate block. `editor.getMarkdown()` and `renderToMarkdown(doc)`
+produce canonical Markdown from editor data and omit front matter held in a source snapshot.
 
 ## Host
 

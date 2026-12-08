@@ -86,8 +86,10 @@ install and CSS. Headless React and Vue examples are in [Setup](references/setup
 - `useEditor` reads its options once, when it creates the editor. Until the editor exists it
   gives `null` (React), a ref holding `null` (Vue) or an accessor returning `null` (Solid);
   guard for it.
-- A string in `content` or `setContent` is always HTML, never Markdown. Load Markdown with
-  `parseMarkdown` from `@gotipe/markdown` or use `PageEditor`.
+- A string in `content` or `setContent` is read as HTML. To edit an existing Markdown file,
+  use `PageEditor` in React or keep the source snapshot for each file in a headless integration.
+  Follow [Saving Markdown files](references/content-and-features.md#saving-markdown-files)
+  for repeated saves and edits that change block boundaries.
 - The default engine is `"auto"`: WASM if `@gotipe/wasm` loads, otherwise JS with a warning.
   Only collaboration needs WASM. `PageEditor` always runs on JS.
 - Collaboration through `CollaborationProvider` talks to GoTipe Cloud, which you run
