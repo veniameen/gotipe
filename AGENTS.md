@@ -5,6 +5,12 @@ authorizes the usual steps within a task: research, edits, builds and checks.
 Don't ask for repeated permission for reversible actions. Publishing and external
 messages require a request that says so. Don't change licenses for convenience.
 
+For autonomous Codex work, check the account's remaining usage before starting a
+milestone or delegating work, and periodically during long runs. If any reported
+Codex usage window has 20% or less remaining, stop work and active subagents,
+record the continuation point and pause the goal. Above the reserve, continue
+within the owner's authorized scope.
+
 ## Required reading
 
 1. Find the area in the [code map](docs/development/code-map.md).
