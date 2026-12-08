@@ -43,10 +43,22 @@ The list extensions have no options.
 
 ## Commands
 
+With the caret in a paragraph containing `Ship notes`, these commands produce the Markdown shown in the comments.
+
+```ts
+editor.chain().toggleBulletList().run(); // - Ship notes
+editor.chain().setBulletList().run();    // - Ship notes
+editor.chain().toggleBulletList().run(); // Ship notes
+```
+
+With the caret in the second item of a bullet list, start the numbering at 3 and nest that item under the first one.
+
 ```ts
 editor.chain().toggleOrderedList({ start: 3 }).run();
 editor.chain().indent().run();
 ```
+
+To try changing the list type in the demo above, click **Snacks for the train** and press `Mod+Shift+7`. Both top-level bullet items become numbered. The nested packing list keeps its bullets. Press the same shortcut again to turn the numbered items into paragraphs.
 
 | Command | Description |
 | --- | --- |
@@ -152,7 +164,9 @@ Loose lists (items separated by blank lines) keep their `spread` attribute. When
 A Markdown item holds one paragraph followed by nested lists. Lists that do not fit that shape are kept byte for byte as a read-only raw block: lists mixing task and plain items, numbered task lists, and items with several paragraphs, code or quotes.
 
 > [!NOTE]
-> Child blocks of an item other than lists do not survive Markdown: a child paragraph is read back as a line of the item's text. `outdent()` and Shift+Tab do nothing for a top-level item; use Backspace at its start, Enter in an empty item or `setBlockType("paragraph")` to take it out of the list.
+> A child paragraph can reopen as part of its parent item's text. Toggling a nested list off can instead leave separate paragraphs inside the parent item. When those paragraphs are separated by blank lines, the enclosing list reopens as a read-only Markdown block. To move one nested item up a level and keep it as a list item, use `outdent()` or Shift+Tab.
+
+At the top level, `outdent()` and Shift+Tab do nothing. Use Backspace at the start of an item, Enter in an empty item or `setBlockType("paragraph")` to take it out of the list.
 
 ## Related
 
