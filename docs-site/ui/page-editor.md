@@ -1,14 +1,18 @@
 ---
 title: Page editor
-description: PageEditor edits a Markdown file in the block editor and gives Markdown back, keeping untouched blocks byte for byte, with an optional review layer.
+description: PageEditor edits Markdown in React, preserves source bytes where the surrounding syntax allows it, and supports an optional review layer.
 packages: ["@gotipe/block-editor", "@gotipe/markdown", "@gotipe/suggestions"]
 license: Commercial
 ---
 
-`PageEditor` is [BlockEditor](/docs/ui/block-editor) with a Markdown session: you pass the
-file's text and get Markdown back after each edit. An unchanged file comes back byte for
-byte, and an edit rewrites only the blocks it touched. On top it can show anchored
-suggestions, comments and cursors from a model or a reviewer.
+`PageEditor` adds a Markdown session to [BlockEditor](/docs/ui/block-editor). Pass it the
+file's text to get Markdown back after each edit. It can also show anchored suggestions,
+comments and cursors from a model or a reviewer.
+
+An unchanged file comes back byte for byte. After an edit, unchanged blocks keep their source
+bytes where the surrounding Markdown allows it. For example, deleting the paragraph between a
+list and indented code can make the editor add a fence around the code. When the file is opened
+again, the code still forms a separate block. See the [Markdown serialization limits](/docs/conversion/markdown#limits).
 
 `PageEditor` always runs on the JS engine: no WebAssembly, no `eval`, so it works under
 `script-src 'self'`. Files, saving, names and permissions stay in your application.

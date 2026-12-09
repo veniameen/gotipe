@@ -47,6 +47,9 @@ It demonstrates Bold, Undo/Redo and creation-error handling with application-own
 or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
 It shows live subscriptions, creation errors and cleanup, without an editable renderer.
 
+Edit a paragraph and undo your change in the [MIT Solid example](https://gotipe.com/examples/solid-notes/).
+The demo includes a downloadable `Notes.tsx` component for Solid 1.8 or later in the 1.x series.
+
 [Render saved GoTipe JSON to HTML and plain text in Node.js](https://github.com/veniameen/gotipe-node-render-example).
 The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
 after installing the example's dependencies.

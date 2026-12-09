@@ -52,8 +52,10 @@ export function NotesEditor() {
 }
 ```
 
-For a Markdown file, `PageEditor` creates its own editor. An unchanged file comes back byte for
-byte, and an edit rewrites only the blocks it touched:
+For a Markdown file, `PageEditor` creates its own editor. An unchanged file comes back byte
+for byte. After an edit, unchanged blocks keep their source bytes where the surrounding Markdown
+allows it. Removing a paragraph between a list and indented code can make the editor add a code
+fence to keep the code outside the list. See the [Markdown serialization limits](https://gotipe.com/docs/conversion/markdown/#limits).
 
 ```tsx
 import { PageEditor } from "@gotipe/block-editor";
