@@ -1,7 +1,7 @@
 ---
 title: PDF export
 description: Render a document to a tagged PDF with GoTipe's own layout and bundled fonts, in the browser or in Node.
-packages: ["@gotipe/export", "@gotipe/export-wasm"]
+packages: ["@gotipe/core", "@gotipe/export", "@gotipe/export-wasm"]
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ reads system fonts, never fetches URLs and never runs code from the document.
 ## Install
 
 ```sh
-npm install @gotipe/export @gotipe/export-wasm
+npm install @gotipe/core @gotipe/export @gotipe/export-wasm
 ```
 
 Your bundler must emit the package's `.wasm` file, and your server should send it as
@@ -22,6 +22,12 @@ Your bundler must emit the package's `.wasm` file, and your server should send i
 Under a Content Security Policy, `script-src` needs `'wasm-unsafe-eval'`.
 
 ## Export a document
+
+The browser example downloads the open editor's document. To try the Node example in an
+empty project, copy the [sample document](/docs/concepts/document-model#a-document) to
+`document.json` and save the Node code below as `export.mjs` in the same directory.
+Run `node export.mjs` from that directory. Open `document.pdf` to see the one-page
+“Launch plan” with its task list and code block.
 
 ```ts tab="Browser"
 import type { GoTipeEditor } from "@gotipe/core";
