@@ -7,6 +7,10 @@ enable `exportToPdf` and `exportToDocx`:
 pnpm add @gotipe/export @gotipe/export-wasm
 ```
 
+For a working example, follow the [PDF export guide](https://gotipe.com/docs/conversion/pdf/)
+or the [DOCX export guide](https://gotipe.com/docs/conversion/docx/). Each includes a Node
+script and a browser download example.
+
 The separate WebAssembly binary includes GoTipe's PDF layout/rendering code and
 bundled Unicode fonts. Its measured size is recorded during release acceptance.
 It is downloaded and initialized only on the first PDF/DOCX call; importing the
@@ -21,6 +25,6 @@ Unsupported block types reject with an `Error` named `GoTipeExportError` and a
 stable `code` instead of producing an incomplete document. Embedded PNG/JPEG/GIF/WebP
 images are decoded with bounded dimensions and memory. URL images require an explicit
 `resolveImage` host callback in PDF/DOCX options; the renderer itself never fetches
-them. Only absolute web/mail addresses become links; other references stay text. See the repository
-release-readiness plan for format acceptance. Font and dependency licenses ship in `licenses/` and
-`THIRD_PARTY_NOTICES.md`.
+them. Absolute web and mail addresses become links; relative file paths stay text.
+The format guides cover links within a document. Font and dependency licenses ship in
+`licenses/` and `THIRD_PARTY_NOTICES.md`.

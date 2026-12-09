@@ -1,7 +1,7 @@
 ---
 title: DOCX export
 description: Write a document as a Word file with GoTipe's own OOXML renderer, in the browser or in Node.
-packages: ["@gotipe/export", "@gotipe/export-wasm"]
+packages: ["@gotipe/core", "@gotipe/export", "@gotipe/export-wasm"]
 license: MIT
 ---
 
@@ -14,13 +14,19 @@ editor; use PDF when the layout must not change.
 ## Install
 
 ```sh
-npm install @gotipe/export @gotipe/export-wasm
+npm install @gotipe/core @gotipe/export @gotipe/export-wasm
 ```
 
 The bundler and CSP requirements are the same as for PDF: emit the `.wasm` file, serve it as
 `application/wasm`, and allow `'wasm-unsafe-eval'` in `script-src`.
 
 ## Export a document
+
+The browser example downloads the open editor's document. To try the Node example in a
+fresh project, copy the [sample document](/docs/concepts/document-model#a-document) to
+`document.json` and save the Node code below as `export.mjs` in the same directory.
+Run `node export.mjs` there and open `document.docx` in Word or LibreOffice Writer.
+Look for the “Launch plan” heading and the checked task “Write the docs”.
 
 ```ts tab="Browser"
 import type { GoTipeEditor } from "@gotipe/core";
@@ -55,7 +61,7 @@ import { exportToDocx } from "@gotipe/export";
 const editor = await createHeadlessEditor({ extensions: [] });
 try {
   editor.setContent(JSON.parse(await readFile("document.json", "utf8")));
-  await writeFile("document.docx", await exportToDocx(editor, { title: "Quarterly report" }));
+  await writeFile("document.docx", await exportToDocx(editor, { title: "Launch plan" }));
 } finally {
   editor.destroy();
 }
