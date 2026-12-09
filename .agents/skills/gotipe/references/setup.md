@@ -16,13 +16,14 @@ Every package ships ES modules, CommonJS and TypeScript types (`@gotipe/wasm` an
 | Headless React | `npm install @gotipe/core @gotipe/react react react-dom` | none shipped |
 | Vue | `npm install @gotipe/core @gotipe/vue vue` | none shipped |
 | Svelte | `npm install @gotipe/core @gotipe/svelte svelte` | none shipped |
-| Solid | `npm install @gotipe/core @gotipe/solid solid-js` | none shipped |
+| Solid | `npm install @gotipe/core @gotipe/solid "solid-js@^1.8.0"` | none shipped |
 | Node: server rendering, scripts, tests | `npm install @gotipe/core` | — |
 | The Rust engine (needed for collaboration) | add `npm install @gotipe/wasm` | — |
 | Code highlighting in the ready UI | add `shiki` (^1.22), optional peer of `@gotipe/block-editor` | — |
 
-Framework versions: React 18 or newer, Vue 3.4 or newer, Svelte 5 or newer, Solid 1.8 or
-newer. Use the developer's package manager (`pnpm add`, `yarn add`, `bun add`) with the same
+Framework versions: React 18 or newer, Vue 3.4 or newer, Svelte 5 or newer, and Solid 1.x
+starting at 1.8. The [live Solid editor](https://gotipe.com/examples/solid-notes/) runs the guide's
+`Notes.tsx` component. Use the developer's package manager (`pnpm add`, `yarn add`, `bun add`) with the same
 package list.
 
 Without `@gotipe/wasm` the app still builds, Next.js included, and `engine: "auto"` falls back

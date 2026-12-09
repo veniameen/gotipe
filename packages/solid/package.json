@@ -24,7 +24,7 @@
   "sideEffects": false,
   "peerDependencies": {
     "@gotipe/core": "^0.1.0",
-    "solid-js": ">=1.8"
+    "solid-js": ">=1.8.0 <2"
   },
   "devDependencies": {
     "@gotipe/core": "workspace:*",

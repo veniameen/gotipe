@@ -3,15 +3,18 @@
 The Solid adapter for GoTipe: hooks that create a GoTipe editor and follow its state. It has no
 renderer component: you render the blocks and mount the editor on your element.
 
-[Docs](https://gotipe.com/docs/frameworks/svelte-solid/) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
+[Docs](https://gotipe.com/docs/frameworks/svelte-solid/?utm_source=package_readme&utm_medium=referral&utm_campaign=solid_adapter_docs) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
+
+[Try the Solid editor](https://gotipe.com/examples/solid-notes/). Edit the sample paragraph and
+undo your change with Ctrl+Z (⌘Z on macOS). The demo runs the Solid component from the guide.
 
 ## Install
 
 ```sh
-npm install @gotipe/core @gotipe/solid solid-js
+npm install @gotipe/core @gotipe/solid "solid-js@^1.8.0"
 ```
 
-Solid 1.8 or newer.
+The adapter uses the Solid 1.x lifecycle API and requires Solid 1.8 or later in that series.
 
 ## Usage
 

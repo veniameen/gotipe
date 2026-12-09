@@ -16,7 +16,7 @@ install a name that is not in this table.
 | `@gotipe/react` | MIT | `@gotipe/core`, `react` ≥ 18, `react-dom` ≥ 18 | `useEditor`, `useEditorStatus`, `useEditorState`, `Editor`, `EditorContent`, `BubbleMenu`, `FloatingMenu`; media editing in `/media` |
 | `@gotipe/vue` | MIT | `@gotipe/core`, `vue` ≥ 3.4 | `useEditor`, `useEditorStatus`, `useEditorState`, `EditorContent` |
 | `@gotipe/svelte` | MIT | `@gotipe/core`, `svelte` ≥ 5 | `createEditorState` store; no renderer |
-| `@gotipe/solid` | MIT | `@gotipe/core`, `solid-js` ≥ 1.8 | `useEditor`, `useEditorStatus`, `useEditorState`; no renderer |
+| `@gotipe/solid` | MIT | `@gotipe/core`, `solid-js@^1.8.0` | `useEditor`, `useEditorStatus`, `useEditorState`; no renderer |
 | `@gotipe/i18n` | MIT | none | Interface strings; English and Russian built in |
 | `@gotipe/collaboration` | MIT | `@gotipe/core` | `CollaborationProvider` for GoTipe Cloud |
 | `@gotipe/comments` | MIT | `@gotipe/core` | `CommentsManager` |

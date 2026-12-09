@@ -16,6 +16,10 @@ It compares a captured `editor` value with a live subscription and shows
 You can also replace the document, remove the owner and recover from a creation error.
 The example uses the MIT core and Svelte adapter.
 
+[Try the Solid editor](https://gotipe.com/examples/solid-notes/) to edit a paragraph and undo
+your change. The demo runs the `Notes.tsx` component shown under
+[Render the document yourself](#render-the-document-yourself).
+
 ## Install
 
 ```sh tab="Svelte"
@@ -23,10 +27,11 @@ npm install @gotipe/core @gotipe/svelte svelte
 ```
 
 ```sh tab="Solid"
-npm install @gotipe/core @gotipe/solid solid-js
+npm install @gotipe/core @gotipe/solid "solid-js@^1.8.0"
 ```
 
-Svelte 5 or newer; Solid 1.8 or newer.
+Use Svelte 5 or newer. For Solid, use version 1.8 or later in the 1.x series.
+The Solid adapter imports the 1.x lifecycle hook `onMount`.
 
 ## API
 
@@ -257,22 +262,33 @@ import { useEditor } from "@gotipe/solid";
 import { For, createEffect, onCleanup } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";
 
-type Row = BlockView & { key: string };
-// one element per id, rebuilt when the core changes the block's renderKey
-const rows = (blocks: BlockView[]): Row[] =>
-  blocks.map((block) => ({ ...block, key: block.renderKey ? `${block.id}:${block.renderKey}` : block.id }));
-const spans = (block: BlockView) => (Array.isArray(block.content) ? block.content.filter((span) => span.text) : []);
-const has = (marks: { type: string }[], type: string) => marks.some((mark) => mark.type === type);
+function renderRow(block: BlockView) {
+  const spans = Array.isArray(block.content) ? block.content : [];
+  return {
+    id: block.id,
+    type: block.type,
+    key: block.renderKey ? `${block.id}:${block.renderKey}` : block.id,
+    spans: spans.filter((span) => span.text).map((span) => ({
+      text: span.text,
+      bold: span.marks.some((mark) => mark.type === "bold"),
+      italic: span.marks.some((mark) => mark.type === "italic"),
+    })),
+  };
+}
 
 export function Notes() {
-  const editor = useEditor({ extensions: [MinimalPreset], content: "<p>Hello from <strong>Solid</strong>.</p>" });
-  const [doc, setDoc] = createStore({ blocks: [] as Row[] });
+  const editor = useEditor({
+    extensions: [MinimalPreset],
+    engine: "js",
+    content: "<p>Hello from <strong>Solid</strong>.</p>",
+  });
+  const [doc, setDoc] = createStore<{ blocks: ReturnType<typeof renderRow>[] }>({ blocks: [] });
   let surface!: HTMLDivElement;
 
   createEffect(() => {
     const current = editor();
     if (!current) return;
-    const sync = () => setDoc("blocks", reconcile(rows(current.getViewState().blocks), { key: "key" }));
+    const sync = () => setDoc("blocks", reconcile(current.getViewState().blocks.map(renderRow), { key: "key" }));
     sync();
     const off = current.on("viewStateChange", sync);
     current.mount(surface);
@@ -287,9 +303,9 @@ export function Notes() {
       <For each={doc.blocks}>
         {(block) => (
           <p data-block-id={block.id} data-block-type={block.type}>
-            <For each={spans(block)} fallback={<br data-gotipe-trailing-break />}>
+            <For each={block.spans} fallback={<br data-gotipe-trailing-break />}>
               {(span) => (
-                <span classList={{ bold: has(span.marks, "bold"), italic: has(span.marks, "italic") }}>{span.text}</span>
+                <span classList={{ bold: span.bold, italic: span.italic }}>{span.text}</span>
               )}
             </For>
           </p>
@@ -302,6 +318,8 @@ export function Notes() {
 
 Style the `.bold` and `.italic` classes in your CSS. In Solid, use `useEditorState` for
 toolbar state, for example `useEditorState(editor, (state) => state.toolbar.activeMarks)`.
+The Solid example gives `reconcile` its own span objects. That keeps the editor's snapshots
+intact when typing, undoing or redoing an edit.
 
 For a view that never edits, skip the renderer: `editor.getHTML()` returns the document as
 HTML built from its structure, with text escaped and links checked.
