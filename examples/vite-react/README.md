@@ -4,7 +4,7 @@ A Notion-style block editor in a Vite and React project, built with
 [GoTipe](https://gotipe.com): the `/` menu, a drag handle, a formatting bubble, tables, to-do
 lists, callouts and code, in light and dark.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/veniameen/gotipe/tree/main/examples/vite-react?file=src%2Feditor.tsx)
+[Try the running editor](https://gotipe.com/examples/vite-react/). Type in the welcome document and use Undo to restore it.
 
 ## Start
 

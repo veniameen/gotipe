@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "GoTipe",
-  "description": "Block editor framework for the web: a ready Notion-style editor for React, headless adapters for React, Vue, Svelte and Solid, lossless Markdown and real-time collaboration, on its own TypeScript and Rust/WASM engine.",
+  "description": "Block editor with a ready-made React UI and headless adapters for React, Vue, Svelte and Solid. Markdown saves with a source snapshot reuse unchanged block bytes where the surrounding syntax permits. GoTipe has its own TypeScript and Rust/WASM engines, with real-time collaboration on Rust/WASM.",
   "folders": ["docs-site", "packages", "examples"],
   "excludeFolders": [
     "docs-site/README.md",

@@ -16,9 +16,10 @@
   <a href="https://gotipe.com/docs/resources/changelog/">Changelog</a>
 </p>
 
-Edit a paragraph without rewriting the rest of your Markdown file. GoTipe's Markdown snapshot
-preserves the original bytes of untouched content; changed blocks may use the serializer's preferred
-syntax. `PageEditor` manages the snapshot for you. Headless integrations keep it alongside the
+Edit a paragraph without reformatting the rest of your Markdown file. When you save with a source
+snapshot, GoTipe reuses the original bytes of unchanged blocks wherever the surrounding Markdown
+allows it. For example, moving indented code next to a list can require a code fence.
+`PageEditor` manages the snapshot for you. Headless integrations keep it alongside the
 document and use it when saving. [How Markdown preservation works](https://gotipe.com/docs/conversion/markdown/).
 
 Choose the integration that fits your app:
@@ -34,7 +35,7 @@ One checkbox, one changed Markdown line. This 16-second recording shows the live
 source side by side. [Watch the MP4](https://github.com/veniameen/gotipe/raw/refs/heads/main/.github/assets/markdown-edit-demo.mp4)
 or [try it on the website](https://gotipe.com/).
 
-[**Try the React starter in StackBlitz**](https://stackblitz.com/github/veniameen/gotipe/tree/main/examples/vite-react?file=src%2Feditor.tsx)
+[**Try the React starter**](https://gotipe.com/examples/vite-react/)
 · [Run the React starter locally](https://github.com/veniameen/gotipe/tree/main/examples/vite-react)
 · [Run the Markdown byte-preservation example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/)
 
@@ -94,7 +95,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by the dev server. The [starters](examples) use the
+Open the local URL printed by the dev server. The [starters](https://github.com/veniameen/gotipe/tree/main/examples) use the
 ready-made React editor and the published packages.
 
 </details>
@@ -116,7 +117,7 @@ export function Document() {
 PageEditor renders with a shared view: `view` is `notion` (the default), `docs`, `modern` or
 `minimal`. To store files, provide `host.saveAsset` and `host.resolveAsset`. Without a host, small
 files are embedded in the document as data URLs; callbacks and limits are described in the
-[media contract](docs/development/assets.md).
+[media contract](https://github.com/veniameen/gotipe/blob/main/docs/development/assets.md).
 Use `getJSON()` for the full rich-document structure; Markdown preserves the syntax and semantics of
 the supported Markdown constructs, not arbitrary JSON.
 
@@ -150,7 +151,7 @@ background exports and AI adapters. There is no hosted GoTipe Cloud. Your applic
 permissions and its page structure.
 
 Each version's changes are in the [changelog](https://gotipe.com/docs/resources/changelog/); the
-required checks are in the [test matrix](docs/development/testing.md).
+required checks are in the [test matrix](https://github.com/veniameen/gotipe/blob/main/docs/development/testing.md).
 
 ## Local setup
 
@@ -175,11 +176,11 @@ Rust + WASM (Core) · TypeScript + pnpm + Turborepo (Packages) · Go + Chi (Clou
 
 ## Documentation
 
-- [Development rules and SOLID](AGENTS.md), [code map](docs/development/code-map.md)
-- [Dependencies](docs/development/dependencies.md), [checks](docs/development/testing.md)
-- [Browser synchronization](docs/development/browser-collaboration.md)
-- [Cloud API and operational contracts](docs/development/cloud-contract.md)
-- [WASM budget](docs/development/wasm-budget.md)
+- [Development rules and SOLID](https://github.com/veniameen/gotipe/blob/main/AGENTS.md), [code map](https://github.com/veniameen/gotipe/blob/main/docs/development/code-map.md)
+- [Dependencies](https://github.com/veniameen/gotipe/blob/main/docs/development/dependencies.md), [checks](https://github.com/veniameen/gotipe/blob/main/docs/development/testing.md)
+- [Browser synchronization](https://github.com/veniameen/gotipe/blob/main/docs/development/browser-collaboration.md)
+- [Cloud API and operational contracts](https://github.com/veniameen/gotipe/blob/main/docs/development/cloud-contract.md)
+- [WASM budget](https://github.com/veniameen/gotipe/blob/main/docs/development/wasm-budget.md)
 
 Documents `00`–`20` describe the original design and requirements. An idea appearing there does not
 confirm that it is implemented; check status against the release plan, the public API and the
