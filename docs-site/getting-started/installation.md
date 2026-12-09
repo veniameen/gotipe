@@ -192,6 +192,9 @@ npm run dev
 
 **Vite and React**
 
+Open the [live Vite and React starter](https://gotipe.com/examples/vite-react/) to edit a line
+and undo the change in your browser without installing anything. For a local copy, run:
+
 ```sh
 npx degit veniameen/gotipe/examples/vite-react my-editor
 cd my-editor

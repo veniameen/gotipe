@@ -5,7 +5,9 @@ A Notion-style block editor in a Next.js App Router project, built with
 lists, callouts and code, in light and dark.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fveniameen%2Fgotipe%2Ftree%2Fmain%2Fexamples%2Fnextjs&project-name=gotipe-editor&repository-name=gotipe-editor)
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/veniameen/gotipe/tree/main/examples/nextjs?file=components%2Feditor.tsx)
+
+To try the editor before setting up Next.js, [open the Vite and React demo](https://gotipe.com/examples/vite-react/).
+To run this App Router project locally, use the commands below.
 
 ## Start
 

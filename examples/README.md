@@ -8,9 +8,9 @@ them in a browser.
 if installation, content loading or saving gets in the way. Include the starter you used and
 where you are stuck; you do not need to build the GoTipe workspace.
 
-| Starter | Start with | Try online |
+| Starter | Start with | Preview or deploy |
 |---|---|---|
-| [Next.js](nextjs) (App Router) | `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs` | [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fveniameen%2Fgotipe%2Ftree%2Fmain%2Fexamples%2Fnextjs&project-name=gotipe-editor&repository-name=gotipe-editor), [StackBlitz](https://stackblitz.com/github/veniameen/gotipe/tree/main/examples/nextjs?file=components%2Feditor.tsx) |
+| [Next.js](nextjs) (App Router) | `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs` | [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fveniameen%2Fgotipe%2Ftree%2Fmain%2Fexamples%2Fnextjs&project-name=gotipe-editor&repository-name=gotipe-editor) (sign-in required) |
 | [Vite and React](vite-react) | `npx degit veniameen/gotipe/examples/vite-react my-editor` | [Open the live editor](https://gotipe.com/examples/vite-react/) |
 
 The editor component also installs into an existing React project with shadcn:
