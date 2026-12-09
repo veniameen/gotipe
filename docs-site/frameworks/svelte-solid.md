@@ -1,6 +1,6 @@
 ---
 title: Svelte and Solid
-description: The Svelte store and the Solid hooks that create and observe a GoTipe editor, and the contract for rendering the document yourself.
+description: Create a GoTipe editor with a Svelte store or Solid hooks, share one store between Svelte components, and mount your own document renderer.
 packages: ["@gotipe/svelte", "@gotipe/solid"]
 license: MIT
 ---
@@ -11,9 +11,10 @@ element. Commands, events, Markdown and export are the same core API as everywhe
 
 [Try the Svelte store example](https://veniameen.github.io/gotipe-svelte-store-example/)
 or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
-It compares a captured `editor` value with a live store subscription, then demonstrates
-document replacement, component cleanup and recovery from a creation error. It uses
-the MIT core and Svelte adapter; it has no editable document renderer.
+It compares a captured `editor` value with a live subscription and shows
+[how two Svelte views share a store](#share-one-svelte-store-between-two-views).
+You can also replace the document, remove the owner and recover from a creation error.
+The example uses the MIT core and Svelte adapter.
 
 ## Install
 
@@ -47,10 +48,11 @@ It returns a store:
 | `error` | Why the editor could not be created, or `null`. |
 | `destroy()` | Destroys the editor and tells subscribers `{ editor: null, state: undefined, error }`. |
 
-The editor is created when you call `createEditorState`, and only in the browser: during a
-server render the store stays empty, with `editor` and `error` both `null`, and nothing is
-created. Call it in the component's script or in `onMount`, and destroy the store when the
-component goes away. An editor that resolves after `destroy()` is destroyed.
+`createEditorState` starts the editor in the browser. During server rendering the store stays
+empty, with `editor` and `error` both `null`. The component that creates the store calls
+`store.destroy()` when it goes away. A child that receives the store releases its subscription
+when the child goes away. If editor creation finishes after `destroy()`, the adapter destroys
+that editor too.
 
 When the editor cannot be created, for example `WASM_INIT_FAILED` with `engine: "wasm"` or
 `VALIDATION_ERROR` for a JSON document the schema rejects, the store sets `error`, tells its
@@ -107,6 +109,71 @@ export function EditorError() {
   );
 }
 ```
+
+## Share one Svelte store between two views
+
+Put these two files in the same directory and render `SharedDocument.svelte`. The parent
+creates one editor and passes the store to two paragraph counters. Either counter can add a
+paragraph, even while the other is hidden.
+
+```svelte title="SharedDocument.svelte"
+<script>
+  import { MinimalPreset } from "@gotipe/core/presets";
+  import { createEditorState } from "@gotipe/svelte";
+  import { onDestroy } from "svelte";
+  import ParagraphCount from "./ParagraphCount.svelte";
+
+  const store = createEditorState({
+    extensions: [MinimalPreset],
+    engine: "js",
+    content: "<p>First paragraph.</p>",
+  });
+  onDestroy(() => store.destroy());
+
+  let views = $state([
+    { name: "First view", visible: true },
+    { name: "Second view", visible: true },
+  ]);
+</script>
+
+{#each views as view (view.name)}
+  <label><input type="checkbox" bind:checked={view.visible} /> {view.name}</label>
+  {#if view.visible}
+    <ParagraphCount {store} name={view.name} />
+  {/if}
+{/each}
+```
+
+```svelte title="ParagraphCount.svelte"
+<script>
+  let { store, name } = $props();
+  let paragraphs = $derived($store.state?.blocks.filter((block) => block.type === "paragraph").length ?? 0);
+</script>
+
+<fieldset>
+  <legend>{name}</legend>
+  {#if $store.error}
+    <p role="alert">Could not open the document: {$store.error.message}</p>
+  {:else}
+    <p>Paragraphs: <output>{paragraphs}</output></p>
+    <button type="button" disabled={!$store.editor}
+      onclick={() => $store.editor?.chain().insertBlockAfter("paragraph").run()}>
+      Add paragraph
+    </button>
+  {/if}
+</fieldset>
+```
+
+Click **Add paragraph** to take both counts from one to two. Uncheck **First view** and add
+another paragraph in **Second view**. Recheck **First view** and both counters show three.
+Svelte subscribes to `$store` for each child and unsubscribes when that child disappears.
+If you call `store.subscribe(fn)` yourself, keep the returned function and call it in the
+child's cleanup.
+
+These controls observe the document and issue commands. For typing, mount the editor on a
+single editable surface as shown below. The [live Svelte example](https://veniameen.github.io/gotipe-svelte-store-example/)
+also demonstrates explicit subscriptions. See its [owner component](https://github.com/veniameen/gotipe-svelte-store-example/blob/dd5a28f29c5307afdf3982c340a416a0efbae421/StoreExample.svelte)
+and [child component](https://github.com/veniameen/gotipe-svelte-store-example/blob/dd5a28f29c5307afdf3982c340a416a0efbae421/SharedStoreView.svelte).
 
 ## Render the document yourself
 

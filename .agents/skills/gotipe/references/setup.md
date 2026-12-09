@@ -188,6 +188,16 @@ every block element `data-block-id` and `data-block-type`, call `editor.mount(el
 `editor.unmount()`, and follow the full contract in
 https://gotipe.com/docs/frameworks/svelte-solid.md, which has working sketches for both.
 
+When two Svelte components need the same document, create the store in their common
+parent, pass the store to each child and register `onDestroy(() => store.destroy())`
+in the parent. A child can read `$store.state` or run commands through
+`$store.editor`. Svelte releases the child's `$store` subscription when the child is
+removed. A child that calls `store.subscribe(fn)` itself should call the returned
+unsubscribe function on cleanup. Keep one editable surface per editor: calling
+`editor.mount` again detaches its previous surface. Counters and toolbars can share
+the store without mounting the editor.
+[Try the two-component example](https://gotipe.com/docs/frameworks/svelte-solid/#share-one-svelte-store-between-two-views).
+
 ## Editor options
 
 `useEditor` in every adapter takes the options of `createEditor` from `@gotipe/core`, plus
