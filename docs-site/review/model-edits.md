@@ -19,6 +19,9 @@ The [AI edit walkthrough](/docs/guides/apply-ai-edits-after-the-document-changes
 npm install @gotipe/suggestions
 ```
 
+This command installs the MIT package for working with text. For the optional commercial
+review UI, follow the [PageEditor setup](/docs/ui/page-editor#install).
+
 ## Anchored edits
 
 ```ts
@@ -33,6 +36,10 @@ interface AnchoredEdit {
 `before + quote + after` must occur exactly once in the current text. No occurrence makes
 the edit `missing`, two or more make it `ambiguous`, and in both cases nothing is applied.
 Text with CRLF line endings accepts anchors written with LF. Offsets are UTF-16 code units.
+
+Two sections in the [browser example](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json) have the same `Status: queued.` line.
+Including the previous line, `Mobile review`, changes only the status below that heading.
+An extra space in the heading gives `missing`. Repeating the heading gives `ambiguous`.
 
 ```ts title="apply-edits.ts"
 import { type AnchoredEdit, applyAnchoredEdits } from "@gotipe/suggestions";
