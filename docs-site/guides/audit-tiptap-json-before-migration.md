@@ -10,6 +10,11 @@ approve” in a custom node, check what happens to that rule before you replace 
 The script below reads exported JSON files and prints one report per document. You can run
 it on a copy of your data without starting an editor or connecting to a database.
 
+Download [audit.mjs](https://gotipe.com/examples/tiptap-audit/audit.mjs),
+[release-note.json](https://gotipe.com/examples/tiptap-audit/release-note.json) and
+[plain-note.json](https://gotipe.com/examples/tiptap-audit/plain-note.json) into the same directory,
+or copy the code blocks below into files with those names.
+
 ## Start with one saved document
 
 In an empty directory, install the versions used in this example. The script runs on Node.js
