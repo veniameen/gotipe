@@ -56,7 +56,7 @@ package share one copy of its code in both formats, so an error raised through
 | `@gotipe/react` | `@gotipe/core`, `react` ≥ 18, `react-dom` ≥ 18 |
 | `@gotipe/vue` | `@gotipe/core`, `vue` ≥ 3.4 |
 | `@gotipe/svelte` | `@gotipe/core`, `svelte` ≥ 5 |
-| `@gotipe/solid` | `@gotipe/core`, `solid-js` ≥ 1.8 |
+| `@gotipe/solid` | `@gotipe/core`, `solid-js@^1.8.0` (Solid 1.x) |
 | `@gotipe/block-editor` | `@gotipe/core`, `@gotipe/react`, `@gotipe/theme`, `@gotipe/i18n`, `@gotipe/markdown`, `@gotipe/suggestions`, `@gotipe/versions`, `react` ≥ 18, `react-dom` ≥ 18; `shiki` ^1.22 (optional, code highlighting) |
 | `@gotipe/ai-ui` | `@gotipe/ai`, `@gotipe/core`, `@gotipe/react`, `react` ≥ 18, `react-dom` ≥ 18 |
 | `@gotipe/export` | `@gotipe/core`; `@gotipe/export-wasm` (optional, PDF and DOCX) |
