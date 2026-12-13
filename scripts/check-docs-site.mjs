@@ -16,6 +16,7 @@ import { pathToFileURL } from "node:url";
 import {
   DEMO_LANGUAGE,
   agentIndexErrors,
+  agentProjectErrors,
   createSlugger,
   internalTarget,
   plainText,
@@ -158,8 +159,16 @@ if (rootArg < 0) {
   const fileExists = (file) => statSync(path.join(repo, file), { throwIfNoEntry: false })?.isFile();
   for (const message of readmeLinkErrors(repositoryLinks("README.md"), fileExists))
     errors.push(`README.md: ${message}`);
-  for (const message of agentIndexErrors(repositoryLinks("llms.txt"), pages))
-    errors.push(`llms.txt: ${message}`);
+  const index = repositoryLinks("llms.txt");
+  for (const message of agentIndexErrors(index, pages)) errors.push(`llms.txt: ${message}`);
+  const skill = ".agents/skills/gotipe/SKILL.md";
+  for (const [name, links] of [
+    ["llms.txt", index],
+    [skill, repositoryLinks(skill)],
+    ["frameworks/react", pages.get("frameworks/react")?.links ?? []],
+  ]) {
+    for (const message of agentProjectErrors(links)) errors.push(`${name}: ${message}`);
+  }
 }
 
 if (errors.length) {

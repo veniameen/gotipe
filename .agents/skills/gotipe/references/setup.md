@@ -126,6 +126,16 @@ https://gotipe.com/docs/ui/page-editor.md.
 
 ### Headless React
 
+To edit files with YAML front matter, add `@gotipe/markdown` and follow the
+[two-note example](https://gotipe.com/docs/frameworks/react.md). In that Vite project,
+`src/main.tsx` mounts `App`, `src/App.tsx` owns the two strings, and `src/MarkdownFile.tsx`
+keeps the active file's source snapshot. The React key is the file ID. Switching files
+mounts a new editor and starts a fresh undo history. Use the original source and the
+latest snapshot when [saving Markdown](content-and-features.md#saving-markdown-files).
+
+The ready Vite starter mounts `Editor` directly. Adding `App.tsx` alone leaves that editor
+on screen. The short example below starts with HTML and adds a toolbar button.
+
 ```tsx title="NotesEditor.tsx"
 import { DefaultPreset } from "@gotipe/core/presets";
 import { Editor, useEditor, useEditorState } from "@gotipe/react";

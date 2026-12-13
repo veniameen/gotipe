@@ -93,7 +93,8 @@ the originals by just two digits. Check the YAML titles and line endings first.
 ### Run a React Markdown editor in Vite
 
 [Download the React and Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip).
-Extract it and run these commands with Node.js 24 and npm in the folder containing `package.json`.
+Compare the archive with its [SHA-256 checksum](https://gotipe.com/examples/gotipe-react-markdown.zip.sha256).
+Extract it to a new directory. Run these commands with Node.js 24 and npm in the folder containing `package.json`.
 
 ```sh
 npm ci --ignore-scripts

@@ -52,6 +52,20 @@ A ready UI exists only for React in this release. `@gotipe/block-editor-vue` is 
 published: never install it or offer it. For Vue, Svelte and Solid, build controls on the core
 commands, or use the framework-free menus (https://gotipe.com/docs/ui/menus.md).
 
+## Switch Markdown files in React and Vite
+
+For a working example with the MIT adapter, see the [React guide](https://gotipe.com/docs/frameworks/react.md).
+The [Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip) includes the
+three TSX files and the lockfile. Compare the archive with its
+[SHA-256 checksum](https://gotipe.com/examples/gotipe-react-markdown.zip.sha256).
+Extract it in a separate directory. In the folder with `package.json`, use Node.js 24,
+run `npm ci --ignore-scripts` and then `npm run dev`.
+
+Append `1` to Draft A, switch to `b.md`, append `2` to Draft B and reopen `a.md`.
+Check for Draft A1 and Draft B2, both YAML titles, CRLF in the first note and LF
+in the second. Reloading resets both notes. For an existing app, see
+[how the files fit together](references/setup.md#headless-react).
+
 ## Minimal ready React editor
 
 ```sh

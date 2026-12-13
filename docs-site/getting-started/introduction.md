@@ -80,8 +80,8 @@ your app
 
 | You want to | Read |
 |---|---|
-| Add a full editor to a React app | [Quick start](/docs/getting-started/quick-start) |
-| Edit Markdown files | [PageEditor](/docs/ui/page-editor) |
+| Add a full editor to a React app | [Try the slash menu in React](https://gotipe.com/examples/vite-react/) or follow the [quick start](/docs/getting-started/quick-start) |
+| Edit Markdown files | [Switch two files with the MIT React adapter](/docs/frameworks/react#run-a-react-markdown-editor-in-vite) or use the ready [PageEditor](/docs/ui/page-editor) |
 | Migrate saved editor data | [Lexical editor state](/docs/conversion/from-lexical), [Slate or Plate arrays](/docs/conversion/from-slate) or [Tiptap JSON](/docs/conversion/from-tiptap) |
 | Build your own interface | [Document model](/docs/concepts/document-model), then [commands](/docs/concepts/commands) |
 | Add your own block type | [Extensions](/docs/concepts/extensions) |

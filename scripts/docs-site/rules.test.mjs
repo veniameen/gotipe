@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   agentIndexErrors,
+  agentProjectErrors,
   createSlugger,
   headingSlug,
   internalTarget,
@@ -141,6 +142,21 @@ describe("links in copies of the repository README", () => {
 
 describe("repository guide for agents", () => {
   const pages = new Set(["frameworks/vue"]);
+
+  it("keeps the downloadable React example paired with its checksum", () => {
+    const zip = "https://gotipe.com/examples/gotipe-react-markdown.zip";
+    const digest = `${zip}.sha256`;
+    assert.deepEqual(agentProjectErrors([zip, digest]), []);
+    for (const links of [
+      [zip],
+      [digest],
+      [zip, `${digest}?alternate`],
+      [`${zip}#section`, digest],
+    ]) {
+      assert.equal(agentProjectErrors(links).length, 1);
+    }
+    assert.equal(agentProjectErrors([]).length, 2);
+  });
 
   it("accepts listed source pages alongside external references", () => {
     const links = [

@@ -27,10 +27,22 @@ This two-block fixture runs outside an editor. In a live editor, apply changes t
 - [Save to a new file and check every byte](https://gotipe.com/docs/guides/edit-markdown-without-reformatting.md) covers front matter, a UTF-8 byte order mark and mixed formatting.
 - [Markdown conversion](https://gotipe.com/docs/conversion/markdown.md) explains when a table separator changes and when an untouched block needs different indentation.
 
+## Switch Markdown files in React and Vite
+
+The [MIT React project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip)
+contains the three source files from the [React guide](https://gotipe.com/docs/frameworks/react.md)
+and a lockfile. Compare the archive with its [SHA-256 checksum](https://gotipe.com/examples/gotipe-react-markdown.zip.sha256).
+Extract it to a new directory. In the folder containing `package.json`, use Node.js 24
+and run `npm ci --ignore-scripts` followed by `npm run dev`.
+
+Append `1` to Draft A, switch to `b.md`, append `2` to Draft B and reopen `a.md`.
+The JSON should show Draft A1 and Draft B2, both YAML titles and the original CRLF
+and LF line endings. Each file has its own source snapshot. Reloading clears the edits.
+
 ## Choose a framework
 
 - [Installation](https://gotipe.com/docs/getting-started/installation.md) lists the peer packages and styles for each setup.
-- [React Markdown editor with Vite](https://gotipe.com/docs/frameworks/react.md) edits two notes in memory with the MIT adapter. Mount `App` from `src/main.tsx`. The ready UI starter mounts `Editor` directly and reads strings as HTML. Use [PageEditor](https://gotipe.com/docs/ui/page-editor.md) for a Markdown string or [BlockEditor](https://gotipe.com/docs/ui/block-editor.md) for an editor instance.
+- React with the ready interface uses [PageEditor](https://gotipe.com/docs/ui/page-editor.md) for a Markdown string or [BlockEditor](https://gotipe.com/docs/ui/block-editor.md) for an editor instance. The ready UI starter mounts `Editor` directly and reads strings as HTML. The MIT project above mounts `App` from `src/main.tsx`.
 - [Vue 3](https://gotipe.com/docs/frameworks/vue.md) uses `useEditor` and `EditorContent` from `@gotipe/vue`. Keep the selection on toolbar mousedown. The guide covers TS2707 from `vue-tsc`.
 - [Svelte and Solid](https://gotipe.com/docs/frameworks/svelte-solid.md) provide lifecycle and state. The application renders the blocks. Subscribe to `createEditorState` from `@gotipe/svelte` or use `useEditor` from `@gotipe/solid`.
 
