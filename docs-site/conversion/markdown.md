@@ -1,11 +1,13 @@
 ---
 title: Markdown
-description: The @gotipe/markdown codec turns GFM Markdown into GoTipe documents and back, keeps untouched blocks byte for byte and maps text positions to the source.
+description: Use a source snapshot to round-trip a Markdown file byte for byte, save edits and check how moving blocks affects the saved syntax.
 packages: ["@gotipe/markdown"]
 license: MIT
 ---
 
-`@gotipe/markdown` is GoTipe's own Markdown parser and serializer. It is built for Markdown files that people and tools also edit directly, such as files in Git: an unchanged file comes back byte for byte, and after an edit only the changed blocks are rewritten. Everything else, including front matter, line endings, spacing, HTML and footnotes, is copied from the source.
+`@gotipe/markdown` parses a Markdown file into a document and a source snapshot. Save the unchanged document with that snapshot and you get the original file byte for byte, including its front matter and line endings.
+
+After an edit the serializer reuses the source of unchanged blocks wherever the surrounding Markdown still allows it. Moving a block can change the syntax it needs. For example, [indented code moved below a list can need a fence](#when-unchanged-code-needs-a-fence).
 
 The package has no dependencies, no side effects on import and no Node-only APIs. It does not touch the DOM, use `eval` or `new Function`, or load WebAssembly, so it runs under a strict Content Security Policy. Both editor engines use it for `getMarkdown()`, and `PageEditor` is built on it.
 
@@ -39,6 +41,31 @@ const { text, snapshot: next } = serializeMarkdown(doc, snapshot);
 `parseMarkdown` returns the document and a snapshot. The snapshot is plain JSON that describes the source: the original text, the BOM, the front matter, the line-ending style and, for every top-level block, its id, source range, fingerprint, nested ranges and text segments. Keep it next to the open file, pass it to `serializeMarkdown`, and keep the snapshot that `serializeMarkdown` returns for the next save.
 
 For a long document saved after every edit, `serializeMarkdown(doc, snapshot, { fingerprints })` takes a `WeakMap` you keep between calls: a top-level block object it has seen is not fingerprinted again. Use it only when blocks are never changed in place, so that a changed block is a new object, as the blocks of `editor.getViewState()` are. The text is the same with and without it.
+
+## When unchanged code needs a fence
+
+Move the command `git status` below a list. The four spaces that made it a code block at the start of the file can now put it inside the last list item. GoTipe adds a fence so the command still opens as a separate code block.
+
+After installing `@gotipe/markdown`, save this as `move-code.mjs` and run `node move-code.mjs`. The first assertion checks the original file. The last two check what a reader gets when they reopen the edited file.
+
+```js title="move-code.mjs"
+import assert from "node:assert/strict";
+import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+
+const source = "    git status\n\n- Review the diff\n";
+const { doc, snapshot } = parseMarkdown(source);
+assert.equal(serializeMarkdown(doc, snapshot).text, source);
+
+const [code, list] = doc.blocks;
+const moved = { ...doc, blocks: [list, code] };
+const saved = serializeMarkdown(moved, snapshot);
+const reopened = parseMarkdown(saved.text).doc.blocks;
+assert.deepEqual(reopened.map((block) => block.type), ["bulletList", "codeBlock"]);
+assert.equal(reopened[1].content, "git status");
+console.log(saved.text);
+```
+
+The output starts with `- Review the diff`, followed by a blank line and the fenced command. Searching the file for `git status` alone would also succeed if the command had become part of the list.
 
 ## With an editor
 
