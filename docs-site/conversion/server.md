@@ -16,6 +16,10 @@ and DOCX renderer as the browser, so a PDF made on the server matches one made o
 
 ## Node
 
+For Markdown input, [download the runnable example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
+and [convert the note to PDF and DOCX](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
+The following example starts from JSON instead.
+
 Create a headless editor, load the document JSON and call the export functions. The editor
 needs no DOM and no WASM engine; `@gotipe/export-wasm` loads its binary from the package
 folder.
