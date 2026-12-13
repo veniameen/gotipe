@@ -42,7 +42,12 @@ See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
 
 ## Create an editor
 
+In the Next.js App Router, keep `"use client"` above the imports in the React example
+you choose. [Render it from a Server Component](#use-the-editor-in-nextjs).
+
 ```tsx tab="BlockEditor" title="Editor.tsx"
+"use client";
+
 import { BlockEditor } from "@gotipe/block-editor";
 import { FullPreset } from "@gotipe/core/presets";
 import { useEditor } from "@gotipe/react";
@@ -85,6 +90,8 @@ export function Editor() {
 ```
 
 ```tsx tab="PageEditor (Markdown)" title="Page.tsx"
+"use client";
+
 import { PageEditor } from "@gotipe/block-editor";
 import { useState } from "react";
 import "@gotipe/theme/base.css";
@@ -102,6 +109,8 @@ export function Page() {
 ```
 
 ```tsx tab="React headless" title="Editor.tsx"
+"use client";
+
 import type { GoTipeEditor } from "@gotipe/core";
 import { DefaultPreset } from "@gotipe/core/presets";
 import { EditorContent, useEditor, useEditorState } from "@gotipe/react";
@@ -249,6 +258,22 @@ What happens here:
   resize, crop or caption them (see [React](/docs/frameworks/react#image-and-file-editing)).
   These media APIs are for React and are not part of `@gotipe/vue`.
   `BlockEditor` and `PageEditor` already include these media controls.
+
+## Use the editor in Next.js
+
+Save either `Editor.tsx` example in `components/` beside the `app/` directory.
+The route stays a Server Component. The editor runs its hooks and handles edits on the client.
+
+```tsx title="app/page.tsx"
+import { Editor } from "../components/Editor";
+
+export default function Home() {
+  return <Editor />;
+}
+```
+
+For the Markdown example, save `components/Page.tsx`, import `{ Page }` from
+`"../components/Page"` and render `<Page />` instead.
 
 ## Editor options
 

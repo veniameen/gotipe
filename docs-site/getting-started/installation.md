@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Which GoTipe packages to install, their peer dependencies, styles and how the WASM engine is loaded.
+description: Install GoTipe for your framework, load styles and WASM, or find the React block editor through the shadcn MCP server.
 packages: ["@gotipe/core", "@gotipe/react", "@gotipe/vue", "@gotipe/block-editor", "@gotipe/theme", "@gotipe/wasm"]
 ---
 
@@ -220,6 +220,35 @@ the shadcn CLI install from too; `https://gotipe.com/r/registry.json` lists the 
 
 The starters and the component are in
 [examples](https://github.com/veniameen/gotipe/tree/main/examples) of the repository.
+
+## Find the editor with shadcn MCP
+
+In a project that already uses shadcn/ui, add this entry to the `registries` object in
+`components.json`. Keep your other registries, aliases and style settings.
+
+```json
+{
+  "registries": {
+    "@gotipe": "https://gotipe.com/r/{name}.json"
+  }
+}
+```
+
+Start the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) in the project directory.
+Ask your coding assistant to inspect the component before installing it.
+
+> List the project's registries. Search @gotipe for “block editor” and show the files,
+> dependencies and license for @gotipe/block-editor. Don't install anything.
+
+`get_project_registries` should include `@gotipe`. The search returns `block-editor`
+as a `registry:component`. The item has one file and uses the
+[commercial React UI](/docs/resources/licensing). You can inspect the
+[component source](https://gotipe.com/r/block-editor.json) before running the add
+command above. In `onChange`, call `editor.getMarkdown()` to read the current document.
+
+If the server reports an unknown registry, check which project directory it opened and
+restart it after saving `components.json`. The catalog URL ends in `registry.json`,
+but the configuration needs the literal `{name}.json` so it can also load the item.
 
 ## Next steps
 

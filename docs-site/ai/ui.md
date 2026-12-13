@@ -16,17 +16,32 @@ palette and an action toolbar for your own layouts. `@gotipe/block-editor` and
 ai
 ```
 
+Click **Proofread** and choose **Accept current suggestion**. The first paragraph
+should now say “set on Friday”. Click in that paragraph and undo the change.
+The demo uses a local provider with fixed responses. It sends no text to a model.
+
 ## Install
 
+To run the [local React example](/docs/ai/overview#continue-writing-in-react) or use
+the built-in controls in a React project, install the editor and its peers.
+
 ```sh
-npm install @gotipe/ai @gotipe/block-editor
+npm install @gotipe/ai @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom
+```
+
+Import `@gotipe/theme/base.css` and then `@gotipe/theme/theme.css` in your app.
+The examples below import `backendProvider` from the [backend adapter](/docs/ai/provider#a-provider-for-your-backend).
+That adapter needs a server implementing its routes.
+
+Only install the additional package if you need `AiCommandPalette`, `AiToolbar` or the
+controlled `AiGhostText`.
+
+```sh
 npm install @gotipe/ai-ui
 ```
 
-The second command is needed only for `AiCommandPalette`, `AiToolbar` and the controlled
-`AiGhostText`. `@gotipe/ai-ui` takes `@gotipe/react` as a peer: the palette and the toolbar say
-their words in the language of `GoTipeI18nProvider` (`ai.*` keys of `@gotipe/i18n`, English
-without a provider).
+`@gotipe/ai-ui` takes `@gotipe/react` as a peer. The palette and the toolbar use the
+language of `GoTipeI18nProvider` (`ai.*` keys of `@gotipe/i18n`, English without a provider).
 
 ## BlockEditor props
 
