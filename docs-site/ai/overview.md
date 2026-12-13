@@ -1,47 +1,171 @@
 ---
 title: AI
-description: The AI layer of GoTipe — your provider, the manager that builds context and applies results, the built-in commands, cancellation, ghost text and PII blocking.
+description: Test AI proofreading in Node.js and streaming text in a React block editor without a model key. Connect a provider, cancel requests and review edits before applying them.
 packages: ["@gotipe/ai"]
 license: MIT
 ---
 
-`@gotipe/ai` connects the editor to a language model of your choice. You implement an
-`AiProvider` that talks to your backend or to GoTipe Cloud. The package builds the request
+`@gotipe/ai` connects the editor to a language model of your choice. An `AiProvider` can run
+locally or talk to your backend or to GoTipe Cloud. The package builds the request
 context from the document, runs one request at a time, checks every result against the
 document it was made for, and applies it as a single undoable change. It ships no vendor
-SDK and no tool calling: a provider returns text, proofreading edits or review comments.
+SDK. A provider returns text, proofreading edits or review comments. It cannot call tools
+through this interface.
 
 ## Install
 
+[Try the proofreading demo](/docs/ai/ui). Click **Proofread** and then **Accept current suggestion**.
+The launch date changes from “to be decided” to “set on Friday”. Click in the paragraph
+and undo the edit. The provider runs in the browser
+and returns a fixed suggestion. You can try the same workflow in Node.js without a model,
+a server or an API key.
+
+For the headless example, install the two MIT packages in an empty directory.
+
 ```sh
-npm install @gotipe/ai
+npm install @gotipe/ai @gotipe/core
 ```
 
 ## Set up
 
-```tsx title="writing-assistant.tsx"
-import { defineAi, defineAiAgent, defineAiContext } from "@gotipe/ai";
-import { BlockEditor } from "@gotipe/block-editor";
-import { DefaultPreset } from "@gotipe/core/presets";
-import { useEditor } from "@gotipe/react";
-import { backendProvider } from "./ai-provider";
+### Proofread a paragraph in Node.js
 
-export function WritingAssistant() {
-  const editor = useEditor({
-    extensions: [
-      DefaultPreset,
-      defineAi.configure({ provider: backendProvider, enableAutoComplete: true }),
-      defineAiContext,
-      defineAiAgent,
-    ],
-  });
-  return <BlockEditor editor={editor} />;
+Save the following as `proofread.mjs`. The provider looks for a repeated word in the
+current block. Calling `proofread()` returns a suggestion. The document changes only
+when the application applies it.
+
+```js title="proofread.mjs"
+import { AiManager } from "@gotipe/ai";
+import { createEditor } from "@gotipe/core/js";
+import { DefaultPreset } from "@gotipe/core/presets";
+
+const provider = {
+  name: "local-repeat",
+  async *generateCompletion() { throw new Error("Proofreading only"); },
+  async generateSuggestions() { return []; },
+  async executeCommand() { throw new Error("Proofreading only"); },
+  async proofread({ currentBlock }) {
+    if (!Array.isArray(currentBlock?.content)) return [];
+    const text = currentBlock.content.map(span => span.text).join("");
+    const match = /\bwill will\b/.exec(text);
+    if (!match) return [];
+    return [{
+      id: "repeat", type: "replace", blockId: currentBlock.id,
+      from: match.index, to: match.index + match[0].length,
+      originalText: match[0], suggestedText: "will",
+    }];
+  },
+};
+
+const editor = await createEditor({
+  engine: "js",
+  extensions: [DefaultPreset],
+  content: {
+    version: 1,
+    blocks: [{
+      id: "intro", type: "paragraph", attrs: {}, children: [],
+      content: [{ text: "We will will ship.", marks: [] }],
+    }],
+  },
+});
+const ai = new AiManager(editor, { provider });
+try {
+  const edits = await ai.proofread();
+  console.log(editor.getText());
+  ai.applyProofreadSuggestions(edits);
+  console.log(editor.getText());
+  editor.undo();
+  console.log(editor.getText());
+} finally {
+  ai.destroy();
+  editor.destroy();
 }
 ```
 
-[AI provider](/docs/ai/provider) shows `backendProvider`. Without a provider every command
-fails with "No AI provider configured". [AI UI](/docs/ai/ui) covers the command bar,
-Improve, ghost text and proofreading controls.
+Run `node proofread.mjs`. The three lines show the paragraph before the edit, after
+acceptance and after Undo.
+
+```text
+We will will ship.
+We will ship.
+We will will ship.
+```
+
+The range uses UTF-16 offsets within a block. If the paragraph starts with `🚀 `, the
+first `will` starts at offset 6. If the text changes before acceptance, run proofreading
+again to get a fresh range.
+
+### Continue writing in React
+
+For this example, use a Vite React project with TypeScript. The
+[ready editor and theme](/docs/resources/licensing) use the GoTipe Commercial License.
+The local provider below streams a fixed sentence so you can test the editor before
+connecting your own service.
+
+```sh
+npm install @gotipe/ai @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom
+```
+
+Save both files in `src/`. Replace the starter's `App.tsx` with the second file.
+
+```tsx title="writing-assistant.tsx"
+"use client";
+
+import { type AiProvider, defineAi, defineAiContext } from "@gotipe/ai";
+import { BlockEditor } from "@gotipe/block-editor";
+import { DefaultPreset } from "@gotipe/core/presets";
+import { useEditor } from "@gotipe/react";
+
+const localProvider: AiProvider = {
+  name: "local-continuation",
+  async *generateCompletion() {
+    yield "Next week ";
+    yield "we open the beta.";
+  },
+  async generateSuggestions() { return []; },
+  async executeCommand() { throw new Error("This example only continues writing."); },
+};
+
+export function WritingAssistant() {
+  const editor = useEditor({
+    engine: "js",
+    content: "<p>Today we tested the first build.</p>",
+    extensions: [
+      DefaultPreset,
+      defineAi.configure({ provider: localProvider }),
+      defineAiContext,
+    ],
+  });
+  return (
+    <>
+      <button
+        type="button"
+        disabled={!editor}
+        onClick={() => editor?.emit("executeAiCommand", { commandId: "continueWriting" })}
+      >
+        Continue writing
+      </button>
+      <BlockEditor editor={editor} showAiCommandBar={false} />
+    </>
+  );
+}
+```
+
+```tsx title="App.tsx"
+import "@gotipe/theme/base.css";
+import "@gotipe/theme/theme.css";
+export { WritingAssistant as default } from "./writing-assistant";
+```
+
+Run `npm run dev`, open the local URL and click **Continue writing**. A new paragraph
+should read “Next week we open the beta.” Click inside it and press Cmd+Z on macOS
+or Ctrl+Z on Windows and Linux. The original paragraph should remain.
+
+For a real model, replace `localProvider` with the [provider for your backend](/docs/ai/provider#a-provider-for-your-backend).
+Keep the API key on the server. Without a provider, commands report “No AI provider configured”.
+Add `defineAiAgent` to the extensions to enable commands
+such as `proofread` and `review`. [AI UI](/docs/ai/ui) shows how to display suggestions
+and handle acceptance and rejection.
 
 ## Extensions
 
