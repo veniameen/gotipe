@@ -48,6 +48,11 @@ export function NotesEditor() {
 `useEditor` takes the options of `createEditor` from `@gotipe/core`, reads them once and
 returns `null` until the editor exists.
 
+Editing an existing Markdown file? [Try a two-file round trip in React](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter).
+The example pairs each file with a source snapshot and keeps its YAML front matter
+and original line endings. The `getMarkdown()` call above exports canonical Markdown
+and omits the front matter.
+
 - `useEditor`, `useEditorStatus`: create the editor with the component; `useEditorStatus`
   also returns why creation failed.
 - `useEditorState(editor, selector)`: re-renders when the selected part of the view changes.
