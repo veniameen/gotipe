@@ -1,6 +1,6 @@
 ---
 title: React
-description: Build a React editor with GoTipe’s MIT adapter. Switch Markdown files while preserving YAML front matter and line endings, add menus and render custom blocks.
+description: Try a React Markdown editor in Vite, switch between two files and check their YAML front matter and line endings with the MIT GoTipe adapter.
 packages: ["@gotipe/react"]
 license: MIT
 ---
@@ -14,7 +14,7 @@ entry. It ships no CSS. The ready [BlockEditor](/docs/ui/block-editor) and
 To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-react/)
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 Both use the [commercial UI and theme](/docs/resources/licensing#commercial).
-The example below uses only the MIT adapter and a button you supply.
+The first example below uses the MIT adapter and a button you supply.
 For an existing Markdown file, [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the MIT packages.
 
 ## Install
@@ -90,6 +90,21 @@ How can you tell whether switching files in a React editor changed the Markdown?
 For the two edits below, a lossless round trip means the saved files differ from
 the originals by just two digits. Check the YAML titles and line endings first.
 
+### Run a React Markdown editor in Vite
+
+[Download the React and Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip).
+Extract it and run these commands with Node.js 24 and npm in the folder containing `package.json`.
+
+```sh
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open the address Vite prints. The project uses the MIT GoTipe packages. You should
+see two file buttons, a paragraph and the Markdown for both notes. Edits stay in
+memory until you reload. The [ready block editor](/docs/ui/block-editor) is a
+different project with a slash menu and drag handles.
+
 [Try the two files in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Freact-markdown-files.json).
 Append `1` to **Draft A**, switch to **b.md**, append `2` to **Draft B**, then
 reopen **a.md**. You should see **Draft A1**. The JSON shows the saved text of both files.
@@ -109,8 +124,6 @@ npm install @gotipe/markdown
 ```
 
 ```tsx title="MarkdownFile.tsx"
-"use client";
-
 import { useLayoutEffect, useRef, useState } from "react";
 import { defineExtension } from "@gotipe/core";
 import { FullPreset } from "@gotipe/core/presets";
@@ -158,9 +171,9 @@ function OpenFile({ fileId, source, onSave }: FileProps) {
 
 ### Check a round trip in React
 
-In a Vite React project, put `MarkdownFile.tsx` next to `App.tsx` in `src/`. Replace
-the starter app with this one. It keeps both saved strings in memory.
-The first note uses Windows line endings and the second uses LF.
+The ZIP includes all three source files. To use your own Vite project instead, put
+`MarkdownFile.tsx` and `App.tsx` in `src/`. The first note uses Windows line endings
+and the second uses LF.
 
 ```tsx title="App.tsx"
 import { useState } from "react";
@@ -190,6 +203,25 @@ export default function App() {
 }
 ```
 
+Mount `App` from `src/main.tsx`. If you started from the [GoTipe Vite starter](/docs/getting-started/installation#starter-projects)
+and still see the welcome document, check this file. That starter renders `Editor`
+directly, so adding `App.tsx` alone leaves the original editor on screen.
+
+```tsx title="main.tsx"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing #root");
+
+createRoot(root).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
 After the two edits, check the JSON for `title: Alpha` with `\r\n`, `title: Beta` with `\n`, and the original double
 underscores in each file. Reloading the page resets this example.
 
@@ -197,7 +229,7 @@ To test your app’s save handler, [download the same two notes and the offline 
 Extract the archive, open the files in `sample/` in your app and repeat the two edits.
 Save both files back to that folder. From the directory containing `check.mjs`, run
 `node check.mjs` with Node.js 20 or later. A pass means the files on disk differ from
-the originals only by the two digits. The browser demo keeps its own copies in memory.
+the originals only by the two digits. The React project and the browser demo each keep their own copies in memory.
 
 Use a stable file ID as the key. Keying by text would recreate the editor on every
 keystroke. Switching files here starts a fresh undo history and resets the selection.

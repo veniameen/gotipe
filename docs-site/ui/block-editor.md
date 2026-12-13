@@ -15,6 +15,11 @@ document, extensions and host stay yours. For Markdown files use
 > `@gotipe/block-editor` and `@gotipe/theme` are under the GoTipe Commercial License. See
 > [licensing](/docs/resources/licensing).
 
+[Try the React block editor in Vite](https://gotipe.com/examples/vite-react/)
+or [run the starter locally](/docs/getting-started/installation#starter-projects).
+To compare the Markdown of two notes after switching files, use the
+[MIT React file example](/docs/frameworks/react#run-a-react-markdown-editor-in-vite).
+
 ## Install
 
 ```sh

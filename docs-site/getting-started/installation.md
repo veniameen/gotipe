@@ -215,7 +215,11 @@ Change the welcome text in `src/editor.tsx` for Vite or `components/editor.tsx` 
 and reload the page. The starter code is MIT. The ready UI and theme have a
 [commercial license](/docs/resources/licensing#commercial).
 
-If you prefer the command line, choose one of the following instead of downloading a ZIP.
+For a React Markdown editor without the ready UI, use the separate
+[MIT Vite project](/docs/frameworks/react#run-a-react-markdown-editor-in-vite).
+Edit two notes and check the front matter and line endings in the saved strings.
+
+To get the ready UI from the command line, choose one of the following.
 
 **Next.js (App Router)**
 
