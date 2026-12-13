@@ -180,6 +180,10 @@ single editable surface as shown below. The [live Svelte example](https://veniam
 also demonstrates explicit subscriptions. See its [owner component](https://github.com/veniameen/gotipe-svelte-store-example/blob/dd5a28f29c5307afdf3982c340a416a0efbae421/StoreExample.svelte)
 and [child component](https://github.com/veniameen/gotipe-svelte-store-example/blob/dd5a28f29c5307afdf3982c340a416a0efbae421/SharedStoreView.svelte).
 
+If the counts differ, [report the Svelte demo result on GitHub](https://github.com/veniameen/gotipe-svelte-store-example/issues/new?template=demo_result.yml).
+Give the count in **Second view** just after hiding the first view and again after
+adding a paragraph. The report is public. Use the example document.
+
 ## Render the document yourself
 
 The core draws nothing. It handles input on one element and maps the browser's selection

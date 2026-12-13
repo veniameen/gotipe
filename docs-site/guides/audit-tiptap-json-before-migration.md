@@ -157,3 +157,7 @@ document against the extensions your application actually loads. A clean report 
 document a candidate for that test. In the app, try releasing with one approval and again
 with two. [Port custom nodes and marks](/docs/conversion/from-tiptap#step-4-port-custom-nodes-and-marks)
 and [check a converted document against your schema](/docs/conversion/migration#check-the-result).
+
+If you cannot tell where a field went, [ask for migration help on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Reproduce the problem with one made-up node and show the entry you found in
+`unmapped`, if any. The issue is public. Keep the original export on your machine.

@@ -237,6 +237,11 @@ twice, reports a failure once. When React runs the hook's effect again, after Fa
 when an `Activity` is shown again, the editor is created anew from the current options and
 the previous error is cleared.
 
+If the editor stays blank, check the `error` returned by `useEditorStatus`.
+When you [ask for React help on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml),
+say which engine you chose and whether the error appeared before the first edit.
+Keep private text and file paths out of the public issue.
+
 ## Components
 
 | Component | Props | Description |
