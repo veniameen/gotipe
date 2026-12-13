@@ -113,6 +113,9 @@ Release builds use `opt-level = "z"`, link-time optimization, one codegen unit a
 
 ## gotipe-convert
 
+For a standalone command, [convert a Markdown table to PDF and DOCX in a shell](/docs/conversion/server#convert-markdown-to-pdf-and-docx-with-the-rust-cli).
+The example builds the published crate in an empty directory and uses the binary directly.
+
 `gotipe-convert <format>` reads its input from standard input (at most 64 MiB) and writes the result to standard output. On failure it prints the error to standard error and exits with status 1.
 
 ```sh
