@@ -45,6 +45,52 @@ The document engine, the collaboration CRDT, versions, review state and the PDF 
 
 `@gotipe/core` loads `@gotipe/wasm` with a dynamic import only when the engine is `"auto"` or `"wasm"`; `@gotipe/core/js` never references it. Both engines follow one contract for documents, transactions, UTF-16 offsets, errors and history (see [Engines](/docs/getting-started/engines)). The PDF and DOCX module is a separate download that `@gotipe/export` initializes on the first PDF or DOCX export; the editor never loads it.
 
+## Use a crate from Rust
+
+This example takes the same Launch plan document through three exporters. You only need
+Rust and Cargo. Start in an empty directory outside any existing Cargo workspace.
+
+```sh
+cargo new --bin gotipe-export-demo
+cd gotipe-export-demo
+cargo add gotipe-export@=0.1.0 --features pdf,docx
+```
+
+The [crate features](https://docs.rs/crate/gotipe-export/0.1.0/features) include Markdown by
+default. The command also enables the PDF and Word writers.
+
+Copy the [sample document](/docs/concepts/document-model#a-document) into `document.json`
+beside `Cargo.toml`. Replace the contents of `src/main.rs` with the following code.
+
+```rust title="src/main.rs"
+use gotipe_export::docx::{to_docx, DocxOptions};
+use gotipe_export::input::document_from_json;
+use gotipe_export::pdf::{to_pdf, PdfOptions};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let json = std::fs::read_to_string("document.json")?;
+    let document = document_from_json(&json)?;
+    std::fs::write("document.md", gotipe_export::to_markdown(&document))?;
+    std::fs::write("document.pdf", to_pdf(&document, &PdfOptions::default())?)?;
+    std::fs::write("document.docx", to_docx(&document, &DocxOptions::default())?)?;
+    Ok(())
+}
+```
+
+Run `cargo run` from the directory containing `Cargo.toml`. Each run replaces the three
+output files in that directory. Find the task “Write the docs” in each file.
+
+| File | Expected result |
+| --- | --- |
+| `document.md` | A checked task, `- [x] Write the docs`, below the Launch plan heading |
+| `document.pdf` | One page with the checked task above the code block |
+| `document.docx` | A check mark and a space before the task text. Word treats the marker as ordinary text. |
+
+[document_from_json](https://docs.rs/gotipe-export/0.1.0/gotipe_export/input/fn.document_from_json.html)
+accepts the public JSON from `editor.getJSON()` and the crate's own tagged form. Embed
+images as base64 PNG, JPEG or GIF data before export. The PDF and DOCX writers never
+fetch image URLs.
+
 ## Build from source
 
 You need Node.js, the pnpm version named in the repository's `packageManager`, Rust stable with the `wasm32-unknown-unknown` target, `wasm-pack` and Binaryen's `wasm-opt`.
@@ -64,28 +110,6 @@ pnpm build
 - `pnpm build` builds the npm packages, which pick up both `pkg` directories.
 
 Release builds use `opt-level = "z"`, link-time optimization, one codegen unit and stripped symbols.
-
-## Use a crate from Rust
-
-```toml title="Cargo.toml"
-[dependencies]
-gotipe-export = { version = "0.1", features = ["pdf"] }
-```
-
-```rust title="src/main.rs"
-use gotipe_export::input::document_from_json;
-use gotipe_export::pdf::{to_pdf, PdfOptions};
-
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let json = std::fs::read_to_string("document.json")?;
-    let document = document_from_json(&json)?;
-    std::fs::write("document.md", gotipe_export::to_markdown(&document))?;
-    std::fs::write("document.pdf", to_pdf(&document, &PdfOptions::default())?)?;
-    Ok(())
-}
-```
-
-`document_from_json` accepts the public JSON document of `editor.getJSON()` as well as the crate's own tagged form. The PDF and DOCX writers take images only as embedded base64 PNG, JPEG or GIF data; they never fetch URLs, so resolve image addresses before you export.
 
 ## gotipe-convert
 
