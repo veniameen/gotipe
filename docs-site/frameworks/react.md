@@ -11,6 +11,11 @@ and files are shown read-only; their editing UI is the separate `@gotipe/react/m
 entry. It ships no CSS. The ready [BlockEditor](/docs/ui/block-editor) and
 [PageEditor](/docs/ui/page-editor) are built on it.
 
+To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-react/)
+or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
+Both use the [commercial UI and theme](/docs/resources/licensing#commercial).
+The example below uses only the MIT adapter and a button you supply.
+
 ## Install
 
 ```sh

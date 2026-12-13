@@ -208,8 +208,14 @@ Pass documents as JSON in Node: HTML import uses the browser's `DOMParser` and t
 
 ## Starter projects
 
-Choose one starter to run the ready editor locally. Both use the published GoTipe
-packages and open with a welcome document.
+Both starters use published GoTipe packages. [Download the Vite and React project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip)
+or [the Next.js App Router project (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip). Extract one archive,
+open the folder containing `package.json` and run `npm install`, then `npm run dev`.
+Change the welcome text in `src/editor.tsx` for Vite or `components/editor.tsx` for Next.js
+and reload the page. The starter code is MIT. The ready UI and theme have a
+[commercial license](/docs/resources/licensing#commercial).
+
+If you prefer the command line, choose one of the following instead of downloading a ZIP.
 
 **Next.js (App Router)**
 
