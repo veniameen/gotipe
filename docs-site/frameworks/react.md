@@ -15,7 +15,8 @@ To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-r
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 Both use the [commercial UI and theme](/docs/resources/licensing#commercial).
 The first example below uses the MIT adapter and a button you supply.
-For an existing Markdown file, [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the MIT packages.
+To edit a Markdown file, [add one component to your app](#add-markdownfile-to-an-existing-app)
+or [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the MIT packages.
 
 ## Install
 
@@ -90,6 +91,61 @@ How can you tell whether switching files in a React editor changed the Markdown?
 For the two edits below, a lossless round trip means the saved files differ from
 the originals by just two digits. Check the YAML titles and line endings first.
 
+### Add MarkdownFile to an existing app
+
+To edit a file in a React 18+ TypeScript app, keep your entry point and your
+installed React and React DOM versions. The [two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/)
+shows the result. Choose one way to add the MIT component.
+
+**With shadcn/ui** in an initialized project, inspect the [registry item](https://gotipe.com/r/markdown-file.json)
+and run this command from the project directory.
+
+```sh
+npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+```
+
+This writes `markdown-file.tsx` under your configured components alias. It adds
+`@gotipe/core`, `@gotipe/markdown` and `@gotipe/react`. The item name is local to
+the registry. The component comes with no toolbar, theme or storage.
+
+**With npm alone**, save [markdown-file.tsx](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
+in your components directory and install the same packages.
+
+```sh
+npm install @gotipe/core @gotipe/markdown @gotipe/react
+```
+
+Put this client component next to that file. Render `<Note />` inside your existing page.
+In Next.js the callback stays on the client.
+
+```tsx title="Note.tsx"
+"use client";
+
+import { useState } from "react";
+import { MarkdownFile } from "./markdown-file";
+
+export function Note() {
+  const [text, setText] = useState("---\ntitle: Release\n---\n\n__Keep this__\n\nDraft A\n");
+  return (
+    <>
+      <MarkdownFile fileId="release.md" source={text} onSave={(_, next) => setText(next)} />
+      <pre>{JSON.stringify(text)}</pre>
+    </>
+  );
+}
+```
+
+Type `1` after **Draft A**. Check the string below the editor for **Draft A1**,
+`title: Release` and the double underscores. Your app receives the whole file
+after each edit. This example keeps it in memory. Refreshing the page resets it.
+
+If your app reads files asynchronously, wait until the source for the selected
+ID has loaded. An empty string is a valid file. Keep the ID stable while typing.
+Switching IDs starts a new editor with fresh undo history. Passing a new string
+with the same ID leaves the current editor open. For an accepted external change,
+first resolve any unsaved edits, then remount with a new React key or use the
+[headless reload example](/docs/conversion/markdown#external-changes).
+
 ### Run a React Markdown editor in Vite
 
 [Download the React and Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip).
@@ -117,12 +173,8 @@ canonical Markdown without the YAML front matter. Pass the original
 [Markdown snapshot](/docs/conversion/markdown#with-an-editor) to `serializeMarkdown`
 and keep the snapshot it returns for the next edit.
 
-This example uses the MIT React adapter and the JavaScript engine. In a React
-TypeScript app, add the Markdown package to the dependencies [above](#install).
-
-```sh
-npm install @gotipe/markdown
-```
+The Vite project uses React, TypeScript and the JavaScript engine. Its Markdown editor
+is the [same component](#add-markdownfile-to-an-existing-app) with a capitalized filename. The ZIP already includes all dependencies in its manifest.
 
 ```tsx title="MarkdownFile.tsx"
 import { useLayoutEffect, useRef, useState } from "react";
@@ -172,7 +224,8 @@ function OpenFile({ fileId, source, onSave }: FileProps) {
 
 ### Check a round trip in React
 
-The ZIP includes all three source files. To use your own Vite project instead, put
+The ZIP includes all three source files. To reproduce this standalone demo in a fresh Vite
+project, [install the three packages](#add-markdownfile-to-an-existing-app) and put
 `MarkdownFile.tsx` and `App.tsx` in `src/`. The first note uses Windows line endings
 and the second uses LF.
 
