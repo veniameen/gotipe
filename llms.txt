@@ -30,7 +30,7 @@ This two-block fixture runs outside an editor. In a live editor, apply changes t
 ## Choose a framework
 
 - [Installation](https://gotipe.com/docs/getting-started/installation.md) lists the peer packages and styles for each setup.
-- [React](https://gotipe.com/docs/frameworks/react.md) uses `useEditor` from `@gotipe/react` for a custom interface. For a ready UI, use [PageEditor](https://gotipe.com/docs/ui/page-editor.md) for a Markdown string or [BlockEditor](https://gotipe.com/docs/ui/block-editor.md) for an editor instance.
+- [React Markdown editor with Vite](https://gotipe.com/docs/frameworks/react.md) edits two notes in memory with the MIT adapter. Mount `App` from `src/main.tsx`. The ready UI starter mounts `Editor` directly and reads strings as HTML. Use [PageEditor](https://gotipe.com/docs/ui/page-editor.md) for a Markdown string or [BlockEditor](https://gotipe.com/docs/ui/block-editor.md) for an editor instance.
 - [Vue 3](https://gotipe.com/docs/frameworks/vue.md) uses `useEditor` and `EditorContent` from `@gotipe/vue`. Keep the selection on toolbar mousedown. The guide covers TS2707 from `vue-tsc`.
 - [Svelte and Solid](https://gotipe.com/docs/frameworks/svelte-solid.md) provide lifecycle and state. The application renders the blocks. Subscribe to `createEditorState` from `@gotipe/svelte` or use `useEditor` from `@gotipe/solid`.
 

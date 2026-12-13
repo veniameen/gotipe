@@ -54,6 +54,19 @@ Include the step you reached and any error; you do not need to build the GoTipe 
 `editor.getHTML()` returns HTML. `initialContent` takes GoTipe JSON or an HTML string, and is read
 once, when the editor is created. See [content formats](https://gotipe.com/docs/concepts/content-formats/).
 
+## Open a Markdown file
+
+For the ready UI, give [PageEditor](https://gotipe.com/docs/ui/page-editor/)
+the file text in `markdown`. Use the value returned by `ref.current.flush()` when
+saving. Your application reads and writes the file. Passing Markdown to this
+starter’s `initialContent` would parse it as HTML.
+
+For a custom UI, [edit two notes with the MIT React adapter](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter).
+If you copy that example here, put `App.tsx` and `MarkdownFile.tsx` in `src/`.
+In `src/main.tsx`, import `App` from `"./App"` instead of importing `Editor`, and
+replace the entire `<main>` element inside `StrictMode` with `<App />`.
+The two file buttons should replace the welcome document. This example keeps edits in memory.
+
 ## Light and dark
 
 The editor follows the operating system. If your app switches themes with a `light` or `dark`

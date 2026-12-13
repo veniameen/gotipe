@@ -6,6 +6,9 @@ A Vite and React app with a GoTipe block editor.
   (GoTipe JSON or HTML) and `onChange`.
 - `onChange` gets the editor: read the document with `editor.getJSON()`, `editor.getMarkdown()`
   or `editor.getHTML()`. The app stores it; GoTipe has no storage of its own.
+- For Markdown source text use `PageEditor` with `markdown` and save the result of `ref.current.flush()`.
+  For the two-note MIT example mount `App` in `src/main.tsx`. Adding `App.tsx` alone does not switch this starter.
+  See https://gotipe.com/docs/frameworks/react.md and https://gotipe.com/docs/ui/page-editor.md
 - `BlockEditor` props, views and the page head: https://gotipe.com/docs/ui/block-editor.md
 - Every docs page for agents: https://gotipe.com/llms.txt, or all of them in one file:
   https://gotipe.com/llms-full.txt

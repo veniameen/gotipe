@@ -49,6 +49,10 @@ To run it locally, [download the Vite project (ZIP)](https://gotipe.com/examples
 After extraction, run `npm install` and `npm run dev` in the folder containing `package.json`.
 [View the source and setup instructions](https://github.com/veniameen/gotipe/tree/main/examples/vite-react).
 
+[Edit two Markdown files in React](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter).
+This MIT example keeps one note with Windows line endings and one with LF.
+Switch between them and check the saved strings for unwanted changes.
+
 [Try the MIT Vue example](https://veniameen.github.io/gotipe-vue-headless-example/),
 [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
 or [run it locally](https://github.com/veniameen/gotipe-vue-headless-example).
