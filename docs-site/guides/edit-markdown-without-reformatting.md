@@ -108,6 +108,20 @@ The check prints `Only the status changed.` Try changing the spacing of an untou
 
 For a structural edit, reopen the saved file and check the block types too. [Moving indented code below a list](/docs/conversion/markdown#when-unchanged-code-needs-a-fence) can change its delimiters even when the command stays the same.
 
+## Check what your own editor saves
+
+[Download two Markdown files and a local checker (ZIP)](https://gotipe.com/examples/gotipe-two-byte-check.zip).
+Extract the archive. The first file uses CRLF line endings and the second uses LF.
+Both contain a YAML title and bold text marked with double underscores.
+
+1. Open `sample/a.md` in your editor. Append `1` to `Draft A` and save.
+2. Open `sample/b.md`. Append `2` to `Draft B` and save. Reopen the first file and look for `Draft A1`.
+3. Run `node check.mjs` from the extracted directory with Node.js 20 or later. No package install is required.
+
+The checker compares both files against the expected UTF-8 bytes. If your editor or a
+formatter rewrites a line ending, the checker reports the first differing byte in that file.
+It runs offline and prints no document text.
+
 ## Keep the snapshot for the next save
 
 In a longer editing session, store `saved.snapshot` alongside the revised document for the next serialization. Front matter lives in the snapshot. A changed block can be rewritten in the serializer's preferred syntax, so put byte-preservation assertions around the parts your application promises to leave untouched. The same codec can save the document from a live editor with `serializeMarkdown(editor.getJSON(), snapshot)`. [Markdown snapshots and editor integration](/docs/conversion/markdown)
