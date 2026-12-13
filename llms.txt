@@ -29,6 +29,11 @@ This two-block fixture runs outside an editor. In a live editor, apply changes t
 
 ## Switch Markdown files in React and Vite
 
+[Try the two notes in a browser](https://veniameen.github.io/gotipe-react-markdown-example/) or read
+[MarkdownFile.tsx](https://raw.githubusercontent.com/veniameen/gotipe-react-markdown-example/main/src/MarkdownFile.tsx)
+for the keyed editor and save callback. [App.tsx](https://raw.githubusercontent.com/veniameen/gotipe-react-markdown-example/main/src/App.tsx)
+owns the two Markdown strings.
+
 The [MIT React project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip)
 contains the three source files from the [React guide](https://gotipe.com/docs/frameworks/react.md)
 and a lockfile. Compare the archive with its [SHA-256 checksum](https://gotipe.com/examples/gotipe-react-markdown.zip.sha256).
