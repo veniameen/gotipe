@@ -193,6 +193,12 @@ export default function App() {
 After the two edits, check the JSON for `title: Alpha` with `\r\n`, `title: Beta` with `\n`, and the original double
 underscores in each file. Reloading the page resets this example.
 
+To test your app’s save handler, [download the same two notes and the offline checker (ZIP)](https://gotipe.com/examples/gotipe-two-byte-check.zip).
+Extract the archive, open the files in `sample/` in your app and repeat the two edits.
+Save both files back to that folder. From the directory containing `check.mjs`, run
+`node check.mjs` with Node.js 20 or later. A pass means the files on disk differ from
+the originals only by the two digits. The browser demo keeps its own copies in memory.
+
 Use a stable file ID as the key. Keying by text would recreate the editor on every
 keystroke. Switching files here starts a fresh undo history and resets the selection.
 Updates to the same ID are treated as echoes of a save. Handle [outside changes](/docs/conversion/markdown#external-changes)
