@@ -11,6 +11,9 @@ to a separate WebAssembly module with its fonts inside, so the result is the sam
 browser, in Node and in the native [server converter](/docs/conversion/server). It never
 reads system fonts, never fetches URLs and never runs code from the document.
 
+To export the same document from a Rust application, follow the
+[Cargo example for Markdown, PDF and DOCX](/docs/resources/rust#use-a-crate-from-rust).
+
 ## Install
 
 ```sh

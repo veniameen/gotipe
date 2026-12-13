@@ -11,6 +11,9 @@ runs in the same optional WebAssembly module as [PDF export](/docs/conversion/pd
 the first call. Use it when people need to keep editing the document in Word or a compatible
 editor; use PDF when the layout must not change.
 
+To export the same document from a Rust application, follow the
+[Cargo example for Markdown, PDF and DOCX](/docs/resources/rust#use-a-crate-from-rust).
+
 ## Install
 
 ```sh
