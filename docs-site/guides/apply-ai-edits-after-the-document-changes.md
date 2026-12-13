@@ -7,7 +7,9 @@ license: MIT
 
 A writing assistant proposes two changes to a release checklist. While it is working, an editor adds a heading at the top. Both stored character offsets have moved. GoTipe can still locate each proposal by its quoted text and the words on either side. If a quote and its context now appear twice, the application gets a conflict it can show the reviewer.
 
-This Node.js example simulates a model response using two fixed replacements. It needs a string containing the draft, two proposed edits and the current text at the time of acceptance. You can run it locally without a model account.
+[Try the duplicate status example in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). Two sections say `Status: queued.` Including the previous line in the anchor picks out the one under `Mobile review`. An extra space in the heading gives `missing`. Repeating the heading gives `ambiguous`. In both cases the two statuses stay queued.
+
+The Node.js example below simulates a model response with two fixed replacements. You can run it locally without a model account.
 
 ## Install the published packages
 
