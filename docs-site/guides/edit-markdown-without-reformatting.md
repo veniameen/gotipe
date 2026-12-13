@@ -1,6 +1,6 @@
 ---
 title: Edit a Markdown file without reformatting it
-description: Change one paragraph in a Markdown file with GoTipe and verify that the front matter, list markers, line endings and every untouched byte survive the edit.
+description: Change one word in a release note with GoTipe and check the front matter, list markers and line endings against the original file.
 packages: ["@gotipe/markdown"]
 license: MIT
 ---
@@ -103,6 +103,8 @@ node check-edit.mjs
 ```
 
 The check prints `Only the status changed.` Try changing the spacing of an untouched list marker in the output before running the check again. The byte comparison will catch it even though the list still renders the same way.
+
+For a structural edit, reopen the saved file and check the block types too. [Moving indented code below a list](/docs/conversion/markdown#when-unchanged-code-needs-a-fence) can change its delimiters even when the command stays the same.
 
 Try the byte comparison on an in-memory note where another writer changed the owner. The example also checks what happens when two status lines match. [Run the byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json).
 

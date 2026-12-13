@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Add, integrate, configure and debug GoTipe editors in an application. Use when a developer asks to set up the ready React block editor (BlockEditor, PageEditor) or a headless editor with React, Vue, Svelte or Solid; to load or save Markdown, JSON or HTML; to handle uploads through the host; to add real-time collaboration, comments, suggestions, versions or AI; or to export documents. Excludes contributing to the GoTipe repository itself and unrelated application work.
+description: Add, integrate, configure and debug GoTipe editors in an application. Use for BlockEditor or PageEditor in React and headless editors in React, Vue, Svelte or Solid. Covers editing Markdown files with source snapshots, checking which bytes survive a save, loading and saving JSON or HTML, host-managed uploads, real-time collaboration, comments, suggestions, versions, AI and document export. Excludes contributing to the GoTipe repository itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -8,7 +8,10 @@ metadata:
 
 # GoTipe integration
 
-GoTipe is a block editor framework for the web: a ready Notion-style editor for React, headless adapters for React, Vue, Svelte and Solid, lossless Markdown and real-time collaboration, on its own TypeScript and Rust/WASM engine.
+GoTipe provides a Notion-style block editor for React and headless adapters for React,
+Vue, Svelte and Solid. It has TypeScript and Rust/WASM engines and supports real-time
+collaboration. When saving a Markdown file with its source snapshot, GoTipe reuses the
+original bytes of unchanged blocks where the surrounding syntax permits.
 
 ## Workflow
 
@@ -24,6 +27,7 @@ GoTipe is a block editor framework for the web: a ready Notion-style editor for 
 | Install packages, import styles, write a first editor in React, Vue, Svelte or Solid | [Setup](references/setup.md) |
 | Pick the JS or WASM engine, configure Vite, CSP or server rendering | [Setup](references/setup.md#engines) |
 | Load or save Markdown, JSON or HTML; upload and resolve files; links and errors | [Content and features](references/content-and-features.md) |
+| Verify which Markdown bytes survive an edit | [Run the Node.js byte check](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/) and [test when code needs a fence](https://gotipe.com/docs/conversion/markdown/#when-unchanged-code-needs-a-fence) |
 | Add collaboration, comments, suggestions, versions, AI or PDF/DOCX export | [Content and features](references/content-and-features.md#features) |
 | Check a package name, its peers or its license | [Packages and licensing](references/packages-and-licensing.md) |
 

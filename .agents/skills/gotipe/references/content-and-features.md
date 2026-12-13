@@ -55,11 +55,21 @@ function openMarkdownFile(editor: GoTipeEditor, source: string) {
 }
 ```
 
-An unchanged file round-trips byte for byte, including front matter and line endings.
-After edits, the serializer reuses untouched source where it still parses the same way.
-A structural edit can also change a neighbouring block. For example, indented code after a
-list may need fences to stay a separate block. `editor.getMarkdown()` and `renderToMarkdown(doc)`
-produce canonical Markdown from editor data and omit front matter held in a source snapshot.
+An unchanged file round-trips byte for byte with its snapshot. After an edit, the serializer
+reuses untouched source where it still parses the same way. `editor.getMarkdown()` and
+`renderToMarkdown(doc)` produce canonical Markdown from editor data and omit front matter
+held in a source snapshot.
+
+Test a text change and a change to the block structure.
+
+- [Edit one paragraph](https://gotipe.com/docs/guides/edit-markdown-without-reformatting.md).
+  Run the guide's three Node.js scripts in an empty directory. `check-edit.mjs` compares
+  the entire UTF-8 output against the expected single replacement, including the byte
+  order mark, front matter, list spacing and CRLF line endings.
+- [Move indented code after a list](https://gotipe.com/docs/conversion/markdown.md#when-unchanged-code-needs-a-fence).
+  The serializer may add a fence to keep the code out of the last list item. Run
+  `node move-code.mjs` to verify that reopening the file gives a separate code block
+  with the same text.
 
 ## Host
 

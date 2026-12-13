@@ -135,9 +135,10 @@ export function loadMarkdown(editor: GoTipeEditor, text: string) {
 
 The parser keeps constructs it can't map to blocks as `markdownRaw` blocks and inline
 `mdRaw` text, so a schema without them rejects documents that contain HTML, footnotes or
-inline images. `parseMarkdown` also returns a `snapshot`; pass it to `serializeMarkdown(doc,
-snapshot)` to write untouched blocks back byte for byte. [PageEditor](/docs/ui/page-editor)
-does all of this for you. The syntax mapping is in [Markdown](/docs/conversion/markdown).
+inline images. To save edits back to the file, keep the `snapshot` returned by `parseMarkdown`
+and pass it to `serializeMarkdown(doc, snapshot)`. Unchanged blocks keep their original bytes
+where the surrounding syntax permits. [See what happens when code moves below a list](/docs/conversion/markdown#when-unchanged-code-needs-a-fence).
+[PageEditor](/docs/ui/page-editor) manages the snapshot for you.
 
 > [!NOTE]
 > A `\n` inside a paragraph is written as a hard break, `\` before the line ending, which

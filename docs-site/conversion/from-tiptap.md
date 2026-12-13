@@ -412,8 +412,9 @@ export function loadMarkdown(editor: GoTipeEditor, text: string) {
 
 The parser keeps Markdown the editor cannot edit (HTML, footnotes) as `markdownRaw` blocks and
 `mdRaw` text, so register both, as [Content formats](/docs/concepts/content-formats#markdown)
-shows. If you stored Markdown rather than JSON, you need no converter: parse the files. For files
-that people also edit, [Markdown](/docs/conversion/markdown) keeps untouched blocks byte for byte.
+shows. You can parse existing Markdown files directly. To save edits, keep the
+[source snapshot](/docs/conversion/markdown#parse-and-serialize) for each file.
+It preserves unchanged source wherever the surrounding Markdown allows it.
 
 `editor.getHTML()` works as in Tiptap, and `editor.setContent(html)` replaces
 `editor.commands.setContent(html)`; HTML import runs in the browser only. On a server, `renderToHtml(doc)` from `@gotipe/core/server` replaces
