@@ -18,7 +18,17 @@ You can also download the [Vite app (ZIP)](https://gotipe.com/examples/starters/
 with `package.json`, run `npm install` and then `npm run dev`. The ZIPs include the example
 code and MIT notice. The commands in the table fetch the latest source from GitHub.
 
-The editor component also installs into an existing React project with shadcn:
+## Add a component to your app
+
+The [MIT Markdown file component](markdown-file) works in a React app with your own controls.
+It supplies a file ID and the whole updated source to your callback. In a project with shadcn/ui
+you can install it with one command.
+
+```sh
+npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+```
+
+For the ready UI from the starters, use the block editor item.
 
 ```bash
 npx shadcn@latest add @gotipe/block-editor

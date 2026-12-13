@@ -42,7 +42,8 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 | The developer wants | Use |
 | --- | --- |
 | A complete editor in React: `/` menu, block handle, formatting bubble, tables, media | `BlockEditor` from `@gotipe/block-editor`, with an editor from `useEditor` of `@gotipe/react` |
-| A React editor bound to a Markdown file (string in, string out) | `PageEditor` from `@gotipe/block-editor` |
+| A React Markdown file with the app's own controls and MIT packages | [MarkdownFile](references/setup.md#headless-react) with `fileId`, loaded `source` and `onSave(fileId, text)` |
+| The ready React UI bound to a Markdown file (string in, string out) | `PageEditor` from `@gotipe/block-editor` |
 | Their own interface in React, MIT only | `@gotipe/core` + `@gotipe/react` (`useEditor`, `Editor` or `EditorContent`) |
 | A Vue 3 rich text editor with a [custom toolbar](references/setup.md#headless-vue) | `@gotipe/core` + `@gotipe/vue` (`useEditor`, `EditorContent`); headless only |
 | An editor in Svelte or Solid | `@gotipe/core` + `@gotipe/svelte` or `@gotipe/solid`; lifecycle and state only, the app renders the blocks |
@@ -53,6 +54,12 @@ published: never install it or offer it. For Vue, Svelte and Solid, build contro
 commands, or use the framework-free menus (https://gotipe.com/docs/ui/menus.md).
 
 ## Switch Markdown files in React and Vite
+
+In an existing React TypeScript app with shadcn/ui, inspect the
+[MIT registry item](https://gotipe.com/r/markdown-file.json) and add it with
+`npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
+Keep the existing entry point and persist edits in the host. For a manual install
+see [Headless React](references/setup.md#headless-react).
 
 For a working example with the MIT adapter, see the [React guide](https://gotipe.com/docs/frameworks/react.md).
 The [Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip) includes the

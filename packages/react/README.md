@@ -48,11 +48,28 @@ export function NotesEditor() {
 `useEditor` takes the options of `createEditor` from `@gotipe/core`, reads them once and
 returns `null` until the editor exists.
 
-Editing an existing Markdown file? [Try the two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/)
+## Edit an existing Markdown file
+
+For an existing React 18+ TypeScript app, install all three dependencies of
+[the file component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx).
+
+```sh
+npm install @gotipe/core @gotipe/markdown @gotipe/react
+```
+
+Copy the file into your components directory. Projects with shadcn/ui can do both
+steps with `npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
+[Mount it in a client component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app)
+once your file has loaded. Keep the file ID stable and store the text from
+`onSave(fileId, text)` in your app.
+
+[Try the two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/)
 and [inspect the React component](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/src/MarkdownFile.tsx).
 It keeps a [source snapshot for each file](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter)
 to preserve the YAML front matter and line endings in both notes. The `getMarkdown()`
 call above exports canonical Markdown and omits the front matter.
+
+## API
 
 - `useEditor`, `useEditorStatus`: create the editor with the component; `useEditorStatus`
   also returns why creation failed.

@@ -257,6 +257,13 @@ the shadcn CLI install from too; `https://gotipe.com/r/registry.json` lists the 
 The starters and the component are in
 [examples](https://github.com/veniameen/gotipe/tree/main/examples) of the repository.
 
+For a React app with its own controls, use the [MIT Markdown file component](/docs/frameworks/react#add-markdownfile-to-an-existing-app).
+It gives your app `onSave(fileId, text)` and keeps the original Markdown snapshot while you edit.
+
+```sh
+npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+```
+
 ## Find the editor with shadcn MCP
 
 In a project that already uses shadcn/ui, add this entry to the `registries` object in
@@ -281,6 +288,11 @@ as a `registry:component`. The item has one file and uses the
 [commercial React UI](/docs/resources/licensing). You can inspect the
 [component source](https://gotipe.com/r/block-editor.json) before running the add
 command above. In `onChange`, call `editor.getMarkdown()` to read the current document.
+
+For the headless alternative, ask the agent to inspect `@gotipe/markdown-file` with
+`view_items_in_registries`. Confirm the item name and its three dependencies against
+[the registry entry](https://gotipe.com/r/markdown-file.json). A search can return
+both editor components. Use the shadcn CLI for registry names and npm for package names.
 
 If the server reports an unknown registry, check which project directory it opened and
 restart it after saving `components.json`. The catalog URL ends in `registry.json`,

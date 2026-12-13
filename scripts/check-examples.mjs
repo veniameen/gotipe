@@ -3,15 +3,16 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { checkStarterPage } from "./examples/browser.mjs";
+import { checkMarkdownFilePage, checkStarterPage } from "./examples/browser.mjs";
+import { checkMarkdownInstall, markdownPage } from "./examples/markdown-file.mjs";
 import { registryProblems } from "./examples/registry.mjs";
 import { rangeProblems } from "./examples/releases.mjs";
 
 /**
  * The starters in examples/ as their users get them: each is copied out of the repository,
  * installed from npm, built, served (production and the dev server) and opened in Chromium.
- * The registry item is installed with the shadcn CLI into the Next.js starter stripped of
- * GoTipe, then built and opened the same way. The copies live in a temporary directory,
+ * Each registry item is installed with the shadcn CLI into its own Next.js starter stripped
+ * of GoTipe, then built and opened. The copies live in a temporary directory,
  * outside this workspace, so nothing resolves to the packages of this tree.
  */
 const root = path.resolve(import.meta.dirname, "..");
@@ -36,10 +37,11 @@ const STARTERS = [
 /** What a local run of a starter leaves behind; a copy starts without it, as a clone does. */
 const LOCAL_OUTPUT = new Set(["node_modules", ".next", "dist", "next-env.d.ts"]);
 
+const examples = [...STARTERS.map(({ name }) => name), "markdown-file"];
 const problems = [
   ...registryProblems(root),
   ...componentProblems(),
-  ...(await rangeProblems(STARTERS.map(({ name }) => ({ name, manifest: manifestOf(name) })))),
+  ...(await rangeProblems(examples.map((name) => ({ name, manifest: manifestOf(name) })))),
 ];
 if (problems.length > 0) {
   console.error(problems.join("\n"));
@@ -54,9 +56,23 @@ for (const starter of STARTERS) {
   await serveAndCheck(project, starter.production, `${starter.name}, production build`);
   await serveAndCheck(project, starter.development, `${starter.name}, dev server`);
 }
-await checkRegistryInstall(path.join(run, "shadcn"));
+const standalone = copyStarter("markdown-file", path.join(run, "markdown-file"));
+npm(["install"], standalone);
+npm(["run", "build"], standalone);
+const items = path.join(run, "registry");
+exec("npx", ["--yes", SHADCN, "build", "registry.json", "--output", items], root);
+await checkRegistryInstall(
+  path.join(run, "shadcn"),
+  "block-editor",
+  "nextjs/components/editor.tsx",
+);
+await checkRegistryInstall(
+  path.join(run, "shadcn-markdown"),
+  "markdown-file",
+  "markdown-file/markdown-file.tsx",
+);
 rmSync(run, { recursive: true, force: true });
-console.log("The starters and the registry item build and work.");
+console.log("The starters and both registry items build and work.");
 
 /** The Vite starter's editor is the Next.js one, which the registry item ships, without "use client". */
 function componentProblems() {
@@ -68,7 +84,7 @@ function componentProblems() {
     : ['examples: vite-react/src/editor.tsx must be nextjs\'s editor without its "use client"'];
 }
 
-async function checkRegistryInstall(project) {
+async function checkRegistryInstall(project, item, source) {
   copyStarter("nextjs", project);
   const manifest = manifestOf("nextjs");
   for (const name of Object.keys(manifest.dependencies)) {
@@ -91,24 +107,26 @@ async function checkRegistryInstall(project) {
     },
   });
   npm(["install"], project);
-  const items = path.join(project, "..", "registry");
-  exec("npx", ["--yes", SHADCN, "build", "registry.json", "--output", items], root);
-  exec("npx", ["--yes", SHADCN, "add", path.join(items, "block-editor.json"), "--yes"], project);
-  const written = readFileSync(path.join(project, "components/editor.tsx"), "utf8");
-  if (written !== readFileSync(path.join(root, "examples/nextjs/components/editor.tsx"), "utf8")) {
-    throw new Error(
-      "shadcn add wrote a components/editor.tsx that differs from the registry's file",
-    );
+  exec("npx", ["--yes", SHADCN, "add", path.join(items, `${item}.json`), "--yes"], project);
+  const component = path.join("components", path.basename(source));
+  const written = readFileSync(path.join(project, component), "utf8");
+  if (written !== readFileSync(path.join(root, "examples", source), "utf8")) {
+    throw new Error(`shadcn add wrote a ${component} that differs from the registry's file`);
+  }
+  if (item === "markdown-file") {
+    checkMarkdownInstall(project, manifest);
+    writeFileSync(path.join(project, "app/page.tsx"), markdownPage);
   }
   npm(["run", "build"], project);
   await serveAndCheck(
     project,
     STARTERS[0].production,
-    "registry item in Next.js, production build",
+    `${item} registry item in Next.js, production build`,
+    item === "markdown-file" ? checkMarkdownFilePage : checkStarterPage,
   );
 }
 
-async function serveAndCheck(project, [command, ...args], label) {
+async function serveAndCheck(project, [command, ...args], label, checkPage = checkStarterPage) {
   const port = await freePort();
   const server = spawn(
     path.join(project, "node_modules/.bin", command),
@@ -125,7 +143,7 @@ async function serveAndCheck(project, [command, ...args], label) {
   try {
     const url = `http://localhost:${port}/`;
     await waitForPage(url, server);
-    await checkStarterPage(url, { channel });
+    await checkPage(url, { channel });
     console.log(`ok: ${label}`);
   } catch (error) {
     throw new Error(`${label} failed. Server output:\n${output}`, { cause: error });

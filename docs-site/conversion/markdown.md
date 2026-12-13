@@ -207,13 +207,15 @@ Using React? [Switch between two Markdown files](/docs/frameworks/react#switch-m
 and inspect the saved text after each edit. The example gives each file its own
 snapshot and starts a fresh undo history when you switch.
 
-Install the editor core alongside the Markdown codec to open the parsed document in a headless editor.
+Install the editor core alongside the Markdown codec. This example uses the JavaScript engine.
 
 ```sh
 npm install @gotipe/core @gotipe/markdown
 ```
 
-The parser emits the node types of `FullPreset` plus a raw block and a raw mark for Markdown the editor cannot edit. Register those two, then serialize the editor's document with the snapshot:
+The parser uses the node types of `FullPreset` plus a raw block and a raw mark for
+Markdown the editor cannot edit. Register both and keep the snapshot with the open
+file. Here `save` updates your app's copy of the text synchronously.
 
 ```ts title="markdown-editor.ts"
 import { createEditor, defineExtension } from "@gotipe/core";
@@ -234,18 +236,37 @@ const MarkdownRawMark = defineExtension({
 export async function openMarkdown(source: string, save: (text: string) => void) {
   const parsed = parseMarkdown(source);
   let snapshot: MarkdownSnapshot = parsed.snapshot;
+  let reloading = false;
   const editor = await createEditor({
+    engine: "js",
     extensions: [FullPreset, MarkdownRaw, MarkdownRawMark],
     content: parsed.doc,
   });
+
   editor.on("update", () => {
+    if (reloading) return;
     const result = serializeMarkdown(editor.getJSON(), snapshot);
     snapshot = result.snapshot;
     save(result.text);
   });
-  return editor;
+
+  function reloadFromDisk(text: string) {
+    if (editor.isDestroyed || reloading) throw new Error("Cannot reload this editor");
+    const next = parseMarkdown(text, { previous: snapshot });
+    reloading = true;
+    try {
+      editor.setContent(next.doc, { preserveSelection: true });
+      snapshot = next.snapshot;
+    } finally {
+      reloading = false;
+    }
+  }
+
+  return { editor, reloadFromDisk };
 }
 ```
+
+Call `editor.destroy()` when you close the file. It removes the update listener.
 
 `@gotipe/block-editor` exports the same two extensions as `MarkdownRawExtension` and `MarkdownRawMark`, and the whole set as `pageExtensions()`. `PageEditor` and its `MarkdownSession` do all of the above for you; see [Page editor](/docs/ui/page-editor).
 
@@ -256,15 +277,43 @@ export async function openMarkdown(source: string, save: (text: string) => void)
 
 ### External changes
 
-When the file changes outside the editor (another tool, Git, an accepted suggestion), parse the new text with the previous snapshot. Blocks whose source is unchanged keep their ids, so the caret and scroll position survive the replacement:
+Suppose another tool changes the title from Alpha to Beta and saves the file with
+LF line endings. A reload should make **zero** writes. The next edit must keep Beta
+and LF. To try it, append this code to `markdown-editor.ts` in an ES module project
+and run `node markdown-editor.ts` with Node.js 24.
 
 ```ts
-const { doc, snapshot: fresh } = parseMarkdown(newText, { previous: snapshot });
-editor.setContent(doc, { preserveSelection: true, addToHistory: true });
-snapshot = fresh;
+const original = "---\r\ntitle: Alpha\r\n---\r\n\r\nDraft A\r\n";
+const incoming = "---\ntitle: Beta\n---\n\nDraft B\n";
+const writes: string[] = [];
+const { editor, reloadFromDisk } = await openMarkdown(original, (text) => writes.push(text));
+try {
+  reloadFromDisk(incoming);
+  const { canUndo, canRedo } = editor.getViewState().toolbar;
+  if (writes.length || canUndo || canRedo) throw new Error("Unexpected save or history");
+  const paragraph = editor.getJSON().blocks[0];
+  if (!paragraph) throw new Error("Missing paragraph");
+  const point = { blockId: paragraph.id, offset: "Draft B".length };
+  editor.setSelection({ anchor: point, head: point });
+  editor.chain().insertText("2").run();
+  if (writes.length !== 1 || writes[0] !== incoming.replace("Draft B", "Draft B2")) {
+    throw new Error("Unexpected Markdown after editing");
+  }
+} finally {
+  editor.destroy();
+}
 ```
 
-Without a snapshot, pass the current document as `previousDoc`; blocks are then matched by fingerprint.
+[`setContent`](/docs/concepts/content-formats#json) emits `update` before it returns.
+Without the guard, the save callback can write Draft B with Alpha's old front matter.
+The helper adopts the new snapshot only after the editor accepts the document.
+Unchanged blocks keep their IDs so the editor can map the selection. Reloading clears
+undo and redo because editor history alone cannot restore the old file's front matter.
+
+Call `reloadFromDisk` only after deciding how to handle unsaved edits. If reads or
+writes are asynchronous, check the file ID and revision before accepting a result.
+For a shared file, see [reopening a collaborative Markdown file](/docs/collaboration/overview#reopen-a-collaborative-markdown-file).
+Without a snapshot, pass the current document to `parseMarkdown` as `previousDoc` to match blocks by fingerprint.
 
 ## How serialization works
 

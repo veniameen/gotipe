@@ -45,9 +45,10 @@ the alias under [Bundlers](#bundlers), for Next.js to build. With `@gotipe/wasm`
 | --- | --- |
 | New Next.js app with the ready editor | `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs` |
 | New Vite and React app with the ready editor | `npx degit veniameen/gotipe/examples/vite-react my-editor` |
-| Existing project with shadcn/ui (`components.json`) | `npx shadcn@latest add @gotipe/block-editor`, or by URL, which older CLI versions take too: `npx shadcn@latest add https://gotipe.com/r/block-editor.json` |
+| Existing shadcn/ui app with its own UI, editing Markdown files | `npx shadcn@latest add https://gotipe.com/r/markdown-file.json` |
+| Existing shadcn/ui project that wants the ready UI | `npx shadcn@latest add @gotipe/block-editor`, or by URL, which older CLI versions take too: `npx shadcn@latest add https://gotipe.com/r/block-editor.json` |
 
-The shadcn item installs the eight packages of the ready UI and writes
+The block editor item installs the eight packages of the ready UI and writes
 `components/editor.tsx`: a client component `Editor` with `initialContent` (GoTipe JSON or
 HTML) and `onChange(editor)`, which follows a `light` or `dark` class on `<html>`.
 
@@ -126,7 +127,19 @@ https://gotipe.com/docs/ui/page-editor.md.
 
 ### Headless React
 
-To edit files with YAML front matter, add `@gotipe/markdown` and follow the
+For an existing React TypeScript app, keep its React dependencies and entry point.
+The shadcn item `markdown-file` adds `markdown-file.tsx` to the configured components directory.
+Without the CLI, copy [the component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
+and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`. The item is a source
+file, not an npm package. Import the named `MarkdownFile` from the local module.
+
+Pass a stable `fileId`, the loaded `source` string and an `onSave(fileId, text)` callback
+in a client component. Wait for the selected file's contents before mounting. Empty
+text is valid. Update the host's copy in the callback. A new string for the same ID
+does not overwrite the draft. Resolve outstanding edits before remounting for an
+external revision. See the [usage example](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app).
+
+To test switching files with YAML front matter, follow the
 [two-note example](https://gotipe.com/docs/frameworks/react.md). In that Vite project,
 `src/main.tsx` mounts `App`, `src/App.tsx` owns the two strings, and `src/MarkdownFile.tsx`
 keeps the active file's source snapshot. The React key is the file ID. Switching files

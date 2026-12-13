@@ -92,7 +92,14 @@ If GoTipe would be useful in your project, star the repository to keep it handy.
 
 ## Get started
 
-In an existing React project that uses shadcn/ui, add the ready-made editor:
+Already using React and shadcn/ui? For a Markdown file with your own controls, add the
+[MIT component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app). It sends your app the edited text through `onSave(fileId, text)`.
+
+```sh
+npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+```
+
+For the ready-made editor with its own toolbar and slash menu, use this item instead.
 
 ```sh
 npx shadcn@latest add @gotipe/block-editor

@@ -36,7 +36,10 @@ to `onChange`. In a headless integration, configure the editor with the
 [Markdown schema](https://gotipe.com/docs/conversion/markdown.md#with-an-editor).
 Call `openMarkdownFile` for each file. The returned function reads that editor and uses that
 file's snapshot. If you reuse the editor for another file, replace the previous save function.
-The host writes the returned text to storage.
+The host writes the returned text to storage. Detach the previous save listener before
+calling `setContent`. For an open file with autosave, follow the
+[external reload example](https://gotipe.com/docs/conversion/markdown.md#external-changes).
+It prevents the synchronous update from saving the new text with the old snapshot.
 
 ```ts
 import type { GoTipeEditor } from "@gotipe/core";
