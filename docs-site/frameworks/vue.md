@@ -1,6 +1,6 @@
 ---
 title: Vue
-description: The MIT Vue adapter with useEditor, useEditorState and EditorContent.
+description: Build a Vue 3 rich text editor with a custom toolbar. Use the MIT GoTipe adapter to format a selection and keep focus when clicking Bold.
 packages: ["@gotipe/vue"]
 ---
 
@@ -9,7 +9,8 @@ renders the document. The ready editor UI (formatting bubble, block menu, slash 
 and media controls, `PageEditor`, review) exists only for [React](/docs/frameworks/react) in
 this release; the Vue block editor is in development and not published yet.
 
-[Try the live Vue example](https://veniameen.github.io/gotipe-vue-headless-example/)
+[Try the live Vue example](https://veniameen.github.io/gotipe-vue-headless-example/),
+[edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
 or [run its source locally](https://github.com/veniameen/gotipe-vue-headless-example).
 It demonstrates Bold, Undo/Redo, component cleanup and creation-error handling with
 application-owned CSS. The initial notes use HTML; the displayed Markdown is converted
@@ -18,10 +19,13 @@ output, without a source snapshot.
 ## Install
 
 ```sh
-npm install @gotipe/core @gotipe/vue vue
+npm install @gotipe/core @gotipe/vue vue@^3.5.2
 ```
 
-Vue 3.4 or newer.
+The adapter targets Vue 3.4 or newer. If `vue-tsc` reports TS2707 for
+`EditorContent` with `@gotipe/vue@0.1.2`, use Vue 3.5.2 or newer in the 3.x line.
+That adapter release emits a component declaration with more type arguments
+than earlier Vue versions accept.
 
 ## Example
 
@@ -49,7 +53,12 @@ function toggleBold() {
 </template>
 ```
 
-`@mousedown.prevent` keeps the selection in the document while you click.
+Select just “word” in the paragraph and click Bold. Only that word should turn bold.
+The browser would normally move focus to the button on mouse down. `@mousedown.prevent`
+keeps the selection in the editor until the click runs the command. The button reads
+`aria-pressed` from the active marks, so it follows the cursor when you move it.
+
+To add Undo and Redo, see the [toolbar in NotesEditor.vue](https://github.com/veniameen/gotipe-vue-headless-example/blob/8af552dad1eb6eb43c874d55bea0c742e4dc63cf/src/NotesEditor.vue).
 
 ## API
 
