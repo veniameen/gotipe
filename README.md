@@ -57,6 +57,9 @@ It shows live subscriptions, creation errors and cleanup, without an editable re
 Edit a paragraph and undo your change in the [MIT Solid example](https://gotipe.com/examples/solid-notes/).
 The demo includes a downloadable `Notes.tsx` component for Solid 1.8 or later in the 1.x series.
 
+[Convert a Markdown file to PDF and editable Word in Node.js](https://gotipe.com/docs/conversion/overview/#convert-markdown-to-pdf-and-docx-in-nodejs).
+Change one digit in the sample note. Check that it appears in both new files and the first pair stays intact.
+
 [Render saved GoTipe JSON to HTML and plain text in Node.js](https://github.com/veniameen/gotipe-node-render-example).
 The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
 after installing the example's dependencies.

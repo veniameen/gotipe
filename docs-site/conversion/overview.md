@@ -29,6 +29,30 @@ The server column is the native converter and GoTipe Cloud export jobs, describe
 > GoTipe does not import DOCX, PDF or Notion exports, and it does not export to other
 > editors' JSON. A string passed to `setContent` is always parsed as HTML, not Markdown.
 
+## Convert Markdown to PDF and DOCX in Node.js
+
+To export one note as a PDF and an editable Word document,
+[download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip).
+Extract the archive. Run these commands in `markdown-to-pdf-docx` with Node.js 24.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm start
+```
+
+Open `note.pdf` and `note.docx` in the new `review-*` directory. Find **Draft B2**
+in the second list item. Change it to **Draft B3** in `note.md` and run `npm start`
+again. Both new files should say **Draft B3**. The first pair should still say **Draft B2**.
+
+The script calls `parseMarkdown` once, loads the resulting document into a headless
+editor and passes it to [`exportToPdf`](/docs/conversion/pdf) and
+[`exportToDocx`](/docs/conversion/docx). Word can reflow the text. Keep the Markdown
+source for the next edit. The example uses no image loader or custom extensions.
+
+[Share a result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml)
+with your Node.js version and what happened in each file. Reports are public.
+Leave private documents and file paths out.
+
 ## Install
 
 ```sh

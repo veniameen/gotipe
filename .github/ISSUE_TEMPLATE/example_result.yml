@@ -1,0 +1,33 @@
+name: Markdown example result
+description: Tell us what happened when you tried the export or the two-file example.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use the sample notes only. Keep your files, paths,
+        private URLs and credentials out of the report. For security concerns, use
+        [private reporting](https://github.com/veniameen/gotipe/security/advisories/new).
+  - type: dropdown
+    id: example
+    attributes:
+      label: Which example did you try?
+      options:
+        - Markdown to PDF and DOCX in Node.js
+        - Switching two Markdown files in GoTipe with React
+        - Offline two-file check in another editor
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you change and what happened?
+      description: |
+        For export, did the new digit appear in both files? For the two notes, what
+        survived the save? If you got stuck, give the step and a short, sanitized error.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version, if known
+      description: Node.js, browser or editor name and version.

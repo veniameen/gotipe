@@ -42,6 +42,10 @@ const { text, snapshot: next } = serializeMarkdown(doc, snapshot);
 
 For a long document saved after every edit, `serializeMarkdown(doc, snapshot, { fingerprints })` takes a `WeakMap` you keep between calls: a top-level block object it has seen is not fingerprinted again. Use it only when blocks are never changed in place, so that a changed block is a new object, as the blocks of `editor.getViewState()` are. The text is the same with and without it.
 
+To print the parsed document or send a copy for review,
+[download the Node.js example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
+and [export one Markdown note to PDF and Word](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
+
 ## When unchanged code needs a fence
 
 Move the command `git status` below a list. The four spaces that made it a code block at the start of the file can now put it inside the last list item. GoTipe adds a fence so the command still opens as a separate code block.
