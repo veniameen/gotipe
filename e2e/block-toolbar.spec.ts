@@ -302,21 +302,18 @@ test.describe("Block toolbar", () => {
   });
 
   test("toolbar remains clickable when moving from block text into left gutter", async ({ page }) => {
+    await waitForNotionEditorHook(page);
     const blocks = page.locator("[data-gotipe-content] > [data-block-id]");
     const before = await blocks.count();
-
-    const points = await page.evaluate(() => {
-      const block = document.querySelector("[data-gotipe-content] > [data-block-id]") as HTMLElement | null;
-      if (!block) return null;
+    const first = blocks.first();
+    const position = await first.evaluate((block) => {
       const rect = block.getBoundingClientRect();
       return {
-        startX: rect.left + Math.min(120, Math.max(24, rect.width / 3)),
-        startY: rect.top + Math.min(24, Math.max(10, rect.height / 2)),
+        x: Math.min(120, Math.max(24, rect.width / 3)),
+        y: Math.min(24, Math.max(10, rect.height / 2)),
       };
     });
-    expect(points).not.toBeNull();
-
-    await page.mouse.move(points!.startX, points!.startY);
+    await first.hover({ position });
     await expect(page.locator(".gotipe-block-toolbar")).toBeVisible();
 
     const addButton = page.locator(`button[aria-label="${ADD_BLOCK_LABEL}"]`);

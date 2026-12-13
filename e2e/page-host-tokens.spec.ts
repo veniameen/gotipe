@@ -70,24 +70,23 @@ test.describe('PageEditor: host tokens of 0.1.5', () => {
   });
 
   test('a heading first after the title stands as a paragraph would, and --gt-head-after-heading sets its own gap', async ({ page }) => {
-    /** The gap between the title and the first block after it, for a page of this Markdown. */
-    const gap = async (markdown: string) => {
+    const gap = async (block: 'p' | 'h2') => {
+      const markdown = block === 'p' ? '# Title\n\nA paragraph first.\n' : '# Title\n\n## A heading first\n\nText.\n';
       await page.evaluate((text) => window.__GOTIPE_PAGE_EXAMPLE__!.setMarkdown(text), markdown);
       await expect(page.locator('[data-gotipe-content] > .gotipe-page-title')).toHaveText('Title');
-      return page.evaluate(() => {
-        const title = document.querySelector('[data-gotipe-content] > .gotipe-page-title')!;
-        const first = title.nextElementSibling!;
-        return first.getBoundingClientRect().top - title.getBoundingClientRect().bottom;
+      // The title stays the same while the new Markdown replaces the block below it.
+      return page.locator(`[data-gotipe-content] > .gotipe-page-title + ${block}`).evaluate((first) => {
+        return first.getBoundingClientRect().top - first.previousElementSibling!.getBoundingClientRect().bottom;
       });
     };
-    const paragraph = await gap('# Title\n\nA paragraph first.\n');
-    const heading = await gap('# Title\n\n## A heading first\n\nText.\n');
+    const paragraph = await gap('p');
+    const heading = await gap('h2');
     expect(paragraph).toBeGreaterThan(0);
     expect(Math.abs(heading - paragraph)).toBeLessThan(0.5);
     // two pixels over the title's own gap: the heading, and only the heading, stands lower
     await setToken(page, '--gt-head-after-heading', 'calc(var(--gt-head-after) + 2px)');
-    expect(Math.abs((await gap('# Title\n\n## A heading first\n\nText.\n')) - (paragraph + 2))).toBeLessThan(0.5);
-    expect(Math.abs((await gap('# Title\n\nA paragraph first.\n')) - paragraph)).toBeLessThan(0.5);
+    expect(Math.abs((await gap('h2')) - (paragraph + 2))).toBeLessThan(0.5);
+    expect(Math.abs((await gap('p')) - paragraph)).toBeLessThan(0.5);
   });
 
   test("a cursor flag's label takes the flag's size by default and its own with the tokens, compact or not", async ({ page }) => {
