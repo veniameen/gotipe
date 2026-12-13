@@ -23,7 +23,8 @@ bring content in. No converter fetches URLs on its own.
 | ProseMirror, Tiptap, Slate, Lexical JSON | [`@gotipe/migration`](/docs/conversion/migration) | — | — | — |
 
 The server column is the native converter and GoTipe Cloud export jobs, described in
-[Server-side conversion](/docs/conversion/server).
+[Server-side conversion](/docs/conversion/server). To convert a file in a shell,
+[install the Rust CLI and export a Markdown table](/docs/conversion/server#convert-markdown-to-pdf-and-docx-with-the-rust-cli).
 
 > [!NOTE]
 > GoTipe does not import DOCX, PDF or Notion exports, and it does not export to other

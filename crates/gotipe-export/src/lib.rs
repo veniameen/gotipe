@@ -1,3 +1,13 @@
+//! Convert GoTipe documents to HTML, Markdown, plain text, PDF and DOCX.
+//!
+//! The `pdf` and `docx` features enable the two binary writers. To convert a file
+//! from a shell, see the [CLI example](https://gotipe.com/docs/conversion/server/#convert-markdown-to-pdf-and-docx-with-the-rust-cli).
+//!
+//! Use [`input::document_from_json`] for a document saved with the editor's
+//! `getJSON()`. With the `markdown` feature, `markdown::from_markdown` reads
+//! Markdown using a schema from `gotipe-core`. Pass the same document to
+//! `pdf::to_pdf` and `docx::to_docx` to create both files.
+
 #[cfg(feature = "image-data")]
 mod assets;
 #[cfg(any(feature = "pdf", feature = "docx"))]

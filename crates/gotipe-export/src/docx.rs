@@ -381,6 +381,21 @@ impl Renderer {
         Ok(result)
     }
 }
+
+/// Write an editable Word document and return the OOXML package bytes.
+///
+/// Enable the `docx` feature. Embed image data before calling this function.
+///
+/// ```
+/// use gotipe_export::input::document_from_json;
+/// use gotipe_export::docx::{to_docx, DocxOptions};
+///
+/// let json = r#"{"version":1,"blocks":[{"id":"fee","type":"paragraph","content":[{"text":"EUR 240"}]}]}"#;
+/// let document = document_from_json(json)?;
+/// let bytes = to_docx(&document, &DocxOptions::default())?;
+/// assert!(bytes.starts_with(b"PK"));
+/// # Ok::<(), gotipe_export::ConvertError>(())
+/// ```
 pub fn to_docx(doc: &Document, options: &DocxOptions) -> Result<Vec<u8>, ConvertError> {
     crate::document_checks::validate_marks(&doc.blocks)?;
     crate::assets::check_document_images(&doc.blocks)?;

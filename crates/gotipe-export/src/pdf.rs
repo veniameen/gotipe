@@ -128,6 +128,20 @@ fn document_metadata(options: &PdfOptions) -> Result<metadata::DocumentMetadata<
     })
 }
 
+/// Lay out a document with the bundled fonts and return the PDF bytes.
+///
+/// Enable the `pdf` feature. Embed image data before calling this function.
+///
+/// ```
+/// use gotipe_export::input::document_from_json;
+/// use gotipe_export::pdf::{to_pdf, PdfOptions};
+///
+/// let json = r#"{"version":1,"blocks":[{"id":"fee","type":"paragraph","content":[{"text":"EUR 240"}]}]}"#;
+/// let document = document_from_json(json)?;
+/// let bytes = to_pdf(&document, &PdfOptions::default())?;
+/// assert!(bytes.starts_with(b"%PDF-"));
+/// # Ok::<(), gotipe_export::ConvertError>(())
+/// ```
 pub fn to_pdf(doc: &Document, options: &PdfOptions) -> Result<Vec<u8>, ConvertError> {
     let (width, height) = dimensions(options)?;
     let meta = document_metadata(options)?;

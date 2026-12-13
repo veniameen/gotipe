@@ -9,6 +9,9 @@ homepage.workspace = true
 keywords = ["pdf", "docx", "markdown", "export", "editor"]
 categories = ["text-processing", "encoding"]
 
+[package.metadata.docs.rs]
+features = ["pdf", "docx"]
+
 [features]
 default = ["html", "markdown", "plaintext"]
 html = ["ammonia"]

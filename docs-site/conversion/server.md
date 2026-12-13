@@ -1,12 +1,12 @@
 ---
 title: Server-side conversion
-description: Convert documents on a server with the npm packages in Node, the native gotipe-convert binary, or GoTipe Cloud export jobs.
+description: Convert Markdown to PDF and DOCX from the command line with the gotipe-convert Rust CLI, export from Node.js or run GoTipe Cloud jobs.
 packages: ["@gotipe/export", "@gotipe/export-wasm", "@gotipe/sdk"]
 license: MIT
 ---
 
-There are three ways to convert documents without a browser. All of them use the same PDF
-and DOCX renderer as the browser, so a PDF made on the server matches one made on the client.
+GoTipe can convert documents in a Node.js process, a native command or a Cloud job.
+All three use the same PDF and DOCX renderer as the browser.
 
 | Path | Use it when | PDF and DOCX options |
 |---|---|---|
@@ -62,16 +62,63 @@ overwriting the input or saving an output file.
 
 ## gotipe-convert
 
-`gotipe-convert` is the native Rust converter that GoTipe Cloud runs. It reads one input from
-stdin and writes the result to stdout. It is not published as a download; build it from the
-repository with a stable Rust toolchain:
+`gotipe-convert` is the native Rust converter that GoTipe Cloud runs. It reads one input
+from stdin and writes the result to stdout. The fonts are built into the binary.
+
+### Convert Markdown to PDF and DOCX with the Rust CLI
+
+To create a PDF and an editable Word table from the command line, install
+`gotipe-convert` from [crates.io](https://crates.io/crates/gotipe-export) with Cargo.
+Start in an empty directory with a POSIX shell and a stable Rust toolchain. Cargo
+builds the binary under `tools/bin`. No repository checkout is needed.
+
+```sh
+cargo install gotipe-export --version '=0.1.0' --features pdf,docx,cli --bin gotipe-convert --root ./tools
+```
+
+Save this table as `fees.md`.
+
+```md
+# Estimate
+
+| Item | Fee |
+| --- | ---: |
+| Site visit | EUR 240 |
+| Route map | EUR 120 |
+```
+
+Parse the Markdown once. Both writers take the resulting GoTipe JSON as input.
+The shell replaces the three output files on each run.
+
+```sh
+./tools/bin/gotipe-convert parse-markdown < fees.md > fees.json &&
+  ./tools/bin/gotipe-convert pdf < fees.json > fees.pdf &&
+  ./tools/bin/gotipe-convert docx < fees.json > fees.docx
+```
+
+Change `EUR 240` to `EUR 250` in `fees.md` and rerun all three commands. Look for
+`EUR 250` beside “Site visit” in the PDF and in the first data row of the editable
+Word table. If you skip the first command, both files still show the old price.
+
+The CLI cannot read a relative image path such as `./logo.png`. For a Markdown
+file with a local logo, use the [Node.js example](/docs/conversion/overview#export-a-table-and-a-local-image).
+If a command fails, [report the step and its first error line](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Rust%20CLI%20table%20export)
+using only the sample table. Remove local paths and private data first.
+
+### Build from the repository
+
+To try the code in your checkout, run this from the repository root.
 
 ```sh
 cargo build --locked --release -p gotipe-export --features pdf,docx,cli --bin gotipe-convert
 # or: pnpm build:converter
 ```
 
-The binary is `target/release/gotipe-convert`, with the export fonts compiled in.
+### Command reference
+
+These commands assume `gotipe-convert` is on your `PATH`. Otherwise use
+`./tools/bin/gotipe-convert` for the standalone binary or `./target/release/gotipe-convert`
+for a repository build.
 
 ```sh
 gotipe-convert pdf < document.json > document.pdf
