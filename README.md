@@ -80,7 +80,8 @@ under a new peer ID. Saving is explicit application code; no browser or cloud ac
 
 Stuck on installation, migration or saving? [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 Describe what you tried. You can ask without building this repository.
-[Other ways to get help](SUPPORT.md) include private security reports and example results.
+[Other ways to get help](https://github.com/veniameen/gotipe/blob/main/SUPPORT.md) include
+private security reports and example results.
 
 If GoTipe would be useful in your project, star the repository to keep it handy.
 
@@ -147,8 +148,9 @@ the supported Markdown constructs, not arbitrary JSON.
 
 ## AI coding agents
 
-The [GoTipe skill](.agents/skills/gotipe/SKILL.md) helps your agent set up the editor and
-debug an integration. Choose one installer and run it in your application's repository.
+The [GoTipe skill](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/SKILL.md)
+helps your agent set up the editor and debug an integration. Choose one
+installer and run it in your application's repository.
 
 **GitHub CLI (tested with 2.107.0)**
 
@@ -179,10 +181,10 @@ npx skills@1.10.0 add veniameen/gotipe --skill gotipe
 In Claude Code: `/plugin marketplace add veniameen/gotipe`, then `/plugin install gotipe@gotipe`.
 Tools that discover skills by domain can read the [GoTipe skill index](https://gotipe.com/.well-known/agent-skills/index.json).
 
-The [repository guide for agents](llms.txt) includes a runnable Markdown check and links for
-choosing an adapter, migrating from Tiptap and restoring offline edits. For the complete list
-of pages, see the [documentation index](https://gotipe.com/llms.txt). Each page is available
-as Markdown at the same address with `.md` instead of the trailing slash.
+The [repository guide for agents](https://github.com/veniameen/gotipe/blob/main/llms.txt)
+includes a runnable Markdown check and links for choosing an adapter, migrating from Tiptap
+and restoring offline edits. For the complete list of pages, see the
+[documentation index](https://gotipe.com/llms.txt). Each page is available as Markdown at the same address with `.md` instead of the trailing slash.
 
 ## Engine and collaboration
 

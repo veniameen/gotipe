@@ -153,6 +153,26 @@ export function plainText(content) {
   return content.map((span) => String(span.text).replace(/\n/g, " ")).join("");
 }
 
+/** Directories can mirror the README without a base URL for repository files. */
+export function readmeLinkErrors(links, fileExists) {
+  const errors = [];
+  const prefix = "/veniameen/gotipe/blob/main/";
+  for (const href of links) {
+    if (href.startsWith("#")) continue;
+    const url = URL.parse(href);
+    if (!href.startsWith("https://") || !url) {
+      errors.push(`expected an absolute HTTPS link for README mirrors: ${href}`);
+      continue;
+    }
+    const { origin, pathname } = url;
+    if (origin === "https://github.com" && pathname.startsWith(prefix)) {
+      const file = pathname.slice(prefix.length);
+      if (!fileExists(file)) errors.push(`missing file linked from the README: ${href}`);
+    }
+  }
+  return errors;
+}
+
 /** The root llms.txt is read away from the site. Its docs links need absolute Markdown URLs. */
 export function agentIndexErrors(links, pages) {
   const errors = [];

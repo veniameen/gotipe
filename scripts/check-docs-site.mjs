@@ -5,11 +5,12 @@
 // - the GoTipe Markdown codec reads every page with no raw (markdownRaw) blocks;
 // - the body starts at H2; alerts are GFM kinds; fenced code names its language;
 // - `demo` blocks name a demo of the README's list, at most one per page;
-// - internal links point at a listed page and, with an anchor, at one of its headings.
+// - internal links point at a listed page and, with an anchor, at one of its headings;
+// - README Markdown links use absolute destinations outside the current page;
 // - links from the repository guide for agents name published Markdown pages.
 // The site that renders these pages checks them against its renderer in its own repository.
 
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -19,6 +20,7 @@ import {
   internalTarget,
   plainText,
   readmeDemoNames,
+  readmeLinkErrors,
   splitFrontMatter,
 } from "./docs-site/rules.mjs";
 
@@ -144,12 +146,20 @@ for (const [slug, { links }] of pages) {
   }
 }
 
-// A standalone --root fixture contains only docs-site, without the repository guide.
-if (rootArg < 0) {
-  const { doc } = parseMarkdown(readFileSync(path.join(repo, "llms.txt"), "utf8"));
+function repositoryLinks(name) {
+  const { doc } = parseMarkdown(readFileSync(path.join(repo, name), "utf8"));
   const links = [];
   walk(doc.blocks, (block) => collectLinks(block, links));
-  for (const message of agentIndexErrors(links, pages)) errors.push(`llms.txt: ${message}`);
+  return links;
+}
+
+// A standalone --root fixture contains only docs-site, without the repository files.
+if (rootArg < 0) {
+  const fileExists = (file) => statSync(path.join(repo, file), { throwIfNoEntry: false })?.isFile();
+  for (const message of readmeLinkErrors(repositoryLinks("README.md"), fileExists))
+    errors.push(`README.md: ${message}`);
+  for (const message of agentIndexErrors(repositoryLinks("llms.txt"), pages))
+    errors.push(`llms.txt: ${message}`);
 }
 
 if (errors.length) {

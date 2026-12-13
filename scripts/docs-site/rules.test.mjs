@@ -8,6 +8,7 @@ import {
   internalTarget,
   plainText,
   readmeDemoNames,
+  readmeLinkErrors,
   splitFrontMatter,
 } from "./rules.mjs";
 
@@ -105,6 +106,36 @@ describe("demos", () => {
     const readme = "- **Live demo**: … Names: `tables`,\n  `ai`, `i18n`. At most one per page.";
     assert.deepEqual(readmeDemoNames(readme), ["tables", "ai", "i18n"]);
     assert.deepEqual(readmeDemoNames("No list here."), []);
+  });
+});
+
+describe("links in copies of the repository README", () => {
+  const blob = "https://github.com/veniameen/gotipe/blob/main/";
+  const exists = (file) => file === "SUPPORT.md";
+
+  it("accepts absolute links, a file with an anchor and a same-page fragment", () => {
+    assert.deepEqual(
+      readmeLinkErrors(
+        [`${blob}SUPPORT.md#share-a-result`, "https://gotipe.com/llms.txt", "#examples"],
+        exists,
+      ),
+      [],
+    );
+  });
+
+  it("flags paths that a directory cannot resolve and stale GitHub file links", () => {
+    for (const href of [
+      "SUPPORT.md",
+      "./llms.txt",
+      "/docs/",
+      ".agents/skills/gotipe/SKILL.md",
+      `${blob}missing.md`,
+      "https://",
+    ]) {
+      const errors = readmeLinkErrors([href], exists);
+      assert.equal(errors.length, 1, href);
+      assert.ok(errors[0].includes(href));
+    }
   });
 });
 
