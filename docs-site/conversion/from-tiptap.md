@@ -12,6 +12,15 @@ editor code, not as a swap of imports.
 
 Start with the [read-only audit of saved Tiptap JSON](/docs/guides/audit-tiptap-json-before-migration) to identify custom nodes and fields that need a mapping before the switch.
 
+To see how a document can pass schema validation and still lose a field, download the
+[offline Tiptap audit (ZIP)](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip.sha256).
+Extract the archive and run `node check.mjs` in the project folder with Node.js 24. The editor
+can store the approval rule as raw JSON, but the heading owner still lives in `unmapped`.
+[Try changing the approval count](/docs/guides/audit-tiptap-json-before-migration#start-with-one-saved-document)
+or [share the sample result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Tiptap%20JSON%20audit).
+Issues are public. Keep your own exports, paths and logs private.
+
 ## What moves and what does not
 
 Moves automatically, with `@gotipe/migration`:

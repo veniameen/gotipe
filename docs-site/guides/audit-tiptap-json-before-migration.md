@@ -10,14 +10,39 @@ approve” in a custom node, check what happens to that rule before you replace 
 The script below reads exported JSON files and prints one report per document. You can run
 it on a copy of your data without starting an editor or connecting to a database.
 
+## Start with one saved document
+
+Download the [offline Tiptap audit (ZIP)](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip)
+and compare its [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip.sha256).
+Extract it and open a terminal in the `gotipe-tiptap-audit` folder. With Node.js 24 installed
+you can run both samples offline, without installing npm packages.
+
+```sh
+node check.mjs
+```
+
+The plain paragraph passes `FullPreset`. The release note fails until the editor accepts
+`markdownRaw`. Now both documents pass. Where did the owner go? Look for
+`releaseOwner = QA` in the output. The converter kept that field in `unmapped`, outside
+the document you would normally save.
+
+In the sample `release-note.json`, change `"required": 2` to `"required": 3` and rerun
+the command. The last line should now say `approvalGate requires 3 approvals`.
+The raw block kept the data. Your app still has to enforce the rule.
+[Report the sample result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Tiptap%20JSON%20audit).
+The issue is public. Leave out private files, paths and logs.
+
+For your own exports, run `node audit.mjs` with paths to copies of your JSON files.
+Keep the output local. Only `check.mjs` exercises the two sample schemas.
+
+## Run the audit from source
+
 Download [audit.mjs](https://gotipe.com/examples/tiptap-audit/audit.mjs),
 [release-note.json](https://gotipe.com/examples/tiptap-audit/release-note.json) and
 [plain-note.json](https://gotipe.com/examples/tiptap-audit/plain-note.json) into the same directory,
 or copy the code blocks below into files with those names.
 
-## Start with one saved document
-
-In an empty directory, install the versions used in this example. The script runs on Node.js
+In that directory, install the versions used in this example. The script runs on Node.js
 and uses the ProseMirror converter because Tiptap stores documents in that format.
 
 ```sh
