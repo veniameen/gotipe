@@ -131,9 +131,30 @@ the supported Markdown constructs, not arbitrary JSON.
 
 ## AI coding agents
 
-GoTipe ships a skill that teaches coding agents to install, configure and debug it.
-The `skills` installer below requires Node.js 22.20 or newer.
-Run it from your application's directory:
+The [GoTipe skill](.agents/skills/gotipe/SKILL.md) helps your agent set up the editor and
+debug an integration. Choose one installer and run it in your application's repository.
+
+**GitHub CLI (tested with 2.107.0)**
+
+Preview the skill and its references before installing. The skill lives in the hidden
+`.agents` directory. Specify `@main` to read the current instructions. Without a ref,
+GitHub CLI can select an older release.
+
+```sh
+gh skill preview veniameen/gotipe gotipe@main --allow-hidden-dirs
+```
+
+To install for Codex in this project, run
+
+```sh
+gh skill install veniameen/gotipe gotipe@main --allow-hidden-dirs --agent codex --scope project
+```
+
+For GitHub Copilot or Cursor, replace `codex` with `github-copilot` or `cursor`. All three
+use `.agents/skills/gotipe` at project scope, so a single installation is enough.
+For a fixed revision, replace `main` in both commands with the commit SHA you reviewed.
+
+**Node.js (22.20 or newer)**
 
 ```sh
 npx skills@1.10.0 add veniameen/gotipe --skill gotipe
