@@ -16,7 +16,10 @@ editor UI and themes are not included.
 npm install @gotipe/core @gotipe/vue vue
 ```
 
-Vue 3.4 or newer.
+The adapter targets Vue 3.4 or newer. If your project uses `@gotipe/vue@0.1.2`
+and reports TS2707 on `EditorContent`, use Vue 3.5.2 or newer in the 3.x line.
+The declaration in that adapter release uses more type arguments than earlier
+Vue versions accept.
 
 ## Usage
 

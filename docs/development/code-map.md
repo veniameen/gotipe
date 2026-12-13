@@ -22,6 +22,11 @@
 | Toolbar failure diagnostics | `e2e/helpers/floating-toolbar-diagnostics.ts`, `e2e/page-editor.spec.ts`, `.github/workflows/webkit-toolbar-diagnostic.yml` | bounded observation of the existing viewport assertion; failure capture preserves its error; a manual five-attempt WebKit run retains evidence without changing the normal test policy |
 | Coding agents | `.agents/skills/gotipe`, `.agents/.claude-plugin`, `.claude-plugin/marketplace.json`, `context7.json` | the skill users' agents load to integrate GoTipe, its Claude Code marketplace, and what Context7 indexes (`docs-site`, package READMEs); not rules for working on this repository |
 
+The Vue renderer in `packages/vue/src/editor-content.ts` keeps the public component type
+compatible with the minimum Vue 3.4 peer. The packed consumer fixture in
+`scripts/quality/vue-consumer.ts` checks the optional props and editor ref against both
+the workspace release and the minimum peer in CI.
+
 Direction: applications → UI/adapters/features → core → WASM.
 Markdown and the SDK are self-contained. The core uses its own `@gotipe/markdown`
 for identical serialization in JS/WASM and does not depend on UI/adapters/demos.

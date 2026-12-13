@@ -10,8 +10,12 @@ import {
   toSafeHref,
 } from "@gotipe/core";
 import {
+  type ComponentOptionsMixin,
+  type DefineComponent,
   type PropType,
+  type PublicProps,
   type ShallowRef,
+  type VNode,
   type VNodeChild,
   defineComponent,
   h,
@@ -340,13 +344,40 @@ function renderBlock(
   }
 }
 
+// Vue 3.5 infers more DefineComponent arguments than 3.4 accepts. Keep the resolved
+// props on the instance and mark all six as defaulted for callers.
+type Empty = Record<never, never>;
+type EditorContentProps = {
+  editor: VueEditorSource;
+  blockViews: VueBlockViews;
+  ariaLabel: string;
+  hostLayers: string[];
+  placeholder?: VuePlaceholder;
+  math?: VueMath;
+};
+
+type EditorContentComponent = DefineComponent<
+  EditorContentProps,
+  () => VNode,
+  Empty,
+  Empty,
+  Empty,
+  ComponentOptionsMixin,
+  ComponentOptionsMixin,
+  Empty,
+  string,
+  PublicProps,
+  Readonly<EditorContentProps>,
+  Required<EditorContentProps>
+>;
+
 /**
  * Reactive document renderer; owns mounting but never destroys a supplied editor.
  * `hostLayers` names the decoration layers the host draws itself (e.g. `collaboration`); they
  * are left out. `placeholder` is a `VuePlaceholder`, `math` a `VueMath`. The props carry no
  * comments of their own: inside the props object they would ship in the JavaScript.
  */
-export const EditorContent = defineComponent({
+export const EditorContent: EditorContentComponent = defineComponent({
   name: "GoTipeEditorContent",
   props: {
     editor: { type: Object as PropType<VueEditorSource>, default: null },

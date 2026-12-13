@@ -112,6 +112,12 @@ declarations without `skipLibCheck`, headless SSR/Markdown, a PDF/DOCX call, and
 `GoTipeError` across all `@gotipe/core` entry points in ESM and CJS (D-166).
 The command requires a prior build of JS, core WASM, and the optional export WASM.
 
+`pnpm check:consumer --vue-min` also installs the packed Vue adapter, core and Markdown
+with Vue 3.4.0 in a second project. This is the CI check and can fetch the older peer from
+the registry. Both consumers compile `scripts/quality/vue-consumer.ts` with declaration
+checking enabled. A declaration inferred against newer Vue types may use more generic
+arguments than the minimum peer supports even when the JavaScript runs on both.
+
 `check:packages` also holds the packed JS of every package with optional peers (`@gotipe/wasm`,
 `@gotipe/export-wasm`, `shiki`) to the rule of webpack and Turbopack, the bundlers of Next.js: an
 app that leaves a peer out builds only if each `import()` or `require()` of it is written

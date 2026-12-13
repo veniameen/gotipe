@@ -124,14 +124,51 @@ writeFileSync(
       skipLibCheck: false,
       types: [],
     },
-    include: ["types.ts"],
+    include: ["types.ts", "vue-consumer.ts"],
   }),
 );
-run(
-  process.execPath,
-  [path.join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.json"],
-  consumer,
-);
+const vueFixture = readFileSync(path.join(root, "scripts/quality/vue-consumer.ts"), "utf8");
+const typecheck = [path.join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.json"];
+writeFileSync(path.join(consumer, "vue-consumer.ts"), vueFixture);
+run(process.execPath, typecheck, consumer);
+
+// A newer Vue can emit more DefineComponent arguments than the declared minimum accepts.
+// Keep the default local archive check offline. The explicit minimum check can fetch Vue 3.4.
+if (process.argv.includes("--vue-min")) {
+  const minimum = path.join(runRoot, "vue-min");
+  mkdirSync(minimum);
+  const packed = Object.fromEntries(
+    ["@gotipe/vue", "@gotipe/core", "@gotipe/markdown"].map((name) => [name, dependencies[name]]),
+  );
+  writeFileSync(
+    path.join(minimum, "package.json"),
+    JSON.stringify({
+      name: "gotipe-vue-minimum",
+      private: true,
+      type: "module",
+      dependencies: { ...packed, vue: "3.4.0" },
+      pnpm: { overrides: packed },
+    }),
+  );
+  writeFileSync(path.join(minimum, "vue-consumer.ts"), vueFixture);
+  writeFileSync(
+    path.join(minimum, "tsconfig.json"),
+    readFileSync(path.join(consumer, "tsconfig.json")),
+  );
+  run(
+    "pnpm",
+    [
+      "install",
+      "--ignore-workspace",
+      "--prefer-offline",
+      "--ignore-scripts",
+      "--strict-peer-dependencies",
+    ],
+    minimum,
+  );
+  run(process.execPath, typecheck, minimum);
+  console.log("Packed EditorContent props passed strict type checking with Vue 3.4.0.");
+}
 const smoke = `
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';

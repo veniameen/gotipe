@@ -167,8 +167,8 @@ jobs:
       - name: Install independent PDF validators
         uses: ./.github/actions/setup-pdf-validators
 
-      - name: Install archives in an isolated consumer
-        run: pnpm check:consumer
+      - name: Install archives and check the minimum Vue peer
+        run: pnpm check:consumer --vue-min
 
       - name: Validate actual PDF and DOCX output
         run: |
