@@ -57,7 +57,32 @@ first two should still say **Draft B2**.
 The script calls `parseMarkdown` once, loads the resulting document into a headless
 editor and passes it to [`exportToPdf`](/docs/conversion/pdf) and
 [`exportToDocx`](/docs/conversion/docx). Word can reflow the text. Keep the Markdown
-source for the next edit. The example uses no image loader or custom extensions.
+source for the next edit. The text note needs no image loader or custom extensions.
+
+## Export a table and a local image
+
+Compare the same one-page proposal in [Markdown](https://gotipe.com/examples/markdown-proposal/proposal.md),
+[PDF](https://gotipe.com/examples/markdown-proposal/proposal.pdf) and
+[Word](https://gotipe.com/examples/markdown-proposal/proposal.docx).
+Look for the logo and the EUR 240 site visit. The PDF has grid lines.
+The Word file has editable table cells without borders.
+
+In the Node.js project above, change EUR 240 to EUR 250 in `proposal.md`.
+Run this command from the folder where you installed the packages.
+
+```sh
+npm run proposal
+```
+
+Open `proposal.pdf` and `proposal.docx` in the new `review-*` directory.
+Both should say EUR 250 for the site visit. The other fees should still be
+EUR 120 and EUR 90.
+
+The image sits on its own line in the Markdown. Both exporters call
+`resolveImage` for `./gotipe-logo-64.webp`. The callback reads a fixed file
+beside the script. It rejects any other path instead of opening a file or
+fetching a URL supplied by the document. Inline data images are handled by
+the exporters directly.
 
 [Share a result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml)
 with your Node.js version and what happened in each file. Reports are public.
