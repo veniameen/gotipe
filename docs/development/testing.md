@@ -16,7 +16,7 @@ CSS order, keys/mount, subscriptions, and formats. A test does not repeat the im
 | Cloud/SDK | another role/user/scope, malformed payload, storage failure, 204/errors |
 | Export | a consumer/format validator, Unicode, no format substitution |
 | Packages | tarball/files/license/exports, ESM/CJS/types, a clean consumer, optional peers a bundler can leave out |
-| Documentation (docs-site) | `pnpm check:docs-site`: nav.json, front matter, codec reads every page, links and anchors |
+| Documentation (docs-site) | `pnpm check:docs-site`: nav.json, front matter, codec reads every page, links and anchors, repository `llms.txt` links to listed Markdown pages |
 | Starters (`examples/`), `registry.json` | `pnpm check:examples`: install from npm, build, open in Chromium (production and dev server), install the registry item with the shadcn CLI |
 
 ## Commands

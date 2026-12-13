@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  agentIndexErrors,
   createSlugger,
   headingSlug,
   internalTarget,
@@ -104,5 +105,32 @@ describe("demos", () => {
     const readme = "- **Live demo**: … Names: `tables`,\n  `ai`, `i18n`. At most one per page.";
     assert.deepEqual(readmeDemoNames(readme), ["tables", "ai", "i18n"]);
     assert.deepEqual(readmeDemoNames("No list here."), []);
+  });
+});
+
+describe("repository guide for agents", () => {
+  const pages = new Set(["frameworks/vue"]);
+
+  it("accepts listed source pages alongside external references", () => {
+    const links = [
+      "https://gotipe.com/docs/frameworks/vue.md",
+      "https://gotipe.com/llms.txt",
+      "https://github.com/veniameen/gotipe",
+    ];
+    assert.deepEqual(agentIndexErrors(links, pages), []);
+  });
+
+  it("catches an obsolete path, HTML, and a guide with no documentation", () => {
+    for (const link of [
+      "https://gotipe.com/docs/frameworks/unknown.md",
+      "https://gotipe.com/docs/frameworks/vue/",
+      "/docs/frameworks/vue.md",
+      "http://gotipe.com/docs/frameworks/vue.md",
+    ]) {
+      const errors = agentIndexErrors(["https://gotipe.com/docs/frameworks/vue.md", link], pages);
+      assert.equal(errors.length, 1);
+      assert.ok(errors[0].includes(link));
+    }
+    assert.equal(agentIndexErrors([], pages).length, 1);
   });
 });

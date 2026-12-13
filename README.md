@@ -178,8 +178,11 @@ npx skills@1.10.0 add veniameen/gotipe --skill gotipe
 
 In Claude Code: `/plugin marketplace add veniameen/gotipe`, then `/plugin install gotipe@gotipe`.
 Tools that discover skills by domain can read the [GoTipe skill index](https://gotipe.com/.well-known/agent-skills/index.json).
-Agents can also read [llms.txt](https://gotipe.com/llms.txt), which lists every docs page, and the
-Markdown copy of any page at the same address with `.md` instead of the trailing slash.
+
+The [repository guide for agents](llms.txt) includes a runnable Markdown check and links for
+choosing an adapter, migrating from Tiptap and restoring offline edits. For the complete list
+of pages, see the [documentation index](https://gotipe.com/llms.txt). Each page is available
+as Markdown at the same address with `.md` instead of the trailing slash.
 
 ## Engine and collaboration
 

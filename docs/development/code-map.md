@@ -20,7 +20,7 @@
 | Checks | `scripts/quality`, `.github/workflows`, `.github/actions/setup-pdf-validators` | architecture/build/test/packaging; shared independent PDF validator toolchain |
 | E2E fixture readiness | `e2e/helpers/editor-readiness.ts`; Notion wrapper `e2e/helpers/notion-readiness.ts` | read-only wait for a callable development hook; each fixture owns its subsequent guarded mutation |
 | Toolbar failure diagnostics | `e2e/helpers/floating-toolbar-diagnostics.ts`, `e2e/page-editor.spec.ts`, `.github/workflows/webkit-toolbar-diagnostic.yml` | bounded observation of the existing viewport assertion; failure capture preserves its error; a manual five-attempt WebKit run retains evidence without changing the normal test policy |
-| Coding agents | `.agents/skills/gotipe`, `.agents/.claude-plugin`, `.claude-plugin/marketplace.json`, `context7.json` | the skill users' agents load to integrate GoTipe, its Claude Code marketplace, and what Context7 indexes (`docs-site`, package READMEs); not rules for working on this repository |
+| Coding agents | `llms.txt`, `.agents/skills/gotipe`, `.agents/.claude-plugin`, `.claude-plugin/marketplace.json`, `context7.json` | a short task guide with links to published Markdown pages, the skill users' agents load to integrate GoTipe, its Claude Code marketplace, and what Context7 indexes (`docs-site`, package READMEs); not rules for working on this repository |
 
 The Vue renderer in `packages/vue/src/editor-content.ts` keeps the public component type
 compatible with the minimum Vue 3.4 peer. The packed consumer fixture in

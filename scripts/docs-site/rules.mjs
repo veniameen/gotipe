@@ -152,3 +152,24 @@ export function plainText(content) {
   if (!Array.isArray(content)) return "";
   return content.map((span) => String(span.text).replace(/\n/g, " ")).join("");
 }
+
+/** The root llms.txt is read away from the site. Its docs links need absolute Markdown URLs. */
+export function agentIndexErrors(links, pages) {
+  const errors = [];
+  let found = false;
+  for (const href of links) {
+    if (!href.startsWith("https://")) {
+      errors.push(`expected an absolute HTTPS link: ${href}`);
+      continue;
+    }
+    const prefix = "https://gotipe.com/docs/";
+    if (!href.startsWith(prefix)) continue;
+    if (!href.endsWith(".md") || !pages.has(href.slice(prefix.length, -3))) {
+      errors.push(`expected a listed Markdown page: ${href}`);
+      continue;
+    }
+    found = true;
+  }
+  if (!found) errors.push("no links to documentation pages");
+  return errors;
+}

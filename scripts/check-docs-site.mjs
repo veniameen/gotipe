@@ -6,6 +6,7 @@
 // - the body starts at H2; alerts are GFM kinds; fenced code names its language;
 // - `demo` blocks name a demo of the README's list, at most one per page;
 // - internal links point at a listed page and, with an anchor, at one of its headings.
+// - links from the repository guide for agents name published Markdown pages.
 // The site that renders these pages checks them against its renderer in its own repository.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -13,6 +14,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   DEMO_LANGUAGE,
+  agentIndexErrors,
   createSlugger,
   internalTarget,
   plainText,
@@ -67,6 +69,13 @@ function walk(blocks, visit) {
   }
 }
 
+function collectLinks(block, links) {
+  if (!Array.isArray(block.content)) return;
+  for (const span of block.content)
+    for (const mark of span.marks)
+      if (mark.type === "link") links.push(String(mark.attrs?.href ?? ""));
+}
+
 // ---- nav.json and the files ----
 const nav = readNav();
 const listed = nav.sections.flatMap((section) => section.pages);
@@ -113,10 +122,7 @@ for (const slug of seen) {
         if (!demos.has(name)) fail(slug, `unknown demo \`${name}\``);
       }
     }
-    if (Array.isArray(block.content))
-      for (const span of block.content)
-        for (const mark of span.marks)
-          if (mark.type === "link") links.push(String(mark.attrs?.href ?? ""));
+    collectLinks(block, links);
   });
   if (demoCount > 1) fail(slug, `${demoCount} demos: at most one per page`);
   pages.set(slug, { anchors, links });
@@ -136,6 +142,14 @@ for (const [slug, { links }] of pages) {
     else if (target.anchor && !page.anchors.has(target.anchor))
       fail(slug, `link ${href}: no heading #${target.anchor} on ${target.slug}`);
   }
+}
+
+// A standalone --root fixture contains only docs-site, without the repository guide.
+if (rootArg < 0) {
+  const { doc } = parseMarkdown(readFileSync(path.join(repo, "llms.txt"), "utf8"));
+  const links = [];
+  walk(doc.blocks, (block) => collectLinks(block, links));
+  for (const message of agentIndexErrors(links, pages)) errors.push(`llms.txt: ${message}`);
 }
 
 if (errors.length) {

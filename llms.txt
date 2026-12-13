@@ -1,0 +1,50 @@
+# GoTipe
+
+> GoTipe is a block editor for applications that work with Markdown, rich text or document JSON. It has a TypeScript engine and a Rust/WebAssembly engine. The core, Markdown codec and headless adapters are MIT-licensed. The ready-made React interface, theme and AI UI use the GoTipe Commercial License.
+
+## Edit a Markdown file without reformatting the rest
+
+In an empty directory with Node.js, run `npm init -y` and then `npm install --save-exact @gotipe/markdown@0.1.3`. Save this as `check.mjs` and run `node check.mjs`. The assertion checks the entire string, including the CRLF line endings and the spaces after the list marker.
+
+```js
+import assert from "node:assert/strict";
+import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+
+const source = "*   Keep this spacing\r\n\r\nStatus: queued.\r\n";
+const { doc, snapshot } = parseMarkdown(source);
+assert.equal(doc.blocks.length, 2);
+const [list, status] = doc.blocks;
+assert.equal(status.type, "paragraph");
+assert.equal(status.content.length, 1);
+assert.equal(status.content[0].text, "Status: queued.");
+const updated = { ...status, content: [{ ...status.content[0], text: "Status: ready." }] };
+const saved = serializeMarkdown({ ...doc, blocks: [list, updated] }, snapshot);
+assert.equal(saved.text, source.replace("queued", "ready"));
+```
+
+This two-block fixture runs outside an editor. In a live editor, apply changes through transactions. Keep the snapshot with its own file and use `saved.snapshot` for the next save. A change to surrounding Markdown syntax can require rewriting nearby blocks.
+
+- [Save to a new file and check every byte](https://gotipe.com/docs/guides/edit-markdown-without-reformatting.md) covers front matter, a UTF-8 byte order mark and mixed formatting.
+- [Markdown conversion](https://gotipe.com/docs/conversion/markdown.md) explains when a table separator changes and when an untouched block needs different indentation.
+
+## Choose a framework
+
+- [Installation](https://gotipe.com/docs/getting-started/installation.md) lists the peer packages and styles for each setup.
+- [React](https://gotipe.com/docs/frameworks/react.md) uses `useEditor` from `@gotipe/react` for a custom interface. For a ready UI, use [PageEditor](https://gotipe.com/docs/ui/page-editor.md) for a Markdown string or [BlockEditor](https://gotipe.com/docs/ui/block-editor.md) for an editor instance.
+- [Vue 3](https://gotipe.com/docs/frameworks/vue.md) uses `useEditor` and `EditorContent` from `@gotipe/vue`. Keep the selection on toolbar mousedown. The guide covers TS2707 from `vue-tsc`.
+- [Svelte and Solid](https://gotipe.com/docs/frameworks/svelte-solid.md) provide lifecycle and state. The application renders the blocks. Subscribe to `createEditorState` from `@gotipe/svelte` or use `useEditor` from `@gotipe/solid`.
+
+## Migrate, export or collaborate
+
+- [Audit Tiptap JSON](https://gotipe.com/docs/guides/audit-tiptap-json-before-migration.md) before converting a copy. [Migrate from Tiptap](https://gotipe.com/docs/conversion/from-tiptap.md) with `convertProseMirrorToGoTipe` from `@gotipe/migration`. Inspect `warnings`, `preserved` and `unmapped`. The converter works on a document snapshot and does not migrate Yjs history.
+- [Export to PDF or DOCX](https://gotipe.com/docs/conversion/server.md) in Node.js with `@gotipe/core/server`, `@gotipe/export` and `@gotipe/export-wasm`. The guide also shows the Rust CLI.
+- [Restore offline edits](https://gotipe.com/docs/collaboration/offline.md) with a shared baseline and saved CRDT updates. GoTipe collaboration in JavaScript requires the WASM engine.
+- [Merge two offline edits in Rust](https://gotipe.com/docs/resources/rust.md) and deliver the same updates twice. Both replicas should read `Review the draft by Friday.`
+- [Apply AI edits to a changed draft](https://gotipe.com/docs/guides/apply-ai-edits-after-the-document-changes.md) checks proposed edits against the current text before applying the batch. The example runs locally without a model key.
+
+## Reference
+
+- [Package licenses](https://gotipe.com/docs/resources/licensing.md) covers `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui`.
+- [All documentation pages](https://gotipe.com/llms.txt) links to the Markdown source of each guide.
+- [GoTipe integration skill](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/SKILL.md) includes setup, troubleshooting and package references.
+- [Integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml) is public. Omit private documents and credentials. Use [private reporting](https://github.com/veniameen/gotipe/security/advisories/new) for security issues.
