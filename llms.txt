@@ -37,8 +37,10 @@ This two-block fixture runs outside an editor. In a live editor, apply changes t
 ## Migrate, export or collaborate
 
 - [Audit Tiptap JSON](https://gotipe.com/docs/guides/audit-tiptap-json-before-migration.md) before converting a copy. [Migrate from Tiptap](https://gotipe.com/docs/conversion/from-tiptap.md) with `convertProseMirrorToGoTipe` from `@gotipe/migration`. Inspect `warnings`, `preserved` and `unmapped`. The converter works on a document snapshot and does not migrate Yjs history.
+- [Migrate Lexical editor state](https://gotipe.com/docs/conversion/from-lexical.md) with `convertLexicalToGoTipe`. For [Slate or Plate arrays](https://gotipe.com/docs/conversion/from-slate.md), map custom elements and flat lists before calling `convertSlateToGoTipe`. Both converters are in `@gotipe/migration`. Review unmapped fields before replacing any stored data.
 - [Export to PDF or DOCX](https://gotipe.com/docs/conversion/server.md) in Node.js with `@gotipe/core/server`, `@gotipe/export` and `@gotipe/export-wasm`. The guide also shows the Rust CLI.
 - [Restore offline edits](https://gotipe.com/docs/collaboration/offline.md) with a shared baseline and saved CRDT updates. GoTipe collaboration in JavaScript requires the WASM engine.
+- [Reopen a collaborative Markdown file](https://gotipe.com/docs/collaboration/overview.md). Save the source snapshot with its file ID and revision. The example checks the full output after duplicate delivery and a second edit, from 71 to 75 to 79 UTF-8 bytes.
 - [Merge two offline edits in Rust](https://gotipe.com/docs/resources/rust.md) and deliver the same updates twice. Both replicas should read `Review the draft by Friday.`
 - [Apply AI edits to a changed draft](https://gotipe.com/docs/guides/apply-ai-edits-after-the-document-changes.md) checks proposed edits against the current text before applying the batch. The example runs locally without a model key.
 

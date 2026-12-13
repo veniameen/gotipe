@@ -13,6 +13,8 @@ The package has no dependencies, no side effects on import and no Node-only APIs
 
 For a complete file-editing example, [change one paragraph and verify every untouched byte](/docs/guides/edit-markdown-without-reformatting), including the BOM, front matter and CRLF line endings.
 
+When two people edit the same file, [check both saves after reopening the shared document](/docs/collaboration/overview#reopen-a-collaborative-markdown-file). The example restores the CRDT updates and checks the file revision before it uses the snapshot.
+
 ```demo
 page-editor
 ```

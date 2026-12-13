@@ -58,6 +58,10 @@ export function connectWithStatus(
 
 ## Keep edits across reloads
 
+If you also save a Markdown file, [reopen it after two offline edits](/docs/collaboration/overview#reopen-a-collaborative-markdown-file).
+The local copy below restores the editor state. Your app keeps the source snapshot for
+the matching file revision separately.
+
 The provider keeps unconfirmed operations in memory only. It does not write to IndexedDB or
 any other storage, so edits the server has not confirmed are lost when the tab closes,
 unless your app saved them. Save the baseline you loaded and its `generation` together

@@ -1,6 +1,6 @@
 ---
 title: Collaboration
-description: How GoTipe keeps one document in sync between editors with its own CRDT, what is shared and what each client keeps.
+description: Sync editors with GoTipe's CRDT and reopen a shared Markdown file after offline edits. Check which bytes survive a save and what each client must keep.
 packages: ["@gotipe/collaboration", "@gotipe/core", "@gotipe/wasm"]
 license: MIT
 ---
@@ -77,6 +77,47 @@ its [review layer](/docs/review/model-edits).
 ```sh
 npm install @gotipe/core @gotipe/wasm @gotipe/collaboration
 ```
+
+## Reopen a collaborative Markdown file
+
+Two editors can agree on every word and still lose the YAML front matter on save.
+For a shared Markdown file, keep the source snapshot alongside the CRDT state.
+The snapshot holds details such as CRLF line endings that the operations alone cannot restore.
+
+Try this with Node.js 24. Save [reopen-collaborative-markdown.mjs](https://gotipe.com/examples/reopen-collaborative-markdown.mjs)
+in an empty directory and run the following commands.
+
+```sh
+npm init -y
+npm install --save-exact @gotipe/core@0.1.6 @gotipe/markdown@0.1.3 @gotipe/wasm@0.1.2 @gotipe/collaboration@0.1.1
+node reopen-collaborative-markdown.mjs
+```
+
+Alice and Bob edit separate paragraphs in a 71-byte note. A third process restores
+Bob's update, Alice's update and Bob's update again. The result is 75 bytes. A fourth
+process reopens that revision and appends a space and a check mark. The result is
+79 bytes. The example compares the full UTF-8 output on both saves. It passes JSON
+between processes and never writes to disk.
+
+It also tries three invalid saves. A snapshot from the wrong file, a stale revision
+and a snapshot whose source text differs from the stored text all fail before the
+example commits a change.
+
+For co-editing in React, use a headless editor or `BlockEditor` with `engine: "wasm"`.
+When saving Markdown after offline edits, keep the file and its snapshot in sync.
+
+1. Parse the file once with `parseMarkdown`. Give every replica the same baseline,
+   including block IDs. Store the file ID, revision and source snapshot together.
+2. Restore the [saved operations](/docs/collaboration/offline#keep-edits-across-reloads)
+   against that baseline and generation. Check that the snapshot belongs to the file
+   and revision you loaded. The demo also compares the source text before saving.
+3. Call `serializeMarkdown(editor.getJSON(), snapshot)`. Commit the text and the
+   returned snapshot together only if the stored revision still matches. If another
+   writer got there first, reload and reconcile before retrying.
+
+Your app owns these checks. The serializer cannot tell which file you meant to save.
+[Compare the same edit with and without a snapshot](https://gotipe.com/compare/#can-two-editors-preserve-the-original-markdown).
+Moving a block can still [change the syntax of its neighbour](/docs/conversion/markdown#when-unchanged-code-needs-a-fence).
 
 ## Connect to GoTipe Cloud
 

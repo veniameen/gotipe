@@ -82,10 +82,12 @@ your app
 |---|---|
 | Add a full editor to a React app | [Quick start](/docs/getting-started/quick-start) |
 | Edit Markdown files | [PageEditor](/docs/ui/page-editor) |
+| Migrate saved editor data | [Lexical editor state](/docs/conversion/from-lexical), [Slate or Plate arrays](/docs/conversion/from-slate) or [Tiptap JSON](/docs/conversion/from-tiptap) |
 | Build your own interface | [Document model](/docs/concepts/document-model), then [commands](/docs/concepts/commands) |
 | Add your own block type | [Extensions](/docs/concepts/extensions) |
 | Pick the JS or WASM engine | [Engines](/docs/getting-started/engines) |
 | Edit together in real time | [Collaboration](/docs/collaboration/overview) |
+| Save a shared Markdown file after offline edits | [Reopen a collaborative Markdown file](/docs/collaboration/overview#reopen-a-collaborative-markdown-file) |
 | Render documents on a server | [Server rendering](/docs/conversion/server) |
 
 Next: [install the packages](/docs/getting-started/installation).
