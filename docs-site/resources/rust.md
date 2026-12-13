@@ -91,6 +91,40 @@ accepts the public JSON from `editor.getJSON()` and the crate's own tagged form.
 images as base64 PNG, JPEG or GIF data before export. The PDF and DOCX writers never
 fetch image URLs.
 
+## Merge two offline edits in Rust
+
+Start with one paragraph, `the draft`. Alice types `Review ` at the start while Bob
+adds ` by Friday.` at the end. When Bob reconnects, his message arrives twice.
+Should Alice see the deadline twice?
+
+Try the [two-peer example](https://github.com/veniameen/gotipe-collaboration-restore-example/tree/main/rust)
+in a terminal with Git, Rust and Cargo. It pins `gotipe-core` and `gotipe-crdt` to 0.1.0.
+The first build needs access to crates.io unless the dependencies are cached.
+
+```sh
+git clone https://github.com/veniameen/gotipe-collaboration-restore-example.git
+cd gotipe-collaboration-restore-example/rust
+cargo run --locked --quiet
+cargo test --locked
+```
+
+```text
+Alice offline: Review the draft
+Bob offline: the draft by Friday.
+Alice after retry: Review the draft by Friday.
+Bob after retry: Review the draft by Friday.
+```
+
+Both peers start from the same document, including its block IDs. Each captures its update
+before seeing the other edit. The retry sends the same bytes with the same operation IDs.
+[The code](https://github.com/veniameen/gotipe-collaboration-restore-example/blob/main/rust/src/main.rs)
+checks that repeating either update returns no new steps and leaves the snapshots unchanged.
+
+Try changing the initial text in just one replica. The incompatible baseline test shows why
+both peers need the same starting document. The other tests cover duplicate delivery and
+two inserts at the same UTF-16 offset after an emoji. This example runs in memory.
+For a saved file and a new peer ID, see the [Node.js restore example](https://github.com/veniameen/gotipe-collaboration-restore-example).
+
 ## Build from source
 
 You need Node.js, the pnpm version named in the repository's `packageManager`, Rust stable with the `wasm32-unknown-unknown` target, `wasm-pack` and Binaryen's `wasm-opt`.
