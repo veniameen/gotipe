@@ -72,7 +72,8 @@ Two headless WASM peers merge edits after one saves its state to a Node file and
 under a new peer ID. Saving is explicit application code; no browser or cloud account is required.
 
 Stuck on installation, migration or saving? [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
-Describe what you tried; you do not need to build the GoTipe repository to ask.
+Describe what you tried. You can ask without building this repository.
+[Other ways to get help](SUPPORT.md) include private security reports and example results.
 
 If GoTipe would be useful in your project, star the repository to keep it handy.
 

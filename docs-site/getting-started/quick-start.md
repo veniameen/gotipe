@@ -275,6 +275,11 @@ export default function Home() {
 For the Markdown example, save `components/Page.tsx`, import `{ Page }` from
 `"../components/Page"` and render `<Page />` instead.
 
+If the page works in development but fails during `next build`, check that
+`"use client"` appears before the imports in the editor file. If the build still fails,
+[ask about the Next.js example on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Name the example and your Next.js version. Use the sample content in the public issue.
+
 ## Editor options
 
 `useEditor` takes the options of `createEditor` from `@gotipe/core`:

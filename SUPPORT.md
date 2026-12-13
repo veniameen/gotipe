@@ -1,0 +1,33 @@
+# Get help with GoTipe
+
+If you suspect a vulnerability, [send a private report](https://github.com/veniameen/gotipe/security/advisories/new).
+See the [security policy](SECURITY.md) for scope and response times.
+
+## Ask about an integration
+
+[Open an integration question](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+if you are stuck on installation, saving, migration or a framework adapter. Sign in
+to GitHub, give your question a title and describe your goal and where you got stuck.
+Here is a sample question.
+
+> I want to keep front matter when I save a Markdown file in React.
+> The example keeps a snapshot for each note. My app also lets a user rename a
+> file while it is open. How should I match that file with its snapshot?
+
+Use invented content in public reports. Remove tokens,
+local paths, private URLs and customer information. You can include package versions
+or a small reproduction later.
+
+## Share a result
+
+- [Markdown and export examples](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
+  Which note did you change, or did the new price appear in both the PDF and DOCX?
+- [Svelte store demo](https://github.com/veniameen/gotipe-svelte-store-example/issues/new?template=demo_result.yml).
+  What did the second counter show when you closed the first view and added a paragraph?
+
+## Report a bug or suggest a change
+
+[Report a bug](https://github.com/veniameen/gotipe/issues/new?template=bug_report.yml)
+with the smallest steps that show the difference between expected and actual behavior.
+For a [feature request](https://github.com/veniameen/gotipe/issues/new?template=feature_request.yml),
+describe the task you want to finish and where you get stuck.

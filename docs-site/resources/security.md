@@ -126,7 +126,9 @@ identifiers pass. The Cloud AI endpoint does not run it.
 
 ## Report a vulnerability
 
-Email **security@gotipe.com**. Do not open a public issue for a security problem.
+Sign in to GitHub and [report the vulnerability privately](https://github.com/veniameen/gotipe/security/advisories/new).
+Include the affected package and version and the steps to reproduce the problem.
+Keep the report out of public issues and discussions.
 
 | Phase | Target |
 |---|---|
@@ -137,8 +139,7 @@ Email **security@gotipe.com**. Do not open a public issue for a security problem
 
 In scope: the Rust crates, the TypeScript packages, the Cloud server and the infrastructure
 files in the repository. Out of scope: third-party dependencies (report them upstream), the
-documentation site and social engineering. `SECURITY.md` in the repository is the policy of
-record.
+documentation site and social engineering. See the [repository security policy](https://github.com/veniameen/gotipe/blob/main/SECURITY.md) for the full scope.
 
 ## Related
 

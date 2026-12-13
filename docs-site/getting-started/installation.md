@@ -282,6 +282,13 @@ If the server reports an unknown registry, check which project directory it open
 restart it after saving `components.json`. The catalog URL ends in `registry.json`,
 but the configuration needs the literal `{name}.json` so it can also load the item.
 
+## If installation fails
+
+Check the [peer dependencies](#peer-dependencies) against the versions in your app. If you still
+get an error, [ask for installation help on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Include the install command, the package manager version and the first error line.
+The issue is public. Remove private registry URLs, tokens and local paths.
+
 ## Next steps
 
 - [Quick start](/docs/getting-started/quick-start)
