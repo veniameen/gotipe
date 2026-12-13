@@ -67,6 +67,19 @@ Compare the same one-page proposal in [Markdown](https://gotipe.com/examples/mar
 Look for the logo and the EUR 240 site visit. The PDF has grid lines.
 The Word file has editable table cells without borders.
 
+### Try the proposal in your browser
+
+[Open the Markdown example in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fmarkdown-proposal.json)
+to make a PDF and Word document (DOCX) without installing Node.js.
+The site visit fee starts at EUR 240. Change it to EUR 250 and choose **Export PDF and DOCX**.
+Download both files. Check the logo and the three prices in the table.
+
+The demo only accepts a whole number from 1 to 9999. The first export loads
+the renderer and fonts (about 14 MB before compression). The files are generated
+in the browser. Download them before changing the fee again.
+
+### Run the local example
+
 In the Node.js project above, change EUR 240 to EUR 250 in `proposal.md`.
 Run this command from the folder where you installed the packages.
 
@@ -85,8 +98,24 @@ fetching a URL supplied by the document. Inline data images are handled by
 the exporters directly.
 
 [Share a result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml)
-with your Node.js version and what happened in each file. Reports are public.
+with your browser or Node.js version and what happened in each file. Reports are public.
 Leave private documents and file paths out.
+
+### Save the original proposal for comparison
+
+Download the original Markdown, logo, PDF and DOCX into a new folder.
+Run these commands on macOS or Linux. The image needs to stay beside the Markdown.
+
+```sh
+(
+  mkdir original-proposal &&
+  cd original-proposal &&
+  curl -fsSLO https://gotipe.com/examples/markdown-proposal/proposal.md &&
+  curl -fsSLO https://gotipe.com/examples/markdown-proposal/gotipe-logo-64.webp &&
+  curl -fsSLO https://gotipe.com/examples/markdown-proposal/proposal.pdf &&
+  curl -fsSLO https://gotipe.com/examples/markdown-proposal/proposal.docx
+)
+```
 
 ## Install
 
