@@ -23,7 +23,10 @@ cd my-editor
 npm run dev
 ```
 
-Open http://localhost:3000 and type `/` on an empty line.
+Open http://localhost:3000 and type `/` on an empty line. Close the menu with Escape.
+Type a few words and press Ctrl+Z (⌘Z on Mac). Did the original paragraph return?
+[Share the result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Next.js%20starter%20undo).
+The report is public. Leave out your document text.
 
 If installation or integration gets stuck, [ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 Include the step you reached and any error; you do not need to build the GoTipe workspace.

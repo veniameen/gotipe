@@ -1,5 +1,5 @@
 name: Example result
-description: Share a result from a Markdown edit, file switch, Tiptap audit or document export.
+description: Share what happened when you tried a GoTipe example or starter.
 body:
   - type: markdown
     attributes:
@@ -12,8 +12,8 @@ body:
     attributes:
       label: What did you try and what happened?
       description: |
-        One sentence is enough. Tell us which bytes changed, what survived a file switch,
-        which Tiptap field needed a mapping or where the new price appeared.
+        One sentence is enough. Did undo restore the paragraph? Which bytes changed?
+        Did a repeated update add a second copy? Describe the result you saw.
         If the example failed, give the step and the first error without private details.
       placeholder: I edited both notes in React. When I switched back, …
     validations:

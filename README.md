@@ -16,6 +16,16 @@
   <a href="https://gotipe.com/docs/resources/changelog/">Changelog</a>
 </p>
 
+[Try the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo) and check **Cut the release note**.
+Look at the Markdown pane. Only `[ ]` should change to `[x]`. On a phone, switch to **Markdown**
+after checking the box.
+
+[![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo)
+
+[Watch the 16-second recording](https://github.com/veniameen/gotipe/raw/refs/heads/main/.github/assets/markdown-edit-demo.mp4)
+or [run the byte check](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_guide).
+The second example changes `queued` to `ready` in a release note and checks every other byte.
+
 Edit a paragraph without reformatting the rest of your Markdown file. When you save with a source
 snapshot, GoTipe reuses the original bytes of unchanged blocks wherever the surrounding Markdown
 allows it. For example, moving indented code next to a list can require a code fence.
@@ -29,21 +39,15 @@ Choose the integration that fits your app:
 - **Commercial ready-made UI** — React `PageEditor` and `BlockEditor`, with the `@gotipe/theme`
   styles. [Package licenses](https://gotipe.com/docs/resources/licensing/).
 
-[![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/)
+[**Try the React starter**](https://gotipe.com/examples/vite-react/).
+Type a few words in a paragraph, then undo the edit. Did the original text come back?
+[Report the result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=React%20starter%20undo)
+or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
+Both replies are public. Leave out your document text.
 
-One checkbox, one changed Markdown line. This 16-second recording shows the live editor and
-source side by side. [Watch the MP4](https://github.com/veniameen/gotipe/raw/refs/heads/main/.github/assets/markdown-edit-demo.mp4)
-or [try it on the website](https://gotipe.com/).
-
-[**Try the React starter**](https://gotipe.com/examples/vite-react/) or
-[download its Vite project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip).
+To run it locally, [download the Vite project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip).
 After extraction, run `npm install` and `npm run dev` in the folder containing `package.json`.
 [View the source and setup instructions](https://github.com/veniameen/gotipe/tree/main/examples/vite-react).
-Type a few words in a paragraph, then undo the edit. Did the original text come back?
-You can [share the result on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
-
-[Run the Markdown byte-preservation example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/).
-Change `queued` to `ready` in a release note and check that every other byte stays the same.
 
 [Try the MIT Vue example](https://veniameen.github.io/gotipe-vue-headless-example/),
 [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
@@ -66,6 +70,9 @@ Change one digit in the sample note. Check that it appears in both new files and
 [Render saved GoTipe JSON to HTML and plain text in Node.js](https://github.com/veniameen/gotipe-node-render-example).
 The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
 after installing the example's dependencies.
+
+[Merge two offline edits in Rust](https://github.com/veniameen/gotipe-collaboration-restore-example/tree/main/rust).
+Two peers type into the same paragraph. Deliver an update twice and check that each word appears once.
 
 [Run the MIT collaboration restore example](https://github.com/veniameen/gotipe-collaboration-restore-example).
 Two headless WASM peers merge edits after one saves its state to a Node file and reopens

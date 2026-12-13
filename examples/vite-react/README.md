@@ -6,9 +6,10 @@ lists, callouts and code, in light and dark.
 
 [Try the running editor](https://gotipe.com/examples/vite-react/). Type a few words in a
 paragraph, then press Ctrl+Z (⌘Z on Mac). Did the paragraph return to its original text?
-If you [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t),
-mention your browser, whether you used the live demo or a local copy, and what happened.
-Leave out the document text.
+[Report the result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=React%20starter%20undo)
+or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
+Mention your browser and whether you used the demo or a local copy. Both replies are public.
+Leave out your document text.
 
 ## Start
 
