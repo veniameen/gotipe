@@ -5,6 +5,11 @@ It has no renderer component: you render the blocks and mount the editor on your
 
 [Docs](https://gotipe.com/docs/frameworks/svelte-solid/) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
 
+In the [live Svelte store demo](https://veniameen.github.io/gotipe-svelte-store-example/),
+click **Replace with two paragraphs** and watch the paragraph count change. The
+[source](https://github.com/veniameen/gotipe-svelte-store-example) shows how two views
+subscribe to the same editor store.
+
 ## Install
 
 ```sh

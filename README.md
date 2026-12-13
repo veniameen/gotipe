@@ -39,7 +39,8 @@ or [try it on the website](https://gotipe.com/).
 · [Run the React starter locally](https://github.com/veniameen/gotipe/tree/main/examples/vite-react)
 · [Run the Markdown byte-preservation example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/)
 
-[Try the MIT Vue example](https://veniameen.github.io/gotipe-vue-headless-example/)
+[Try the MIT Vue example](https://veniameen.github.io/gotipe-vue-headless-example/),
+[edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
 or [run it locally](https://github.com/veniameen/gotipe-vue-headless-example).
 It demonstrates Bold, Undo/Redo and creation-error handling with application-owned styles.
 

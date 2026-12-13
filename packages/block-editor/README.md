@@ -6,6 +6,10 @@ Markdown file and gives Markdown back.
 
 [Docs](https://gotipe.com/docs/ui/block-editor/) · [Page editor](https://gotipe.com/docs/ui/page-editor/) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
 
+Open the [Vite and React demo](https://gotipe.com/examples/vite-react/) and type `/` on a
+blank line to choose a block. The [starter source](https://github.com/veniameen/gotipe/tree/main/examples/vite-react)
+shows how to mount `BlockEditor` and load the theme.
+
 ## Install
 
 ```sh

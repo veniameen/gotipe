@@ -24,8 +24,11 @@ npm install @gotipe/core @gotipe/react react react-dom
 Headless editor for Vue:
 
 ```sh
-npm install @gotipe/core @gotipe/vue vue
+npm install @gotipe/core @gotipe/vue vue@^3.5.2
 ```
+
+With `@gotipe/vue@0.1.2`, use Vue 3.5.2 or later in the 3.x line for strict TypeScript.
+See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
 
 Server rendering, conversion scripts and tests in Node need only the core:
 

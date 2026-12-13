@@ -1,7 +1,7 @@
 {
   "name": "@gotipe/vue",
   "version": "0.1.2",
-  "description": "Vue 3 adapter for the GoTipe editor: useEditor, useEditorState and the EditorContent renderer.",
+  "description": "MIT-licensed Vue 3 adapter for the GoTipe block editor. It renders rich text and tracks editor state. Your app supplies the toolbar.",
   "keywords": [
     "gotipe",
     "editor",

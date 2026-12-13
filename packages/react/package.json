@@ -1,7 +1,7 @@
 {
   "name": "@gotipe/react",
   "version": "0.1.5",
-  "description": "React adapter for the GoTipe editor: hooks, document renderer, bubble and floating menus.",
+  "description": "MIT-licensed React adapter for the GoTipe block editor. Build your own controls with hooks, a rich text renderer and floating menus.",
   "keywords": [
     "gotipe",
     "editor",

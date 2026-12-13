@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Add, integrate, configure and debug GoTipe editors in an application. Use for BlockEditor or PageEditor in React and headless editors in React, Vue, Svelte or Solid. Covers editing Markdown files with source snapshots, checking which bytes survive a save, loading and saving JSON or HTML, host-managed uploads, real-time collaboration, comments, suggestions, versions, AI and document export. Excludes contributing to the GoTipe repository itself and unrelated application work.
+description: Add, integrate, configure and debug GoTipe editors in an application. Use for BlockEditor or PageEditor in React and headless editors in React, Vue 3, Svelte or Solid. Includes custom Vue toolbars and troubleshooting TS2707 in EditorContent. Covers editing Markdown files with source snapshots, checking which bytes survive a save, loading and saving JSON or HTML, host-managed uploads, real-time collaboration, comments, suggestions, versions, AI and document export. Excludes contributing to the GoTipe repository itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -44,7 +44,7 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 | A complete editor in React: `/` menu, block handle, formatting bubble, tables, media | `BlockEditor` from `@gotipe/block-editor`, with an editor from `useEditor` of `@gotipe/react` |
 | A React editor bound to a Markdown file (string in, string out) | `PageEditor` from `@gotipe/block-editor` |
 | Their own interface in React, MIT only | `@gotipe/core` + `@gotipe/react` (`useEditor`, `Editor` or `EditorContent`) |
-| An editor in Vue | `@gotipe/core` + `@gotipe/vue` (`useEditor`, `EditorContent`); headless only |
+| A Vue 3 rich text editor with a [custom toolbar](references/setup.md#headless-vue) | `@gotipe/core` + `@gotipe/vue` (`useEditor`, `EditorContent`); headless only |
 | An editor in Svelte or Solid | `@gotipe/core` + `@gotipe/svelte` or `@gotipe/solid`; lifecycle and state only, the app renders the blocks |
 | Conversion, validation or rendering in Node | `@gotipe/core/server` |
 

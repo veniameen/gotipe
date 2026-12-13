@@ -1,7 +1,7 @@
 {
   "name": "@gotipe/block-editor",
   "version": "0.1.6",
-  "description": "Ready React UI for GoTipe: BlockEditor with slash menu and block handle, and the Markdown PageEditor.",
+  "description": "Ready-made React block editor with a Notion-style view, slash menu and Markdown PageEditor. Licensed under the GoTipe Commercial License.",
   "keywords": [
     "gotipe",
     "editor",

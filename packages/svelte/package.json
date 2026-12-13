@@ -1,7 +1,7 @@
 {
   "name": "@gotipe/svelte",
   "version": "0.1.1",
-  "description": "Svelte 5 adapter for the GoTipe editor: a store that creates an editor and follows its state.",
+  "description": "MIT-licensed Svelte 5 store for the GoTipe block editor. Subscribe to document and selection changes and render the blocks in your app.",
   "keywords": [
     "gotipe",
     "editor",

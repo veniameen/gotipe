@@ -14,15 +14,19 @@ Every package ships ES modules, CommonJS and TypeScript types (`@gotipe/wasm` an
 | --- | --- | --- |
 | Ready React UI (`BlockEditor`, `PageEditor`) | `npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom` | `@gotipe/theme/base.css` and `@gotipe/theme/theme.css` |
 | Headless React | `npm install @gotipe/core @gotipe/react react react-dom` | none shipped |
-| Vue | `npm install @gotipe/core @gotipe/vue vue` | none shipped |
+| Vue | `npm install @gotipe/core @gotipe/vue vue@^3.5.2` | none shipped |
 | Svelte | `npm install @gotipe/core @gotipe/svelte svelte` | none shipped |
 | Solid | `npm install @gotipe/core @gotipe/solid "solid-js@^1.8.0"` | none shipped |
 | Node: server rendering, scripts, tests | `npm install @gotipe/core` | — |
 | The Rust engine (needed for collaboration) | add `npm install @gotipe/wasm` | — |
 | Code highlighting in the ready UI | add `shiki` (^1.22), optional peer of `@gotipe/block-editor` | — |
 
-Framework versions: React 18 or newer, Vue 3.4 or newer, Svelte 5 or newer, and Solid 1.x
-starting at 1.8. The [live Solid editor](https://gotipe.com/examples/solid-notes/) runs the guide's
+Use React 18 or newer, Svelte 5 or newer and Solid 1.x starting at 1.8.
+The Vue adapter declares Vue 3.4 or newer. For strict TypeScript with `@gotipe/vue@0.1.2`,
+use Vue 3.5.2 or later in the 3.x line. In an existing app, check the installed versions
+before changing dependencies. See [Headless Vue](#headless-vue) for TS2707.
+
+The [live Solid editor](https://gotipe.com/examples/solid-notes/) runs the guide's
 `Notes.tsx` component. Use the developer's package manager (`pnpm add`, `yarn add`, `bun add`) with the same
 package list.
 
@@ -150,6 +154,10 @@ creation failure. Also exported: `EditorContent`, `BubbleMenu`, `FloatingMenu`,
 
 ### Headless Vue
 
+For a custom toolbar, [try the editor](https://veniameen.github.io/gotipe-vue-headless-example/)
+or [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/).
+The single-file component below uses the MIT adapter. The application supplies its controls and CSS.
+
 ```vue title="NotesEditor.vue"
 <script setup lang="ts">
 import { DefaultPreset } from "@gotipe/core/presets";
@@ -174,6 +182,14 @@ function toggleBold() {
   <EditorContent :editor="editor" aria-label="Notes" />
 </template>
 ```
+
+Select “word” and click Bold. Only the selection should become bold. The button's
+`@mousedown.prevent` keeps focus in the editor until the command runs.
+
+Run the project's `vue-tsc --noEmit` check with library checks enabled. If it reports
+TS2707 on `EditorContent` with `@gotipe/vue@0.1.2`, that release's declaration passes
+more type arguments than Vue 3.4 or early 3.5 accepts. Check the project's Vue version
+against the [installation guidance](https://gotipe.com/docs/frameworks/vue/#install).
 
 `useEditor` returns a `ShallowRef` that holds `null` until the editor exists; it creates the
 editor in `onMounted` and destroys it in `onBeforeUnmount`. `EditorContent` has no menus, code

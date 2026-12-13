@@ -34,8 +34,11 @@ npm install @gotipe/core @gotipe/react react react-dom
 For Vue:
 
 ```sh
-npm install @gotipe/core @gotipe/vue vue
+npm install @gotipe/core @gotipe/vue vue@^3.5.2
 ```
+
+With `@gotipe/vue@0.1.2`, use Vue 3.5.2 or later in the 3.x line for strict TypeScript.
+See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
 
 ## Create an editor
 
