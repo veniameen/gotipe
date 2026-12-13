@@ -11,6 +11,7 @@ runs in the same optional WebAssembly module as [PDF export](/docs/conversion/pd
 the first call. Use it when people need to keep editing the document in Word or a compatible
 editor; use PDF when the layout must not change.
 
+[Try it in your browser](/docs/conversion/overview#try-the-proposal-in-your-browser). Change a price and check the new value in the editable table.
 To compare an editable Word file with a PDF of the same Markdown note,
 [download the Node.js example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and [try changing one digit](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
