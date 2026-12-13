@@ -11,6 +11,7 @@ to a separate WebAssembly module with its fonts inside, so the result is the sam
 browser, in Node and in the native [server converter](/docs/conversion/server). It never
 reads system fonts, never fetches URLs and never runs code from the document.
 
+[Change a price in the browser](/docs/conversion/overview#try-the-proposal-in-your-browser) and download the PDF to check the table and logo.
 Starting from a Markdown file? [Download the Node.js example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and [check the PDF and Word copy after one edit](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
 

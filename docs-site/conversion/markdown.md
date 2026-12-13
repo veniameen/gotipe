@@ -45,6 +45,7 @@ For a long document saved after every edit, `serializeMarkdown(doc, snapshot, { 
 To print the parsed document or send a copy for review,
 [download the Node.js example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and [export one Markdown note to PDF and Word](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
+You can also [edit a price in a sample table](/docs/conversion/overview#try-the-proposal-in-your-browser) and download both files in your browser.
 
 ## When unchanged code needs a fence
 

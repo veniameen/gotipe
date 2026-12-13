@@ -18,6 +18,8 @@ and DOCX renderer as the browser, so a PDF made on the server matches one made o
 
 For Markdown input, [download the runnable example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and [convert the note to PDF and DOCX](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
+You can [preview both formats in the browser](/docs/conversion/overview#try-the-proposal-in-your-browser) before installing the Node.js packages.
+
 The following example starts from JSON instead.
 
 Create a headless editor, load the document JSON and call the export functions. The editor
