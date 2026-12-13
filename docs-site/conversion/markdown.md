@@ -109,6 +109,10 @@ For a file that depends on a Markdown extension, try an edit **in the same parag
 
 ## With an editor
 
+Using React? [Switch between two Markdown files](/docs/frameworks/react#switch-markdown-files-without-losing-front-matter)
+and inspect the saved text after each edit. The example gives each file its own
+snapshot and starts a fresh undo history when you switch.
+
 Install the editor core alongside the Markdown codec to open the parsed document in a headless editor.
 
 ```sh

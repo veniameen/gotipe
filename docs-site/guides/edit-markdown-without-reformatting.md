@@ -111,3 +111,6 @@ For a structural edit, reopen the saved file and check the block types too. [Mov
 ## Keep the snapshot for the next save
 
 In a longer editing session, store `saved.snapshot` alongside the revised document for the next serialization. Front matter lives in the snapshot. A changed block can be rewritten in the serializer's preferred syntax, so put byte-preservation assertions around the parts your application promises to leave untouched. The same codec can save the document from a live editor with `serializeMarkdown(editor.getJSON(), snapshot)`. [Markdown snapshots and editor integration](/docs/conversion/markdown)
+
+In React, [open two files with different line endings](/docs/frameworks/react#switch-markdown-files-without-losing-front-matter).
+Edit each note, reopen the first and check both YAML headers in the saved strings.

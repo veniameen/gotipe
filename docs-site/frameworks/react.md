@@ -1,6 +1,6 @@
 ---
 title: React
-description: Build a GoTipe editor with the MIT React adapter, useEditor hooks, EditorContent, floating menus, custom block views and server rendering.
+description: Build a React editor with GoTipe’s MIT adapter. Switch Markdown files while preserving YAML front matter and line endings, add menus and render custom blocks.
 packages: ["@gotipe/react"]
 license: MIT
 ---
@@ -15,6 +15,7 @@ To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-r
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 Both use the [commercial UI and theme](/docs/resources/licensing#commercial).
 The example below uses only the MIT adapter and a button you supply.
+For an existing Markdown file, [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the MIT packages.
 
 ## Install
 
@@ -82,6 +83,115 @@ arrives, so the latest one is used. In Strict Mode, an editor that finishes afte
 unmount is destroyed.
 
 Selectors run on every view change, so return small values; with an object, pass `isEqual`.
+
+## Switch Markdown files without losing front matter
+
+[Try the two files in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Freact-markdown-files.json).
+Append `1` to **Draft A**, switch to **b.md**, append `2` to **Draft B**, then
+reopen **a.md**. You should see **Draft A1**. The JSON shows the saved text of both files.
+
+Two details decide what survives that round trip. The editor reads its initial content
+once, so changing a prop alone can leave the first file on screen. The method
+`editor.getMarkdown()` writes canonical Markdown without the YAML front matter.
+The original source lives in a
+[Markdown snapshot](/docs/conversion/markdown#with-an-editor).
+
+This example uses the MIT React adapter and the JavaScript engine. In a React
+TypeScript app, add the Markdown package to the dependencies [above](#install).
+
+```sh
+npm install @gotipe/markdown
+```
+
+```tsx title="MarkdownFile.tsx"
+"use client";
+
+import { useLayoutEffect, useRef, useState } from "react";
+import { defineExtension } from "@gotipe/core";
+import { FullPreset } from "@gotipe/core/presets";
+import { markdownRawNodeSpec, parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+import { Editor, useEditorStatus } from "@gotipe/react";
+
+const rawBlock = defineExtension({ name: "markdownRaw", nodes: [markdownRawNodeSpec] });
+const rawMark = defineExtension({
+  name: "mdRaw",
+  marks: [{ name: "mdRaw", attrs: {}, rank: 90 }],
+});
+
+type FileProps = {
+  fileId: string;
+  source: string;
+  onSave: (fileId: string, text: string) => void;
+};
+
+export function MarkdownFile(props: FileProps) {
+  return <OpenFile key={props.fileId} {...props} />;
+}
+
+function OpenFile({ fileId, source, onSave }: FileProps) {
+  const [parsed] = useState(() => parseMarkdown(source));
+  const snapshot = useRef(parsed.snapshot);
+  const { editor, error } = useEditorStatus({
+    engine: "js",
+    extensions: [FullPreset, rawBlock, rawMark],
+    content: parsed.doc,
+  });
+
+  useLayoutEffect(() => {
+    if (!editor) return;
+    return editor.on("update", () => {
+      const saved = serializeMarkdown(editor.getJSON(), snapshot.current);
+      snapshot.current = saved.snapshot;
+      onSave(fileId, saved.text);
+    });
+  }, [editor, fileId, onSave]);
+
+  if (error) return <p role="alert">{error.message}</p>;
+  return <Editor editor={editor} ariaLabel="Markdown file" />;
+}
+```
+
+### Check a round trip in React
+
+In a Vite React project, put `MarkdownFile.tsx` next to `App.tsx` in `src/`. Replace
+the starter app with this one. It keeps both saved strings in memory.
+The first note uses Windows line endings and the second uses LF.
+
+```tsx title="App.tsx"
+import { useState } from "react";
+import { MarkdownFile } from "./MarkdownFile";
+
+const notes: Record<string, string> = {
+  "a.md": "---\r\ntitle: Alpha\r\n---\r\n\r\n__Keep this__\r\n\r\nDraft A\r\n",
+  "b.md": "---\ntitle: Beta\n---\n\n__Keep that__\n\nDraft B\n",
+};
+
+export default function App() {
+  const [files, setFiles] = useState(notes);
+  const [active, setActive] = useState("a.md");
+  return (
+    <main>
+      {Object.keys(files).map((id) => (
+        <button key={id} type="button" onClick={() => setActive(id)}>{id}</button>
+      ))}
+      <MarkdownFile
+        fileId={active}
+        source={files[active] ?? ""}
+        onSave={(id, text) => setFiles((previous) => ({ ...previous, [id]: text }))}
+      />
+      <pre>{JSON.stringify(files, null, 2)}</pre>
+    </main>
+  );
+}
+```
+
+After the two edits, check the JSON for `title: Alpha` with `\r\n`, `title: Beta` with `\n`, and the original double
+underscores in each file. Reloading the page resets this example.
+
+Use a stable file ID as the key. Keying by text would recreate the editor on every
+keystroke. Switching files here starts a fresh undo history and resets the selection.
+Updates to the same ID are treated as echoes of a save. Handle [outside changes](/docs/conversion/markdown#external-changes)
+separately. Edited blocks can change spelling, and a [new neighbor can force a code fence](/docs/conversion/markdown#when-unchanged-code-needs-a-fence).
 
 ## Creation errors
 
