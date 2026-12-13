@@ -47,6 +47,93 @@ To print the parsed document or send a copy for review,
 and [export one Markdown note to PDF and Word](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
 You can also [edit a price in a sample table](/docs/conversion/overview#try-the-proposal-in-your-browser) and download both files in your browser.
 
+## Edit a Markdown table cell and check the diff
+
+A reviewer accepts a price change from `240` to `250`. The saved file should have one
+`Visit` row. A duplicate row would leave two prices in the estimate. Can you preserve
+front matter and list indentation too? In this example the table separator gains spaces,
+and a stale edit is rejected if the file has changed since review.
+
+```diff
+-|---|---|
+-| Visit | 240 |
++| --- | --- |
++| Visit | 250 |
+```
+
+Run this in an empty directory with Node.js 24 and npm. Save the [example source](https://gotipe.com/examples/table-save.mjs)
+as `table-save.mjs` or copy it from below. It uses a fixed proposal and prints the
+revised Markdown. No model or file access is needed for the edit.
+
+```sh
+npm init -y
+npm install --save-exact @gotipe/core@0.1.6 @gotipe/markdown@0.1.3
+node table-save.mjs
+```
+
+```js title="table-save.mjs"
+import assert from "node:assert/strict";
+import { createHeadlessEditor } from "@gotipe/core/server";
+import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+
+const source = [
+  "---", "tags: [draft, review]", "---", "",
+  "1. Survey", "   * Check both signs", "",
+  "| Item | Fee |", "|---|---|", "| Visit | 240 |", "| Map | 120 |", "",
+].join("\r\n");
+
+async function approve(reviewed, current) {
+  if (current !== reviewed) throw new Error("Stale edit");
+  const { doc, snapshot } = parseMarkdown(current);
+  const rows = doc.blocks.filter((b) => b.type === "table")
+    .flatMap((t) => t.children.slice(1));
+  const matches = rows.filter((row) => {
+    const label = row.children[0].content;
+    return Array.isArray(label) && label.length === 1 && label[0].text === "Visit";
+  });
+  assert.equal(matches.length, 1, "Expected one Visit row");
+  assert.equal(matches[0].children.length, 2);
+  const fee = matches[0].children[1];
+  assert.deepEqual(fee.content, [{ text: "240", marks: [] }]);
+
+  const editor = await createHeadlessEditor({ extensions: [], content: doc });
+  try {
+    const blockId = fee.id;
+    const applied = editor.dispatch({
+      steps: [
+        { type: "deleteText", blockId, from: 0, to: 3 },
+        { type: "insertText", blockId, offset: 0, text: "250", marks: [] },
+      ],
+    });
+    assert.equal(applied, true);
+    return serializeMarkdown(editor.getJSON(), snapshot).text;
+  } finally {
+    editor.destroy();
+  }
+}
+
+const saved = await approve(source, source);
+const expected = source.replace("240", "250").replace("|---|---|", "| --- | --- |");
+assert.equal(saved, expected);
+await assert.rejects(approve(source, saved), /Stale edit/);
+const reopened = parseMarkdown(saved);
+assert.equal(serializeMarkdown(reopened.doc, reopened.snapshot).text, saved);
+process.stdout.write(saved);
+```
+
+The two steps run as one transaction on the fee cell. The first assertion after saving
+checks the entire string, including the CRLF line endings. Try starting with
+`| --- | --- |` instead. The expected output is the same and only the price changes.
+Reopening and saving again leaves the file unchanged.
+
+The revision check lives in `approve`. It rejects even an unrelated change. For a shared
+file, make the final write conditional on the revision in storage too. To handle edits
+that moved, [match the proposed text in its new context](/docs/guides/apply-ai-edits-after-the-document-changes).
+
+[Report a different diff](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20table%20save)
+with the sample input and your Node.js version. Reports are public. Keep personal files
+and paths out of the report.
+
 ## When unchanged code needs a fence
 
 Move the command `git status` below a list. The four spaces that made it a code block at the start of the file can now put it inside the last list item. GoTipe adds a fence so the command still opens as a separate code block.

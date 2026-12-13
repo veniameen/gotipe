@@ -93,3 +93,5 @@ The first case prints the checklist with `Monday` and `Alex Chen`. The next two 
 Keep the draft the model read until its proposals arrive. Show the reviewer each original quote and its replacement. On acceptance, read the latest document and its revision, apply the selected batch, and save the successful result conditional on that revision. If another writer saves in between, reread the content and run the anchors again. This last check belongs in your storage layer.
 
 For a headless application these operations work on plain strings. GoTipe's PageEditor can also display anchored proposals as review cards. [Anchored edits and the PageEditor review interface](/docs/review/model-edits)
+
+For stricter review, [apply a price change to a table cell only if the file still matches](/docs/conversion/markdown#edit-a-markdown-table-cell-and-check-the-diff). The example also checks what happens when the same proposal arrives twice.

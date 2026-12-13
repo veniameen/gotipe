@@ -157,3 +157,5 @@ In a longer editing session, store `saved.snapshot` alongside the revised docume
 
 In React, [open two files with different line endings](/docs/frameworks/react#switch-markdown-files-without-losing-front-matter).
 Edit each note, reopen the first and check both YAML headers in the saved strings.
+
+For a case where two lines change, [edit a single Markdown table cell](/docs/conversion/markdown#edit-a-markdown-table-cell-and-check-the-diff). Compare the price and the separator in the saved file.
