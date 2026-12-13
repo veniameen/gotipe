@@ -35,9 +35,13 @@ One checkbox, one changed Markdown line. This 16-second recording shows the live
 source side by side. [Watch the MP4](https://github.com/veniameen/gotipe/raw/refs/heads/main/.github/assets/markdown-edit-demo.mp4)
 or [try it on the website](https://gotipe.com/).
 
-[**Try the React starter**](https://gotipe.com/examples/vite-react/)
-· [Run the React starter locally](https://github.com/veniameen/gotipe/tree/main/examples/vite-react)
-· [Run the Markdown byte-preservation example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/)
+[**Try the React starter**](https://gotipe.com/examples/vite-react/) or
+[run it locally](https://github.com/veniameen/gotipe/tree/main/examples/vite-react).
+Type a few words in a paragraph, then undo the edit. Did the original text come back?
+You can [share the result on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
+
+[Run the Markdown byte-preservation example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/).
+Change `queued` to `ready` in a release note and check that every other byte stays the same.
 
 [Try the MIT Vue example](https://veniameen.github.io/gotipe-vue-headless-example/),
 [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)

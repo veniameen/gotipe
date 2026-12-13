@@ -4,7 +4,11 @@ A Notion-style block editor in a Vite and React project, built with
 [GoTipe](https://gotipe.com): the `/` menu, a drag handle, a formatting bubble, tables, to-do
 lists, callouts and code, in light and dark.
 
-[Try the running editor](https://gotipe.com/examples/vite-react/). Type in the welcome document and use Undo to restore it.
+[Try the running editor](https://gotipe.com/examples/vite-react/). Type a few words in a
+paragraph, then press Ctrl+Z (⌘Z on Mac). Did the paragraph return to its original text?
+If you [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t),
+mention your browser, whether you used the live demo or a local copy, and what happened.
+Leave out the document text.
 
 ## Start
 
