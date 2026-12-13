@@ -86,15 +86,20 @@ Selectors run on every view change, so return small values; with an object, pass
 
 ## Switch Markdown files without losing front matter
 
+How can you tell whether switching files in a React editor changed the Markdown?
+For the two edits below, a lossless round trip means the saved files differ from
+the originals by just two digits. Check the YAML titles and line endings first.
+
 [Try the two files in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Freact-markdown-files.json).
 Append `1` to **Draft A**, switch to **b.md**, append `2` to **Draft B**, then
 reopen **a.md**. You should see **Draft A1**. The JSON shows the saved text of both files.
 
-Two details decide what survives that round trip. The editor reads its initial content
-once, so changing a prop alone can leave the first file on screen. The method
-`editor.getMarkdown()` writes canonical Markdown without the YAML front matter.
-The original source lives in a
-[Markdown snapshot](/docs/conversion/markdown#with-an-editor).
+If **b.md** still shows **Draft A1**, check the React key. The editor reads its
+initial content once. Changing a prop alone can leave the first file on screen.
+If the titles disappear, check how you save. `editor.getMarkdown()` writes
+canonical Markdown without the YAML front matter. Pass the original
+[Markdown snapshot](/docs/conversion/markdown#with-an-editor) to `serializeMarkdown`
+and keep the snapshot it returns for the next edit.
 
 This example uses the MIT React adapter and the JavaScript engine. In a React
 TypeScript app, add the Markdown package to the dependencies [above](#install).
