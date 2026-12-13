@@ -7,7 +7,9 @@ license: MIT
 
 A release note in Git needs one word changed from `queued` to `ready`. Its author used a Setext heading, spaced list markers and Windows line endings. The reviewer should see one changed line. GoTipe's Markdown snapshot records the original source alongside the parsed blocks so a save can reuse the author's spelling and spacing.
 
-This example reads a UTF-8 file and writes the revision to a new path. It uses Node.js and the published Markdown package. The final check compares the entire output against the exact bytes the edit should produce.
+[Run a 60-byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). In this smaller note a second writer has already changed the owner to Casey. Look for `Owner: Casey.` and `Status: ready.` in the saved text. The check compares all 60 bytes, including the line endings.
+
+To try a real file, the Node.js example below writes the revision to a new path and compares the entire output against the expected bytes.
 
 ## Make a file with details worth preserving
 
@@ -105,8 +107,6 @@ node check-edit.mjs
 The check prints `Only the status changed.` Try changing the spacing of an untouched list marker in the output before running the check again. The byte comparison will catch it even though the list still renders the same way.
 
 For a structural edit, reopen the saved file and check the block types too. [Moving indented code below a list](/docs/conversion/markdown#when-unchanged-code-needs-a-fence) can change its delimiters even when the command stays the same.
-
-Try the byte comparison on an in-memory note where another writer changed the owner. The example also checks what happens when two status lines match. [Run the byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json).
 
 ## Keep the snapshot for the next save
 
