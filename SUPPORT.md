@@ -20,8 +20,10 @@ or a small reproduction later.
 
 ## Share a result
 
-- [Markdown and export examples](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
-  Which note did you change, or did the new price appear in both the PDF and DOCX?
+- [Markdown, Tiptap and export examples](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
+  Put the example in the title. Tell us what you tried and what happened, even if it worked.
+  For instance, which field needed a mapping in the Tiptap audit? Did the new price appear
+  in both the PDF and DOCX? If you tried the offline notes in another editor, name it.
 - [Svelte store demo](https://github.com/veniameen/gotipe-svelte-store-example/issues/new?template=demo_result.yml).
   What did the second counter show when you closed the first view and added a paragraph?
 

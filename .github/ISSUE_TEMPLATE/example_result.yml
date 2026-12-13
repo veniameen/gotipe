@@ -1,30 +1,21 @@
-name: Markdown example result
-description: Tell us what happened when you tried the export or the two-file example.
+name: Example result
+description: Share a result from a Markdown edit, file switch, Tiptap audit or document export.
 body:
   - type: markdown
     attributes:
       value: |
-        This report will be public. Use the sample notes only. Keep your files, paths,
-        private URLs and credentials out of the report. For security concerns, use
+        Name the example in the title. This report will be public. Use only the sample data.
+        Leave out private files, paths, URLs and credentials. For security concerns, use
         [private reporting](https://github.com/veniameen/gotipe/security/advisories/new).
-  - type: dropdown
-    id: example
-    attributes:
-      label: Which example did you try?
-      options:
-        - Markdown to PDF and DOCX in LiveCodes
-        - Markdown to PDF and DOCX in Node.js
-        - Switching two Markdown files in GoTipe with React
-        - Offline two-file check in another editor
-    validations:
-      required: true
   - type: textarea
     id: result
     attributes:
-      label: What did you change and what happened?
+      label: What did you try and what happened?
       description: |
-        For export, did the new digit appear in both files? For the two notes, what
-        survived the save? If you got stuck, give the step and a short, sanitized error.
+        One sentence is enough. Tell us which bytes changed, what survived a file switch,
+        which Tiptap field needed a mapping or where the new price appeared.
+        If the example failed, give the step and the first error without private details.
+      placeholder: I edited both notes in React. When I switched back, …
     validations:
       required: true
   - type: input
