@@ -24,8 +24,9 @@ npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotip
 In a project with shadcn/ui, `npx shadcn@latest add @gotipe/block-editor` installs the
 packages and writes `components/editor.tsx`, a client component with this setup.
 
-Import the styles once. `base.css` draws the document, `theme.css` the menus, panels and
-states; `import "@gotipe/block-editor/styles"` loads both.
+Import the styles once. `base.css` draws the document and `theme.css` draws the menus,
+panels and states. In Vite with TypeScript, keep the `.css` extensions so the imports
+match [Vite's client declarations](/docs/getting-started/installation#react-with-typescript).
 
 ```ts title="main.ts"
 import "@gotipe/theme/base.css";
