@@ -36,7 +36,9 @@ source side by side. [Watch the MP4](https://github.com/veniameen/gotipe/raw/ref
 or [try it on the website](https://gotipe.com/).
 
 [**Try the React starter**](https://gotipe.com/examples/vite-react/) or
-[run it locally](https://github.com/veniameen/gotipe/tree/main/examples/vite-react).
+[download its Vite project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip).
+After extraction, run `npm install` and `npm run dev` in the folder containing `package.json`.
+[View the source and setup instructions](https://github.com/veniameen/gotipe/tree/main/examples/vite-react).
 Type a few words in a paragraph, then undo the edit. Did the original text come back?
 You can [share the result on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
 

@@ -11,6 +11,12 @@ To run this App Router project locally, use the commands below.
 
 ## Start
 
+[Download the Next.js project (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip) and extract it.
+Open the folder containing `package.json`, run `npm install`, then `npm run dev`.
+To change the welcome document, edit `components/editor.tsx` and reload the page.
+
+To fetch the source from GitHub instead, start in an empty parent directory.
+
 ```bash
 npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs
 cd my-editor

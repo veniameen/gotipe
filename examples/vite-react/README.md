@@ -12,6 +12,12 @@ Leave out the document text.
 
 ## Start
 
+[Download the Vite project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip) and extract it.
+Open the folder containing `package.json`, run `npm install`, then `npm run dev`.
+To change the welcome document, edit `src/editor.tsx` and reload the page.
+
+To fetch the source from GitHub instead, start in an empty parent directory.
+
 ```bash
 npx degit veniameen/gotipe/examples/vite-react my-editor
 cd my-editor

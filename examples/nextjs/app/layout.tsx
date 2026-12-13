@@ -4,6 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "GoTipe editor",
+  icons: { icon: "data:," },
   description: "A Notion-style block editor in Next.js, built with GoTipe.",
 };
 
