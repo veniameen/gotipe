@@ -28,9 +28,10 @@ import "@gotipe/theme/base.css";
 import "@gotipe/theme/theme.css";
 ```
 
-`@gotipe/block-editor/styles` loads `base.css` and `theme.css`, everything `BlockEditor` and
-`PageEditor` draw. The headless MIT packages ship no CSS; with them, style `.gotipe-content`
-yourself or use `tokens.css` for your own UI.
+The shortcut `@gotipe/block-editor/styles` loads both files. For Vite with TypeScript
+use the explicit imports above. [Vite's CSS declarations](/docs/getting-started/installation#react-with-typescript)
+match paths ending in `.css`. The headless MIT packages ship no CSS. You can style
+`.gotipe-content` yourself or use the theme's `tokens.css` for your own UI.
 
 ## Views
 

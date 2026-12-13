@@ -7,8 +7,8 @@ https://gotipe.com/docs/frameworks/.
 
 ## Install
 
-Every package ships ES modules, CommonJS and TypeScript types (`@gotipe/wasm` and
-`@gotipe/export-wasm` are ES modules only). No `@types` packages are needed.
+GoTipe packages include TypeScript declarations. Most publish ES modules and CommonJS.
+`@gotipe/wasm` and `@gotipe/export-wasm` are ES modules only.
 
 | Case | Command | Styles |
 | --- | --- | --- |
@@ -25,6 +25,10 @@ Use React 18 or newer, Svelte 5 or newer and Solid 1.x starting at 1.8.
 The Vue adapter declares Vue 3.4 or newer. For strict TypeScript with `@gotipe/vue@0.1.2`,
 use Vue 3.5.2 or later in the 3.x line. In an existing app, check the installed versions
 before changing dependencies. See [Headless Vue](#headless-vue) for TS2707.
+
+For React with TypeScript, check for `@types/react` and `@types/react-dom` matching the
+installed React majors. In a new app missing the tools and declarations, run
+`npm install -D typescript @types/react @types/react-dom`. A starter may already include them.
 
 The [live Solid editor](https://gotipe.com/examples/solid-notes/) runs the guide's
 `Notes.tsx` component. Use the developer's package manager (`pnpm add`, `yarn add`, `bun add`) with the same
@@ -56,7 +60,12 @@ import "@gotipe/theme/base.css"; // the document: text, headings, lists, tables,
 import "@gotipe/theme/theme.css"; // menus, panels, review cards, loading and error states
 ```
 
-`import "@gotipe/block-editor/styles"` loads the same two files. `@gotipe/theme/page.css` is
+In Vite with TypeScript use both explicit imports. The shortcut `@gotipe/block-editor/styles`
+lacks the `.css` extension and can trigger TS2882. If the explicit imports also fail, check
+for `vite/client` in the app's TypeScript types or add `/// <reference types="vite/client" />`
+to an included `src/vite-env.d.ts`. Check the types and build the app separately.
+
+`@gotipe/theme/page.css` is
 both in one file; `@gotipe/theme/tokens.css` holds only the `--gt-*` tokens. Change colours
 and sizes by overriding `--gt-*` tokens (https://gotipe.com/docs/ui/theming.md). The views are
 `view="notion" | "docs" | "modern" | "minimal"` on `BlockEditor` and `PageEditor`.

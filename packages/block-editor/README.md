@@ -21,12 +21,16 @@ React 18 or newer. `shiki` (^1.22) is an optional peer for code highlighting thr
 
 ## Usage
 
-Import the styles once (`import "@gotipe/block-editor/styles"` loads the same two files):
+Import the styles once. Keep both `.css` extensions in Vite with TypeScript.
 
 ```ts
 import "@gotipe/theme/base.css";
 import "@gotipe/theme/theme.css";
 ```
+
+If type checking reports TS2882, check that the app includes `vite/client`.
+See [React with TypeScript](https://gotipe.com/docs/getting-started/installation/#react-with-typescript)
+for the React declarations and Vite setup.
 
 Create the editor with `useEditor` from `@gotipe/react` and pass it in:
 

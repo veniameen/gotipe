@@ -46,10 +46,36 @@ npm install @gotipe/wasm
 Without it, the app builds with every bundler, Next.js included, and the editor runs on the JS
 engine; see [JS-only builds](#js-only-builds).
 
-Every package ships ES modules, CommonJS and TypeScript types; `@gotipe/wasm` and
-`@gotipe/export-wasm` are ES modules only. You don't need `@types` packages. The entries of a
+GoTipe packages include their TypeScript declarations. Most publish ES modules and CommonJS.
+`@gotipe/wasm` and `@gotipe/export-wasm` are ES modules only. The entries of a
 package share one copy of its code in both formats, so an error raised through
 `@gotipe/core/js` or `@gotipe/core/server` is an `instanceof GoTipeError` from `@gotipe/core`.
+
+## React with TypeScript
+
+Check the app's development dependencies first. A React TypeScript starter usually includes
+the React declarations. In a new React project without them, run
+
+```sh
+npm install -D typescript @types/react @types/react-dom
+```
+
+In an existing app, match the major versions of the two type packages to React and React DOM.
+If TypeScript reports TS7016 for React or cannot find the React namespace, check that these
+declarations are visible to the app's TypeScript project.
+
+For the ready UI, use the two [CSS imports](#styles) with their `.css` extensions.
+If Vite builds the app but TypeScript reports TS2882 on those imports, check whether
+`vite/client` is in the app's `compilerOptions.types`. If it is missing, you can add this
+line to `src/vite-env.d.ts` in the files included by the app's TypeScript configuration.
+
+```ts title="src/vite-env.d.ts"
+/// <reference types="vite/client" />
+```
+
+Vite's CSS declarations match `*.css`. The shortcut `@gotipe/block-editor/styles` has no
+`.css` extension, so it can still trigger TS2882. Keep the two explicit imports and run
+both the TypeScript check and the app build.
 
 ## Peer dependencies
 
