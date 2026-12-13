@@ -7,7 +7,7 @@ license: MIT
 
 `@gotipe/markdown` parses a Markdown file into a document and a source snapshot. Save the unchanged document with that snapshot and you get the original file byte for byte, including its front matter and line endings.
 
-After an edit the serializer reuses the source of unchanged blocks wherever the surrounding Markdown still allows it. Moving a block can change the syntax it needs. For example, [indented code moved below a list can need a fence](#when-unchanged-code-needs-a-fence).
+After an edit the serializer reuses the source of unchanged blocks wherever the surrounding Markdown still allows it. Moving a block can change the syntax it needs. For example, [indented code moved below a list can need a fence](#when-unchanged-code-needs-a-fence). Editing a paragraph can also [change the meaning of a Pandoc span](#check-a-pandoc-span-before-saving) inside it.
 
 The package has no dependencies, no side effects on import and no Node-only APIs. It does not touch the DOM, use `eval` or `new Function`, or load WebAssembly, so it runs under a strict Content Security Policy. Both editor engines use it for `getMarkdown()`, and `PageEditor` is built on it.
 
@@ -66,6 +66,46 @@ console.log(saved.text);
 ```
 
 The output starts with `- Review the diff`, followed by a blank line and the fenced command. Searching the file for `git status` alone would also succeed if the command had become part of the list.
+
+## Check a Pandoc span before saving
+
+A document contains `[Step]{.numbered ref="foo"}`. Pandoc reads it as a [span with attributes](https://pandoc.org/MANUAL.html#extension-bracketed_spans). GoTipe reads the characters as text. Opening and saving the file without changes preserves the spelling. What happens when you change one word beside the span?
+
+Run `node guard-span.mjs` after installing `@gotipe/markdown`. In the first note the status has its own paragraph. In the second it shares a paragraph with the span. The script compares the entire candidate with the one permitted edit before writing anything to disk.
+
+```js title="guard-span.mjs"
+import assert from "node:assert/strict";
+import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+
+const span = '[Step]{.numbered ref="foo"}';
+const cases = [
+  [span, "", "Status: queued."],
+  [span + " Status: queued."],
+];
+
+for (const lines of cases) {
+  const source = [...lines, ""].join("\r\n");
+  const { doc, snapshot } = parseMarkdown(source);
+  assert.equal(serializeMarkdown(doc, snapshot).text, source);
+
+  const paragraph = doc.blocks.at(-1);
+  assert.equal(paragraph.type, "paragraph");
+  assert.equal(paragraph.content.length, 1);
+  const text = paragraph.content[0];
+  assert.ok(text.text.endsWith("Status: queued."));
+  const revised = { ...text, text: text.text.replace(/queued\.$/, "ready.") };
+  paragraph.content = [revised];
+
+  const expected = source.replace("Status: queued.", "Status: ready.");
+  const candidate = serializeMarkdown(doc, snapshot).text;
+  console.log(candidate === expected ? "Exact edit" : "Review before saving");
+  console.log(JSON.stringify(candidate));
+}
+```
+
+With `@gotipe/markdown@0.1.3` the first note prints `Exact edit`. In the second, the serializer escapes the brackets as `\[Step\]`. Pandoc then sees literal characters and the span loses its attributes. The script prints `Review before saving` and leaves the original alone.
+
+For a file that depends on a Markdown extension, try an edit **in the same paragraph** as the extension. Compare the candidate against the intended change. If it differs, keep the source and its snapshot together and show the diff for review. Only adopt the new snapshot after accepting the corresponding text.
 
 ## With an editor
 

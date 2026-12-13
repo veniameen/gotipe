@@ -16,11 +16,25 @@ suggestions
 
 ## Install
 
+For a headless editor, install the MIT packages for suggestions and the editor core.
+
 ```sh
-npm install @gotipe/suggestions
+npm install @gotipe/suggestions @gotipe/core
+```
+
+For the example below, run this command instead in a React and TypeScript project
+created with Vite. It installs the suggestions manager and the
+[BlockEditor dependencies](/docs/ui/block-editor#install).
+The editor UI and theme use the [GoTipe Commercial License](/docs/resources/licensing).
+
+```sh
+npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom
 ```
 
 ## Example
+
+Save this component as `src/track-changes.tsx`. It uses the JavaScript engine and
+starts tracking changes as soon as the editor is ready.
 
 ```tsx title="track-changes.tsx"
 import { BlockEditor, type ToolbarSuggestion } from "@gotipe/block-editor";
@@ -48,7 +62,7 @@ const toToolbar = (records: Suggestion[]): ToolbarSuggestion[] =>
   );
 
 export function TrackChanges() {
-  const editor = useEditor({ extensions: [DefaultPreset] });
+  const editor = useEditor({ extensions: [DefaultPreset], engine: "js" });
   const [manager, setManager] = useState<SuggestionsManager | null>(null);
   const [pending, setPending] = useState<Suggestion[]>([]);
   const [error, setError] = useState("");
@@ -93,6 +107,18 @@ export function TrackChanges() {
   );
 }
 ```
+
+Replace `src/App.tsx` with these lines to load the styles once and render `TrackChanges`.
+
+```tsx title="App.tsx"
+import "@gotipe/theme/base.css";
+import "@gotipe/theme/theme.css";
+export { TrackChanges as default } from "./track-changes";
+```
+
+Run `npm run dev` and open the local URL. Type `Friday` and choose **Accept current
+suggestion**. Place the caret after `Friday`, type `!` and choose **Reject current
+suggestion**. The paragraph should read `Friday` and the review toolbar should disappear.
 
 Switch tracking with `manager.enable()` and `manager.disable()`.
 
