@@ -33,16 +33,26 @@ The server column is the native converter and GoTipe Cloud export jobs, describe
 
 To export one note as a PDF and an editable Word document,
 [download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip).
-Extract the archive. Run these commands in `markdown-to-pdf-docx` with Node.js 24.
+Extract the archive. With Node.js 24, run `npm ci --ignore-scripts --no-audit --no-fund`
+and `npm start` in `markdown-to-pdf-docx`. Or use this complete example on macOS
+or Linux. It creates a new directory and stops if that name is already taken.
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
-npm start
+mkdir gotipe-review &&
+  cd gotipe-review &&
+  curl -fsSLO https://gotipe.com/examples/gotipe-markdown-export.zip &&
+  unzip -q gotipe-markdown-export.zip &&
+  cd markdown-to-pdf-docx &&
+  npm ci --ignore-scripts --no-audit --no-fund &&
+  npm start &&
+  printf '%s\n' 'In note.md change Draft B2 to Draft B3 and run npm start again.' \
+    'Check for Draft B3 in note.pdf and note.docx in the new review-* directory.'
 ```
 
-Open `note.pdf` and `note.docx` in the new `review-*` directory. Find **Draft B2**
-in the second list item. Change it to **Draft B3** in `note.md` and run `npm start`
-again. Both new files should say **Draft B3**. The first pair should still say **Draft B2**.
+Change **Draft B2** to **Draft B3** in `note.md` and run `npm start` again.
+Each run creates a separate `review-*` directory. Compare the second list item
+in `note.pdf` and `note.docx`. The new files should say **Draft B3** and the
+first two should still say **Draft B2**.
 
 The script calls `parseMarkdown` once, loads the resulting document into a headless
 editor and passes it to [`exportToPdf`](/docs/conversion/pdf) and
