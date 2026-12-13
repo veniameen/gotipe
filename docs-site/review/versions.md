@@ -17,36 +17,61 @@ versions
 
 ## Install
 
+For the headless example, install the two MIT packages in an empty directory.
+
 ```sh
-npm install @gotipe/versions
+npm init -y
+npm pkg set type=module
+npm install @gotipe/versions @gotipe/core
+```
+
+For the [history panel](#history-panel), run this command in a Vite project with React
+and TypeScript. It includes the versions manager and the [BlockEditor dependencies](/docs/ui/block-editor#install).
+The editor UI and theme use the [GoTipe Commercial License](/docs/resources/licensing).
+
+```sh
+npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom
 ```
 
 ## Example
+
+Save this file as `history.ts` in the headless project. Run `node history.ts` with
+Node.js 24 to compare a draft with an edit, restore the draft and undo the restore.
 
 ```ts title="history.ts"
 import { createEditor } from "@gotipe/core";
 import { DefaultPreset } from "@gotipe/core/presets";
 import { VersionsManager, compareDocuments } from "@gotipe/versions";
 
-const editor = await createEditor({ extensions: [DefaultPreset] });
-editor.mount(document.querySelector<HTMLElement>("#editor")!);
-
-const versions = new VersionsManager(editor, {
-  autoSave: true,
-  autoSaveInterval: 60_000,
-  maxVersions: 50,
-  onVersionCreated: (version) => console.log(`Saved ${version.name}`),
+const editor = await createEditor({
+  engine: "js",
+  extensions: [DefaultPreset],
+  content: "Ship on Friday.",
 });
 
-const draft = versions.createVersion("First draft", "Alice");
+try {
+  const versions = new VersionsManager(editor);
+  const draft = versions.createVersion("First draft", "Alice");
+  const [paragraph] = draft.snapshot.blocks;
+  if (!paragraph) throw new Error("Missing draft paragraph");
 
-// Later: what changed since the draft?
-const diff = compareDocuments(draft.snapshot, editor.getJSON());
-console.log(diff.added, diff.removed, diff.modified, diff.moved);
+  editor.dispatch({
+    steps: [{ type: "insertText", blockId: paragraph.id, offset: 0, text: "Plan: ", marks: [] }],
+  });
+  const diff = compareDocuments(draft.snapshot, editor.getJSON());
+  console.log(diff.modified.length); // 1
 
-// Put the draft back. Undo returns to the text before the restore.
-versions.restoreVersion(draft.id);
+  versions.restoreVersion(draft.id);
+  console.log(editor.getMarkdown().trim()); // Ship on Friday.
+  editor.undo();
+  console.log(editor.getMarkdown().trim()); // Plan: Ship on Friday.
+} finally {
+  editor.destroy();
+}
 ```
+
+For a long-running editor, pass `{ autoSave: true, autoSaveInterval: 60_000, maxVersions: 50 }`
+as the second argument to `new VersionsManager` to check for changes once a minute.
 
 With the `defineVersions` extension the editor creates the manager itself, with the same
 options; `getVersionsManager(editor)` returns it.
@@ -116,27 +141,64 @@ the words that went and came. **Restore** puts the version back as one undo step
 with a toast whose **Undo** takes it back. In a container narrower than 640 px the list and the
 comparison are two screens, the comparison with a back arrow.
 
+Use the [React installation](#install). Save the component as `src/history.tsx` in
+your Vite project and replace `src/App.tsx` with these lines.
+
+```tsx title="App.tsx"
+import "@gotipe/theme/base.css";
+import "@gotipe/theme/theme.css";
+export { Page as default } from "./history";
+```
+
 ```tsx title="history.tsx"
 import { PageEditor, VersionHistory } from "@gotipe/block-editor";
+import type { GoTipeEditor } from "@gotipe/core";
 import { VersionsManager } from "@gotipe/versions";
+import { useState } from "react";
 
-function Page() {
-  const [editor, setEditor] = useState<GoTipeEditor | null>(null);
+const user = { name: "Maria Lebedeva" };
+type Session = { editor: GoTipeEditor; manager: VersionsManager };
+
+export function Page() {
+  const [session, setSession] = useState<Session | null>(null);
   const [open, setOpen] = useState(false);
-  const manager = useMemo(() => (editor ? new VersionsManager(editor) : null), [editor]);
+
+  function ready(editor: GoTipeEditor) {
+    const manager = new VersionsManager(editor);
+    manager.createVersion("First draft", user.name);
+    setSession({ editor, manager });
+  }
+
   return (
-    <VersionHistory
-      editor={editor}
-      source={manager ?? undefined}
-      user={{ name: "Maria Lebedeva" }}
-      open={open}
-      onClose={() => setOpen(false)}
-    >
-      <PageEditor markdown={markdown} onReady={setEditor} />
-    </VersionHistory>
+    <>
+      <button
+        type="button"
+        disabled={!session}
+        onClick={(event) => {
+          event.currentTarget.focus();
+          setOpen(true);
+        }}
+      >
+        History
+      </button>
+      <VersionHistory
+        editor={session?.editor ?? null}
+        source={session?.manager}
+        user={user}
+        open={open}
+        onClose={() => setOpen(false)}
+      >
+        <PageEditor markdown="Ship on Friday." onReady={ready} />
+      </VersionHistory>
+    </>
   );
 }
 ```
+
+Run `npm run dev`. Change **Friday** to **Monday**, open **History** and choose
+**First draft**. **Restore** brings back Friday. Choose **Undo** in the toast to
+return to Monday. The first snapshot is created once when the editor is ready.
+Closing the panel keeps it. Destroying the editor releases the manager.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -146,7 +208,7 @@ function Page() {
 | `user` | `{ name, person? }` | Who works on the page: the row of the unsaved page and the entries of a restore are theirs. `person` (1–3) picks the avatar colour. |
 | `onRestore` | `(version, { unsaved, names }) => void \| Promise` | Called after the version is on the page. `unsaved` is the page before the restore when no saved version held it. A rejection undoes the restore and shows an error. |
 | `open` | `boolean` | Default `true`. Closed, only the page stays, mounted as it was. |
-| `onClose` | `() => void` | The close button and Escape. Focus returns to the control that opened the panel. |
+| `onClose` | `() => void` | The close button or Escape in the history panel or comparison header. Focus returns to the element that had it when the panel opened. |
 | `loading`, `error`, `onRetry` | | The panel's loading and error states; `onRetry` adds a **Try again** button. |
 | `children` | `ReactNode` | The live page. It stays mounted while a version is compared. |
 

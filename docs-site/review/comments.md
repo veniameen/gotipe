@@ -16,13 +16,25 @@ comments
 
 ## Install
 
+For a headless editor, install the MIT packages for comments and the editor core.
+
 ```sh
-npm install @gotipe/comments
+npm install @gotipe/comments @gotipe/core
+```
+
+For the example below, run this command instead in a React and TypeScript project
+created with Vite. It installs the comments manager and the
+[BlockEditor dependencies](/docs/ui/block-editor#install).
+The editor UI and theme use the [GoTipe Commercial License](/docs/resources/licensing).
+
+```sh
+npm install @gotipe/comments @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom
 ```
 
 ## Example
 
-A button comments on the selected text; the sidebar lists the threads with their replies.
+Save this component as `src/discussion.tsx`. It uses the JavaScript engine and shows
+the comment threads beside the editor.
 
 ```tsx title="discussion.tsx"
 import { BlockEditor, type CommentData, CommentSidebar } from "@gotipe/block-editor";
@@ -64,7 +76,7 @@ function selectedRange(editor: GoTipeEditor) {
 }
 
 export function Discussion() {
-  const editor = useEditor({ extensions: [DefaultPreset] });
+  const editor = useEditor({ extensions: [DefaultPreset], engine: "js" });
   const [manager, setManager] = useState<CommentsManager | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
 
@@ -111,8 +123,21 @@ export function Discussion() {
 }
 ```
 
-For a selection across blocks, pass the first block as `blockId`, the last as `endBlockId`,
-and `to` relative to the last block. All offsets are UTF-16 code units.
+Replace `src/App.tsx` with these lines to load the styles once and render `Discussion`.
+
+```tsx title="App.tsx"
+import "@gotipe/theme/base.css";
+import "@gotipe/theme/theme.css";
+export { Discussion as default } from "./discussion";
+```
+
+Run `npm run dev`, open the local URL and type `Ship on Friday`. Select `Friday`, click
+**Comment** and enter `Which time zone?`. The sidebar shows the quote and your question.
+Click **Resolve** to move the thread from **Open** to **Resolved**.
+
+The button handles a selection within one block. For a selection across blocks, pass the
+first block as `blockId`, the last as `endBlockId`, and `to` relative to the last block.
+All offsets are UTF-16 code units.
 
 ## How anchors follow the text
 
