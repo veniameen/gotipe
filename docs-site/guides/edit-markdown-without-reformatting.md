@@ -110,17 +110,46 @@ For a structural edit, reopen the saved file and check the block types too. [Mov
 
 ## Check what your own editor saves
 
-[Download two Markdown files and a local checker (ZIP)](https://gotipe.com/examples/gotipe-two-byte-check.zip).
-Extract the archive. The first file uses CRLF line endings and the second uses LF.
-Both contain a YAML title and bold text marked with double underscores.
+[Download two Markdown files and an offline checker (ZIP)](https://gotipe.com/examples/gotipe-two-byte-check.zip).
+The first file uses CRLF line endings and the second uses LF. Both contain a YAML title
+and bold text marked with double underscores.
 
-1. Open `sample/a.md` in your editor. Append `1` to `Draft A` and save.
-2. Open `sample/b.md`. Append `2` to `Draft B` and save. Reopen the first file and look for `Draft A1`.
-3. Run `node check.mjs` from the extracted directory with Node.js 20 or later. No package install is required.
+Extract the ZIP and open the `GoTipe-two-byte-check` directory. On macOS or Linux you
+can also fetch and extract the same sample from an empty directory with curl and unzip.
 
-The checker compares both files against the expected UTF-8 bytes. If your editor or a
-formatter rewrites a line ending, the checker reports the first differing byte in that file.
-It runs offline and prints no document text.
+```sh
+curl -fsSLO https://gotipe.com/examples/gotipe-two-byte-check.zip
+unzip gotipe-two-byte-check.zip
+cd GoTipe-two-byte-check
+```
+
+Open `sample/a.md` in your editor. Append `1` to `Draft A` and save.
+Open `sample/b.md`, append `2` to `Draft B` and save. Reopen the first file and
+look for `Draft A1`. Run the checker with Node.js 20 or later. No package install is required.
+
+```sh
+# After saving Draft A1 in sample/a.md and Draft B2 in sample/b.md
+node check.mjs
+```
+
+A pass means only the two digits changed. The checker runs offline and prints no
+document text. If your formatter converts the first file to LF, the first difference
+is at byte 4, just after the opening `---`.
+
+## Why did my edits disappear?
+
+If edits are visible in the editor but not saved, check how the text travels to disk.
+The right fix depends on where the change disappears.
+After typing `1`, compare the editor text, the string passed to your save handler
+and the file you reopen.
+
+- If the handler still receives `Draft A`, check when your app reads the document.
+  With [PageEditor](/docs/ui/page-editor), call `ref.current?.flush()` before saving.
+- If the handler receives `Draft A1` but the file is unchanged, verify the destination
+  path and wait for the write to finish before reopening it.
+- If the edit appears in the second file, capture the file ID with each change.
+  The [React example](/docs/frameworks/react#switch-markdown-files-without-losing-front-matter)
+  sends that ID with the saved text. Its sample app keeps the text in memory, so a reload resets both notes.
 
 ## Keep the snapshot for the next save
 
