@@ -244,8 +244,9 @@ npm run dev
 Open the local URL printed by the dev server. Type `/` on an empty line in the
 editor to open the block menu.
 
-In a project that uses shadcn/ui, one command writes the editor component to
-`components/editor.tsx` and installs its packages:
+In a project that uses shadcn/ui, this command installs the packages and writes
+`editor.tsx` in the directory that `aliases.components` selects in `components.json`.
+Import the named export `Editor` from the path shown by the CLI.
 
 ```sh
 npx shadcn@latest add @gotipe/block-editor
@@ -266,7 +267,21 @@ npx shadcn@latest add https://gotipe.com/r/markdown-file.json
 
 ## Find the editor with shadcn MCP
 
-In a project that already uses shadcn/ui, add this entry to the `registries` object in
+If the shadcn MCP server reports `NOT_CONFIGURED` for `@gotipe`, you can still inspect
+the MIT file editor. Ask your agent to call `view_items_in_registries` with
+`items: ["https://gotipe.com/r/markdown-file.json"]`. To see the destination and
+dependencies before installing, run this preview in your initialized project.
+
+```sh
+npx shadcn@4.24.1 add https://gotipe.com/r/markdown-file.json --dry-run
+```
+
+In shadcn 4.24.1, installing by URL leaves your registry settings alone. If you also
+want the server to search GoTipe, install by name instead with
+`npx shadcn@4.24.1 add @gotipe/markdown-file`. This adds the registry to
+`components.json` when absent. Choose one installation method.
+
+To enable search without installing a component, merge the following entry into
 `components.json`. Keep your other registries, aliases and style settings.
 
 ```json

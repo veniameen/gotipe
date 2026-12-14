@@ -103,9 +103,15 @@ and run this command from the project directory.
 npx shadcn@latest add https://gotipe.com/r/markdown-file.json
 ```
 
-This writes `markdown-file.tsx` under your configured components alias. It adds
+To preview the changes, append `--dry-run` before running the install.
+For [registry search with an agent](/docs/getting-started/installation#find-the-editor-with-shadcn-mcp),
+see how installing by name changes the project configuration.
+
+The CLI writes `markdown-file.tsx` under your configured components alias. It adds
 `@gotipe/core`, `@gotipe/markdown` and `@gotipe/react`. The item name is local to
 the registry. The component comes with no toolbar, theme or storage.
+If `aliases.components` is `@/widgets` and `@` resolves to `src`, look for
+`src/widgets/markdown-file.tsx`. Use the named export `MarkdownFile`.
 
 **With npm alone**, save [markdown-file.tsx](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
 in your components directory and install the same packages.
