@@ -160,6 +160,40 @@ proposal. To handle edits that moved, [match the proposed text in its new contex
 with the sample input and your Node.js version. Reports are public. Keep personal files
 and paths out of the report.
 
+## Edit the second of two Markdown tables in Node.js
+
+In the [Node.js example](https://github.com/veniameen/gotipe-node-render-example#edit-the-second-markdown-table),
+`npm run table` changes the night price from 53 to 59. Does the blank line
+between the two tables survive five reopens?
+
+The command runs [second-table.mjs](https://github.com/veniameen/gotipe-node-render-example/blob/main/second-table.mjs).
+Start in an empty directory with Git and Node.js 24.
+
+```sh
+git clone https://github.com/veniameen/gotipe-node-render-example.git
+cd gotipe-node-render-example
+npm ci --ignore-scripts --omit=optional --no-audit --no-fund
+npm run table
+```
+
+The script selects the second table, checks the row label and the old price, then edits
+that cell in one transaction. The first save uses the original source snapshot.
+GoTipe returns the new Markdown. The script compares every byte and prints the two versions of the row.
+
+```diff
+- | Night | 53 |
++ | Night | 59 |
+```
+
+You should see `1 byte changed` and five identical SHA-256 digests.
+Each pass parses the previous result, checks that the two tables are
+still separate and saves again with that pass's snapshot. All five outputs
+must equal the first saved text, including the blank line.
+
+This in-memory sample uses LF line endings and spaces around the dashes in
+both separator rows. A [compact separator can gain spaces](#edit-a-markdown-table-cell-and-check-the-diff)
+when you edit its table.
+
 ## When unchanged code needs a fence
 
 Move the command `git status` below a list. The four spaces that made it a code block at the start of the file can now put it inside the last list item. GoTipe adds a fence so the command still opens as a separate code block.
