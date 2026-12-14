@@ -16,6 +16,14 @@ npm install @gotipe/collaboration @gotipe/core @gotipe/wasm
 `@gotipe/wasm` is an optional peer of `@gotipe/core`, but collaboration needs it: create the
 editor with `engine: "wasm"`. The JS engine has no CRDT.
 
+## Try the bridge without a server
+
+[Sync two React editors and test undo](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
+Append a time as Alice, add a word as Bob, then undo Alice's edit. Both editors keep
+Bob's word. The example uses MIT packages and keeps the document in memory on one page.
+The [browser demo](https://gotipe.com/docs/collaboration/overview/) uses the commercial
+BlockEditor to show remote cursors.
+
 ## Usage
 
 ```ts
@@ -41,6 +49,8 @@ const provider = new CollaborationProvider({
   onError: (error) => console.warn(error.message),
 });
 provider.connect(editor); // replays the stored updates; connect before mounting
+// Mount input handlers on the element where your app renders the blocks.
+// In React, render <Editor editor={editor} /> from @gotipe/react instead.
 editor.mount(document.querySelector<HTMLElement>("#editor")!);
 
 // When the view closes:

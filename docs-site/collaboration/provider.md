@@ -9,6 +9,8 @@ license: MIT
 WebSocket, the handshake, saving with acknowledgements, reconnects and awareness. The
 document, its undo history and any local storage stay with the editor and your app.
 
+For a local test, [sync two React editors](#sync-two-react-editors-without-a-server) and undo one person's edit.
+
 ## Install
 
 ```sh
@@ -304,40 +306,10 @@ export async function createSharedEditor(
 
 ## LocalCollaborationBridge
 
-`LocalCollaborationBridge` syncs editors on one page without a server, for demos, tests and
-side-by-side views. It sends the same CRDT updates as the provider, with no storage and no
-authentication. Create every editor with `engine: "wasm"` from the same content, block IDs
-included.
-
-```ts title="split-view.ts"
-import { LocalCollaborationBridge } from "@gotipe/collaboration";
-import { createEditor } from "@gotipe/core";
-import { DefaultPreset } from "@gotipe/core/presets";
-
-const content = {
-  version: 1,
-  blocks: [
-    {
-      id: "intro",
-      type: "paragraph",
-      attrs: {},
-      content: [{ text: "Type in either editor.", marks: [] }],
-      children: [],
-    },
-  ],
-};
-const [left, right] = await Promise.all([
-  createEditor({ engine: "wasm", content, extensions: [DefaultPreset] }),
-  createEditor({ engine: "wasm", content, extensions: [DefaultPreset] }),
-]);
-left.mount(document.querySelector<HTMLElement>("#left")!);
-right.mount(document.querySelector<HTMLElement>("#right")!);
-
-const bridge = new LocalCollaborationBridge();
-bridge.join("alice", left, { name: "Alice", color: "#2c62d4" });
-bridge.join("bob", right, { name: "Bob", color: "#2b7547" });
-bridge.onPeersChange(() => console.log(bridge.getPeersFor("alice")));
-```
+`LocalCollaborationBridge` connects editors on one page. They exchange CRDT updates in
+memory. The bridge has no storage or authentication and cannot connect separate tabs.
+Start each replica with `engine: "wasm"` and the same document, including the block IDs.
+Use a different peer ID for each editor.
 
 | Method | Description |
 | --- | --- |
@@ -350,6 +322,119 @@ bridge.onPeersChange(() => console.log(bridge.getPeersFor("alice")));
 The bridge writes no decorations: pass `getPeersFor(peerId)` to `remotePeers` or
 `CollaborationCursors`. Its caret is the selection anchor, while the provider sends the
 head.
+
+### Sync two React editors without a server
+
+Try collaborative undo with two editors on one page. In this local collaboration example,
+Alice adds a time and Bob specifies which doors open. Alice can undo her edit
+without losing Bob's. The React adapter renders both documents. `LocalCollaborationBridge`
+copies CRDT updates between them.
+
+[Download the React and Vite project (ZIP)](https://gotipe.com/examples/gotipe-local-collaboration.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-local-collaboration.zip.sha256).
+Extract it into a new directory. In `gotipe-local-collaboration`, use Node.js 24 and run
+`npm ci --ignore-scripts --no-audit --no-fund`, then `npm run dev`. Open the local URL Vite prints.
+
+1. In Alice's editor, type a space and `at six` after `doors open`. Both editors should say `doors open at six`.
+2. In Bob's editor, type `Main` and a space before `doors`. Both should say `Main doors open at six`.
+3. Click back in Alice's editor. Press Ctrl+Z (Cmd+Z on macOS). Both should say `Main doors open`.
+
+Reload to start over. To try the bridge before installing anything, use the
+[interactive demo](/docs/collaboration/overview). That demo uses the commercial
+`BlockEditor` with remote cursors. The project above uses only MIT GoTipe packages.
+
+To add the example to an existing React and TypeScript app, install the packages below.
+In Vite, add the WASM exclusion to your existing configuration so the development
+server can find the binary.
+
+```sh
+npm install @gotipe/core @gotipe/react @gotipe/collaboration @gotipe/wasm
+```
+
+```ts title="vite.config.ts"
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  optimizeDeps: { exclude: ["@gotipe/wasm"] },
+});
+```
+
+Render this component from your app's entry point. The two calls to `useEditorStatus`
+create separate editors. Both use the same starting block ID. Creating the starting
+paragraph twice from HTML can give it different IDs and prevent the peers from joining.
+
+```tsx title="App.tsx"
+import { LocalCollaborationBridge } from "@gotipe/collaboration";
+import { DefaultPreset } from "@gotipe/core/presets";
+import { Editor, useEditorStatus } from "@gotipe/react";
+import { useEffect } from "react";
+
+const content = {
+  version: 1,
+  blocks: [
+    {
+      id: "intro",
+      type: "paragraph",
+      attrs: {},
+      content: [{ text: "doors open", marks: [] }],
+      children: [],
+    },
+  ],
+};
+
+export default function App() {
+  const options = { engine: "wasm" as const, content, extensions: [DefaultPreset] };
+  const { editor: alice, error: aliceError } = useEditorStatus(options);
+  const { editor: bob, error: bobError } = useEditorStatus(options);
+
+  useEffect(() => {
+    if (!alice || !bob) return;
+    const bridge = new LocalCollaborationBridge();
+    try {
+      bridge.join("alice", alice, { name: "Alice", color: "#2c62d4" });
+      bridge.join("bob", bob, { name: "Bob", color: "#2b7547" });
+    } catch (error) {
+      bridge.destroy();
+      throw error;
+    }
+    return () => bridge.destroy();
+  }, [alice, bob]);
+
+  const error = aliceError ?? bobError;
+  if (error) return <p role="alert">{error.message}</p>;
+  if (!alice || !bob) return <p>Loading both editors…</p>;
+
+  return (
+    <>
+      <h2>Alice</h2>
+      <Editor editor={alice} ariaLabel="Alice" />
+      <h2>Bob</h2>
+      <Editor editor={bob} ariaLabel="Bob" />
+    </>
+  );
+}
+```
+
+The React `Editor` mounts the input surface and renders the blocks. Calling
+`editor.mount(element)` alone on an empty element leaves it blank. The effect destroys
+the bridge on cleanup, and the hooks destroy their editors on unmount.
+
+In a new Vite app, use this entry point with a `<div id="root"></div>` in
+`index.html`. If your app already mounts React, render `<App />` in the existing tree.
+
+```tsx title="main.tsx"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing root");
+createRoot(root).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
 
 ## Limitations
 

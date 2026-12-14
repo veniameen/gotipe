@@ -15,6 +15,11 @@ operations to GoTipe Cloud over a WebSocket and shows who else is in the documen
 collaboration
 ```
 
+Try typing in both editors above, then undo your last change in the first editor.
+The demo connects two replicas in this tab with a local bridge.
+[Run the same undo check in a React project](/docs/collaboration/provider#sync-two-react-editors-without-a-server)
+with the MIT packages and no sync server.
+
 ## How it works
 
 - Every character and every block has a stable identity. An operation names the
@@ -163,7 +168,9 @@ export async function openDocument(options: {
 }
 ```
 
-Call `provider.destroy()` and `editor.destroy()` when the view closes.
+The host must also render the document in `element`. For React, let
+[`Editor` mount and render the blocks](/docs/collaboration/provider#sync-two-react-editors-without-a-server) instead of calling
+`editor.mount` yourself. Call `provider.destroy()` and `editor.destroy()` when the view closes.
 [Provider](/docs/collaboration/provider) lists every option and event.
 
 ## Architecture with GoTipe Cloud

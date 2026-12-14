@@ -81,6 +81,10 @@ Change one digit in the sample note. Check that it appears in both new files and
 The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
 after installing the example's dependencies.
 
+[Sync two React editors without a server](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
+Change a line as Alice and Bob, then undo Alice's edit. Bob's change stays in both
+editors. The downloadable Vite project uses the MIT packages.
+
 [Merge two offline edits in Rust](https://github.com/veniameen/gotipe-collaboration-restore-example/tree/main/rust).
 Two peers type into the same paragraph. Deliver an update twice and check that each word appears once.
 

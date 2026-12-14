@@ -144,6 +144,9 @@ keepLocalCopy(editor, key, initialState);
 editor.mount(document.querySelector<HTMLElement>("#editor")!);
 ```
 
+This code assumes your app renders the blocks in `#editor`. For React, use the
+[`Editor` component](/docs/collaboration/provider#sync-two-react-editors-without-a-server) in place of the last line.
+
 Rules for the stored copy:
 
 - Store the baseline you got from the server, not `editor.getJSON()`. Rendered content has
