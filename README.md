@@ -82,8 +82,9 @@ The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file
 after installing the example's dependencies.
 
 [Sync two React editors without a server](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
-Change a line as Alice and Bob, then undo Alice's edit. Bob's change stays in both
-editors. The downloadable Vite project uses the MIT packages.
+[Try it in your browser](https://gotipe.com/examples/react-collaboration/). Add a time as Alice
+and a word as Bob, then undo Alice's edit. Bob's word stays in both editors.
+The demo and downloadable Vite project use the same MIT packages.
 
 [Merge two offline edits in Rust](https://github.com/veniameen/gotipe-collaboration-restore-example/tree/main/rust).
 Two peers type into the same paragraph. Deliver an update twice and check that each word appears once.

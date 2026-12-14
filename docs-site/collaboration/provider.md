@@ -325,23 +325,26 @@ head.
 
 ### Sync two React editors without a server
 
-Try collaborative undo with two editors on one page. In this local collaboration example,
-Alice adds a time and Bob specifies which doors open. Alice can undo her edit
-without losing Bob's. The React adapter renders both documents. `LocalCollaborationBridge`
-copies CRDT updates between them.
+[Open both React editors in your browser](https://gotipe.com/examples/react-collaboration/).
+Each starts with `doors open`. Try collaborative undo on one page without installing
+anything or signing in. The React adapter renders both documents.
+`LocalCollaborationBridge` copies CRDT updates between them in memory.
+
+1. In Alice's editor, type a space and `at six` after `doors open`. Both editors should say `doors open at six`.
+2. In Bob's editor, type `Main` and a space before `doors`. Both should say `Main doors open at six`.
+3. Click back in Alice's editor. Press Ctrl+Z (Cmd+Z on macOS). Both should say `Main doors open`.
+
+Reload to reset both editors. Try the same edits again but leave the cursor in Bob's
+editor before pressing Undo. This time both should say `doors open at six`. The two
+editors agree in either case. Check the actual words to see whose edit was undone.
 
 [Download the React and Vite project (ZIP)](https://gotipe.com/examples/gotipe-local-collaboration.zip)
 and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-local-collaboration.zip.sha256).
 Extract it into a new directory. In `gotipe-local-collaboration`, use Node.js 24 and run
 `npm ci --ignore-scripts --no-audit --no-fund`, then `npm run dev`. Open the local URL Vite prints.
 
-1. In Alice's editor, type a space and `at six` after `doors open`. Both editors should say `doors open at six`.
-2. In Bob's editor, type `Main` and a space before `doors`. Both should say `Main doors open at six`.
-3. Click back in Alice's editor. Press Ctrl+Z (Cmd+Z on macOS). Both should say `Main doors open`.
-
-Reload to start over. To try the bridge before installing anything, use the
-[interactive demo](/docs/collaboration/overview). That demo uses the commercial
-`BlockEditor` with remote cursors. The project above uses only MIT GoTipe packages.
+The browser example and the ZIP use the same React component and MIT GoTipe packages.
+The [remote cursor demo](/docs/collaboration/overview) uses the commercial `BlockEditor`.
 
 To add the example to an existing React and TypeScript app, install the packages below.
 In Vite, add the WASM exclusion to your existing configuration so the development
