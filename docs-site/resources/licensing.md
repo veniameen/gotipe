@@ -56,6 +56,11 @@ competing editor framework, UI kit or theme from them.
 To buy a license or ask whether your use needs one, write to
 [license@gotipe.com](mailto:license@gotipe.com).
 
+If you are trying to identify which package adds a UI component, you can
+[ask for integration help on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Include just the import and package versions. The issue is public. Keep purchase
+requests, revenue, agreements and customer information private.
+
 ## What needs which
 
 | You use | License |
