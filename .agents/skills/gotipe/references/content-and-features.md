@@ -117,11 +117,31 @@ Images must be PNG, JPEG, GIF or WebP. Calls you make (`createEditor`, `setConte
 
 ### Collaboration
 
-Needs the WASM engine and `@gotipe/wasm`:
+Use the WASM engine for collaboration. Add the packages below if the app needs them.
 
 ```sh
 npm install @gotipe/core @gotipe/wasm @gotipe/collaboration
 ```
+
+#### Two editors on one page
+
+Use `LocalCollaborationBridge` from `@gotipe/collaboration` for two in-memory peers
+on the same page. Create the initial document once. Give both editors that JSON
+with identical block IDs and `engine: "wasm"`. Parsing HTML separately can give the
+two copies different IDs.
+
+In React, render an `Editor` from `@gotipe/react` for each ready instance. Mounting
+input handlers on empty elements leaves the documents invisible. In Vite, add
+`@gotipe/wasm` to `optimizeDeps.exclude` if needed. Keep other exclusions.
+
+Once both editors are ready, create one bridge in an effect. Call
+`bridge.join(peerId, editor, { name, color })` for each editor with a distinct peer ID.
+Destroy the bridge on cleanup. If a join throws, destroy the bridge before rethrowing.
+The [React example](https://gotipe.com/docs/collaboration/provider.md) includes the
+complete effect and renderer. Undo from each editor in turn to check that the other
+peer's text survives. For separate tabs or machines, supply a transport.
+
+#### Networked editors
 
 `CollaborationProvider` from `@gotipe/collaboration` speaks the protocol of GoTipe Cloud, a Go
 backend the application runs itself (https://gotipe.com/docs/cloud/overview.md). GoTipe does
@@ -142,7 +162,7 @@ editor.mount(element);
 // on close: provider.destroy(); editor.destroy();
 ```
 
-Without Cloud, the editor's own methods (`enableCollaboration`, `getCollaborationUpdate`,
+For a custom network protocol, the editor's own methods (`enableCollaboration`, `getCollaborationUpdate`,
 `receiveCollaborationUpdate`) carry updates over a transport the application writes. Every
 replica must start from the same baseline. `PageEditor` and `@gotipe/core/js` cannot join a
 session. Comments, suggestions and versions are not replicated. `BlockEditor` draws remote

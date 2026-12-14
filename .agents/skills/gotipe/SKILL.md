@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers Markdown source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
+description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers Markdown source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -29,6 +29,7 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 | Load or save Markdown, JSON or HTML; upload and resolve files; links and errors | [Content and features](references/content-and-features.md) |
 | Verify which Markdown bytes survive an edit | [Run the Node.js byte check](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/) and [test when code needs a fence](https://gotipe.com/docs/conversion/markdown/#when-unchanged-code-needs-a-fence) |
 | Convert a Markdown file to PDF and DOCX in Node.js | [Try the example](#export-markdown-in-nodejs) or [use the API](references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs) |
+| Sync two React editors on one page without a server | [Run the local undo test](#sync-two-react-editors-on-one-page) or [connect existing editors](references/content-and-features.md#two-editors-on-one-page) |
 | Export an existing editor or add collaboration, comments, suggestions, versions or AI | [Content and features](references/content-and-features.md#features) |
 | Check a package name, its peers or its license | [Packages and licensing](references/packages-and-licensing.md) |
 
@@ -54,6 +55,23 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 A ready UI exists only for React in this release. `@gotipe/block-editor-vue` is private and not
 published: never install it or offer it. For Vue, Svelte and Solid, build controls on the core
 commands, or use the framework-free menus (https://gotipe.com/docs/ui/menus.md).
+
+## Sync two React editors on one page
+
+For a standalone test, download the [MIT React project](https://gotipe.com/examples/gotipe-local-collaboration.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-local-collaboration.zip.sha256).
+Extract into a fresh directory. With Node.js 24, run `cd gotipe-local-collaboration`,
+`npm ci --ignore-scripts --no-audit --no-fund` and `npm run dev`. Open the URL Vite prints.
+
+1. Alice and Bob start with `doors open`. Append a space and `at six` in Alice's editor.
+2. In Bob's editor, prepend `Main` and a space. Both should show `Main doors open at six`.
+3. Focus Alice's text and undo (Ctrl+Z or Cmd+Z). Both should show `Main doors open`.
+4. Redo in Alice (Ctrl+Shift+Z or Cmd+Shift+Z), then undo in Bob. Both should show
+   `doors open at six`.
+
+`LocalCollaborationBridge` connects editors in memory on one page. Reloading resets
+both. A second tab starts with its own copy.
+For an existing app, see [shared IDs and cleanup](references/content-and-features.md#two-editors-on-one-page).
 
 ## Export Markdown in Node.js
 

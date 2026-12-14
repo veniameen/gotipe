@@ -208,6 +208,17 @@ describe("repository guide for agents", () => {
     }
   });
 
+  it("keeps local collaboration independent of the single-editor demo and its digest", () => {
+    const zip = "https://gotipe.com/examples/gotipe-local-collaboration.zip";
+    const single = "https://gotipe.com/examples/gotipe-react-markdown.zip";
+    const digest = `${zip}.sha256`;
+    assert.deepEqual(agentProjectErrors([zip, digest], "collaboration"), []);
+    for (const links of [[zip], [digest], [zip, `${single}.sha256`], [single, digest]]) {
+      assert.equal(agentProjectErrors(links, "collaboration").length, 1);
+    }
+    assert.equal(agentProjectErrors([single, `${single}.sha256`], "collaboration").length, 2);
+  });
+
   it("accepts listed source pages alongside external references", () => {
     const links = [
       "https://gotipe.com/docs/frameworks/vue.md",

@@ -190,6 +190,7 @@ export function readmeLinkErrors(links, fileExists) {
 const agentProjects = {
   react: "gotipe-react-markdown.zip",
   export: "gotipe-markdown-export.zip",
+  collaboration: "gotipe-local-collaboration.zip",
 };
 
 /** Agents can receive a copy of the docs with its code fences stripped. */
