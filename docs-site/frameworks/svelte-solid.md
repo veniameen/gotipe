@@ -1,6 +1,6 @@
 ---
 title: Svelte and Solid
-description: Create a GoTipe editor with a Svelte store or Solid hooks, share one store between Svelte components, and mount your own document renderer.
+description: Share a Svelte editor store between components or run a SolidJS rich text editor in Vite. Try undo inside a bold word and see how the renderer updates.
 packages: ["@gotipe/svelte", "@gotipe/solid"]
 license: MIT
 ---
@@ -16,8 +16,9 @@ It compares a captured `editor` value with a live subscription and shows
 You can also replace the document, remove the owner and recover from a creation error.
 The example uses the MIT core and Svelte adapter.
 
-[Try the Solid editor](https://gotipe.com/examples/solid-notes/) to edit a paragraph and undo
-your change. The demo runs the `Notes.tsx` component shown under
+[Try the Solid editor](https://gotipe.com/examples/solid-notes/) or
+[run it locally with Vite](#run-a-solidjs-editor-in-vite-and-test-undo).
+Both use the `Notes.tsx` component shown under
 [Render the document yourself](#render-the-document-yourself).
 
 ## Install
@@ -183,6 +184,28 @@ and [child component](https://github.com/veniameen/gotipe-svelte-store-example/b
 If the counts differ, [report the Svelte demo result on GitHub](https://github.com/veniameen/gotipe-svelte-store-example/issues/new?template=demo_result.yml).
 Give the count in **Second view** just after hiding the first view and again after
 adding a paragraph. The report is public. Use the example document.
+
+## Run a SolidJS editor in Vite and test undo
+
+[Download the SolidJS editor project for Vite (ZIP)](https://gotipe.com/examples/solid-notes/gotipe-solid-notes.zip)
+and [check its SHA-256 digest](https://gotipe.com/examples/solid-notes/gotipe-solid-notes.zip.sha256).
+Extract the archive. From the directory containing `gotipe-solid-notes`, use Node.js 24 and run
+
+```sh
+cd gotipe-solid-notes
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open the local URL printed by Vite. In **Solid**, put the caret after the **o**
+and type **X**. You should see **SoXlid** in bold. Press Ctrl+Z (⌘Z on Mac).
+The X should disappear and **Solid** should stay bold. Try the same edit after
+the final period. This time the X should have normal weight.
+
+The project pins Solid 1.9.20. If your app reports a missing `onMount` export,
+check `npm ls solid-js` from the app directory. The adapter uses the Solid 1.x API.
+[Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+with the versions and the first error line. The issue is public. Omit local paths and private code.
 
 ## Render the document yourself
 

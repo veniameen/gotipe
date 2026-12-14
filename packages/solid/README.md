@@ -8,6 +8,10 @@ renderer component: you render the blocks and mount the editor on your element.
 [Try the Solid editor](https://gotipe.com/examples/solid-notes/). Edit the sample paragraph and
 undo your change with Ctrl+Z (⌘Z on macOS). The demo runs the Solid component from the guide.
 
+[Run the SolidJS editor in Vite](https://gotipe.com/docs/frameworks/svelte-solid/#run-a-solidjs-editor-in-vite-and-test-undo)
+with Node.js 24. The downloadable project includes the renderer and a lockfile.
+Type inside the bold word and after the period to check which edits inherit the formatting.
+
 ## Install
 
 ```sh
