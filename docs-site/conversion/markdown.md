@@ -162,12 +162,12 @@ and paths out of the report.
 
 ## Edit the second of two Markdown tables in Node.js
 
-A rate sheet has a day plan and a night plan. Each has its own table. When
-you change the night price from 53 to 59, does the blank line between the
-tables survive five reopens?
+In the [Node.js example](https://github.com/veniameen/gotipe-node-render-example#edit-the-second-markdown-table),
+`npm run table` changes the night price from 53 to 59. Does the blank line
+between the two tables survive five reopens?
 
-The [Node.js example](https://github.com/veniameen/gotipe-node-render-example#edit-the-second-markdown-table)
-includes a check for this. From a fresh directory with Node.js 24 and Git, run the following commands.
+The command runs [second-table.mjs](https://github.com/veniameen/gotipe-node-render-example/blob/main/second-table.mjs).
+Start in an empty directory with Git and Node.js 24.
 
 ```sh
 git clone https://github.com/veniameen/gotipe-node-render-example.git
@@ -176,10 +176,9 @@ npm ci --ignore-scripts --omit=optional --no-audit --no-fund
 npm run table
 ```
 
-[second-table.mjs](https://github.com/veniameen/gotipe-node-render-example/blob/main/second-table.mjs)
-selects the second table, checks the row label and the old price, then edits
+The script selects the second table, checks the row label and the old price, then edits
 that cell in one transaction. The first save uses the original source snapshot.
-The script compares every byte and prints the two versions of the row.
+GoTipe returns the new Markdown. The script compares every byte and prints the two versions of the row.
 
 ```diff
 - | Night | 53 |
