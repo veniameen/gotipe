@@ -51,10 +51,17 @@ You can also [edit a price in a sample table](/docs/conversion/overview#try-the-
 
 ## Edit a Markdown table cell and check the diff
 
-A reviewer accepts a price change from `240` to `250`. The saved file should have one
-`Visit` row. A duplicate row would leave two prices in the estimate. Can you preserve
-front matter and list indentation too? In this example the table separator gains spaces,
-and a stale edit is rejected if the file has changed since review.
+A reviewer changes the fee for `Visit` from `240` to `250`. The save succeeds, but the
+reply times out. Can you retry without adding a duplicate row? What if someone
+edited the YAML front matter in the meantime?
+
+Prepare the edit once, then compare the whole file on each attempt. This makes the
+Markdown table update idempotent. If the file already matches the proposed result,
+skip the write. If it matches neither version, reject the stale edit.
+
+The source snapshot lets us preserve front matter, list indentation and CRLF line
+endings. The edited table itself can change shape on disk. Here the compact table
+separator gains spaces, so the diff includes two lines.
 
 ```diff
 -|---|---|
@@ -84,9 +91,8 @@ const source = [
   "| Item | Fee |", "|---|---|", "| Visit | 240 |", "| Map | 120 |", "",
 ].join("\r\n");
 
-async function approve(reviewed, current) {
-  if (current !== reviewed) throw new Error("Stale edit");
-  const { doc, snapshot } = parseMarkdown(current);
+async function proposeFee(reviewed) {
+  const { doc, snapshot } = parseMarkdown(reviewed);
   const rows = doc.blocks.filter((b) => b.type === "table")
     .flatMap((t) => t.children.slice(1));
   const matches = rows.filter((row) => {
@@ -108,19 +114,32 @@ async function approve(reviewed, current) {
       ],
     });
     assert.equal(applied, true);
-    return serializeMarkdown(editor.getJSON(), snapshot).text;
+    const revised = serializeMarkdown(editor.getJSON(), snapshot).text;
+    return { reviewed, revised };
   } finally {
     editor.destroy();
   }
 }
 
-const saved = await approve(source, source);
+function applyOnce({ reviewed, revised }, current) {
+  if (current === revised) return { text: current, changed: false };
+  if (current !== reviewed) throw new Error("Stale edit");
+  return { text: revised, changed: true };
+}
+
+const proposal = await proposeFee(source);
+const first = applyOnce(proposal, source);
 const expected = source.replace("240", "250").replace("|---|---|", "| --- | --- |");
-assert.equal(saved, expected);
-await assert.rejects(approve(source, saved), /Stale edit/);
-const reopened = parseMarkdown(saved);
-assert.equal(serializeMarkdown(reopened.doc, reopened.snapshot).text, saved);
-process.stdout.write(saved);
+assert.deepEqual(first, { text: expected, changed: true });
+
+const retry = applyOnce(proposal, first.text);
+assert.deepEqual(retry, { text: expected, changed: false });
+const otherEdit = first.text.replace("draft", "final");
+assert.throws(() => applyOnce(proposal, otherEdit), /Stale edit/);
+
+const reopened = parseMarkdown(retry.text);
+assert.equal(serializeMarkdown(reopened.doc, reopened.snapshot).text, retry.text);
+process.stdout.write(retry.text);
 ```
 
 The two steps run as one transaction on the fee cell. The first assertion after saving
@@ -128,9 +147,14 @@ checks the entire string, including the CRLF line endings. Try starting with
 `| --- | --- |` instead. The expected output is the same and only the price changes.
 Reopening and saving again leaves the file unchanged.
 
-The revision check lives in `approve`. It rejects even an unrelated change. For a shared
-file, make the final write conditional on the revision in storage too. To handle edits
-that moved, [match the proposed text in its new context](/docs/guides/apply-ai-edits-after-the-document-changes).
+The example assumes a two-column estimate with a single plain fee. A retry reuses
+the same proposal. Even with `250` in the right cell, changing `draft` to `final` in
+the YAML front matter makes the file a different revision.
+
+In a shared application, read the current file and its revision together. Call
+`applyOnce` and write only when `changed` is true. Make the write conditional on
+the revision you just read. If another writer wins, read again and check the same
+proposal. To handle edits that moved, [match the proposed text in its new context](/docs/guides/apply-ai-edits-after-the-document-changes).
 
 [Report a different diff](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20table%20save)
 with the sample input and your Node.js version. Reports are public. Keep personal files
