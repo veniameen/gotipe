@@ -81,8 +81,9 @@ in the browser. Download them before changing the fee again.
 
 ### Run the local example
 
-In the Node.js project above, change EUR 240 to EUR 250 in `proposal.md`.
-Run this command from the folder where you installed the packages.
+Start with the [Node.js project](#convert-markdown-to-pdf-and-docx-in-nodejs).
+If you already exported the note, stay in `markdown-to-pdf-docx`. Change EUR 240
+to EUR 250 in `proposal.md` and run the following command in that folder.
 
 ```sh
 npm run proposal
@@ -98,9 +99,9 @@ beside the script. It rejects any other path instead of opening a file or
 fetching a URL supplied by the document. Inline data images are handled by
 the exporters directly.
 
-[Share a result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml)
-with your browser or Node.js version and what happened in each file. Reports are public.
-Leave private documents and file paths out.
+[Report the proposal result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20proposal%20export).
+Did the site visit change in both files? Say whether you used the browser or Node.js.
+Reports are public. Use the sample data and omit private documents, paths and credentials.
 
 ### Save the original proposal for comparison
 
