@@ -187,12 +187,17 @@ export function readmeLinkErrors(links, fileExists) {
   return errors;
 }
 
+const agentProjects = {
+  react: "gotipe-react-markdown.zip",
+  export: "gotipe-markdown-export.zip",
+};
+
 /** Agents can receive a copy of the docs with its code fences stripped. */
-export function agentProjectErrors(links) {
-  const project = "https://gotipe.com/examples/gotipe-react-markdown.zip";
+export function agentProjectErrors(links, example = "react") {
+  const project = `https://gotipe.com/examples/${agentProjects[example]}`;
   return [project, `${project}.sha256`]
     .filter((href) => !links.includes(href))
-    .map((href) => `missing React project link: ${href}`);
+    .map((href) => `missing ${example} project link: ${href}`);
 }
 
 /** The root llms.txt is read away from the site. Its docs links need absolute Markdown URLs. */

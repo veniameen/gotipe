@@ -168,12 +168,15 @@ if (rootArg < 0) {
   const index = repositoryLinks("llms.txt");
   for (const message of agentIndexErrors(index, pages)) errors.push(`llms.txt: ${message}`);
   const skill = ".agents/skills/gotipe/SKILL.md";
-  for (const [name, links] of [
-    ["llms.txt", index],
-    [skill, repositoryLinks(skill)],
-    ["frameworks/react", pages.get("frameworks/react")?.links ?? []],
+  for (const [name, links, projects] of [
+    ["llms.txt", index, ["react", "export"]],
+    [skill, repositoryLinks(skill), ["react", "export"]],
+    ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["react"]],
+    ["conversion/overview", pages.get("conversion/overview")?.links ?? [], ["export"]],
+    ["conversion/server", pages.get("conversion/server")?.links ?? [], ["export"]],
   ]) {
-    for (const message of agentProjectErrors(links)) errors.push(`${name}: ${message}`);
+    for (const project of projects)
+      for (const message of agentProjectErrors(links, project)) errors.push(`${name}: ${message}`);
   }
 }
 

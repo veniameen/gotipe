@@ -190,3 +190,40 @@ npm install @gotipe/export-wasm # only for PDF and DOCX
 and `exportToPdf`, `exportToDocx` (asynchronous); each takes an editor. In Node, use a
 headless editor from `@gotipe/core/server`. GoTipe imports no DOCX or PDF. `@gotipe/migration`
 converts other editors' JSON documents. See https://gotipe.com/docs/conversion/overview.md.
+
+### Markdown to PDF and DOCX in Node.js
+
+For a Markdown string, parse it once and give the resulting document to a headless
+editor. Passing the string directly to `setContent` selects the HTML parser.
+Install these four MIT packages in the application.
+
+```sh
+npm install @gotipe/core @gotipe/markdown @gotipe/export @gotipe/export-wasm
+```
+
+For a note without images, save this module as `render.mjs`.
+
+```js
+import { createHeadlessEditor } from "@gotipe/core/server";
+import { exportToDocx, exportToPdf } from "@gotipe/export";
+import { parseMarkdown } from "@gotipe/markdown";
+
+export async function renderNote(source) {
+  const { doc } = parseMarkdown(source);
+  const editor = await createHeadlessEditor({ extensions: [] });
+  try {
+    editor.setContent(doc);
+    const pdf = await exportToPdf(editor);
+    const docx = await exportToDocx(editor);
+    return { pdf, docx };
+  } finally {
+    editor.destroy();
+  }
+}
+```
+
+Pass UTF-8 text to `renderNote`. Write the two returned byte arrays to separate
+files and keep the original Markdown. Word can reflow the text differently from PDF.
+For a logo, see the [proposal example](https://gotipe.com/docs/conversion/overview.md).
+Its `resolveImage` accepts one known path and reads a fixed local file.
+Never pass a document-supplied path or URL directly to a file reader or fetcher.

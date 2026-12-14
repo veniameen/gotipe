@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Add, integrate, configure and debug GoTipe editors in an application. Use for BlockEditor or PageEditor in React and headless editors in React, Vue 3, Svelte or Solid. Includes custom Vue toolbars and troubleshooting TS2707 in EditorContent. Covers editing Markdown files with source snapshots, checking which bytes survive a save, loading and saving JSON or HTML, host-managed uploads, real-time collaboration, comments, suggestions, versions, AI and document export. Excludes contributing to the GoTipe repository itself and unrelated application work.
+description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers Markdown source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -28,7 +28,8 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 | Pick the JS or WASM engine, configure Vite, CSP or server rendering | [Setup](references/setup.md#engines) |
 | Load or save Markdown, JSON or HTML; upload and resolve files; links and errors | [Content and features](references/content-and-features.md) |
 | Verify which Markdown bytes survive an edit | [Run the Node.js byte check](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/) and [test when code needs a fence](https://gotipe.com/docs/conversion/markdown/#when-unchanged-code-needs-a-fence) |
-| Add collaboration, comments, suggestions, versions, AI or PDF/DOCX export | [Content and features](references/content-and-features.md#features) |
+| Convert a Markdown file to PDF and DOCX in Node.js | [Try the example](#export-markdown-in-nodejs) or [use the API](references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs) |
+| Export an existing editor or add collaboration, comments, suggestions, versions or AI | [Content and features](references/content-and-features.md#features) |
 | Check a package name, its peers or its license | [Packages and licensing](references/packages-and-licensing.md) |
 
 4. When you add `@gotipe/block-editor`, `@gotipe/theme` or `@gotipe/ai-ui`, tell the developer
@@ -47,11 +48,27 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 | Their own interface in React, MIT only | `@gotipe/core` + `@gotipe/react` (`useEditor`, `Editor` or `EditorContent`) |
 | A Vue 3 rich text editor with a [custom toolbar](references/setup.md#headless-vue) | `@gotipe/core` + `@gotipe/vue` (`useEditor`, `EditorContent`); headless only |
 | An editor in Svelte or Solid | `@gotipe/core` + `@gotipe/svelte` or `@gotipe/solid`; lifecycle and state only, the app renders the blocks |
-| Conversion, validation or rendering in Node | `@gotipe/core/server` |
+| Render or validate a document in Node | `@gotipe/core/server`, a subpath of `@gotipe/core` |
+| Write a PDF and a Word file from Markdown | `@gotipe/markdown`, `@gotipe/core`, `@gotipe/export` and `@gotipe/export-wasm` (all MIT) |
 
 A ready UI exists only for React in this release. `@gotipe/block-editor-vue` is private and not
 published: never install it or offer it. For Vue, Svelte and Solid, build controls on the core
 commands, or use the framework-free menus (https://gotipe.com/docs/ui/menus.md).
+
+## Export Markdown in Node.js
+
+Download the [Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256).
+Extract it into a new directory. From that directory, use Node.js 24 and run
+`cd markdown-to-pdf-docx`, `npm ci --ignore-scripts` and `npm start`.
+Look for Draft B2 in both `note.pdf` and `note.docx` in the new `review-*` directory.
+
+To check a table and an image, run `npm run proposal`. In the local `proposal.md`,
+change EUR 240 to EUR 250 and run it again. The first fee in both `proposal.pdf`
+and `proposal.docx` should change in the new directory. Check that EUR 120 and
+EUR 90 stayed the same and that the first pair still shows EUR 240.
+Use the [headless API](references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
+for text supplied by an application.
 
 ## Switch Markdown files in React and Vite
 
@@ -120,7 +137,8 @@ install and CSS. Headless React and Vue examples are in [Setup](references/setup
   Follow [Saving Markdown files](references/content-and-features.md#saving-markdown-files)
   for repeated saves and edits that change block boundaries.
 - The default engine is `"auto"`: WASM if `@gotipe/wasm` loads, otherwise JS with a warning.
-  Only collaboration needs WASM. `PageEditor` always runs on JS.
+  Collaboration requires the WASM editor engine. PDF and DOCX use a separate renderer,
+  `@gotipe/export-wasm`, even with the JS engine. `PageEditor` always runs on JS.
 - Collaboration through `CollaborationProvider` talks to GoTipe Cloud, which you run
   yourself; GoTipe operates no hosted service. Comments, suggestions and versions live in
   memory: the application stores and shares them.

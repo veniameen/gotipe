@@ -16,40 +16,48 @@ All three use the same PDF and DOCX renderer as the browser.
 
 ## Node
 
-For Markdown input, [download the runnable example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
+For Markdown input, [download the runnable example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip),
+verify the [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256)
 and [convert the note to PDF and DOCX](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs).
 You can [preview both formats in the browser](/docs/conversion/overview#try-the-proposal-in-your-browser) before installing the Node.js packages.
 
-The following example starts from JSON instead.
+### Export document JSON to PDF and DOCX
 
-Create a headless editor, load the document JSON and call the export functions. The editor
-needs no DOM and no WASM engine; `@gotipe/export-wasm` loads its binary from the package
-folder.
+Start in a new directory with a copy of `document.json`. Install the packages with
+`npm install @gotipe/core @gotipe/export @gotipe/export-wasm`. The headless editor
+runs without a DOM or a WASM editor engine. The export module loads its own binary.
+The following ES module works with Node.js 24. Save it as `convert.mjs` and run
+`node convert.mjs`. It creates three files and stops if an output already exists.
 
-```ts title="convert.ts"
+```js title="convert.mjs"
 import { readFile, writeFile } from "node:fs/promises";
 import { createHeadlessEditor } from "@gotipe/core/server";
 import { exportToDocx, exportToMarkdown, exportToPdf } from "@gotipe/export";
 
+async function resolveImage(source) {
+  if (source !== "./gotipe-logo-64.webp") throw new Error("Unknown image");
+  return readFile(new URL("./gotipe-logo-64.webp", import.meta.url));
+}
+
 const editor = await createHeadlessEditor({ extensions: [] });
 try {
   editor.setContent(JSON.parse(await readFile("document.json", "utf8")));
-  await writeFile("document.md", exportToMarkdown(editor));
-  await writeFile(
-    "document.pdf",
-    await exportToPdf(editor, {
-      pageSize: "letter",
-      footerTemplate: "Internal",
-      resolveImage: async (source) => new Uint8Array(await readFile(new URL(source))),
-    }),
-  );
-  await writeFile("document.docx", await exportToDocx(editor, { title: "Report" }));
+  const pdf = await exportToPdf(editor, { pageSize: "letter", footerTemplate: "Internal", resolveImage });
+  const docx = await exportToDocx(editor, { title: "Report", resolveImage });
+  await writeFile("document.md", exportToMarkdown(editor), { flag: "wx" });
+  await writeFile("document.pdf", pdf, { flag: "wx" });
+  await writeFile("document.docx", docx, { flag: "wx" });
 } finally {
   editor.destroy();
 }
 ```
 
-The `resolveImage` above reads `file:` URLs; return bytes from wherever your images live.
+For a document with the sample logo, put `gotipe-logo-64.webp` next to the script.
+Both exporters use the same fixed file for that reference. For other assets, map
+approved identifiers to files your application controls. Inline data images are
+handled separately. Each write creates a new file. If a later write fails, any
+files already written remain in the directory.
+
 `renderToHtml`, `renderToMarkdown` and `renderToText` from `@gotipe/core/server` convert
 a document object without creating an editor yourself; parse JSON with `JSON.parse` first,
 a string rejects with a `TypeError`. See [Import and export](/docs/conversion/overview).

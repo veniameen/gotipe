@@ -175,6 +175,17 @@ describe("repository guide for agents", () => {
     assert.equal(agentProjectErrors([]).length, 2);
   });
 
+  it("checks the Node export ZIP and its checksum independently of the React project", () => {
+    const zip = "https://gotipe.com/examples/gotipe-markdown-export.zip";
+    const react = "https://gotipe.com/examples/gotipe-react-markdown.zip";
+    const digest = `${zip}.sha256`;
+    assert.deepEqual(agentProjectErrors([zip, digest], "export"), []);
+    assert.equal(agentProjectErrors([react, `${react}.sha256`], "export").length, 2);
+    for (const links of [[zip], [digest], [zip, `${digest}?stale`], [`${zip}#setup`, digest]]) {
+      assert.equal(agentProjectErrors(links, "export").length, 1);
+    }
+  });
+
   it("accepts listed source pages alongside external references", () => {
     const links = [
       "https://gotipe.com/docs/frameworks/vue.md",
