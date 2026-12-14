@@ -28,6 +28,11 @@ React 18 or newer. `@gotipe/i18n` comes with the adapter.
 
 ## Example
 
+Select a word and click **Bold**. Reload the page and the word returns to plain text.
+This example starts with HTML and keeps edits in memory. For an existing Markdown file,
+[use `MarkdownFile`](#add-markdownfile-to-an-existing-app) and save the text
+from `onSave(fileId, text)` in your app.
+
 ```tsx title="NotesEditor.tsx"
 import { DefaultPreset } from "@gotipe/core/presets";
 import { Editor, useEditor, useEditorState } from "@gotipe/react";
@@ -36,7 +41,7 @@ export function NotesEditor() {
   const editor = useEditor({
     extensions: [DefaultPreset],
     content: "<h1>Notes</h1><p>Select a word and press Bold.</p>",
-    onUpdate: ({ editor }) => localStorage.setItem("notes", editor.getMarkdown()),
+    engine: "js",
   });
   const bold = useEditorState(editor, (state) => state.toolbar.activeMarks.includes("bold"));
 

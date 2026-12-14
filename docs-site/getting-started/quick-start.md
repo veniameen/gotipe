@@ -87,7 +87,6 @@ export function Editor() {
     extensions: [FullPreset],
     content: INITIAL,
     engine: "js",
-    onUpdate: ({ editor }) => localStorage.setItem("doc", JSON.stringify(editor.getJSON())),
   });
   return <BlockEditor editor={editor} showAiCommandBar={false} />;
 }
@@ -239,7 +238,16 @@ function toggleBold() {
 </template>
 ```
 
-What happens here:
+Type a word, undo the edit, then type a different word. In the **PageEditor (Markdown)**
+tab, watch the Markdown below the editor change as you type. Reloading the page restores
+the sample because these examples keep edits in memory.
+
+Load a JSON document before mounting the editor and pass it as `content`. Your app
+can [listen for updates](/docs/concepts/events#subscribe-and-unsubscribe) and save
+`editor.getJSON()` under the document ID. For Markdown, try
+[switching between two files](/docs/frameworks/react#switch-markdown-files-without-losing-front-matter).
+
+**How the examples work**
 
 - `useEditor` creates the editor once, when the component mounts, and destroys it on
   unmount. It returns `null` (React) or a ref holding `null` (Vue) until the editor is

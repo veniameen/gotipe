@@ -94,11 +94,14 @@ export function Editor() {
     extensions: [FullPreset],
     content: "<p>Type / to insert a block.</p>",
     engine: "js",
-    onUpdate: ({ editor }) => localStorage.setItem("doc", JSON.stringify(editor.getJSON())),
   });
   return <BlockEditor editor={editor} showAiCommandBar={false} />;
 }
 ```
+
+Type a word, then reload the page. The original paragraph returns because this example
+keeps edits in memory. For a JSON document, load it before mounting the editor, pass it
+as `content` and use `onUpdate` to save `editor.getJSON()` under the document ID.
 
 `BlockEditor` shows a loading skeleton while `editor` is `null`. It has no read-only prop:
 create the editor with `editable: false` or call `editor.setEditable(false)`. Other props
@@ -156,7 +159,10 @@ mounts a new editor and starts a fresh undo history. Use the original source and
 latest snapshot when [saving Markdown](content-and-features.md#saving-markdown-files).
 
 The ready Vite starter mounts `Editor` directly. Adding `App.tsx` alone leaves that editor
-on screen. The short example below starts with HTML and adds a toolbar button.
+on screen.
+
+Select a word and click **Bold**. Reload the page and the word returns to plain text.
+This example starts with HTML and keeps edits in memory.
 
 ```tsx title="NotesEditor.tsx"
 import { DefaultPreset } from "@gotipe/core/presets";

@@ -18,6 +18,10 @@ example for collaboration. Without it, use `engine: "js"`. See
 
 ## Usage
 
+Run this as an ES module in Node.js. It prints Markdown (`Hello, GoTipe.`) followed by
+HTML (`<p>Hello, GoTipe.</p>`). The example keeps the document in memory and destroys
+the editor after printing both formats.
+
 ```ts
 import { createEditor } from "@gotipe/core";
 import { DefaultPreset } from "@gotipe/core/presets";
@@ -39,14 +43,16 @@ const editor = await createEditor({
   },
 });
 
-editor.on("update", ({ editor }) => localStorage.setItem("doc", JSON.stringify(editor.getJSON())));
 console.log(editor.getMarkdown(), editor.getHTML());
+editor.destroy();
 ```
 
 To show and edit the document in a page, use an adapter such as
 [`@gotipe/react`](https://www.npmjs.com/package/@gotipe/react) or
 [`@gotipe/vue`](https://www.npmjs.com/package/@gotipe/vue), or mount the editor on your own
-renderer with `editor.mount(element)`.
+renderer with `editor.mount(element)`. When mounting it yourself, keep the editor alive
+until unmount. To persist changes, [listen for updates](https://gotipe.com/docs/concepts/events/#subscribe-and-unsubscribe)
+and save `editor.getJSON()` under the document ID.
 
 On a server, convert a document without a DOM:
 

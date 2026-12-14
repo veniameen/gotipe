@@ -122,14 +122,18 @@ export function Editor() {
     extensions: [FullPreset],
     content: "<p>Type / to insert a block.</p>",
     engine: "js",
-    onUpdate: ({ editor }) => localStorage.setItem("doc", JSON.stringify(editor.getJSON())),
   });
   return <BlockEditor editor={editor} showAiCommandBar={false} />;
 }
 ```
 
-For a Markdown file: `<PageEditor markdown={markdown} onChange={setMarkdown} />` with the same
-install and CSS. Headless React and Vue examples are in [Setup](references/setup.md).
+Type a word, then reload the page. The original paragraph returns because this example
+keeps edits in memory. For a JSON document, load it before mounting the editor, pass it
+as `content` and use `onUpdate` to save `editor.getJSON()` under the document ID.
+
+For a Markdown file, use `<PageEditor markdown={markdown} onChange={setMarkdown} />` with
+the same install and CSS. To handle multiple files, [try the two-file example](#switch-markdown-files-in-react-and-vite).
+Headless React and Vue examples are in [Setup](references/setup.md).
 
 ## Facts to keep straight
 

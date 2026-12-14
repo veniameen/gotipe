@@ -1,5 +1,6 @@
 // The rules of a documentation page (rules.mjs). node --test scripts/docs-site/rules.test.mjs
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   agentIndexErrors,
@@ -15,6 +16,27 @@ import {
 } from "./rules.mjs";
 
 const page = (front) => `---\n${front}\n---\n\nBody.\n`;
+
+describe("First editor examples", () => {
+  for (const path of [
+    "docs-site/getting-started/quick-start.md",
+    "docs-site/frameworks/react.md",
+    "packages/core/README.md",
+    "packages/react/README.md",
+    ".agents/skills/gotipe/SKILL.md",
+    ".agents/skills/gotipe/references/setup.md",
+  ]) {
+    it(`starts in JavaScript without writing browser storage in ${path}`, () => {
+      const source = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+      const example = [...source.matchAll(/^```tsx?\b[^\n]*\n([\s\S]*?)^```$/gm)]
+        .map((match) => match[1])
+        .find((code) => /\b(?:useEditor|createEditor)\(/.test(code));
+      assert.ok(example, "Expected an editor example");
+      assert.doesNotMatch(example, /\b(?:localStorage|sessionStorage)\b/);
+      assert.match(example, /\bengine:\s*["']js["']/);
+    });
+  }
+});
 
 describe("Markdown source for agents", () => {
   it("catches HTML triggers in prose, fences and the first characters of the file", () => {
