@@ -70,6 +70,10 @@ to run the same `Notes.tsx` component in Vite. Try typing inside the bold word a
 [Export a Markdown proposal to PDF and DOCX in your browser](https://gotipe.com/docs/conversion/overview/#try-the-proposal-in-your-browser).
 Change the site visit fee from EUR 240 to EUR 250. Download both files and check the first row.
 
+[Watch the same edit in a React editor (14 seconds)](https://gotipe.com/examples/editor-export.mp4).
+The app adds [PDF and Word buttons](https://gotipe.com/docs/conversion/overview/#export-pdf-and-docx-from-a-react-editor)
+above the table. The browser sample above uses one fee field and one export button.
+
 [Convert a Markdown file to PDF and editable Word in Node.js](https://gotipe.com/docs/conversion/overview/#convert-markdown-to-pdf-and-docx-in-nodejs).
 Change one digit in the sample note. Check that it appears in both new files and the first pair stays intact.
 

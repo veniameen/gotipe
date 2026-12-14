@@ -90,6 +90,23 @@ The demo only accepts a whole number from 1 to 9999. The first export loads
 the renderer and fonts (about 14 MB before compression). The files are generated
 in the browser. Download them before changing the fee again.
 
+### Export PDF and DOCX from a React editor
+
+[Watch the 14-second video](https://gotipe.com/examples/editor-export.mp4).
+In this React example, the app supplies the two export buttons above the editor.
+Double-click **240** in the Site visit row and type **250**. Choose **PDF**, then
+**Word (.docx)**. Both files show EUR 250, EUR 120 and EUR 90.
+
+To add these buttons to your own app, pass the same open editor to
+[`exportToPdf`](/docs/conversion/pdf#export-a-document) and
+[`exportToDocx`](/docs/conversion/docx#export-a-document). Each call returns bytes.
+The browser examples at those links show how to download them as files.
+
+The [BlockEditor](/docs/ui/block-editor) component and its theme use the
+[GoTipe Commercial License](/docs/resources/licensing). The export packages are MIT.
+To try the same change in [LiveCodes](#try-the-proposal-in-your-browser), enter
+**250** in the fee field and choose **Export PDF and DOCX** once.
+
 ### Run the local example
 
 Start with the [Node.js project](#convert-markdown-to-pdf-and-docx-in-nodejs).
