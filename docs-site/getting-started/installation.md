@@ -1,7 +1,7 @@
 ---
 title: Installation
-description: Install GoTipe for your framework, load styles and WASM, or find the React block editor through the shadcn MCP server.
-packages: ["@gotipe/core", "@gotipe/react", "@gotipe/vue", "@gotipe/block-editor", "@gotipe/theme", "@gotipe/wasm"]
+description: Install GoTipe for React, Vue, Svelte or SolidJS. Try a working example, check peer dependencies and set up styles or WASM.
+packages: ["@gotipe/core", "@gotipe/react", "@gotipe/vue", "@gotipe/svelte", "@gotipe/solid", "@gotipe/block-editor", "@gotipe/theme", "@gotipe/wasm"]
 ---
 
 GoTipe ships as a set of packages. Install the ones for your setup, import the styles if
@@ -10,19 +10,30 @@ If you use a coding agent, you can [install the GoTipe skill](#install-the-gotip
 
 ## Pick your packages
 
-Ready editor for React (`BlockEditor` and `PageEditor`):
+### Install the React packages
+
+For the ready UI, install `BlockEditor` and `PageEditor` from the same package.
+The [GoTipe Commercial License](/docs/resources/licensing) covers the UI and theme.
+[Try the React starter](https://gotipe.com/examples/vite-react/) and undo a change in the first paragraph.
 
 ```sh
 npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom
 ```
 
-Headless editor for React, with your own interface:
+For your own React interface, install the MIT core and adapter.
+The [two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/)
+also uses [`@gotipe/markdown`](/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter)
+to save each file with its original front matter.
 
 ```sh
 npm install @gotipe/core @gotipe/react react react-dom
 ```
 
-Headless editor for Vue:
+### Install the Vue 3 adapter
+
+The MIT adapter renders the document. Your app supplies the toolbar.
+[Select a word and click Bold](https://veniameen.github.io/gotipe-vue-headless-example/).
+The selected word should stay highlighted.
 
 ```sh
 npm install @gotipe/core @gotipe/vue vue@^3.5.2
@@ -31,11 +42,40 @@ npm install @gotipe/core @gotipe/vue vue@^3.5.2
 With `@gotipe/vue@0.1.2`, use Vue 3.5.2 or later in the 3.x line for strict TypeScript.
 See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
 
+### Install the Svelte 5 adapter
+
+The MIT adapter gives you a store. Your app renders the blocks.
+In the [Svelte store demo](https://veniameen.github.io/gotipe-svelte-store-example/),
+add a paragraph in the first view, remove that view and add another in the second.
+The second view should show three paragraphs.
+[See how both views share one editor](/docs/frameworks/svelte-solid/#share-one-svelte-store-between-two-views).
+
+```sh
+npm install @gotipe/core @gotipe/svelte svelte
+```
+
+### Install the SolidJS adapter
+
+Use Solid 1.x for the adapter's `onMount` hook. The MIT adapter manages the editor's
+lifecycle and state. Your app renders the blocks.
+
+```sh
+npm install @gotipe/core @gotipe/solid "solid-js@^1.8.0"
+```
+
+In the [SolidJS demo](https://gotipe.com/examples/solid-notes/), type a letter inside
+the bold word and undo the edit. The original word should still be bold.
+[Run the same component in Vite](/docs/frameworks/svelte-solid/#run-a-solidjs-editor-in-vite-and-test-undo).
+
+### Install the core for Node.js
+
 For a headless editor using the JS engine in Node, install the core.
 
 ```sh
 npm install @gotipe/core
 ```
+
+### Optional Rust engine
 
 Add `@gotipe/wasm` when you want the Rust engine, for example for
 [collaboration](/docs/collaboration/overview):

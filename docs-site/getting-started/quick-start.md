@@ -9,6 +9,10 @@ Four ways to get an editor running. The first two use the ready UI from
 controls. All four run on the JS engine, so they need no WebAssembly setup and build without
 `@gotipe/wasm`, in Next.js too.
 
+For [Svelte 5](/docs/getting-started/installation/#install-the-svelte-5-adapter) or
+[SolidJS](/docs/getting-started/installation/#install-the-solidjs-adapter), start with the adapter
+and a working example. Your app renders the document in both frameworks.
+
 To start from a complete Next.js or Vite project instead, copy a
 [starter project](/docs/getting-started/installation#starter-projects); in a project with shadcn/ui,
 `npx shadcn@latest add @gotipe/block-editor` adds the editor component.
@@ -307,3 +311,5 @@ The presets come from `@gotipe/core/presets`:
 - [Document model](/docs/concepts/document-model): what `content` and `getJSON()` contain.
 - [BlockEditor](/docs/ui/block-editor) and [PageEditor](/docs/ui/page-editor) props.
 - [React](/docs/frameworks/react) and [Vue](/docs/frameworks/vue) adapters in depth.
+- [Share a Svelte store across two views](/docs/frameworks/svelte-solid/#share-one-svelte-store-between-two-views).
+- [Edit and undo a change in SolidJS](/docs/frameworks/svelte-solid/#run-a-solidjs-editor-in-vite-and-test-undo).
