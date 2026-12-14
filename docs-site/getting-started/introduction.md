@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What GoTipe is, which packages it ships and how they fit together.
+description: Choose GoTipe npm packages for a Markdown or rich text editor, check licenses and try a working example for your framework.
 ---
 
 GoTipe is a library for building block-based rich-text editors on the web. It owns every
@@ -17,8 +17,8 @@ page-editor
 - **Document engine.** A document is a tree of blocks with stable IDs. Every change is a
   validated, atomic transaction with undo history. The engine has two implementations of
   one contract: TypeScript, and Rust compiled to WebAssembly.
-- **Markdown codec.** GitHub-flavoured Markdown in and out, written for GoTipe. Blocks you
-  did not edit keep their original bytes.
+- **Markdown codec.** GitHub-flavoured Markdown in and out, written for GoTipe. Keep the source snapshot
+  to reuse the bytes of unchanged blocks where the surrounding syntax allows.
 - **Framework adapters** for React, Vue, Svelte and Solid.
 - **Editor UI** for React: `BlockEditor` (slash menu, block handles, formatting bar,
   tables, media) and `PageEditor`, the same editor bound to a Markdown file.
@@ -30,30 +30,45 @@ page-editor
 
 ## Packages
 
-| Package | Layer | License | What it gives you |
+Choose a package to open its guide. Check the [installation instructions](/docs/getting-started/installation#pick-your-packages)
+for the other packages your app needs.
+
+| Package | Layer | License | What you can try |
 |---|---|---|---|
-| `@gotipe/core` | Engine | MIT | `createEditor`, transactions, commands, extensions, presets, HTML import, server rendering (`/server`), menu helpers (`/menus`) |
-| `@gotipe/wasm` | Engine | MIT | The Rust engine as WebAssembly; optional |
-| `@gotipe/markdown` | Formats | MIT | Markdown parser and serializer |
-| `@gotipe/react` | Adapter | MIT | `useEditor`, `EditorContent`, `useEditorState`, block views, media blocks |
-| `@gotipe/vue` | Adapter | MIT | `useEditor`, `EditorContent`, `useEditorState` |
-| `@gotipe/svelte`, `@gotipe/solid` | Adapter | MIT | Editor lifecycle and view state; no block renderer |
-| `@gotipe/i18n` | UI support | MIT | Interface strings; English and Russian built in |
-| `@gotipe/block-editor` | UI | Commercial | `BlockEditor`, `PageEditor`, menus and review UI for React |
-| `@gotipe/theme` | UI | Commercial | `base.css`, `theme.css`, design tokens and the theme API |
-| `@gotipe/ai-ui` | UI | Commercial | React components for AI commands and ghost text |
-| `@gotipe/comments`, `@gotipe/suggestions`, `@gotipe/versions` | Review | MIT | Comment threads, tracked changes, snapshots and diffs |
-| `@gotipe/collaboration` | Collaboration | MIT | WebSocket provider for the CRDT engine |
-| `@gotipe/ai` | AI | MIT | Provider contract, AI commands, autocomplete |
-| `@gotipe/export`, `@gotipe/export-wasm` | Formats | MIT | HTML, Markdown, text, PDF and DOCX export |
-| `@gotipe/migration` | Formats | MIT | Converters from other editors' JSON documents |
-| `@gotipe/sdk` | Cloud | MIT | HTTP client for GoTipe Cloud |
+| [`@gotipe/core`](/docs/getting-started/quick-start) | Engine | MIT | Create a headless editor, run commands and render a document. |
+| [`@gotipe/wasm`](/docs/getting-started/engines#loading-the-binary) | Engine | MIT | Load the Rust engine for real-time collaboration. |
+| [`@gotipe/markdown`](/docs/conversion/markdown#edit-a-markdown-table-cell-and-check-the-diff) | Formats | MIT | Change a table cell and compare the saved Markdown with the source. |
+| [`@gotipe/react`](/docs/frameworks/react#run-a-react-markdown-editor-in-vite) | Adapter | MIT | Switch between two files in a Vite app and keep their front matter. |
+| [`@gotipe/vue`](/docs/frameworks/vue#example) | Adapter | MIT | Render blocks with `EditorContent` and add a formatting toolbar. |
+| [`@gotipe/svelte`](/docs/frameworks/svelte-solid#share-one-svelte-store-between-two-views) | Adapter | MIT | Keep editing when one of two views closes. Supply your own renderer. |
+| [`@gotipe/solid`](/docs/frameworks/svelte-solid#run-a-solidjs-editor-in-vite-and-test-undo) | Adapter | MIT | Try a custom renderer in Vite and undo a change in bold text. |
+| [`@gotipe/i18n`](/docs/ui/i18n#choose-a-language) | UI support | MIT | Choose English or Russian and override interface strings. |
+| [`@gotipe/block-editor`](/docs/ui/block-editor) | UI | Commercial | Add a slash menu, drag handles and review panels to React. Use [PageEditor](/docs/ui/page-editor) for a Markdown file. |
+| [`@gotipe/theme`](/docs/ui/theming#light-and-dark) | UI | Commercial | Choose a view and switch between light and dark themes. |
+| [`@gotipe/ai-ui`](/docs/ai/ui#gotipeai-ui) | UI | Commercial | Add an AI command palette or toolbar to a React layout. |
+| [`@gotipe/comments`](/docs/review/comments#example) | Review | MIT | Attach a comment thread to a text range. |
+| [`@gotipe/suggestions`](/docs/review/suggestions#example) | Review | MIT | Track edits and accept or reject a suggestion. |
+| [`@gotipe/versions`](/docs/review/versions#example) | Review | MIT | Compare snapshots with `VersionsManager` and undo a restore. |
+| [`@gotipe/collaboration`](/docs/collaboration/overview#reopen-a-collaborative-markdown-file) | Collaboration | MIT | Reopen a file from shared edits and check its Markdown bytes. |
+| [`@gotipe/ai`](/docs/ai/overview#proofread-a-paragraph-in-nodejs) | AI | MIT | Connect your own provider and proofread a paragraph in Node.js. |
+| [`@gotipe/export`](/docs/conversion/overview#export-a-table-and-a-local-image) | Formats | MIT | Export a Markdown proposal with a table and a logo to PDF and DOCX. |
+| [`@gotipe/export-wasm`](/docs/conversion/pdf) | Formats | MIT | Use the WebAssembly renderer with `@gotipe/export` to produce a PDF with embedded fonts. |
+| [`@gotipe/migration`](/docs/conversion/migration#convert-a-document) | Formats | MIT | Import editor JSON and inspect the conversion report. |
+| [`@gotipe/sdk`](/docs/cloud/sdk#create-a-client) | Cloud | MIT | Connect to a GoTipe Cloud server from JavaScript. |
+
+To check the latest release, license and peer dependencies without installing a package,
+replace `@gotipe/versions` in this command with the package you want.
+
+```sh
+npm view @gotipe/versions version license peerDependencies
+```
 
 The core and the Markdown codec have no third-party runtime dependencies.
 
 > [!NOTE]
-> The four packages marked Commercial are licensed under the GoTipe Commercial License.
-> Everything else is MIT. See [licensing](/docs/resources/licensing).
+> The published commercial packages are `@gotipe/block-editor`, `@gotipe/theme` and
+> `@gotipe/ai-ui`. The Vue adapter is MIT. The separate Vue block editor is still
+> unpublished. See [licensing](/docs/resources/licensing#packages).
 
 ## How the pieces fit
 
