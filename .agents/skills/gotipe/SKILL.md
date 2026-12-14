@@ -63,6 +63,10 @@ Extract it into a new directory. From that directory, use Node.js 24 and run
 `cd markdown-to-pdf-docx`, `npm ci --ignore-scripts` and `npm start`.
 Look for Draft B2 in both `note.pdf` and `note.docx` in the new `review-*` directory.
 
+For a local UTF-8 note without images, run `npm start -- --input "../My note.md"`
+with the requested path. Check a line from that file in `document.pdf` and
+`document.docx` in the new `review-*` directory. Keep the original file.
+
 To check a table and an image, run `npm run proposal`. In the local `proposal.md`,
 change EUR 240 to EUR 250 and run it again. The first fee in both `proposal.pdf`
 and `proposal.docx` should change in the new directory. Check that EUR 120 and
