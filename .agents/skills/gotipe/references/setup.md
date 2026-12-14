@@ -49,8 +49,9 @@ the alias under [Bundlers](#bundlers), for Next.js to build. With `@gotipe/wasm`
 | Existing shadcn/ui project that wants the ready UI | `npx shadcn@latest add @gotipe/block-editor`, or by URL, which older CLI versions take too: `npx shadcn@latest add https://gotipe.com/r/block-editor.json` |
 
 The block editor item installs the eight packages of the ready UI and writes
-`components/editor.tsx`: a client component `Editor` with `initialContent` (GoTipe JSON or
-HTML) and `onChange(editor)`, which follows a `light` or `dark` class on `<html>`.
+`editor.tsx` in the configured components directory. The named export `Editor` accepts
+`initialContent` (GoTipe JSON or HTML) and `onChange(editor)`. Its theme follows
+a `light` or `dark` class on `<html>`.
 
 ### Styles of the ready UI
 
@@ -129,6 +130,14 @@ https://gotipe.com/docs/ui/page-editor.md.
 
 For an existing React TypeScript app, keep its React dependencies and entry point.
 The shadcn item `markdown-file` adds `markdown-file.tsx` to the configured components directory.
+Check `aliases.components` in `components.json` and the path in the CLI preview.
+With shadcn 4.24.1, if the project has no `@gotipe` registry, call
+`view_items_in_registries` with `items: ["https://gotipe.com/r/markdown-file.json"]`.
+Installing by URL leaves registry settings alone. If the developer wants future
+[MCP searches](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
+install by name instead with `npx shadcn@4.24.1 add @gotipe/markdown-file`.
+This also registers `@gotipe` in the project. Choose one route.
+
 Without the CLI, copy [the component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
 and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`. The item is a source
 file, not an npm package. Import the named `MarkdownFile` from the local module.

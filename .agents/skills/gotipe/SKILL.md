@@ -58,6 +58,9 @@ commands, or use the framework-free menus (https://gotipe.com/docs/ui/menus.md).
 In an existing React TypeScript app with shadcn/ui, inspect the
 [MIT registry item](https://gotipe.com/r/markdown-file.json) and add it with
 `npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
+Preview with `--dry-run` first. Import the named `MarkdownFile` from the path the CLI
+reports. If shadcn MCP reports `NOT_CONFIGURED`, use the item URL to
+[inspect it without adding a registry](references/setup.md#headless-react).
 Keep the existing entry point and persist edits in the host. For a manual install
 see [Headless React](references/setup.md#headless-react).
 
@@ -81,7 +84,8 @@ npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotip
 
 In Next.js, put the editor in a client component (`"use client"`). In a project that uses
 shadcn/ui, `npx shadcn@latest add @gotipe/block-editor` installs the packages and writes
-`components/editor.tsx` with `<Editor initialContent onChange />`. For a new project, copy a starter:
+`editor.tsx` in the configured components directory. It exports `Editor` with
+`initialContent` and `onChange`. For a new project, copy a starter:
 `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs`
 or `npx degit veniameen/gotipe/examples/vite-react my-editor`.
 

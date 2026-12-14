@@ -34,8 +34,9 @@ For the ready UI from the starters, use the block editor item.
 npx shadcn@latest add @gotipe/block-editor
 ```
 
-It writes `components/editor.tsx`, the file of the Next.js starter, and installs its packages;
-`registry.json` at the root of this repository describes it. gotipe.com serves the same item at
+It installs the packages and writes the Next.js starter's `editor.tsx` to the directory
+selected by `aliases.components` in `components.json`. Check the path in the CLI output.
+The repository's `registry.json` describes the item. gotipe.com serves it at
 `https://gotipe.com/r/block-editor.json` for CLI versions that take only an address.
 
 The code here is MIT. The starters install `@gotipe/block-editor` and `@gotipe/theme`, which are

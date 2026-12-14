@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -55,6 +55,16 @@ import path from "node:path";
     "@gotipe/theme",
     "react",
   ]);
+});
+
+test("registry instructions name the installed files without assuming a components alias", () => {
+  const file = path.resolve(import.meta.dirname, "../../registry.json");
+  const registry = JSON.parse(readFileSync(file, "utf8"));
+  for (const item of registry.items) {
+    const installed = item.files.map((source) => path.basename(source.path));
+    const mentioned = item.docs.match(/[\w@./\\-]+\.tsx\b/g) ?? [];
+    assert.deepEqual(mentioned.sort(), installed.sort(), item.name);
+  }
 });
 
 test("the registry reports missing files, undeclared imports and starter drift", () => {

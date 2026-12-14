@@ -25,7 +25,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Render <Editor /> from components/editor.tsx; it is a client component. onChange gets the editor: read the document with editor.getJSON() or editor.getMarkdown(). Docs: https://gotipe.com/docs/ui/block-editor/",
+      "docs": "Import { Editor } from editor.tsx in your configured components directory. Render it in a client component. In onChange, read the document with editor.getJSON() or editor.getMarkdown(). https://gotipe.com/docs/ui/block-editor/",
       "categories": ["editor", "rich-text", "markdown"]
     },
     {
@@ -41,7 +41,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Import MarkdownFile from components/markdown-file.tsx in a client component. Pass fileId, the loaded source string and onSave(fileId, text). Keep edits in your app. Change fileId to open a different file. https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app",
+      "docs": "Import { MarkdownFile } from markdown-file.tsx in your configured components directory. In a client component, pass fileId, the loaded source string and onSave(fileId, text). Keep edits in your app. Change fileId to open a different file. https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app",
       "categories": ["editor", "markdown", "react"]
     }
   ]

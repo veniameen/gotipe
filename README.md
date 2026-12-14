@@ -99,6 +99,10 @@ Already using React and shadcn/ui? For a Markdown file with your own controls, a
 npx shadcn@latest add https://gotipe.com/r/markdown-file.json
 ```
 
+Append `--dry-run` to preview the file path and dependencies first.
+To [enable registry search in your coding agent](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
+check the project's `components.json`.
+
 For the ready-made editor with its own toolbar and slash menu, use this item instead.
 
 ```sh

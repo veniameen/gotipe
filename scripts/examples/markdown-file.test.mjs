@@ -19,7 +19,7 @@ test("the Markdown item ships one client component with the example's three GoTi
   assert.deepEqual(item.dependencies.sort(), ["@gotipe/core", "@gotipe/markdown", "@gotipe/react"]);
 });
 
-test("a standalone Markdown install rejects extra packages, nested UI and the original editor", () => {
+test("a standalone Markdown install rejects extra packages, nested UI and stray files", () => {
   const app = mkdtempSync(path.join(tmpdir(), "gotipe-markdown-host-"));
   const host = { dependencies: { next: "^16", react: "^19", "react-dom": "^19" } };
   const manifest = (more = {}) =>
@@ -50,6 +50,9 @@ test("a standalone Markdown install rejects extra packages, nested UI and the or
     }
     lock({});
     mkdirSync(path.join(app, "components"));
+    writeFileSync(path.join(app, "components/markdown-file.tsx"), "");
+    assert.throws(() => checkMarkdownInstall(app, host), /outside the widgets alias/);
+    rmSync(path.join(app, "components/markdown-file.tsx"));
     writeFileSync(path.join(app, "components/editor.tsx"), "");
     assert.throws(() => checkMarkdownInstall(app, host), /unexpected editor.tsx/);
   } finally {

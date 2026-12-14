@@ -18,6 +18,11 @@ export function checkMarkdownInstall(project, host) {
     false,
     "unexpected editor.tsx",
   );
+  assert.equal(
+    existsSync(path.join(project, "components/markdown-file.tsx")),
+    false,
+    "unexpected markdown-file.tsx outside the widgets alias",
+  );
   for (const location of Object.keys(read("package-lock.json").packages)) {
     assert.doesNotMatch(
       location,
@@ -33,7 +38,7 @@ export const note = "---\r\ntitle: Alpha\r\n---\r\n\r\n__Keep this__\r\n\r\nDraf
 export const markdownPage = `"use client";
 
 import { useState } from "react";
-import { MarkdownFile } from "@/components/markdown-file";
+import { MarkdownFile } from "@/widgets/markdown-file";
 
 export default function Home() {
   const [files, setFiles] = useState({ "a.md": ${JSON.stringify(note)} });

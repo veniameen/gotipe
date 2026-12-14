@@ -92,6 +92,7 @@ async function checkRegistryInstall(project, item, source) {
   }
   writeJson(path.join(project, "package.json"), manifest);
   rmSync(path.join(project, "components/editor.tsx"));
+  const components = item === "markdown-file" ? "widgets" : "components";
   writeJson(path.join(project, "components.json"), {
     $schema: "https://ui.shadcn.com/schema.json",
     style: "new-york",
@@ -99,16 +100,16 @@ async function checkRegistryInstall(project, item, source) {
     tsx: true,
     tailwind: { config: "", css: "app/globals.css", baseColor: "neutral", cssVariables: true },
     aliases: {
-      components: "@/components",
+      components: `@/${components}`,
       utils: "@/lib/utils",
-      ui: "@/components/ui",
+      ui: `@/${components}/ui`,
       lib: "@/lib",
       hooks: "@/hooks",
     },
   });
   npm(["install"], project);
   exec("npx", ["--yes", SHADCN, "add", path.join(items, `${item}.json`), "--yes"], project);
-  const component = path.join("components", path.basename(source));
+  const component = path.join(components, path.basename(source));
   const written = readFileSync(path.join(project, component), "utf8");
   if (written !== readFileSync(path.join(root, "examples", source), "utf8")) {
     throw new Error(`shadcn add wrote a ${component} that differs from the registry's file`);

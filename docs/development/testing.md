@@ -133,8 +133,9 @@ directory outside the workspace, installed from npm (Next.js, Vite and the publi
 Chromium: the welcome document shows, typed text lands in it, the `/` menu opens and a `dark`
 class on `<html>` gives the dark palette; a console error or a failed request fails it. The pinned shadcn CLI
 builds the registry. Install each item in a separate Next.js starter stripped of GoTipe
-and check the production build. The ready UI uses the same browser checks. The MIT file
-component must build on its own and bring only three direct GoTipe dependencies. Verify
+and check the production build. The ready UI uses the default `@/components` alias and the
+same browser checks. The MIT file component must land in `@/widgets` with no copy in
+`components/`, build on its own and bring only three direct GoTipe dependencies. Verify
 its callback preserves the YAML header, CRLF and emphasis after typing. Every `@gotipe/*` range of a starter
 must take the latest release, and the Vite starter's editor must be the Next.js one without
 `"use client"`. The check needs the network and Playwright's Chromium (`GOTIPE_E2E_CHANNEL`
