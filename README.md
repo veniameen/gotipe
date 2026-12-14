@@ -171,23 +171,26 @@ installer and run it in your application's repository.
 
 **GitHub CLI (tested with 2.107.0)**
 
-Preview the skill and its references before installing. The skill lives in the hidden
-`.agents` directory. Specify `@main` to read the current instructions. Without a ref,
-GitHub CLI can select an older release.
+Preview the [standalone copy](https://github.com/veniameen/gotipe-skills) and its references.
+The commands use the repository name directly. You can skip the skill search.
 
 ```sh
-gh skill preview veniameen/gotipe gotipe@main --allow-hidden-dirs
+gh skill preview veniameen/gotipe-skills gotipe
 ```
 
 To install for Codex in this project, run
 
 ```sh
-gh skill install veniameen/gotipe gotipe@main --allow-hidden-dirs --agent codex --scope project
+gh skill install veniameen/gotipe-skills gotipe --agent codex --scope project
 ```
 
 For GitHub Copilot or Cursor, replace `codex` with `github-copilot` or `cursor`. All three
 use `.agents/skills/gotipe` at project scope, so a single installation is enough.
-For a fixed revision, replace `main` in both commands with the commit SHA you reviewed.
+For a [fixed revision](https://github.com/veniameen/gotipe-skills#try-it-in-an-existing-project),
+use `--pin` with the full commit SHA from the skill repository.
+
+[Try a Markdown edit with your agent](https://gotipe.com/docs/getting-started/installation/#install-the-gotipe-skill-for-codex-github-copilot-or-cursor).
+The check looks for a one-word change and compares all 41 saved bytes.
 
 **Node.js (22.20 or newer)**
 

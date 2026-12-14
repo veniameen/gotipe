@@ -6,6 +6,7 @@ packages: ["@gotipe/core", "@gotipe/react", "@gotipe/vue", "@gotipe/block-editor
 
 GoTipe ships as a set of packages. Install the ones for your setup, import the styles if
 you use the ready UI, and configure the bundler only if you want the WASM engine.
+If you use a coding agent, you can [install the GoTipe skill](#install-the-gotipe-skill-for-codex-github-copilot-or-cursor) in the same project.
 
 ## Pick your packages
 
@@ -30,7 +31,7 @@ npm install @gotipe/core @gotipe/vue vue@^3.5.2
 With `@gotipe/vue@0.1.2`, use Vue 3.5.2 or later in the 3.x line for strict TypeScript.
 See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
 
-Server rendering, conversion scripts and tests in Node need only the core:
+For a headless editor using the JS engine in Node, install the core.
 
 ```sh
 npm install @gotipe/core
@@ -203,8 +204,54 @@ runs the Rust engine in Node too: the `node` export condition of `@gotipe/wasm` 
 binary from the installed package, so `engine: "auto"` and `engine: "wasm"` need no loader
 of your own. See [loading the binary](/docs/getting-started/engines#loading-the-binary).
 
-Pass documents as JSON in Node: HTML import uses the browser's `DOMParser` and throws
-`PARSE_ERROR` without it. See [content formats](/docs/concepts/content-formats).
+For a Markdown file, parse the text with `@gotipe/markdown` and load the resulting
+document into the editor. To [write a PDF and a DOCX in Node](/docs/conversion/overview#convert-markdown-to-pdf-and-docx-in-nodejs),
+add `@gotipe/export` and `@gotipe/export-wasm` as well. HTML import uses the browser's
+`DOMParser` and throws `PARSE_ERROR` without it. See [content formats](/docs/concepts/content-formats).
+
+## Install the GoTipe skill for Codex, GitHub Copilot or Cursor
+
+A coding agent can use the [GoTipe skill](https://github.com/veniameen/gotipe-skills)
+to pick the packages for your framework, check their licenses and test how your
+app saves Markdown. Installing the skill adds instructions to your project.
+It leaves your app's dependencies alone.
+
+From the root of a project you trust, preview the instructions and the linked
+references with [GitHub CLI](https://cli.github.com/manual/gh_skill_preview).
+The examples use version 2.107.0. You can give the CLI the repository name
+directly even when a skill search returns no results.
+
+```sh
+gh skill preview veniameen/gotipe-skills gotipe
+```
+
+For Codex, install the skill in this project.
+
+```sh
+gh skill install veniameen/gotipe-skills gotipe --agent codex --scope project
+```
+
+For GitHub Copilot or Cursor, replace `codex` with `github-copilot` or `cursor`.
+These three targets share `.agents/skills/gotipe`. Install once. To keep a fixed
+revision, follow the [instructions for pinning a commit](https://github.com/veniameen/gotipe-skills#try-it-in-an-existing-project).
+
+### Check a Markdown edit with your agent
+
+Try this prompt in a scratch project with Node.js 24.
+
+```text
+Use the gotipe skill and @gotipe/markdown@0.1.3 to test a Markdown save in Node.
+Start with the JavaScript string "*   Test the résumé\r\n\r\nStatus: queued.\r\n".
+Parse it and keep the source snapshot. Change queued to ready in the parsed
+paragraph. Serialize the revised document with the snapshot. Compare the UTF-8
+bytes with the original string after that one replacement. Show the first
+difference if the bytes disagree.
+```
+
+The saved note should be 41 bytes long. Check the three spaces after the asterisk,
+both accents and all three CRLF line endings. A byte count alone can miss a change.
+[See how the byte check works](/docs/guides/edit-markdown-without-reformatting)
+or [get help with installation](#if-installation-fails).
 
 ## Starter projects
 

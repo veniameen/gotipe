@@ -80,5 +80,6 @@ and LF line endings. Each file has its own source snapshot. Reloading clears the
 - [Published npm packages and examples](https://gotipe.com/docs/getting-started/introduction.md) maps each package to its guide and license. Use `npm view @gotipe/versions version license peerDependencies` to check the current `VersionsManager` package without installing it.
 - [Package licenses](https://gotipe.com/docs/resources/licensing.md) covers `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui`.
 - [All documentation pages](https://gotipe.com/llms.txt) links to the Markdown source of each guide.
+- [Install the GoTipe skill for Codex, GitHub Copilot or Cursor](https://gotipe.com/docs/getting-started/installation.md) and test a 41-byte Markdown edit. Preview the instructions directly with `gh skill preview veniameen/gotipe-skills gotipe`.
 - [GoTipe integration skill](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/SKILL.md) includes setup, troubleshooting and package references.
 - [Integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml) is public. Omit private documents and credentials. Use [private reporting](https://github.com/veniameen/gotipe/security/advisories/new) for security issues.
