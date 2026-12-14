@@ -189,7 +189,9 @@ adding a paragraph. The report is public. Use the example document.
 
 [Download the SolidJS editor project for Vite (ZIP)](https://gotipe.com/examples/solid-notes/gotipe-solid-notes.zip)
 and [check its SHA-256 digest](https://gotipe.com/examples/solid-notes/gotipe-solid-notes.zip.sha256).
-Extract the archive. From the directory containing `gotipe-solid-notes`, use Node.js 24 and run
+Extract the archive, or clone the [SolidJS editor template](https://github.com/veniameen/gotipe-solid-editor-example)
+into a directory named `gotipe-solid-notes`. Both include [Notes.tsx](https://github.com/veniameen/gotipe-solid-editor-example/blob/main/Notes.tsx)
+and the same npm lockfile. From the parent directory, use Node.js 24 and run
 
 ```sh
 cd gotipe-solid-notes

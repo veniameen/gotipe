@@ -64,7 +64,8 @@ or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-exa
 It shows live subscriptions, creation errors and cleanup, without an editable renderer.
 
 Edit a paragraph and undo your change in the [MIT Solid example](https://gotipe.com/examples/solid-notes/).
-The demo includes a downloadable `Notes.tsx` component for Solid 1.8 or later in the 1.x series.
+[Use the SolidJS editor template](https://github.com/veniameen/gotipe-solid-editor-example)
+to run the same `Notes.tsx` component in Vite. Try typing inside the bold word and after the period.
 
 [Export a Markdown proposal to PDF and DOCX in your browser](https://gotipe.com/docs/conversion/overview/#try-the-proposal-in-your-browser).
 Change the site visit fee from EUR 240 to EUR 250. Download both files and check the first row.

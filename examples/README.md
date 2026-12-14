@@ -18,6 +18,14 @@ You can also download the [Vite app (ZIP)](https://gotipe.com/examples/starters/
 with `package.json`, run `npm install` and then `npm run dev`. The ZIPs include the example
 code and MIT notice. The commands in the table fetch the latest source from GitHub.
 
+## Run a headless editor in SolidJS
+
+[Try the paragraph editor](https://gotipe.com/examples/solid-notes/) or
+[use its GitHub template](https://github.com/veniameen/gotipe-solid-editor-example).
+The Vite project uses `@gotipe/solid` and `@gotipe/core` under MIT. Its
+[renderer](https://github.com/veniameen/gotipe-solid-editor-example/blob/main/Notes.tsx) draws the text spans.
+Type a letter in the middle of the bold word, undo, then try it after the period.
+
 ## Add a component to your app
 
 The [MIT Markdown file component](markdown-file) works in a React app with your own controls.
