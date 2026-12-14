@@ -32,6 +32,8 @@ The server column is the native converter and GoTipe Cloud export jobs, describe
 
 ## Convert Markdown to PDF and DOCX in Node.js
 
+Want to convert a sample first? [Change one price and download both files](#try-the-proposal-in-your-browser).
+
 To export one note as a PDF and an editable Word document,
 [download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256).
@@ -59,6 +61,11 @@ Each run creates a separate `review-*` directory. Compare the second list item
 in `note.pdf` and `note.docx`. The new files should say **Draft B3** and the
 first two should still say **Draft B2**.
 
+To export your own UTF-8 Markdown file, choose a note without images. From
+`markdown-to-pdf-docx`, run `npm start -- --input "../My note.md"`. Replace
+`../My note.md` with the path to your note relative to the current directory.
+Open `document.pdf` and `document.docx` in the new `review-*` directory.
+
 The script calls `parseMarkdown` once, loads the resulting document into a headless
 editor and passes it to [`exportToPdf`](/docs/conversion/pdf) and
 [`exportToDocx`](/docs/conversion/docx). Word can reflow the text. Keep the Markdown
@@ -74,9 +81,9 @@ The Word file has editable table cells without borders.
 
 ### Try the proposal in your browser
 
-[Open the Markdown example in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fmarkdown-proposal.json)
-to make a PDF and Word document (DOCX) without installing Node.js.
-The site visit fee starts at EUR 240. Change it to EUR 250 and choose **Export PDF and DOCX**.
+Convert a sample Markdown proposal to Word (DOCX) and PDF online without installing Node.js.
+[Open the example in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fmarkdown-proposal.json).
+Change the site visit fee from EUR 240 to EUR 250 and choose **Export PDF and DOCX**.
 Download both files. Check the logo and the three prices in the table.
 
 The demo only accepts a whole number from 1 to 9999. The first export loads
