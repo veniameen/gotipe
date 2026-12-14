@@ -52,7 +52,8 @@ You can also [edit a price in a sample table](/docs/conversion/overview#try-the-
 ## Edit a Markdown table cell and check the diff
 
 A reviewer changes the fee for `Visit` from `240` to `250`. The save succeeds, but the
-reply times out. How can the caller retry without adding a duplicate row?
+reply times out. Can you retry without adding a duplicate row? What if someone
+edited the YAML front matter in the meantime?
 
 Prepare the edit once, then compare the whole file on each attempt. This makes the
 Markdown table update idempotent. If the file already matches the proposed result,
