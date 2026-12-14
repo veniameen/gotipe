@@ -94,8 +94,7 @@ the originals by just two digits. Check the YAML titles and line endings first.
 ### Add MarkdownFile to an existing app
 
 To edit a file in a React 18+ TypeScript app, keep your entry point and your
-installed React and React DOM versions. The [two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/)
-shows the result. Choose one way to add the MIT component.
+installed React and React DOM versions. Choose one way to add the MIT component.
 
 **With shadcn/ui** in an initialized project, inspect the [registry item](https://gotipe.com/r/markdown-file.json)
 and run this command from the project directory.
@@ -148,6 +147,22 @@ first resolve any unsaved edits, then remount with a new React key or use the
 
 ### Run a React Markdown editor in Vite
 
+[Open the two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/)
+or [try the two files in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Freact-markdown-files.json).
+Append `1` to **Draft A**, switch to **b.md**, append `2` to **Draft B**, then
+reopen **a.md**. Look for **Draft A1** in the editor. Compare both saved strings
+in the JSON below it.
+
+| File | Final paragraph | YAML title | Bold source | Line ending |
+|---|---|---|---|---|
+| `a.md` | `Draft A1` | `title: Alpha` | `__Keep this__` | `\r\n` |
+| `b.md` | `Draft B2` | `title: Beta` | `__Keep that__` | `\n` |
+
+Only the two digits should change. Reloading resets both notes.
+[Share the result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=React%20Markdown%20guide).
+Include your browser and the first difference you saw, or say that both edits
+survived. Reports are public. Use the sample notes and omit private details.
+
 [Download the React and Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip).
 Compare the archive with its [SHA-256 checksum](https://gotipe.com/examples/gotipe-react-markdown.zip.sha256).
 Extract it to a new directory. Run these commands with Node.js 24 and npm in the folder containing `package.json`.
@@ -161,10 +176,6 @@ Open the address Vite prints. The project uses the MIT GoTipe packages. You shou
 see two file buttons, a paragraph and the Markdown for both notes. Edits stay in
 memory until you reload. The [ready block editor](/docs/ui/block-editor) is a
 different project with a slash menu and drag handles.
-
-[Try the two files in LiveCodes](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Freact-markdown-files.json).
-Append `1` to **Draft A**, switch to **b.md**, append `2` to **Draft B**, then
-reopen **a.md**. You should see **Draft A1**. The JSON shows the saved text of both files.
 
 If **b.md** still shows **Draft A1**, check the React key. The editor reads its
 initial content once. Changing a prop alone can leave the first file on screen.

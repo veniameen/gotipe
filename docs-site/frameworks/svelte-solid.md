@@ -186,6 +186,13 @@ adding a paragraph. The report is public. Use the example document.
 
 ## Render the document yourself
 
+In the [Solid demo](https://gotipe.com/examples/solid-notes/), put the caret
+inside **Solid**, type one letter, then press Ctrl+Z (⌘Z on Mac). The paragraph
+should read “Hello from **Solid**.” again with just **Solid** in bold.
+[Share the undo result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Solid%20renderer%20undo).
+Name the browser and say whether both the text and bold formatting returned.
+The report is public. Leave out private files and credentials.
+
 The core draws nothing. It handles input on one element and maps the browser's selection
 to the document through attributes. A renderer does this:
 
