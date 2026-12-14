@@ -33,15 +33,19 @@ The server column is the native converter and GoTipe Cloud export jobs, describe
 ## Convert Markdown to PDF and DOCX in Node.js
 
 To export one note as a PDF and an editable Word document,
-[download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip).
-Extract the archive. With Node.js 24, run `npm ci --ignore-scripts --no-audit --no-fund`
-and `npm start` in `markdown-to-pdf-docx`. Or use this complete example on macOS
-or Linux. It creates a new directory and stops if that name is already taken.
+[download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256).
+Extract it into a new directory. With Node.js 24, run `npm ci --ignore-scripts --no-audit --no-fund`
+and `npm start` in `markdown-to-pdf-docx`. On macOS or Linux with `curl`, `shasum`
+and `unzip`, these commands download, verify and run the project. They stop if the directory
+already exists or the checksum differs.
 
 ```sh
 mkdir gotipe-review &&
   cd gotipe-review &&
   curl -fsSLO https://gotipe.com/examples/gotipe-markdown-export.zip &&
+  curl -fsSLO https://gotipe.com/examples/gotipe-markdown-export.zip.sha256 &&
+  shasum -a 256 -c gotipe-markdown-export.zip.sha256 &&
   unzip -q gotipe-markdown-export.zip &&
   cd markdown-to-pdf-docx &&
   npm ci --ignore-scripts --no-audit --no-fund &&
