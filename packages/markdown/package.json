@@ -1,7 +1,7 @@
 {
   "name": "@gotipe/markdown",
   "version": "0.1.3",
-  "description": "MIT-licensed GFM parser and serializer for GoTipe. With a source snapshot, it preserves unchanged blocks byte for byte where Markdown syntax permits.",
+  "description": "Lossless GFM Markdown round trips for unchanged files with a source snapshot. This MIT parser and serializer for GoTipe may reformat edited blocks.",
   "keywords": [
     "gotipe",
     "markdown",

@@ -2,9 +2,9 @@
 
 Lossless GFM Markdown ⇄ GoTipe document codec for editing Markdown files that live in Git.
 
-- An unchanged file round-trips **byte-for-byte** (BOM, front matter, CRLF, missing trailing
-  newline, odd spacing, HTML, footnotes, link definitions — everything).
-- With a source snapshot, untouched blocks retain their source bytes unless the surrounding
+- An unchanged file round-trips **byte-for-byte** with its source snapshot (BOM, front
+  matter, CRLF, missing trailing newline, odd spacing, HTML, footnotes and link definitions).
+- After an edit, untouched blocks retain their source bytes unless the surrounding
   structure requires a rewrite, such as indented code moved after a list. Changed blocks may
   use canonical Markdown.
 - Plain JS (ESM and CommonJS builds) without runtime dependencies: GoTipe's own CommonMark/GFM
@@ -17,21 +17,29 @@ Lossless GFM Markdown ⇄ GoTipe document codec for editing Markdown files that 
 npm install @gotipe/markdown
 ```
 
-Read the [Markdown guide](https://gotipe.com/docs/conversion/markdown/) for snapshot handling
-and serialization limits, or run the
-[file-editing example](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/).
-The codec is MIT-licensed; its [source](https://github.com/veniameen/gotipe/tree/main/packages/markdown)
-is in the GoTipe repository. For installation or integration questions,
-[ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Save this as `notes.mjs` and run `node notes.mjs`. The file has an underlined heading,
+Windows line endings and no newline after the checkbox.
 
-```ts
+```js
 import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
 
-const { doc, snapshot } = parseMarkdown(fileText);
-// ... the editor changes `doc` ...
-const { text, snapshot: next, map } = serializeMarkdown(doc, snapshot);
-// Keep `next` for the next save; edited blocks and structural changes may normalize source.
+const input = "Notes\r\n=====\r\n\r\n- [ ] Ship";
+const { doc, snapshot } = parseMarkdown(input);
+const saved = serializeMarkdown(doc, snapshot);
+
+console.log(saved.text === input); // true
+console.log(JSON.stringify(serializeMarkdown(doc).text)); // "# Notes\n\n- [ ] Ship\n"
 ```
+
+The snapshot remembers how you wrote the heading. Without it the serializer writes
+`# Notes`, uses LF and adds a final newline. Keep `saved.snapshot` with that file
+for the next save. If you switch files, switch snapshots too.
+
+[Edit a paragraph and compare the bytes](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/),
+[try two files in React](https://veniameen.github.io/gotipe-react-markdown-example/)
+or read the [serialization limits](https://gotipe.com/docs/conversion/markdown/).
+
+[Source](https://github.com/veniameen/gotipe/tree/main/packages/markdown) · [MIT license](https://github.com/veniameen/gotipe/blob/main/packages/markdown/LICENSE) · [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
 
 ## API
 
