@@ -187,8 +187,8 @@ A headless editor with `extensions: []` has no schema, so it accepts any block t
 
 ## exportToHtml
 
-`exportToHtml(editor, options?)` returns an HTML fragment: one element per block, separated
-by newlines, without `<html>` or `<body>`.
+`exportToHtml(editor, options?)` returns one HTML element per block, separated
+by newlines. The fragment omits the surrounding `html` and `body` elements.
 
 | Option | Type | Default | Description |
 |---|---|---|---|

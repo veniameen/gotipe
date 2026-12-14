@@ -136,7 +136,7 @@ default: the rule that uses it falls back to a base colour (`--gt-comment-tint`,
 token itself on any container to override it.
 
 Menus that open outside the editor, such as the formatting bubble and the table menus,
-render in a layer on `<body>`. That layer copies the editor's computed `--gt-*` values,
+render in a layer on `document.body`. That layer copies the editor's computed `--gt-*` values,
 font, colour scheme and direction, so tokens you set on a container apply there too.
 
 | Group | Tokens |

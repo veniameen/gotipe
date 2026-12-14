@@ -344,7 +344,7 @@ Without `ariaLabel`, the document and both menus are named in the language of
 provider; see [i18n](/docs/ui/i18n).
 
 `children` of both menus can be a function `({ editor }) => ReactNode`. `BubbleMenu`
-renders into a layer on `<body>` that copies the editor's `--gt-*` tokens, font and
+renders into a layer on `document.body` that copies the editor's `--gt-*` tokens, font and
 direction. Clicks inside both menus keep the document's selection.
 
 ```tsx title="FormattingBubble.tsx"
