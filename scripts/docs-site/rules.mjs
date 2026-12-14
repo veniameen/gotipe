@@ -4,6 +4,20 @@
 // The site that renders docs-site reads the pages by the same rules.
 
 /**
+ * GitMCP's fetchUrlContent can run the entire source through an HTML converter,
+ * even when a tag occurs only inside a code span in the middle of a Markdown guide.
+ * Mirror its case-sensitive HTML detection here, outside the Markdown codec.
+ * @param {string} source
+ */
+export function agentMarkdownErrors(source) {
+  const start = source.trimStart();
+  if (start.startsWith("<!DOCTYPE") || start.startsWith("<html") || source.includes("<body")) {
+    return ["GitMCP reads this Markdown as HTML. Use document.body or name the element in prose."];
+  }
+  return [];
+}
+
+/**
  * @typedef {{ title?: string, description?: string, packages?: string[], license?: string }} FrontMatter
  */
 

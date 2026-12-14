@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   agentIndexErrors,
+  agentMarkdownErrors,
   agentProjectErrors,
   createSlugger,
   headingSlug,
@@ -14,6 +15,22 @@ import {
 } from "./rules.mjs";
 
 const page = (front) => `---\n${front}\n---\n\nBody.\n`;
+
+describe("Markdown source for agents", () => {
+  it("catches HTML triggers in prose, fences and the first characters of the file", () => {
+    for (const source of [
+      "A menu opens on `<body>`.",
+      "## Template\n\n```html\n<body class='editor'>\n```",
+      "  <!DOCTYPE html>",
+      "\n<html lang='en'>",
+    ])
+      assert.match(agentMarkdownErrors(source)[0], /GitMCP/);
+  });
+
+  it("accepts DOM references, ordinary tags and JSX in Markdown", () => {
+    assert.deepEqual(agentMarkdownErrors("Use `document.body`, `<html>` and `<Editor />`."), []);
+  });
+});
 
 describe("front matter", () => {
   it("reads strings, quoted strings and lists", () => {

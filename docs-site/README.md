@@ -34,6 +34,10 @@ The body starts at H2 (`##`). Headings H2–H3 form the outline beside the page.
 
 ## Conventions
 
+- **Agent readers** receive the Markdown source. Refer to the page body as
+  `document.body` or the `body` element. A literal opening body tag, even inside
+  a code span, makes GitMCP convert the whole file as HTML and can erase examples.
+
 - **Links** between pages are absolute site paths without the extension:
   `[transactions](/docs/concepts/transactions)`. Anchors: `/docs/concepts/commands#chain`.
 - **Code** goes in fenced blocks with a language; a title goes in the meta:

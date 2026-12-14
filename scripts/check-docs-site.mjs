@@ -16,6 +16,7 @@ import { pathToFileURL } from "node:url";
 import {
   DEMO_LANGUAGE,
   agentIndexErrors,
+  agentMarkdownErrors,
   agentProjectErrors,
   createSlugger,
   internalTarget,
@@ -96,7 +97,9 @@ const pages = new Map();
 for (const slug of seen) {
   if (!existsSync(path.join(root, `${slug}.md`))) continue;
   // title, description, packages and license (frontMatterErrors)
-  const { body, errors: frontErrors } = splitFrontMatter(readPage(slug));
+  const source = readPage(slug);
+  for (const message of agentMarkdownErrors(source)) fail(slug, message);
+  const { body, errors: frontErrors } = splitFrontMatter(source);
   for (const message of frontErrors) fail(slug, message);
 
   const { doc } = parseMarkdown(body);
@@ -148,7 +151,10 @@ for (const [slug, { links }] of pages) {
 }
 
 function repositoryLinks(name) {
-  const { doc } = parseMarkdown(readFileSync(path.join(repo, name), "utf8"));
+  const source = readFileSync(path.join(repo, name), "utf8");
+  if (name === "llms.txt")
+    for (const message of agentMarkdownErrors(source)) errors.push(`${name}: ${message}`);
+  const { doc } = parseMarkdown(source);
   const links = [];
   walk(doc.blocks, (block) => collectLinks(block, links));
   return links;
