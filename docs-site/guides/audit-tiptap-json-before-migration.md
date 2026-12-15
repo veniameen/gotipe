@@ -159,6 +159,10 @@ node audit.mjs plain-note.json release-note.json
 
 The first command reports `ready-for-validation` and exits with code `0`. The second prints two reports and exits with code `1` because the release note contains the approval gate and heading field.
 
+If the paragraph came from Draft.js, a missing link can look like ordinary text.
+[Compare the links in both exports](/docs/conversion/migration#trace-a-missing-link-or-a-changed-url-in-json)
+to catch a URL that changed or disappeared before this audit.
+
 ## Decide what to port
 
 The paragraph becomes a GoTipe paragraph with a bold span. The heading keeps level 2.
