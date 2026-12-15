@@ -130,6 +130,18 @@ file and distinguish a missing key from an empty string. If storage fails, keep
 the edits accessible and warn before reload. This demo uses temporary `sessionStorage`.
 Use sample data. Disk or server writes belong to the host.
 
+### Check your own Markdown plan
+
+Use the autosave ZIP above with Node.js 24. After installation, run
+`node scripts/check-plan.mjs` for the built-in plan. With the developer's chosen
+UTF-8 file (up to 1 MiB), run `node scripts/check-plan.mjs ../PLAN.md`, replacing
+the path. The headless editor inserts one word in memory. It checks the original save,
+the edit and a second save after reopening. No file write or upload is needed.
+
+Report PASS only for the tested edit. On REVIEW, give the location of the first unexpected
+change. On SKIP, choose a single-line plain paragraph by appending its line number.
+Keep the text and path private. [Read the example](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
+
 ## Minimal ready React editor
 
 ```sh

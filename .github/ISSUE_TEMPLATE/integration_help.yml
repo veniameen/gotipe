@@ -1,25 +1,27 @@
 name: Integration help
-description: Get help installing GoTipe, migrating content or connecting it to your app.
+description: Share how GoTipe worked in your project or ask for help with an integration.
 body:
   - type: markdown
     attributes:
       value: |
-        You do not need to build the GoTipe repository or know whether this is a bug to ask here.
-        Share only a small example without private documents, credentials or customer data.
+        A short account of a successful task or a problem is welcome. You can skip the optional fields.
+        This issue is public. Omit private text, file names, paths, credentials and customer data.
+        If you include an example, use invented content.
         Report security problems through [private vulnerability reporting](https://github.com/veniameen/gotipe/security/advisories/new).
   - type: textarea
     id: goal
     attributes:
-      label: What are you trying to do?
-      description: Describe the integration, framework and content format you want to use.
-      placeholder: I want to load a Markdown file in a React app and save edits back to it.
+      label: What was your goal?
+      description: Describe the task and whether you used a sample or tried it in your own project.
+      placeholder: I needed to edit one line in a Markdown plan without reformatting a table.
     validations:
       required: true
   - type: textarea
     id: blocker
     attributes:
-      label: Where are you stuck?
-      description: Include what you tried, what you expected and what happened. Link the guide or starter you followed, if any.
+      label: What happened?
+      description: Tell us what worked or where you got stuck. If you need help, include what you expected to happen.
+      placeholder: After reopening the plan, only my sentence had changed. The table spacing stayed intact.
     validations:
       required: true
   - type: input

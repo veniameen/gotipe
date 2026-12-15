@@ -5,10 +5,10 @@ See the [security policy](SECURITY.md) for scope and response times.
 
 ## Ask about an integration
 
-[Open an integration question](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
-if you are stuck on installation, saving, migration or a framework adapter. Sign in
-to GitHub, give your question a title and describe your goal and where you got stuck.
-Here is a sample question.
+[Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+with installation, saving, migration or a framework adapter. Sign in to GitHub and give
+the issue a title. Say whether you tried a sample or worked on your own project.
+Describe your goal and what worked or where you got stuck. For example, you could ask
 
 > I want to keep front matter when I save a Markdown file in React.
 > The example keeps a snapshot for each note. My app also lets a user rename a

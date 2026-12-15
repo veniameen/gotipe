@@ -355,6 +355,52 @@ reload the same tab. Why does the blank note still have 24 bytes? The JSON below
 the editor shows `---\r\ntitle: Alpha\r\n---\r\n`. The selection covered the body.
 The source snapshot kept the YAML header and its three CRLF line endings.
 
+### Check your own Markdown plan
+
+Will an edit to a local Markdown plan change the list below it? Run `check-plan.mjs`
+on an agent plan such as `PLAN.md` or `SKILL.md`. It uses the same GoTipe extensions
+as the React example. The editor runs in Node.js, so you can keep your file outside
+the project and leave the browser closed.
+
+[Download the project with the plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip.sha256).
+Extract it into a fresh folder. In `gotipe-react-autosave`, use Node.js 24 and run
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+node scripts/check-plan.mjs
+```
+
+The built-in plan has nested YAML, a table and a list. Expect three lines.
+
+```text
+PASS open and save
+PASS one insertion on line 10
+PASS reopen and save again
+```
+
+Replace `../PLAN.md` with the path to your own UTF-8 file (up to 1 MiB).
+
+```sh
+node scripts/check-plan.mjs ../PLAN.md
+```
+
+The [script](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/scripts/check-plan.mjs)
+checks the first save without edits, inserts the word “Reviewed” and a space at the
+start of one plain paragraph, then opens and saves the result again. It compares
+the entire file against the expected bytes in memory. It never writes or uploads the file.
+
+- **PASS** on all three steps means this edit left the rest of the file intact.
+- **REVIEW** gives the first unexpected difference. Byte and line numbers start at 1.
+  For example, an edit beside a [wiki embed](/docs/guides/edit-markdown-without-reformatting#check-wikilinks-after-fixing-a-typo) can escape the brackets.
+- **SKIP** means the script found no eligible paragraph at the requested location.
+  To choose line 12, run `node scripts/check-plan.mjs ../PLAN.md 12`.
+  Pick one plain line outside a list, heading or code block.
+
+[Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+What did you need to preserve, and what happened? The report is public.
+Leave out the file, its name, its path and any private text.
+
 ## Creation errors
 
 Creating the editor can fail: `WASM_INIT_FAILED` with `engine: "wasm"`, `VALIDATION_ERROR`

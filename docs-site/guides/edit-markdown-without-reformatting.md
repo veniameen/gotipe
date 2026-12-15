@@ -9,7 +9,10 @@ A release note in Git needs one word changed from `queued` to `ready`. Its autho
 
 [Run a 60-byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). In this smaller note a second writer has already changed the owner to Casey. Look for `Owner: Casey.` and `Status: ready.` in the saved text. The check compares all 60 bytes, including the line endings. [Run the same check in Node.js and try two identical status lines](/docs/guides/apply-ai-edits-after-the-document-changes#change-one-of-two-identical-lines-in-markdown).
 
-The Node.js example checks the bytes before it creates a new file.
+Already have a plan from a coding agent? [Check your own file in memory](/docs/frameworks/react#check-your-own-markdown-plan)
+with the headless editor. It makes one test edit and leaves the original on disk untouched.
+
+The Node.js example below checks the bytes before it creates a new file.
 If your notes use `[[links]]`, [try a one-word change next to a map](/docs/guides/edit-markdown-without-reformatting#check-wikilinks-after-fixing-a-typo).
 
 ## Make a file with details worth preserving

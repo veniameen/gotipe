@@ -59,6 +59,10 @@ and line endings. [Try the same edit with tab autosave](https://veniameen.github
 and reload to see which digits survive. [Run the MIT example locally](https://github.com/veniameen/gotipe-react-markdown-example)
 or [see how each file keeps its own snapshot](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter).
 
+[Check your own Markdown plan locally](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
+The headless editor inserts one word in memory and checks every byte after reopening the plan.
+Your file stays on disk unchanged.
+
 [Try the MIT Vue example](https://veniameen.github.io/gotipe-vue-headless-example/),
 [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
 or [run it locally](https://github.com/veniameen/gotipe-vue-headless-example).

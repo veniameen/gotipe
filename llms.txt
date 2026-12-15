@@ -61,6 +61,12 @@ and check its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdo
 Extract into a new directory. Inside `gotipe-react-autosave` with Node.js 24, run `npm ci --ignore-scripts`,
 `npm test` and `npm run dev`. Append `?autosave=tab` to the Vite URL. The plain URL resets on reload.
 
+[Check your own Markdown plan locally](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
+After installing the autosave project above, run `node scripts/check-plan.mjs`, then
+`node scripts/check-plan.mjs ../PLAN.md` with the chosen local file. The editor checks one
+in-memory edit and reopens the plan. Report unexpected differences without sharing file contents
+or paths. See the [React guide](https://gotipe.com/docs/frameworks/react.md) for eligible lines.
+
 For an existing React TypeScript app with shadcn/ui, inspect the MIT
 [markdown-file registry item](https://gotipe.com/r/markdown-file.json) and run
 `npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
