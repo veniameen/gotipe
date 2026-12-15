@@ -151,6 +151,13 @@ and the file you reopen.
   The [React example](/docs/frameworks/react#switch-markdown-files-without-losing-front-matter)
   sends that ID with the saved text. Its sample app keeps the text in memory, so a reload resets both notes.
 
+If the edit survives a file switch but disappears after a reload, try the
+[same two notes with tab autosave](https://veniameen.github.io/gotipe-react-markdown-example/?autosave=tab).
+Add the two digits, reload the same tab, then open **b.md**. You should still see
+`Draft A1` and `Draft B2` in the strings below the editor. The
+[React example](/docs/frameworks/react#react-markdown-editor-with-autosave)
+keeps a temporary copy in the tab. Check the original file separately if you expect a disk write.
+
 ## Keep the snapshot for the next save
 
 In a longer editing session, store `saved.snapshot` alongside the revised document for the next serialization. Front matter lives in the snapshot. A changed block can be rewritten in the serializer's preferred syntax, so put byte-preservation assertions around the parts your application promises to leave untouched. The same codec can save the document from a live editor with `serializeMarkdown(editor.getJSON(), snapshot)`. [Markdown snapshots and editor integration](/docs/conversion/markdown)
