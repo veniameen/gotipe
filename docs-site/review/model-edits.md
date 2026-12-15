@@ -40,6 +40,7 @@ Text with CRLF line endings accepts anchors written with LF. Offsets are UTF-16 
 Two sections in the [browser example](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json) have the same `Status: queued.` line.
 Including the previous line, `Mobile review`, changes only the status below that heading.
 An extra space in the heading gives `missing`. Repeating the heading gives `ambiguous`.
+[Run both cases in Node.js](/docs/guides/apply-ai-edits-after-the-document-changes#change-one-of-two-identical-lines-in-markdown) to check that neither returns replacement text.
 
 ```ts title="apply-edits.ts"
 import { type AnchoredEdit, applyAnchoredEdits } from "@gotipe/suggestions";
