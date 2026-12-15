@@ -12,8 +12,8 @@ in the browser tab as you type.
 
 ## Try autosave in the Next.js App Router
 
-Try the live demo in your browser with sample text only. Scripts on the same origin
-can read your draft. Closing the tab can erase it.
+The live demo saves your draft in the browser under `gotipe:nextjs:sample:v1`.
+Use sample text only. Scripts on the same origin can read it. Closing the tab can erase it.
 
 1. [Open the draft](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/). Type `1` after **Draft A** and reload the same tab. Look for **Draft A1**.
 2. Append `2`, then press Ctrl+Z (Cmd+Z on Mac). Reload again. The saved text should still say **Draft A1**.
