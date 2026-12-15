@@ -5,11 +5,11 @@ packages: ["@gotipe/core", "@gotipe/export", "@gotipe/export-wasm"]
 license: MIT
 ---
 
-`exportToDocx` writes an Office Open XML document (`.docx`) with GoTipe's own renderer:
-paragraphs, headings with Word heading styles, lists, tables, links and embedded images. It
-runs in the same optional WebAssembly module as [PDF export](/docs/conversion/pdf), loaded on
-the first call. Use it when people need to keep editing the document in Word or a compatible
-editor; use PDF when the layout must not change.
+`exportToDocx` writes an editable Office Open XML document (`.docx`). The first call loads
+`@gotipe/export-wasm`, the same optional WebAssembly renderer used for [PDF export](/docs/conversion/pdf).
+The Word file contains paragraphs, headings with Word heading styles, lists, tables, links and
+embedded images. Text can reflow when you open the file in another editor. Use PDF when
+the layout must stay fixed.
 
 [Try it in your browser](/docs/conversion/overview#try-the-proposal-in-your-browser). Change a price and check the new value in the editable table.
 To compare an editable Word file with a PDF of the same Markdown note,

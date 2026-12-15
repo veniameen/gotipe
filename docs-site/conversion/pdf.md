@@ -6,10 +6,10 @@ license: MIT
 ---
 
 `exportToPdf` lays out the document with GoTipe's own block layout, wrapping and pagination,
-and writes a PDF 1.7 file with a structure tree and bookmarks. The renderer is Rust compiled
-to a separate WebAssembly module with its fonts inside, so the result is the same in every
-browser, in Node and in the native [server converter](/docs/conversion/server). It never
-reads system fonts, never fetches URLs and never runs code from the document.
+and writes a PDF 1.7 file with a structure tree and bookmarks. In the browser and in Node,
+`@gotipe/export-wasm` supplies the Rust renderer compiled to WebAssembly, including the fonts.
+The native [server converter](/docs/conversion/server) uses the same layout and fonts.
+The renderer never reads system fonts, fetches URLs or runs code from the document.
 
 [Change a price in the browser](/docs/conversion/overview#try-the-proposal-in-your-browser) and download the PDF to check the table and logo.
 Starting from a Markdown file? [Download the Node.js example (ZIP)](https://gotipe.com/examples/gotipe-markdown-export.zip)
