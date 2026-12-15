@@ -338,7 +338,7 @@ export function ImageBlock({
           className="gotipe-image-loaded-shell"
           data-natural-width={noNaturalWidth && !renderWidth ? "none" : undefined}
           onMouseEnter={onEnter}
-          onMouseLeave={onLeave}
+          onMouseLeave={(event) => onLeave(event, toolbarPosition ? toolbarRef.current : null)}
         >
           <img
             key={attempt}

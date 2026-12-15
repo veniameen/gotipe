@@ -138,12 +138,22 @@ test.describe('Image interactions', () => {
     for (const side of ['left', 'right']) {
       await block.getByRole('button', { name: 'Resize image from ' + side }).hover();
     }
-    await tools.getByRole('button', { name: 'More options' }).click();
+    const more = tools.getByRole('button', { name: 'More options' });
+    const trigger = (await more.boundingBox())!;
+    await picture.hover();
+    // The diagonal to the last tool crosses empty space outside the thumbnail.
+    await page.mouse.move(trigger.x + trigger.width / 2, trigger.y + trigger.height / 2, { steps: 40 });
+    await expect(more).toBeVisible();
+    await page.mouse.down();
+    await page.mouse.up();
     await expect(block.getByRole('button', { name: 'Crop image' })).toBeVisible();
     await expect(block.locator('.gotipe-image-options-search')).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(block.locator('.gotipe-image-options-menu')).toHaveCount(0);
-    await expect(tools.getByRole('button', { name: 'More options' })).toBeFocused();
+    await expect(more).toBeFocused();
+    await page.mouse.move(2, 2);
+    await page.locator('[data-block-id="title"]').click();
+    await expect(tools).toHaveAttribute('inert', '');
   });
 
   test('read-only captions and controls cannot change the document', async ({ page }) => {
