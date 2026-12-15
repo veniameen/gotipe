@@ -32,10 +32,13 @@ The server column is the native converter and GoTipe Cloud export jobs, describe
 
 ## Convert Markdown to PDF and DOCX in Node.js
 
+The Node.js project reads your Markdown file once and writes a PDF and an editable Word
+document (DOCX). The WebAssembly renderer in `@gotipe/export-wasm` runs locally. Once the
+packages are installed, you can export the note offline.
+
 Want to convert a sample first? [Change one price and download both files](#try-the-proposal-in-your-browser).
 
-To export one note as a PDF and an editable Word document,
-[download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
+To try it with the included note, [download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256).
 Extract it into a new directory. With Node.js 24, run `npm ci --ignore-scripts --no-audit --no-fund`
 and `npm start` in `markdown-to-pdf-docx`. On macOS or Linux with `curl`, `shasum`
@@ -70,6 +73,10 @@ The script calls `parseMarkdown` once, loads the resulting document into a headl
 editor and passes it to [`exportToPdf`](/docs/conversion/pdf) and
 [`exportToDocx`](/docs/conversion/docx). Word can reflow the text. Keep the Markdown
 source for the next edit. The text note needs no image loader or custom extensions.
+
+If you already have a Node.js project, [copy the single-file example](https://github.com/veniameen/gotipe/tree/main/packages/export-wasm#export-a-markdown-file-to-pdf-and-docx-in-nodejs).
+It lists the four packages to install and shows how to keep the previous PDF and Word file
+when you change the note.
 
 ## Export a table and a local image
 
