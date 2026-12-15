@@ -36,6 +36,11 @@ This two-block fixture runs outside an editor. In a live editor, apply changes t
 for the keyed editor and save callback. [App.tsx](https://raw.githubusercontent.com/veniameen/gotipe-react-markdown-example/main/src/App.tsx)
 owns the two Markdown strings.
 
+[Try React Markdown autosave](https://veniameen.github.io/gotipe-react-markdown-example/?autosave=tab).
+Append 1 to Draft A and 2 to Draft B, then reload the same tab. Check for Draft A1 and Draft B2.
+The [host storage adapter](https://raw.githubusercontent.com/veniameen/gotipe-react-markdown-example/main/src/tabDrafts.ts)
+uses a sessionStorage key per file. These are temporary drafts. The standard demo and ZIP reset on reload.
+
 For an existing React TypeScript app with shadcn/ui, inspect the MIT
 [markdown-file registry item](https://gotipe.com/r/markdown-file.json) and run
 `npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.

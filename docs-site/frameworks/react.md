@@ -312,6 +312,27 @@ keystroke. Switching files here starts a fresh undo history and resets the selec
 Updates to the same ID are treated as echoes of a save. Handle [outside changes](/docs/conversion/markdown#external-changes)
 separately. Edited blocks can change spelling, and a [new neighbor can force a code fence](/docs/conversion/markdown#when-unchanged-code-needs-a-fence).
 
+### React Markdown editor with autosave
+
+[Try tab autosave with two notes](https://veniameen.github.io/gotipe-react-markdown-example/?autosave=tab).
+The demo uses `sessionStorage` to restore Markdown drafts after a reload.
+In a fresh tab, type `1` after **Draft A**. Switch to **b.md**, type `2` after **Draft B**
+and reload the page. You should see **Draft A1**. Open **b.md** again to check for
+**Draft B2**. In the JSON, look for `\r\n` in the first note and `\n` in the second.
+
+The [React app](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/src/App.tsx)
+saves the Markdown string from `onSave(fileId, text)` under a separate key for each note.
+The [storage adapter](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/src/tabDrafts.ts)
+reads both strings before the editor mounts. An empty string is a saved edit.
+Only a missing key should bring back the sample.
+
+Use sample text only. If storage is blocked or full, copy your edits before reloading.
+These drafts live in the browser tab. To keep them on disk, your application needs
+to [write the saved text to the file](/docs/guides/edit-markdown-without-reformatting#why-did-my-edits-disappear).
+The Vite ZIP above keeps the notes in memory. To run the autosave version locally,
+[clone the template](https://github.com/veniameen/gotipe-react-markdown-example#try-a-markdown-editor-with-autosave)
+and add `?autosave=tab` to the URL printed by Vite.
+
 ## Creation errors
 
 Creating the editor can fail: `WASM_INIT_FAILED` with `engine: "wasm"`, `VALIDATION_ERROR`
