@@ -1,6 +1,6 @@
 ---
 title: Svelte and Solid
-description: Share a Svelte editor store between components or run a SolidJS rich text editor in Vite. Try undo inside a bold word and see how the renderer updates.
+description: Type in a Svelte 5 or SolidJS editor and undo one letter. Check how the renderer keeps text formatting and how two Svelte components share a store.
 packages: ["@gotipe/svelte", "@gotipe/solid"]
 license: MIT
 ---
@@ -9,7 +9,9 @@ license: MIT
 They have no renderer component: you render the blocks and mount the editor on your
 element. Commands, events, Markdown and export are the same core API as everywhere else.
 
-[Try the Svelte store example](https://veniameen.github.io/gotipe-svelte-store-example/)
+[Type in a Svelte editor](#typing-and-undo-in-a-svelte-5-rich-text-editor) to check
+that undo preserves formatting. To inspect subscriptions instead,
+[try the Svelte store example](https://veniameen.github.io/gotipe-svelte-store-example/)
 or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
 It compares a captured `editor` value with a live subscription and shows
 [how two Svelte views share a store](#share-one-svelte-store-between-two-views).
@@ -115,6 +117,23 @@ export function EditorError() {
   );
 }
 ```
+
+## Typing and undo in a Svelte 5 rich text editor
+
+[Open the editable paragraph](https://veniameen.github.io/gotipe-svelte-store-example/typing.html).
+Click after **Sv** in **Svelte** and type `x`. You should see **Svxelte**.
+Press Ctrl+Z (⌘Z on Mac). The extra letter should disappear and all six letters
+should stay bold.
+
+To change the example, open **Edit the code in Svelte Playground** and select
+[`Notes.svelte`](https://github.com/veniameen/gotipe-svelte-store-example/blob/222b847ff7358e54b418c7b7d042ae5007c49c03/Notes.svelte).
+The component mounts a single editable surface and renders each text span.
+If the word comes back in plain text, check whether the span has the `bold`
+class. If it does, check that your build includes the component's CSS.
+
+Use sample text. Reloading the demo discards edits. You can
+[report your result on GitHub](https://github.com/veniameen/gotipe-svelte-store-example/issues/new?template=demo_result.yml).
+Include the browser and the word you saw before and after undo. Reports are public.
 
 ## Share one Svelte store between two views
 
@@ -289,6 +308,12 @@ Both sketches below render paragraphs with bold and italic, the schema of `Minim
     </p>
   {/each}
 </div>
+
+<style>
+  .notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bold { font-weight: bold; }
+  .italic { font-style: italic; }
+</style>
 ```
 
 ```tsx title="Notes.tsx" tab="Solid"
@@ -352,7 +377,7 @@ export function Notes() {
 }
 ```
 
-Style the `.bold` and `.italic` classes in your CSS. In Solid, use `useEditorState` for
+In Solid, style the `.bold` and `.italic` classes in your CSS and use `useEditorState` for
 toolbar state, for example `useEditorState(editor, (state) => state.toolbar.activeMarks)`.
 The Solid example gives `reconcile` its own span objects. That keeps the editor's snapshots
 intact when typing, undoing or redoing an edit.
@@ -362,8 +387,8 @@ HTML built from its structure, with text escaped and links checked.
 
 ## Limitations
 
-- GoTipe tests these adapters' lifecycle and subscriptions, not a renderer for Svelte or
-  Solid. Check typing, IME, undo, selection and paste in yours.
+- The adapters manage lifecycle and subscriptions. Both example renderers handle
+  paragraphs, bold and italic. Test typing, IME, undo, selection and paste with your own schema.
 - A store whose editor could not be created does not try again: create a new store. In
   Solid, mount the component anew.
 - Placeholders, review highlights, remote cursors, table controls, media UI and menus
