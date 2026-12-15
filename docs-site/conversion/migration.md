@@ -227,6 +227,30 @@ add through `blockTypeMap` needs your own extension. Call `editor.validate(docum
 `unmapped` is plain JSON. Store it next to the migrated document if you may need the source
 data later, or read the fields your application has its own attributes for by `blockId`.
 
+## Check links after a Draft.js to Tiptap migration
+
+The link still says “route A”, but clicking it takes you to route B. Both versions
+pass schema validation. To find out when the URL changed, keep the
+original Draft.js raw export and the Tiptap JSON you imported into GoTipe.
+
+Download the [link checker](https://github.com/veniameen/gotipe-draftjs-migration-example)
+and run these commands in its directory with Node.js 24.
+
+```sh
+npm ci --ignore-scripts
+npm run demo
+node check.mjs fixtures/draft.json fixtures/changed.json
+```
+
+The demo shows a working link, a missing link and a changed destination. The last
+command isolates the third case. It exits with code `1` and reports `different target`
+in paragraph 1 at the `Draft.js to Tiptap` step. The URL was already wrong before
+GoTipe read the file.
+
+For exports containing only paragraphs, replace the two paths in the same order. The checker
+compares text and links across the two exports, then checks the Tiptap document
+against what GoTipe reads back. It cannot convert Draft.js to Tiptap.
+
 ## Limitations
 
 - The converters cover the common nodes of each editor; they are not a promise of
