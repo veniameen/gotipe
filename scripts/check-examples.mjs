@@ -3,7 +3,11 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { checkMarkdownFilePage, checkStarterPage } from "./examples/browser.mjs";
+import {
+  checkMarkdownFilePage,
+  checkNextStarterPage,
+  checkStarterPage,
+} from "./examples/browser.mjs";
 import { checkMarkdownInstall, markdownPage } from "./examples/markdown-file.mjs";
 import { registryProblems } from "./examples/registry.mjs";
 import { rangeProblems } from "./examples/releases.mjs";
@@ -23,12 +27,14 @@ const STARTERS = [
   {
     name: "nextjs",
     component: "components/editor.tsx",
+    checkPage: checkNextStarterPage,
     production: ["next", "start"],
     development: ["next", "dev"],
   },
   {
     name: "vite-react",
     component: "src/editor.tsx",
+    checkPage: checkStarterPage,
     production: ["vite", "preview", "--strictPort"],
     development: ["vite", "--strictPort"],
   },
@@ -53,8 +59,18 @@ for (const starter of STARTERS) {
   const project = copyStarter(starter.name, path.join(run, starter.name));
   npm(["install"], project);
   npm(["run", "build"], project);
-  await serveAndCheck(project, starter.production, `${starter.name}, production build`);
-  await serveAndCheck(project, starter.development, `${starter.name}, dev server`);
+  await serveAndCheck(
+    project,
+    starter.production,
+    `${starter.name}, production build`,
+    starter.checkPage,
+  );
+  await serveAndCheck(
+    project,
+    starter.development,
+    `${starter.name}, dev server`,
+    starter.checkPage,
+  );
 }
 const standalone = copyStarter("markdown-file", path.join(run, "markdown-file"));
 npm(["install"], standalone);
@@ -91,6 +107,8 @@ async function checkRegistryInstall(project, item, source) {
     if (name.startsWith("@gotipe/")) delete manifest.dependencies[name];
   }
   writeJson(path.join(project, "package.json"), manifest);
+  // The draft route belongs to the starter and imports its editor directly.
+  rmSync(path.join(project, "app/draft"), { recursive: true });
   rmSync(path.join(project, "components/editor.tsx"));
   const components = item === "markdown-file" ? "widgets" : "components";
   writeJson(path.join(project, "components.json"), {
@@ -127,7 +145,7 @@ async function checkRegistryInstall(project, item, source) {
   );
 }
 
-async function serveAndCheck(project, [command, ...args], label, checkPage = checkStarterPage) {
+async function serveAndCheck(project, [command, ...args], label, checkPage) {
   const port = await freePort();
   const server = spawn(
     path.join(project, "node_modules/.bin", command),

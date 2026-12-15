@@ -287,6 +287,9 @@ export default function Home() {
 For the Markdown example, save `components/Page.tsx`, import `{ Page }` from
 `"../components/Page"` and render `<Page />` instead.
 
+For a working App Router project, [try the Next.js starter at `/draft`](/docs/frameworks/nextjs).
+If the build complains about an event handler, [move `onChange` into a Client Component](/docs/frameworks/nextjs#why-next-build-fails-with-onchange).
+
 If the page works in development but fails during `next build`, check that
 `"use client"` appears before the imports in the editor file. If the build still fails,
 [ask about the Next.js example on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).

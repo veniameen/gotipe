@@ -16,7 +16,7 @@
 | HTTP SDK | `packages/sdk` | Cloud client without UI |
 | Cloud | `apps/cloud/internal` | auth/storage/sync/workers, permissions before access |
 | Examples | `apps/playground/src` | composition roots of the public APIs |
-| Starters | `examples/*`, `registry.json` | standalone Next.js and Vite apps on the published npm packages, and the shadcn registry of this repository; the ready UI ships `examples/nextjs/components/editor.tsx` and the MIT file component ships `examples/markdown-file/markdown-file.tsx`; checked by `pnpm check:examples` |
+| Starters | `examples/*`, `registry.json` | standalone Next.js and Vite apps on the published npm packages, and the shadcn registry of this repository; the Next.js app owns its optional tab draft in `examples/nextjs/app/draft/`, the ready UI ships `examples/nextjs/components/editor.tsx` and the MIT file component ships `examples/markdown-file/markdown-file.tsx`; checked by `pnpm check:examples` |
 | Checks | `scripts/quality`, `.github/workflows`, `.github/actions/setup-pdf-validators` | architecture/build/test/packaging; shared independent PDF validator toolchain |
 | E2E fixture readiness | `e2e/helpers/editor-readiness.ts`; Notion wrapper `e2e/helpers/notion-readiness.ts` | read-only wait for a callable development hook; each fixture owns its subsequent guarded mutation |
 | Toolbar failure diagnostics | `e2e/helpers/floating-toolbar-diagnostics.ts`, `e2e/page-editor.spec.ts`, `.github/workflows/webkit-toolbar-diagnostic.yml` | bounded observation of the existing viewport assertion; failure capture preserves its error; a manual five-attempt WebKit run retains evidence without changing the normal test policy |

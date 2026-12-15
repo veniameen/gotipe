@@ -18,6 +18,9 @@ You can also download the [Vite app (ZIP)](https://gotipe.com/examples/starters/
 with `package.json`, run `npm install` and then `npm run dev`. The ZIPs include the example
 code and MIT notice. The commands in the table fetch the latest source from GitHub.
 
+In the Next.js app, [try a tab draft](nextjs#keep-a-draft-across-reloads).
+Open `/draft`, type `1` after **Draft A** and reload the tab. Look for **Draft A1**.
+
 ## Run a headless editor in SolidJS
 
 [Try the paragraph editor](https://gotipe.com/examples/solid-notes/) or

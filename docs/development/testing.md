@@ -131,8 +131,9 @@ named after a peer, `@gotipe/block-editor/shiki`, may require it.
 directory outside the workspace, installed from npm (Next.js, Vite and the published
 `@gotipe/*` releases), built, served as a production build and as a dev server, and opened in
 Chromium: the welcome document shows, typed text lands in it, the `/` menu opens and a `dark`
-class on `<html>` gives the dark palette; a console error or a failed request fails it. The pinned shadcn CLI
-builds the registry. Install each item in a separate Next.js starter stripped of GoTipe
+class on `<html>` gives the dark palette; a console error or a failed request fails it. The Next.js check also types at `/draft`,
+reloads the tab, undoes a second edit and verifies that a corrupt draft survives a failed read.
+The pinned shadcn CLI builds the registry. Install each item in a separate Next.js starter stripped of GoTipe
 and check the production build. The ready UI uses the default `@/components` alias and the
 same browser checks. The MIT file component must land in `@/widgets` with no copy in
 `components/`, build on its own and bring only three direct GoTipe dependencies. Verify

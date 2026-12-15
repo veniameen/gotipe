@@ -47,6 +47,22 @@ the editor exists, `BlockEditor` shows a loading skeleton.
 
 ## Keep the document
 
+### Keep a draft across reloads
+
+Open `/draft` in the running app. Type `1` after **Draft A** and reload the same tab.
+You should see **Draft A1**. On the home page, edits still disappear on reload.
+
+The [server page](app/draft/page.tsx) supplies the sample text. The
+[client component](app/draft/draft-editor.tsx) reads a draft before mounting the editor
+and saves the whole document as JSON on every edit. Only a missing key starts the sample.
+If storage fails during editing, copy your text before you reload.
+
+Use sample text only. Scripts on the same origin can read this tab's storage.
+This example has one key for one note and no server storage. For the callback error
+during `next build`, see [Next.js App Router and onChange](https://gotipe.com/docs/frameworks/nextjs/).
+
+### Read changes in your own component
+
 `<Editor />` takes the document to open and calls `onChange` after every edit.
 The starter's `app/page.tsx` is a Server Component: pass serializable document data from it,
 and define the callback inside a Client Component. An ordinary `onChange` function cannot

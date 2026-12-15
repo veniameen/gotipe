@@ -302,6 +302,9 @@ Change the welcome text in `src/editor.tsx` for Vite or `components/editor.tsx` 
 and reload the page. The starter code is MIT. The ready UI and theme have a
 [commercial license](/docs/resources/licensing#commercial).
 
+In the Next.js project, [open `/draft` to try autosave](/docs/frameworks/nextjs).
+The welcome editor at `/` still resets on reload.
+
 For a React Markdown editor without the ready UI, use the separate
 [MIT Vite project](/docs/frameworks/react#run-a-react-markdown-editor-in-vite).
 Edit two notes and check the front matter and line endings in the saved strings.

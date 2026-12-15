@@ -1,4 +1,4 @@
-import { chromium } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 import { note } from "./markdown-file.mjs";
 
 const TYPED = " Typed by the starter check.";
@@ -29,6 +29,37 @@ export async function checkStarterPage(url, { channel } = {}) {
 
     await page.evaluate(() => document.documentElement.classList.add("dark"));
     await page.locator('[data-theme="dark"] > .gotipe-block-editor').waitFor({ timeout: 5_000 });
+  });
+}
+
+export async function checkNextStarterPage(url, { channel } = {}) {
+  await checkStarterPage(url, { channel });
+  await visit(new URL("draft", url).href, channel, async (page) => {
+    const key = "gotipe:nextjs:sample:v1";
+    const saved = () => page.evaluate((name) => sessionStorage.getItem(name), key);
+    const content = page.getByRole("textbox", { name: "Document content" });
+    const paragraph = (text) => content.getByText(text, { exact: true });
+
+    await paragraph("Draft A").click();
+    await page.keyboard.press("End");
+    await page.keyboard.type("1");
+    await paragraph("Draft A1").waitFor();
+    await page.reload();
+    await paragraph("Draft A1").click();
+    await page.keyboard.press("End");
+    await page.keyboard.type("2");
+    await paragraph("Draft A12").waitFor();
+    await page.keyboard.press("ControlOrMeta+z");
+    await paragraph("Draft A1").waitFor();
+    await page.reload();
+    await paragraph("Draft A1").waitFor();
+
+    const invalid = "{unfinished";
+    await page.evaluate(([name, value]) => sessionStorage.setItem(name, value), [key, invalid]);
+    await page.reload();
+    await page.getByRole("alert").filter({ hasText: "Could not open" }).waitFor();
+    expect(await saved()).toBe(invalid);
+    await expect(content).toHaveCount(0);
   });
 }
 

@@ -14,6 +14,7 @@ entry. It ships no CSS. The ready [BlockEditor](/docs/ui/block-editor) and
 To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-react/)
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 Both use the [commercial UI and theme](/docs/resources/licensing#commercial).
+For the App Router, [restore a JSON draft in Next.js](/docs/frameworks/nextjs).
 The first example below uses the MIT adapter and a button you supply.
 To edit a Markdown file, [add one component to your app](#add-markdownfile-to-an-existing-app)
 or [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the MIT packages.
