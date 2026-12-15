@@ -77,6 +77,9 @@ above the table. The browser sample above uses one fee field and one export butt
 [Convert a Markdown file to PDF and editable Word in Node.js](https://gotipe.com/docs/conversion/overview/#convert-markdown-to-pdf-and-docx-in-nodejs).
 Change one digit in the sample note. Check that it appears in both new files and the first pair stays intact.
 
+[Check how a long code block fits in a PDF](https://github.com/veniameen/gotipe-node-render-example#long-code-blocks-in-markdown-to-pdf-export).
+Compare a 203-character string with the Markdown source, then check the two rows at the page break.
+
 [Render saved GoTipe JSON to HTML and plain text in Node.js](https://github.com/veniameen/gotipe-node-render-example).
 The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
 after installing the example's dependencies.

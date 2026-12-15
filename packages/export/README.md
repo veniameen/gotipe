@@ -55,6 +55,11 @@ In Node, pass a headless editor from `@gotipe/core/server`; it needs no DOM.
   `description`, `resolveImage`. See [DOCX export](https://gotipe.com/docs/conversion/docx/).
 - `ExportError` carries a stable `code` for PDF and DOCX failures.
 
+## Long code blocks in a PDF
+
+[Compare the source and a two-page PDF](https://github.com/veniameen/gotipe-node-render-example#long-code-blocks-in-markdown-to-pdf-export).
+The sample checks a long string at the right margin and consecutive rows across a page break.
+
 ## License
 
 MIT — see [LICENSE](https://github.com/veniameen/gotipe/blob/main/packages/export/LICENSE).
