@@ -152,6 +152,30 @@ The structure tree tags headings, paragraphs, lists with labels, tables with spa
 with alternative text, captions, code, quotes and links in reading order. XMP metadata
 records the producer and the page count, and the title, author and language when given.
 
+## Long code blocks and page breaks
+
+If a Markdown editor cuts off code blocks in a PDF, check the right edge and
+the page break separately. Compare [long-code.md](https://github.com/veniameen/gotipe-node-render-example/blob/main/long-code.md)
+with the [two-page PDF](https://github.com/veniameen/gotipe-node-render-example/blob/main/media/long-code.pdf).
+Use [check-code.mjs](https://github.com/veniameen/gotipe-node-render-example/blob/main/check-code.mjs)
+to compare the extracted text. Look at the page too. Text extraction can still
+find a clipped character.
+
+- **Right edge.** GoTipe wraps the 203 characters between the quotes onto four
+  lines. The last line of the string ends with `062063064FINISH";`.
+- **Page break.** The same code block continues on page two. In this example,
+  `row-27` ends the first page and `row-28` starts the next. Look for “After the code block”
+  below the last line of JavaScript.
+
+[Recreate the PDF in Node.js](https://github.com/veniameen/gotipe-node-render-example#long-code-blocks-in-markdown-to-pdf-export)
+with Letter paper, one-inch margins and a 12-point body font. A different page
+size or font size can move the break. With Poppler installed, run the check
+from the full project's root. It ignores whitespace added by line wrapping.
+
+```sh
+node check-code.mjs media/long-code.pdf
+```
+
 ## Links
 
 A downloaded PDF has no page to resolve a relative link against, so only absolute `http:`,
