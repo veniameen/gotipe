@@ -9,7 +9,8 @@ A release note in Git needs one word changed from `queued` to `ready`. Its autho
 
 [Run a 60-byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). In this smaller note a second writer has already changed the owner to Casey. Look for `Owner: Casey.` and `Status: ready.` in the saved text. The check compares all 60 bytes, including the line endings. [Run the same check in Node.js and try two identical status lines](/docs/guides/apply-ai-edits-after-the-document-changes#change-one-of-two-identical-lines-in-markdown).
 
-To try a real file, the Node.js example below writes the revision to a new path and compares the entire output against the expected bytes.
+The Node.js example checks the bytes before it creates a new file.
+If your notes use `[[links]]`, [try a one-word change next to a map](/docs/guides/edit-markdown-without-reformatting#check-a-markdown-save-for-changed-wikilinks).
 
 ## Make a file with details worth preserving
 
@@ -43,7 +44,7 @@ writeFileSync("release.md", "\uFEFF" + lines.join("\r\n"), { flag: "wx" });
 
 ## Change the parsed paragraph and save with its snapshot
 
-The script looks for a status paragraph with a single text span and requires exactly one match. A mention of the same words inside a heading or code block stays untouched. It keeps the block's ID, attributes and marks. The serializer can then match the other blocks to their original source ranges.
+This example requires a single literal occurrence of the status in the file and checks that it is a paragraph with a single text span. A second occurrence, even in a code block, stops the edit. The replacement keeps the block's ID, attributes and marks. The serializer can then match the other blocks to their original source ranges.
 
 ```js title="edit-status.mjs"
 import assert from "node:assert/strict";
@@ -55,7 +56,12 @@ if (!input || !output) {
   throw new Error("Usage: node edit-status.mjs input.md output.md");
 }
 
-const { doc, snapshot } = parseMarkdown(readFileSync(input, "utf8"));
+const bytes = readFileSync(input);
+const source = bytes.toString("utf8");
+assert.ok(Buffer.from(source).equals(bytes), "Expected UTF-8");
+const parts = source.split("Status: queued.");
+assert.equal(parts.length, 2, "Expected exactly one literal status");
+const { doc, snapshot } = parseMarkdown(source);
 const matches = doc.blocks.filter(
   (block) =>
     block.type === "paragraph" &&
@@ -75,7 +81,10 @@ const revised = {
   ),
 };
 const saved = serializeMarkdown(revised, snapshot);
-writeFileSync(output, saved.text, { flag: "wx" });
+const expected = Buffer.from(parts.join("Status: ready."));
+const candidate = Buffer.from(saved.text);
+assert.ok(candidate.equals(expected), "Review the extra changes before saving");
+writeFileSync(output, candidate, { flag: "wx" });
 ```
 
 Run the two scripts. The exclusive write flag keeps an existing input or output file from being overwritten.
@@ -107,6 +116,122 @@ node check-edit.mjs
 The check prints `Only the status changed.` Try changing the spacing of an untouched list marker in the output before running the check again. The byte comparison will catch it even though the list still renders the same way.
 
 For a structural edit, reopen the saved file and check the block types too. [Moving indented code below a list](/docs/conversion/markdown#when-unchanged-code-needs-a-fence) can change its delimiters even when the command stays the same.
+
+## Check a Markdown save for changed wikilinks
+
+Fix the typo in `Gate opnes at nine.` A note about the pier includes a map, written as
+`![[pier|map]]`. Will the four brackets survive? It depends on where the map is.
+
+[Save check-markdown-save.mjs](https://gotipe.com/examples/check-markdown-save.mjs)
+in the directory from the first example and run it with Node.js 24. To try the
+demo on its own, start in an empty directory on macOS or Linux.
+
+```sh
+curl -fsSLO https://gotipe.com/examples/check-markdown-save.mjs
+npm init -y
+npm install --save-exact @gotipe/markdown@0.1.3
+node check-markdown-save.mjs
+```
+
+```text
+PASS Gate opens at nine.
+REVIEW Gate opens at nine. !\[\[pier|map\]\]
+```
+
+Both notes survive a Markdown round trip without edits. The first puts the map in its
+own paragraph. The snapshot also preserves inline and fenced code containing
+`[[pier]]`, a table, strikethrough, a nested list and a callout. In the second,
+the map sits in the **same paragraph** as the typo. GoTipe treats the wiki link as
+text. When it rewrites that paragraph, it escapes the brackets. A wiki that uses
+those brackets to embed a map may now show the text instead.
+
+The built-in demo writes nothing and exits successfully after showing both cases.
+To check a save from any editor, keep the original and save a separate copy.
+If you changed the list spacing above, undo that change first. Run this command
+on the release note files. This mode only needs Node.js.
+
+```sh
+node check-markdown-save.mjs release.md release-updated.md "Status: queued." "Status: ready."
+```
+
+In file mode, a single permitted edit gives `PASS` (exit 0). Any other byte difference gives
+`REVIEW` (exit 1). An unreadable file, invalid UTF-8 input or a missing or ambiguous
+match stops the check (exit 2). The match is literal, even inside code. Use sample
+text on the command line because your shell can keep a history.
+
+```js title="check-markdown-save.mjs"
+import { isUtf8 } from "node:buffer";
+import { readFileSync } from "node:fs";
+
+function exactEdit(original, candidate, from, to) {
+  if (!isUtf8(original) || !isUtf8(candidate) || !from || from === to) {
+    throw new Error("Use UTF-8 and specify a real edit.");
+  }
+  const start = original.indexOf(from);
+  if (start < 0 || original.indexOf(from, start + 1) !== -1) {
+    throw new Error("The original must contain exactly one match.");
+  }
+  const expected = Buffer.concat([
+    original.subarray(0, start),
+    Buffer.from(to),
+    original.subarray(start + Buffer.byteLength(from)),
+  ]);
+  return candidate.equals(expected);
+}
+
+async function demo() {
+  const { parseMarkdown, serializeMarkdown } = await import("@gotipe/markdown");
+  const link = "![[pier|map]]";
+  const blocks = [
+    "```text\n[[pier]]\n```",
+    "Print `[[pier]]`.",
+    "| Gate | Time |\n| --- | --- |\n| A | 09:00 |",
+    "~~Cancelled~~",
+    "- Pier\n  - East gate",
+    "> [!NOTE]\n> Bring a pass.",
+    link,
+  ];
+  const sentence = "Gate opnes at nine.";
+  const separate = [sentence, ...blocks].join("\n\n");
+  for (const note of [separate, sentence + " " + link]) {
+    const source = note + "\n";
+    const { doc, snapshot } = parseMarkdown(source);
+    if (serializeMarkdown(doc, snapshot).text !== source) throw new Error("No-op changed the file.");
+    const [first, ...rest] = doc.blocks;
+    const [word, ...tail] = first.content;
+    const edit = { ...word, text: word.text.replace("opnes", "opens") };
+    const revised = [{ ...first, content: [edit, ...tail] }, ...rest];
+    const saved = serializeMarkdown({ ...doc, blocks: revised }, snapshot).text;
+    const ok = exactEdit(Buffer.from(source), Buffer.from(saved), "opnes", "opens");
+    console.log(ok ? "PASS" : "REVIEW", saved.split("\n")[0]);
+  }
+}
+
+const args = process.argv.slice(2);
+if (args.length === 0) {
+  await demo();
+} else {
+  try {
+    if (args.length !== 4) throw new Error("Expected two files and the old and new text.");
+    const [before, after, from, to] = args;
+    const ok = exactEdit(readFileSync(before), readFileSync(after), from, to);
+    console.log(ok ? "PASS" : "REVIEW");
+    if (!ok) process.exitCode = 1;
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 2;
+  }
+}
+```
+
+In a save handler, compare the proposed bytes with the original revision **before**
+writing. On a mismatch, keep the draft, show the diff and offer to edit the source.
+Check for concurrent file changes separately. A byte match says nothing about
+whether your wiki can resolve the target.
+
+[Report the sample result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20wikilink%20save).
+Include your Node.js version and the two output lines from the built-in demo.
+The report is public. Leave out your own notes and file paths.
 
 ## Check what your own editor saves
 
