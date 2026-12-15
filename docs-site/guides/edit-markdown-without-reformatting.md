@@ -10,7 +10,7 @@ A release note in Git needs one word changed from `queued` to `ready`. Its autho
 [Run a 60-byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). In this smaller note a second writer has already changed the owner to Casey. Look for `Owner: Casey.` and `Status: ready.` in the saved text. The check compares all 60 bytes, including the line endings. [Run the same check in Node.js and try two identical status lines](/docs/guides/apply-ai-edits-after-the-document-changes#change-one-of-two-identical-lines-in-markdown).
 
 The Node.js example checks the bytes before it creates a new file.
-If your notes use `[[links]]`, [try a one-word change next to a map](/docs/guides/edit-markdown-without-reformatting#check-a-markdown-save-for-changed-wikilinks).
+If your notes use `[[links]]`, [try a one-word change next to a map](/docs/guides/edit-markdown-without-reformatting#check-wikilinks-after-fixing-a-typo).
 
 ## Make a file with details worth preserving
 
@@ -117,7 +117,7 @@ The check prints `Only the status changed.` Try changing the spacing of an untou
 
 For a structural edit, reopen the saved file and check the block types too. [Moving indented code below a list](/docs/conversion/markdown#when-unchanged-code-needs-a-fence) can change its delimiters even when the command stays the same.
 
-## Check a Markdown save for changed wikilinks
+## Check wikilinks after fixing a typo
 
 Fix the typo in `Gate opnes at nine.` A note about the pier includes a map, written as
 `![[pier|map]]`. Will the four brackets survive? It depends on where the map is.
