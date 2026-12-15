@@ -29,7 +29,8 @@ export function context7Errors(source) {
   } catch (error) {
     return [`invalid JSON: ${error.message}`];
   }
-  if (!config || typeof config !== "object" || Array.isArray(config)) return ["expected a JSON object"];
+  if (!config || typeof config !== "object" || Array.isArray(config))
+    return ["expected a JSON object"];
   const errors = [];
   if ("description" in config) {
     const length = typeof config.description === "string" ? [...config.description].length : 0;
@@ -217,14 +218,15 @@ export function readmeLinkErrors(links, fileExists) {
 }
 
 const agentProjects = {
-  react: "gotipe-react-markdown.zip",
-  export: "gotipe-markdown-export.zip",
-  collaboration: "gotipe-local-collaboration.zip",
+  react: "https://gotipe.com/examples/gotipe-react-markdown.zip",
+  autosave: "https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip",
+  export: "https://gotipe.com/examples/gotipe-markdown-export.zip",
+  collaboration: "https://gotipe.com/examples/gotipe-local-collaboration.zip",
 };
 
 /** Agents can receive a copy of the docs with its code fences stripped. */
 export function agentProjectErrors(links, example = "react") {
-  const project = `https://gotipe.com/examples/${agentProjects[example]}`;
+  const project = agentProjects[example];
   return [project, `${project}.sha256`]
     .filter((href) => !links.includes(href))
     .map((href) => `missing ${example} project link: ${href}`);

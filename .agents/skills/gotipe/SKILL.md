@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers Markdown source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
+description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -104,7 +104,7 @@ Keep the existing entry point and persist edits in the host. For a manual instal
 see [Headless React](references/setup.md#headless-react).
 
 For a working example with the MIT adapter, see the [React guide](https://gotipe.com/docs/frameworks/react.md).
-The [Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip) includes the
+The [in-memory Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip) includes the
 three TSX files and the lockfile. Compare the archive with its
 [SHA-256 checksum](https://gotipe.com/examples/gotipe-react-markdown.zip.sha256).
 Extract it in a separate directory. In the folder with `package.json`, use Node.js 24,
@@ -114,6 +114,21 @@ Append `1` to Draft A, switch to `b.md`, append `2` to Draft B and reopen `a.md`
 Check for Draft A1 and Draft B2, both YAML titles, CRLF in the first note and LF
 in the second. Reloading resets both notes. For an existing app, see
 [how the files fit together](references/setup.md#headless-react).
+
+### React Markdown autosave
+
+For edits that survive a reload, use the [two-note tab demo](https://veniameen.github.io/gotipe-react-markdown-example/?autosave=tab)
+or the [autosave project with tests (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip)
+and its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip.sha256).
+In a fresh extraction, enter `gotipe-react-autosave` and run `npm ci --ignore-scripts`,
+`npm test` and `npm run dev` with Node.js 24. Append `?autosave=tab` to the Vite URL.
+Repeat the two edits above. Reload the same tab and compare both Markdown strings.
+The plain URL resets both notes.
+
+In a host app, read each saved source before mounting its editor. Use one key per
+file and distinguish a missing key from an empty string. If storage fails, keep
+the edits accessible and warn before reload. This demo uses temporary `sessionStorage`.
+Use sample data. Disk or server writes belong to the host.
 
 ## Minimal ready React editor
 

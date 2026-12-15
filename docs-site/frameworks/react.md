@@ -330,9 +330,30 @@ Only a missing key should bring back the sample.
 Use sample text only. If storage is blocked or full, copy your edits before reloading.
 These drafts live in the browser tab. To keep them on disk, your application needs
 to [write the saved text to the file](/docs/guides/edit-markdown-without-reformatting#why-did-my-edits-disappear).
-The Vite ZIP above keeps the notes in memory. To run the autosave version locally,
-[clone the template](https://github.com/veniameen/gotipe-react-markdown-example#try-a-markdown-editor-with-autosave)
-and add `?autosave=tab` to the URL printed by Vite.
+
+#### Run React autosave locally
+
+[Download the autosave project with tests (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip)
+and compare its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip.sha256).
+You can also [clone the template](https://github.com/veniameen/gotipe-react-markdown-example#try-a-markdown-editor-with-autosave).
+The smaller Vite ZIP above and LiveCodes keep edits in memory until reload.
+
+Extract the ZIP. In `gotipe-react-autosave`, use Node.js 24 and run
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run dev
+```
+
+Open the URL Vite prints with `?autosave=tab` appended. Check for **Tab autosave is on**.
+Edit the two notes as above and reload. For comparison, repeat at the plain URL.
+There the sample text comes back.
+
+Try clearing **a.md** with Select All and Backspace inside the editor. With autosave on,
+reload the same tab. Why does the blank note still have 24 bytes? The JSON below
+the editor shows `---\r\ntitle: Alpha\r\n---\r\n`. The selection covered the body.
+The source snapshot kept the YAML header and its three CRLF line endings.
 
 ## Creation errors
 

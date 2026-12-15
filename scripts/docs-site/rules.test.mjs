@@ -50,7 +50,10 @@ describe("Context7 configuration", () => {
     const errors = context7Errors(JSON.stringify({ rules, description: "z".repeat(501) }));
     assert.equal(errors.length, 5);
     for (const part of ["description", "50 rules", "rules[1]", "rules[2]", "rules[3]"]) {
-      assert.ok(errors.some((message) => message.includes(part)), part);
+      assert.ok(
+        errors.some((message) => message.includes(part)),
+        part,
+      );
     }
   });
   it("rejects malformed configuration instead of skipping validation", () => {
@@ -217,6 +220,23 @@ describe("repository guide for agents", () => {
       assert.equal(agentProjectErrors(links).length, 1);
     }
     assert.equal(agentProjectErrors([]).length, 2);
+  });
+
+  it("distinguishes the React autosave download from the in-memory project", () => {
+    const zip =
+      "https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip";
+    const plain = "https://gotipe.com/examples/gotipe-react-markdown.zip";
+    const pair = [zip, `${zip}.sha256`];
+    assert.deepEqual(agentProjectErrors(pair, "autosave"), []);
+    assert.equal(agentProjectErrors(pair, "react").length, 2);
+    for (const links of [
+      [zip, `${plain}.sha256`],
+      [plain, pair[1]],
+      [zip, `${pair[1]}?alt`],
+    ]) {
+      assert.equal(agentProjectErrors(links, "autosave").length, 1);
+    }
+    assert.equal(agentProjectErrors([plain, `${plain}.sha256`], "autosave").length, 2);
   });
 
   it("checks the Node export ZIP and its checksum independently of the React project", () => {

@@ -55,7 +55,8 @@ Use sample text only. [How the starter restores a draft](https://gotipe.com/docs
 
 [Edit two Markdown files in React](https://veniameen.github.io/gotipe-react-markdown-example/) in your browser.
 Add one digit to each note and check the saved strings for the original YAML titles
-and line endings. [Run the MIT example locally](https://github.com/veniameen/gotipe-react-markdown-example)
+and line endings. [Try the same edit with tab autosave](https://veniameen.github.io/gotipe-react-markdown-example/?autosave=tab)
+and reload to see which digits survive. [Run the MIT example locally](https://github.com/veniameen/gotipe-react-markdown-example)
 or [see how each file keeps its own snapshot](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter).
 
 [Try the MIT Vue example](https://veniameen.github.io/gotipe-vue-headless-example/),

@@ -173,9 +173,9 @@ if (rootArg < 0) {
   for (const message of agentIndexErrors(index, pages)) errors.push(`llms.txt: ${message}`);
   const skill = ".agents/skills/gotipe/SKILL.md";
   for (const [name, links, projects] of [
-    ["llms.txt", index, ["react", "export", "collaboration"]],
-    [skill, repositoryLinks(skill), ["react", "export", "collaboration"]],
-    ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["react"]],
+    ["llms.txt", index, ["react", "autosave", "export", "collaboration"]],
+    [skill, repositoryLinks(skill), ["react", "autosave", "export", "collaboration"]],
+    ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["react", "autosave"]],
     ["collaboration/provider", pages.get("collaboration/provider")?.links ?? [], ["collaboration"]],
     ["conversion/overview", pages.get("conversion/overview")?.links ?? [], ["export"]],
     ["conversion/server", pages.get("conversion/server")?.links ?? [], ["export"]],
