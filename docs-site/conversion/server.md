@@ -23,10 +23,10 @@ You can [preview both formats in the browser](/docs/conversion/overview#try-the-
 
 ### Export document JSON to PDF and DOCX
 
-Start in a new directory with a copy of `document.json`. Install the packages with
+With Node.js 24, start in a new directory with a copy of `document.json`. Install the packages with
 `npm install @gotipe/core @gotipe/export @gotipe/export-wasm`. The headless editor
 runs without a DOM or a WASM editor engine. The export module loads its own binary.
-The following ES module works with Node.js 24. Save it as `convert.mjs` and run
+Save the following ES module as `convert.mjs` and run
 `node convert.mjs`. It creates three files and stops if an output already exists.
 
 ```js title="convert.mjs"
