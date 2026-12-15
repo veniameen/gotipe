@@ -10,6 +10,9 @@ editor value as JSON and want to move to GoTipe. It walks through the data first
 Slate lets every application define its own schema, so the data step depends on the element
 names you use; the guide shows the names Slate's examples use and a rewrite for Plate's.
 
+If your archive also contains Tiptap JSON, [compare both imports](/docs/conversion/migration#migrate-from-slate-and-tiptap)
+before merging records with the same ID.
+
 ## What moves and what does not
 
 Moves automatically, with `@gotipe/migration`:

@@ -60,6 +60,53 @@ Keep the source data until you have checked the result on your own documents.
 | Slate | `convertSlateToGoTipe(input, options?)` | An array of elements |
 | Lexical | `convertLexicalToGoTipe(input, options?)` | Serialized state `{ root: { type: "root", children: [...] } }` |
 
+## Migrate from Slate and Tiptap
+
+Suppose a migration left two JSON copies of a release note. Both say **Ready**.
+Check `unmapped` before discarding either copy. In this example the tickets differ.
+Import each copy directly into GoTipe. The package has no Slate-to-Tiptap converter.
+
+After [installation](#install), save this as `compare.mjs` and run `node compare.mjs`.
+
+```js title="compare.mjs"
+import assert from "node:assert/strict";
+import { convertSlateToGoTipe, convertProseMirrorToGoTipe } from "@gotipe/migration";
+
+const slate = convertSlateToGoTipe([{
+  type: "paragraph", id: "n1", align: "center", ticket: "Q-57",
+  children: [{ text: "Ready", bold: true }],
+}], { strict: true });
+
+const tiptap = convertProseMirrorToGoTipe({
+  type: "doc",
+  content: [{
+    type: "paragraph", attrs: { id: "n1", textAlign: "center", ticket: "Q-75" },
+    content: [{ type: "text", text: "Ready", marks: [{ type: "bold" }] }],
+  }],
+}, { strict: true });
+
+assert.deepEqual(slate.document.blocks, [{
+  id: "n1", type: "paragraph", attrs: { align: "center" },
+  content: [{ text: "Ready", marks: [{ type: "bold", attrs: {} }] }],
+  children: [],
+}]);
+assert.deepEqual(slate.document, tiptap.document);
+for (const [result, ticket] of [[slate, "Q-57"], [tiptap, "Q-75"]]) {
+  assert.equal(result.warnings.length, 1);
+  assert.deepEqual(result.unmapped.map(item => item.fields), [{ ticket }]);
+  const [field] = result.unmapped;
+  console.log(field.path, field.fields.ticket);
+}
+```
+
+The script prints `[0] Q-57` and `content[0].attrs Q-75`. Both imports keep the
+paragraph ID, alignment and bold text. Each reports one warning because the paragraph
+schema has no `ticket` attribute. Even in [strict mode](#options), an extra field goes
+to `unmapped`. An unsupported node or mark would throw instead.
+
+Before removing a duplicate, check which ticket belongs to the note. Keep the original
+exports until you have saved that reference alongside the document.
+
 ## Options
 
 | Option | Type | Default | Description |

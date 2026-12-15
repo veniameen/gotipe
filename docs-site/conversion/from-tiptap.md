@@ -21,6 +21,9 @@ can store the approval rule as raw JSON, but the heading owner still lives in `u
 or [share the sample result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Tiptap%20JSON%20audit).
 Issues are public. Keep your own exports, paths and logs private.
 
+Still have the original Slate values? [Compare the Slate and Tiptap imports](/docs/conversion/migration#migrate-from-slate-and-tiptap)
+to catch differences that disappear from the converted document.
+
 ## What moves and what does not
 
 Moves automatically, with `@gotipe/migration`:

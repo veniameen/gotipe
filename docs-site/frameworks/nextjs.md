@@ -5,12 +5,21 @@ packages: ["@gotipe/react", "@gotipe/block-editor", "@gotipe/theme"]
 license: Commercial
 ---
 
-Type a sentence in the [Next.js starter](https://github.com/veniameen/gotipe/tree/main/examples/nextjs)
-at `/` and reload. The welcome document comes back. Try the same edit at `/draft`
-and your sentence stays. Both pages use the same [React editor](/docs/ui/block-editor).
-Only the second page saves a draft.
+The [Next.js starter](https://github.com/veniameen/gotipe/tree/main/examples/nextjs)
+uses the same [React editor](/docs/ui/block-editor) on two pages. Edit the welcome
+page and reload. Your edit disappears. On the draft page, the app saves a copy
+in the browser tab as you type.
 
 ## Try autosave in the Next.js App Router
+
+Try the live demo in your browser with sample text only. Scripts on the same origin
+can read your draft. Closing the tab can erase it.
+
+1. [Open the draft](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/). Type `1` after **Draft A** and reload the same tab. Look for **Draft A1**.
+2. Append `2`, then press Ctrl+Z (Cmd+Z on Mac). Reload again. The saved text should still say **Draft A1**.
+3. [Open the welcome page](https://veniameen.github.io/gotipe-nextjs-editor-example/). Type a word and reload. The word should be gone.
+
+## Run the starter locally
 
 Download the [Next.js App Router project (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip)
 and its [SHA-256 checksum](https://gotipe.com/examples/starters/gotipe-nextjs.zip.sha256).
@@ -23,12 +32,11 @@ npm install
 npm run dev
 ```
 
-Open `/draft` on the local server, usually `http://localhost:3000/draft`.
-Use sample text only. Scripts on the same origin can read this tab's storage.
-
-1. Click after **Draft A** and type `1`. Reload the same tab. Look for **Draft A1**.
-2. Append `2`, then press Ctrl+Z (Cmd+Z on Mac). Reload again. The saved text should still say **Draft A1**.
-3. Open `/` and edit the welcome text. Reload that page, then return to `/draft`. Only **Draft A1** should survive.
+Repeat the steps above on the local server. The draft is at `/draft`
+(usually `http://localhost:3000/draft`) and the welcome page is at `/`.
+Your local app and the hosted demo have separate storage.
+You can also [use the GitHub template](https://github.com/veniameen/gotipe-nextjs-editor-example)
+to start a repository with these two pages.
 
 The starter code is MIT. The ready UI and theme use the
 [GoTipe Commercial License](/docs/resources/licensing#commercial).
@@ -79,4 +87,5 @@ and keep a separate document ID and revision for each save. The starter sends no
 to a server.
 
 [Report a different result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Next.js%20draft%20reload)
-with the browser, Next.js version and the sample text you saw. Leave private documents out of the public issue.
+with the page you opened, your browser and the sample text you saw after reload.
+For a local run, include your Next.js version. Leave private documents out of the public issue.

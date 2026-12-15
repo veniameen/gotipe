@@ -49,6 +49,10 @@ To run it locally, [download the Vite project (ZIP)](https://gotipe.com/examples
 After extraction, run `npm install` and `npm run dev` in the folder containing `package.json`.
 [View the source and setup instructions](https://github.com/veniameen/gotipe/tree/main/examples/vite-react).
 
+[Try autosave in Next.js](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/).
+Type `1` after **Draft A** and reload the same tab. Look for **Draft A1**.
+Use sample text only. [How the starter restores a draft](https://gotipe.com/docs/frameworks/nextjs/).
+
 [Edit two Markdown files in React](https://veniameen.github.io/gotipe-react-markdown-example/) in your browser.
 Add one digit to each note and check the saved strings for the original YAML titles
 and line endings. [Run the MIT example locally](https://github.com/veniameen/gotipe-react-markdown-example)
@@ -59,9 +63,10 @@ or [see how each file keeps its own snapshot](https://gotipe.com/docs/frameworks
 or [run it locally](https://github.com/veniameen/gotipe-vue-headless-example).
 It demonstrates Bold, Undo/Redo and creation-error handling with application-owned styles.
 
-[Try the MIT Svelte store example](https://veniameen.github.io/gotipe-svelte-store-example/)
-or [run its source locally](https://github.com/veniameen/gotipe-svelte-store-example).
-It shows live subscriptions, creation errors and cleanup, without an editable renderer.
+[Edit a bold word in Svelte 5](https://veniameen.github.io/gotipe-svelte-store-example/typing.html).
+Type `x` after **Sv** in **Svelte**, then undo. The whole word should still be bold.
+[Watch the store update](https://veniameen.github.io/gotipe-svelte-store-example/)
+or [run both MIT examples locally](https://github.com/veniameen/gotipe-svelte-store-example).
 
 Edit a paragraph and undo your change in the [MIT Solid example](https://gotipe.com/examples/solid-notes/).
 [Use the SolidJS editor template](https://github.com/veniameen/gotipe-solid-editor-example)

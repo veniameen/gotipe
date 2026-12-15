@@ -31,10 +31,15 @@ This two-block fixture runs outside an editor. In a live editor, apply changes t
 
 ## Keep a draft across reloads in the Next.js App Router
 
+[Open the Next.js draft demo](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/).
+Type 1 after Draft A and reload the same tab. Expect Draft A1.
+The [welcome page](https://veniameen.github.io/gotipe-nextjs-editor-example/) resets on reload.
+Use sample text only. Scripts on the same origin can read the stored draft.
+
 Download the [Next.js starter](https://gotipe.com/examples/starters/gotipe-nextjs.zip)
 and [checksum](https://gotipe.com/examples/starters/gotipe-nextjs.zip.sha256). Extract it and
-run `cd gotipe-nextjs`, `npm install` and `npm run dev` with Node.js 24. At `/draft`,
-type 1 after Draft A and reload the same tab. Expect Draft A1. The welcome page resets.
+run `cd gotipe-nextjs`, `npm install` and `npm run dev` with Node.js 24. Repeat the test locally
+at `/draft` and `/`.
 [Keep onChange inside a Client Component](https://gotipe.com/docs/frameworks/nextjs.md).
 The wrapper validates the stored JSON before opening the editor. The tab draft is temporary.
 The starter is MIT. The ready UI and theme use the GoTipe Commercial License.
@@ -85,6 +90,7 @@ and LF line endings. Each file has its own source snapshot. Reloading clears the
 
 - [Audit Tiptap JSON](https://gotipe.com/docs/guides/audit-tiptap-json-before-migration.md) before converting a copy. [Migrate from Tiptap](https://gotipe.com/docs/conversion/from-tiptap.md) with `convertProseMirrorToGoTipe` from `@gotipe/migration`. Inspect `warnings`, `preserved` and `unmapped`. The converter works on a document snapshot and does not migrate Yjs history.
 - [Download the offline Tiptap audit](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip) and verify the [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip.sha256). Extract and run `node check.mjs` on Node.js 24. The release note passes with `markdownRaw`, but `releaseOwner` remains in `unmapped`. Use `node audit.mjs` on copies of local exports. Never post private files or logs.
+- [Compare Slate and Tiptap imports](https://gotipe.com/docs/conversion/migration.md) before merging duplicates. Run `node compare.mjs`. Two identical GoTipe documents refer to different tickets, Q-57 and Q-75, in `unmapped`. Both conversions target GoTipe. There is no Slate-to-Tiptap export.
 - [Migrate Lexical editor state](https://gotipe.com/docs/conversion/from-lexical.md) with `convertLexicalToGoTipe`. For [Slate or Plate arrays](https://gotipe.com/docs/conversion/from-slate.md), map custom elements and flat lists before calling `convertSlateToGoTipe`. Both converters are in `@gotipe/migration`. Review unmapped fields before replacing any stored data.
 - [Export PDF and DOCX from a React editor](https://gotipe.com/docs/conversion/overview.md). In the [14-second recording](https://gotipe.com/examples/editor-export.mp4), the app adds two buttons to BlockEditor. Pass the same editor to `exportToPdf` and `exportToDocx`. The LiveCodes sample uses a fee field and one button.
 - [Convert Markdown to PDF and DOCX in Node.js](https://gotipe.com/docs/conversion/overview.md). Download the [project ZIP](https://gotipe.com/examples/gotipe-markdown-export.zip) and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256). Extract into a fresh directory. With Node.js 24, run `cd markdown-to-pdf-docx`, `npm ci --ignore-scripts` and `npm start`. For a local UTF-8 note without images, run `npm start -- --input "../My note.md"` with your own path. Check a line from the note in `document.pdf` and `document.docx` in the new `review-*` directory. Change EUR 240 to EUR 250 in the local `proposal.md`, run `npm run proposal` and check the first fee in both files in the new `review-*` directory.

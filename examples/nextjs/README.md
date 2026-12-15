@@ -6,8 +6,10 @@ lists, callouts and code, in light and dark.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fveniameen%2Fgotipe%2Ftree%2Fmain%2Fexamples%2Fnextjs&project-name=gotipe-editor&repository-name=gotipe-editor)
 
-To try the editor before setting up Next.js, [open the Vite and React demo](https://gotipe.com/examples/vite-react/).
-To run this App Router project locally, use the commands below.
+[Try the draft in your browser](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/).
+Type `1` after **Draft A** and reload the same tab. **Draft A1** should still be there.
+On the [welcome page](https://veniameen.github.io/gotipe-nextjs-editor-example/), the edit disappears.
+Use sample text only. A draft lives in the tab and can be read by scripts on the same origin.
 
 ## Start
 
