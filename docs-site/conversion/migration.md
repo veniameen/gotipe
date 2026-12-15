@@ -227,7 +227,7 @@ add through `blockTypeMap` needs your own extension. Call `editor.validate(docum
 `unmapped` is plain JSON. Store it next to the migrated document if you may need the source
 data later, or read the fields your application has its own attributes for by `blockId`.
 
-## Check links after a Draft.js to Tiptap migration
+## Trace a missing link or a changed URL in JSON
 
 The link still says “route A”, but clicking it takes you to route B. Both versions
 pass schema validation. To find out when the URL changed, keep the
