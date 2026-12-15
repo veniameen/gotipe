@@ -1,5 +1,5 @@
 import type { CSSProperties, ComponentProps, RefObject } from "react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useGoTipeI18n } from "../i18n-context";
 import { ImageOptionsItem } from "./icons";
 
@@ -24,6 +24,10 @@ export function ImageActionsMenu({
 }) {
   const i18n = useGoTipeI18n();
   const [query, setQuery] = useState("");
+  const search = useRef<HTMLInputElement | null>(null);
+  useLayoutEffect(() => {
+    if (style.visibility === "visible") search.current?.focus({ preventScroll: true });
+  }, [style.visibility]);
   const filtered = actions.filter((action) =>
     action.label.toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()),
   );
@@ -41,6 +45,7 @@ export function ImageActionsMenu({
       }}
     >
       <input
+        ref={search}
         className="gotipe-image-options-search"
         type="search"
         placeholder={i18n.t("media.searchActions")}

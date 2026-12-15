@@ -286,10 +286,11 @@ button.gotipe-media-placeholder:hover:not(:disabled) {
   right: var(--gt-resize-inset);
   z-index: var(--gt-z-toolbar);
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex-wrap: nowrap;
   box-sizing: border-box;
+  width: max-content;
   max-width: calc(100% - 2 * var(--gt-resize-inset));
+  overflow-x: auto;
   align-items: center;
   gap: var(--gt-toolbar-gap);
   padding: var(--gt-toolbar-pad);
@@ -310,6 +311,7 @@ button.gotipe-media-placeholder:hover:not(:disabled) {
 }
 .gotipe-image-toolbar-btn {
   display: inline-grid;
+  flex: none;
   place-items: center;
   width: var(--gt-tool);
   height: var(--gt-tool);

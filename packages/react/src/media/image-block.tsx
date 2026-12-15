@@ -42,6 +42,7 @@ export function ImageBlock({
   const optionsButtonRef = useRef<HTMLButtonElement | null>(null);
   const toolbarRef = useRef<HTMLDivElement | null>(null);
   const imageShellRef = useRef<HTMLDivElement | null>(null);
+  const rightHandleRef = useRef<HTMLButtonElement | null>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const captionRef = useRef<HTMLDivElement | null>(null);
   const optionsMenuRef = useRef<HTMLDivElement | null>(null);
@@ -261,6 +262,29 @@ export function ImageBlock({
   const showImageControls =
     !readOnly && Boolean(src) && (isHovered || isFocused || isResizing || isOptionsOpen);
   const failed = assetFailed || loadFailed;
+  const toolbarAnchor = useCallback(() => {
+    const shell = imageShellRef.current;
+    const tools = toolbarRef.current;
+    const handle = rightHandleRef.current;
+    if (!shell || !tools || !handle) return null;
+    // Keep the Atlas corner placement only when the full row clears both resize grips.
+    // Use the unscrolled width so a constrained toolbar can't oscillate between placements.
+    const clearance = handle.offsetWidth;
+    if (
+      shell.clientWidth >= tools.scrollWidth + clearance &&
+      shell.clientHeight >= 2 * tools.offsetHeight + handle.offsetHeight + clearance
+    ) {
+      return null;
+    }
+    return shell.getBoundingClientRect();
+  }, []);
+  const toolbarPosition = useFloatingPosition({
+    open: showImageControls && !failed,
+    anchor: toolbarAnchor,
+    element: toolbarRef,
+    placement: "top-start",
+    gap: 0,
+  });
 
   return (
     <figure
@@ -335,6 +359,9 @@ export function ImageBlock({
             data-gotipe-image-toolbar=""
             hidden={readOnly}
             inert={!showImageControls}
+            style={
+              toolbarPosition ? { position: "fixed", right: "auto", ...toolbarPosition } : undefined
+            }
           >
             <button
               type="button"
@@ -400,6 +427,7 @@ export function ImageBlock({
               type="button"
               className={`gotipe-image-toolbar-btn${isOptionsOpen ? " active" : ""}`}
               ref={optionsButtonRef}
+              aria-expanded={isOptionsOpen}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => setIsOptionsOpen((current) => !current)}
               aria-label={i18n.t("media.moreOptions")}
@@ -423,6 +451,7 @@ export function ImageBlock({
                 aria-label={i18n.t("media.resizeLeft")}
               />
               <button
+                ref={rightHandleRef}
                 type="button"
                 className="gotipe-image-side-handle gotipe-image-side-handle-right"
                 onPointerDown={(e) => handleResizeStart(e, "right")}
@@ -441,7 +470,10 @@ export function ImageBlock({
             <ImageActionsMenu
               element={optionsMenuRef}
               actions={actions}
-              onClose={closeImageOptions}
+              onClose={() => {
+                closeImageOptions();
+                optionsButtonRef.current?.focus({ preventScroll: true });
+              }}
               style={{
                 position: "fixed",
                 ...optionsPosition,

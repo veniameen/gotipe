@@ -86,6 +86,12 @@ test.describe('Image interactions', () => {
     await page.setViewportSize({ width: 1024, height: 800 });
     const picture = page.locator('[data-block-id="picture"]');
     await picture.hover();
+    const original = (await picture.locator('img').boundingBox())!;
+    const tools = (await picture.locator('[data-gotipe-image-toolbar]').boundingBox())!;
+    expect(tools.x).toBeGreaterThan(original.x);
+    expect(tools.x + tools.width).toBeLessThanOrEqual(original.x + original.width);
+    expect(tools.y).toBeGreaterThanOrEqual(original.y);
+    expect(tools.y + tools.height).toBeLessThan(original.y + original.height / 2);
     const handle = picture.getByRole('button', { name: 'Resize image from right' });
     const box = (await handle.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down();
@@ -99,6 +105,45 @@ test.describe('Image interactions', () => {
     const menu = (await picture.locator('.gotipe-image-options-menu').boundingBox())!;
     expect(menu.x).toBeGreaterThanOrEqual(0); expect(menu.x + menu.width).toBeLessThanOrEqual(320);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('thumbnail tools stay on one row, clear the picture and keep More reachable', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 64;
+      window.__GOTIPE_EDITOR__!.setContent({ version: 1, blocks: [
+        { id: 'thumb', type: 'image', attrs: { src: canvas.toDataURL(), alt: 'Logo' }, content: null, children: [] },
+        { id: 'title', type: 'paragraph', attrs: {}, content: [{ text: 'Title', marks: [] }], children: [] },
+      ] });
+    });
+    const block = page.locator('[data-block-id="thumb"]');
+    const picture = block.locator('img');
+    const tools = block.locator('[data-gotipe-image-toolbar]');
+    await expect(picture).toHaveJSProperty('naturalWidth', 64);
+    const title = await page.locator('[data-block-id="title"]').boundingBox();
+    await picture.hover();
+    await expect(tools).not.toHaveAttribute('inert');
+    const buttons = tools.getByRole('button');
+    await expect(buttons).toHaveCount(7);
+    await expect.poll(() => buttons.evaluateAll(items =>
+      new Set(items.map(item => item.getBoundingClientRect().top)).size,
+    )).toBe(1);
+    const image = (await picture.boundingBox())!;
+    const bar = (await tools.boundingBox())!;
+    expect(bar.x).toBeGreaterThanOrEqual(0);
+    expect(bar.x + bar.width).toBeLessThanOrEqual(320);
+    expect(bar.y + bar.height <= image.y || bar.y >= image.y + image.height).toBe(true);
+    expect(await page.locator('[data-block-id="title"]').boundingBox()).toEqual(title);
+    for (const side of ['left', 'right']) {
+      await block.getByRole('button', { name: 'Resize image from ' + side }).hover();
+    }
+    await tools.getByRole('button', { name: 'More options' }).click();
+    await expect(block.getByRole('button', { name: 'Crop image' })).toBeVisible();
+    await expect(block.locator('.gotipe-image-options-search')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(block.locator('.gotipe-image-options-menu')).toHaveCount(0);
+    await expect(tools.getByRole('button', { name: 'More options' })).toBeFocused();
   });
 
   test('read-only captions and controls cannot change the document', async ({ page }) => {
