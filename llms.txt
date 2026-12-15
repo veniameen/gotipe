@@ -84,6 +84,7 @@ and LF line endings. Each file has its own source snapshot. Reloading clears the
 - [Reopen a collaborative Markdown file](https://gotipe.com/docs/collaboration/overview.md). Save the source snapshot with its file ID and revision. The example checks the full output after duplicate delivery and a second edit, from 71 to 75 to 79 UTF-8 bytes.
 - [Merge two offline edits in Rust](https://gotipe.com/docs/resources/rust.md) and deliver the same updates twice. Both replicas should read `Review the draft by Friday.`
 - [Apply AI edits to a changed draft](https://gotipe.com/docs/guides/apply-ai-edits-after-the-document-changes.md) checks proposed edits against the current text before applying the batch. The example runs locally without a model key.
+- [Duplicate status check](https://gotipe.com/examples/ai-markdown-byte-check/check-status.mjs) runs the browser sample locally. In a new directory save the file, run `npm init -y`, `npm install --save-exact @gotipe/core@0.1.6 @gotipe/markdown@0.1.3 @gotipe/suggestions@0.1.3` and `node check-status.mjs` with Node.js 24. Only the mobile status changes. An extra space gives `missing`, a repeated heading gives `ambiguous`.
 
 ## Reference
 

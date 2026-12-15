@@ -7,13 +7,39 @@ license: MIT
 
 A writing assistant proposes two changes to a release checklist. While it is working, an editor adds a heading at the top. Both stored character offsets have moved. GoTipe can still locate each proposal by its quoted text and the words on either side. If a quote and its context now appear twice, the application gets a conflict it can show the reviewer.
 
-[Try the duplicate status example in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). Two sections say `Status: queued.` Including the previous line in the anchor picks out the one under `Mobile review`. An extra space in the heading gives `missing`. Repeating the heading gives `ambiguous`. In both cases the two statuses stay queued.
+## Change one of two identical lines in Markdown
 
-The Node.js example below simulates a model response with two fixed replacements. You can run it locally without a model account.
+The web and mobile teams both have a line that says `Status: queued.` Only the mobile build is ready. How can an edit pick the right line if someone moves the two sections around?
+
+[Try the duplicate status example in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json), or save [check-status.mjs](https://gotipe.com/examples/ai-markdown-byte-check/check-status.mjs) in an empty directory and run the same check there with Node.js 24.
+
+```sh
+npm init -y
+npm install --save-exact @gotipe/core@0.1.6 @gotipe/markdown@0.1.3 @gotipe/suggestions@0.1.3
+node check-status.mjs
+```
+
+The output shows which status changed.
+
+```text
+Web review
+Status: queued.
+
+Mobile review
+Status: ready.
+```
+
+The proposal includes the previous line in `before` (`"Mobile review\nStatus: "`). Only one occurrence of `queued` has that context. The script tries two more cases. An extra space in `Mobile  review` gives `missing`. Putting `Mobile review` above both repeated lines gives `ambiguous`. Neither case returns replacement text.
+
+The Markdown byte check at the top of the output compares all 60 bytes of a separate note. It verifies that the edit kept another writer's change to `Owner: Casey.`, the byte order mark and the Windows line endings.
+
+If the output differs, [report the sample result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20byte%20check). Include your browser or Node.js version and the first unexpected line from the sample. The report is public. Leave out private documents.
+
+The next example applies two proposals together. Both examples work without a model account.
 
 ## Install the published packages
 
-Use an empty directory for the example. The suggestions package declares the editor core as a peer.
+Start the two-proposal example in a fresh directory. The suggestions package declares the editor core as a peer.
 
 ```sh
 npm init -y
