@@ -62,10 +62,10 @@ Stop the dev server and run `npm run build` to check prerendering. Look for both
 `/` and `/draft` in the route list. If the build reports a missing `@gotipe/wasm`
 module instead, [check the installed core version](/docs/getting-started/installation#the-wasm-engine).
 
-## How sessionStorage restores the editor
+## How Next.js restores a draft after a reload
 
 The [starter component](https://github.com/veniameen/gotipe/blob/main/examples/nextjs/components/editor.tsx)
-reads `initialContent` once. The wrapper waits for the saved document before mounting
+reads `initialContent` once. The wrapper checks `sessionStorage` before mounting
 the editor. Otherwise the sample may be on screen when the real draft arrives.
 
 - With no `gotipe:nextjs:sample:v1` key, the editor opens the sample.
