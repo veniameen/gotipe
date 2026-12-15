@@ -65,7 +65,7 @@
     },
     {
       "title": "Frameworks",
-      "pages": ["frameworks/react", "frameworks/vue", "frameworks/svelte-solid"]
+      "pages": ["frameworks/react", "frameworks/nextjs", "frameworks/vue", "frameworks/svelte-solid"]
     },
     {
       "title": "Collaboration",
