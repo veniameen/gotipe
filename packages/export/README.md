@@ -20,6 +20,9 @@ and `exportToPdf` and `exportToDocx` reject with an `ExportError` of code
 its `.wasm` file, and under a Content Security Policy `script-src` needs
 `'wasm-unsafe-eval'`.
 
+Starting with a local Markdown file? [Write a PDF and an editable Word copy in Node.js](https://github.com/veniameen/gotipe/tree/main/packages/export-wasm#export-a-markdown-file-to-pdf-and-docx-in-nodejs).
+The example reads `notes.md`, calls `parseMarkdown` once and creates a fresh directory for each run.
+
 ## Usage
 
 ```ts

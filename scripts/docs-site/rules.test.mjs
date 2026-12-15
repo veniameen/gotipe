@@ -6,6 +6,7 @@ import {
   agentIndexErrors,
   agentMarkdownErrors,
   agentProjectErrors,
+  context7Errors,
   createSlugger,
   headingSlug,
   internalTarget,
@@ -36,6 +37,27 @@ describe("First editor examples", () => {
       assert.match(example, /\bengine:\s*["']js["']/);
     });
   }
+});
+
+describe("Context7 configuration", () => {
+  it("counts Unicode code points and accepts both rule boundaries", () => {
+    const rules = ["a", "𐐀".repeat(255), ...Array(48).fill("é")];
+    assert.deepEqual(context7Errors(JSON.stringify({ rules, description: "x".repeat(500) })), []);
+    assert.deepEqual(context7Errors('{"description":"0123456789"}'), []);
+  });
+  it("identifies each oversized field and its location", () => {
+    const rules = ["ok", "z".repeat(256), "", null, ...Array(47).fill("x")];
+    const errors = context7Errors(JSON.stringify({ rules, description: "z".repeat(501) }));
+    assert.equal(errors.length, 5);
+    for (const part of ["description", "50 rules", "rules[1]", "rules[2]", "rules[3]"]) {
+      assert.ok(errors.some((message) => message.includes(part)), part);
+    }
+  });
+  it("rejects malformed configuration instead of skipping validation", () => {
+    for (const text of ["{", "null", "[]", '{"rules":{}}', '{"description":"short"}']) {
+      assert.ok(context7Errors(text).length > 0);
+    }
+  });
 });
 
 describe("Markdown source for agents", () => {

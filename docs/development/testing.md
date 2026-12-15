@@ -16,7 +16,7 @@ CSS order, keys/mount, subscriptions, and formats. A test does not repeat the im
 | Cloud/SDK | another role/user/scope, malformed payload, storage failure, 204/errors |
 | Export | a consumer/format validator, Unicode, no format substitution |
 | Packages | tarball/files/license/exports, ESM/CJS/types, a clean consumer, optional peers a bundler can leave out |
-| Documentation (docs-site) | `pnpm check:docs-site`: nav.json, front matter, codec reads every page, links and anchors, GitMCP HTML detection on guide sources and the agent index, repository `llms.txt` links to listed Markdown pages, React Markdown, local collaboration and Node export ZIPs with checksums in the agent index and skill, the same download pairs in the React, collaboration provider and both Node export guides, absolute HTTPS destinations for root README Markdown links outside the page, local files for GitHub `blob/main` links |
+| Documentation (docs-site) | `pnpm check:docs-site`: nav.json, front matter, codec reads every page, links and anchors, Context7 description and rule limits, GitMCP HTML detection on guide sources and the agent index, repository `llms.txt` links to listed Markdown pages, React Markdown, local collaboration and Node export ZIPs with checksums in the agent index and skill, the same download pairs in the React, collaboration provider and both Node export guides, absolute HTTPS destinations for root README Markdown links outside the page, local files for GitHub `blob/main` links |
 | Starters (`examples/`), `registry.json` | `pnpm check:examples`: install from npm, build, open in Chromium (production and dev server), install both registry items separately with the shadcn CLI |
 
 ## Commands

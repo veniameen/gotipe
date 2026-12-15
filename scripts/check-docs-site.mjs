@@ -7,7 +7,8 @@
 // - `demo` blocks name a demo of the README's list, at most one per page;
 // - internal links point at a listed page and, with an anchor, at one of its headings;
 // - README Markdown links use absolute destinations outside the current page;
-// - links from the repository guide for agents name published Markdown pages.
+// - links from the repository guide for agents name published Markdown pages;
+// - the Context7 project description and agent rules fit the published text limits.
 // The site that renders these pages checks them against its renderer in its own repository.
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -18,6 +19,7 @@ import {
   agentIndexErrors,
   agentMarkdownErrors,
   agentProjectErrors,
+  context7Errors,
   createSlugger,
   internalTarget,
   plainText,
@@ -165,6 +167,8 @@ if (rootArg < 0) {
   const fileExists = (file) => statSync(path.join(repo, file), { throwIfNoEntry: false })?.isFile();
   for (const message of readmeLinkErrors(repositoryLinks("README.md"), fileExists))
     errors.push(`README.md: ${message}`);
+  const config = readFileSync(path.join(repo, "context7.json"), "utf8");
+  for (const message of context7Errors(config)) errors.push(`context7.json: ${message}`);
   const index = repositoryLinks("llms.txt");
   for (const message of agentIndexErrors(index, pages)) errors.push(`llms.txt: ${message}`);
   const skill = ".agents/skills/gotipe/SKILL.md";

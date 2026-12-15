@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "GoTipe",
-  "description": "Block editor with a ready-made React UI and headless adapters for React, Vue, Svelte and Solid. Markdown saves with a source snapshot reuse unchanged block bytes where the surrounding syntax permits. GoTipe has its own TypeScript and Rust/WASM engines, with real-time collaboration on Rust/WASM.",
+  "description": "Block editor with a ready-made React UI and headless adapters for React, Vue, Svelte and Solid. Markdown saves with a source snapshot reuse unchanged block bytes where the surrounding syntax permits. GoTipe has its own TypeScript and Rust/WASM engines, with real-time collaboration on Rust/WASM. An optional WebAssembly renderer exports Markdown to PDF and editable DOCX locally in Node.js and the browser.",
   "folders": ["docs-site", "packages", "examples"],
   "excludeFolders": [
     "docs-site/README.md",
@@ -21,8 +21,9 @@
     "For Vue, Svelte and Solid use @gotipe/core with @gotipe/vue, @gotipe/svelte or @gotipe/solid; the application draws the interface.",
     "For a Vue 3 rich text editor with a custom toolbar, render EditorContent and keep the selection with @mousedown.prevent on toolbar buttons. For strict TypeScript with @gotipe/vue@0.1.2, use Vue 3.5.2 or later in the 3.x line to avoid TS2707.",
     "A string passed as content or to setContent is HTML. Load Markdown with parseMarkdown from @gotipe/markdown, or use PageEditor.",
-    "For an idempotent Markdown table edit, keep the source snapshot and compare the whole current file with the reviewed input and proposed output. Skip an exact retry. Editing the table can add spaces to its separator. See https://gotipe.com/examples/table-save.mjs for a host-side example.",
-    "To check the blank line between two Markdown tables, run npm run table in https://github.com/veniameen/gotipe-node-render-example after npm ci with Node.js 24. The second-table.mjs fixture uses spaced separators and verifies the price edit across five reopens.",
+    "Node.js Markdown to PDF and DOCX: install @gotipe/core, @gotipe/markdown, @gotipe/export and @gotipe/export-wasm. Pass parseMarkdown(source).doc to a headless editor, then call exportToPdf and exportToDocx. See packages/export-wasm/README.md.",
+    "For a Markdown table edit, keep the source snapshot. Compare the whole file to the reviewed input and proposed output. Skip an exact retry. Editing the table can add spaces to its separator. Example: https://gotipe.com/examples/table-save.mjs",
+    "Check the blank line between Markdown tables in https://github.com/veniameen/gotipe-node-render-example with Node.js 24. After npm ci, run npm run table. The second-table.mjs fixture uses spaced separators and checks the price across five reopens.",
     "Collaboration needs engine: \"wasm\" (BlockEditor or a headless editor); PageEditor and engine: \"js\" cannot collaborate. CollaborationProvider talks to a GoTipe Cloud the application runs itself; there is no hosted service.",
     "@gotipe/block-editor, @gotipe/theme and @gotipe/ai-ui use the GoTipe Commercial License (free for personal, non-profit, education, OSI open-source and under USD 1M revenue use, and for evaluation); the rest is MIT. Tell the developer when you add one.",
     "Add @gotipe/wasm only for the Rust engine (collaboration): apps build without it, in Next.js too. With @gotipe/core 0.1.5 or older, Next.js needs @gotipe/wasm installed or @gotipe/core aliased to @gotipe/core/js.",

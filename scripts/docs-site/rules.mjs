@@ -18,6 +18,35 @@ export function agentMarkdownErrors(source) {
 }
 
 /**
+ * Check the text limits from https://context7.com/schema/context7.json offline.
+ * JSON Schema measures Unicode code points, including supplementary characters.
+ * @param {string} source
+ */
+export function context7Errors(source) {
+  let config;
+  try {
+    config = JSON.parse(source);
+  } catch (error) {
+    return [`invalid JSON: ${error.message}`];
+  }
+  if (!config || typeof config !== "object" || Array.isArray(config)) return ["expected a JSON object"];
+  const errors = [];
+  if ("description" in config) {
+    const length = typeof config.description === "string" ? [...config.description].length : 0;
+    if (length < 10 || length > 500) errors.push("description must contain 10 to 500 characters");
+  }
+  if ("rules" in config) {
+    if (!Array.isArray(config.rules)) return [...errors, "rules must be an array"];
+    if (config.rules.length > 50) errors.push("expected at most 50 rules");
+    config.rules.forEach((rule, index) => {
+      if (typeof rule !== "string" || !rule || [...rule].length > 255)
+        errors.push(`rules[${index}] must contain 1 to 255 characters`);
+    });
+  }
+  return errors;
+}
+
+/**
  * @typedef {{ title?: string, description?: string, packages?: string[], license?: string }} FrontMatter
  */
 
