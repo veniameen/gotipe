@@ -6,9 +6,14 @@ See the [security policy](SECURITY.md) for scope and response times.
 ## Ask about an integration
 
 [Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
-with installation, saving, migration or a framework adapter. Sign in to GitHub and give
-the issue a title. Say whether you tried a sample or worked on your own project.
-Describe your goal and what worked or where you got stuck. For example, you could ask
+with installation, saving, migration or a framework adapter. You can ask before
+installing GoTipe. Sign in to GitHub, give the issue a title and describe your task.
+One sentence is enough.
+
+> I need to export a proposal to Word. How can I check that the price stays editable?
+
+If you already tried GoTipe, say whether you used the sample or your own project.
+Tell us what worked or where you got stuck.
 
 > I want to keep front matter when I save a Markdown file in React.
 > The example keeps a snapshot for each note. My app also lets a user rename a
@@ -16,7 +21,8 @@ Describe your goal and what worked or where you got stuck. For example, you coul
 
 Use invented content in public reports. Remove tokens,
 local paths, private URLs and customer information. You can include package versions
-or a small reproduction later.
+or a small reproduction later. If you want us to ask about repeat use, check
+the optional box. It covers one question in that issue 3–7 days after you share a result.
 
 ## Share a result
 

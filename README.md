@@ -20,11 +20,12 @@
 Look at the Markdown pane. Only `[ ]` should change to `[x]`. On a phone, switch to **Markdown**
 after checking the box.
 
-**Have a Markdown file of your own?** [Check one edit locally](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
-with Node.js 24. GoTipe adds one word in memory, then checks whether any other bytes
-changed. Your file stays untouched on your computer.
-[Tell us what worked or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check).
-The issue is public. Omit file names, paths and private text.
+**What needs to survive an edit?** [Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
+in your browser. Change Friday to Monday and check the link and the task list.
+For a private file, the same guide has a local Node.js 24 check. It adds one word
+in memory and compares every byte without writing to disk.
+[Ask for a first step or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
+before or after installation. The issue is public. Omit file names, paths and private text.
 
 [![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo)
 
@@ -109,7 +110,7 @@ Two headless WASM peers merge edits after one saves its state to a Node file and
 under a new peer ID. Saving is explicit application code; no browser or cloud account is required.
 
 Stuck on installation, migration or saving? [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
-Describe what you tried. You can ask without building this repository.
+One sentence about your task is enough. You can ask before installing GoTipe.
 [Other ways to get help](https://github.com/veniameen/gotipe/blob/main/SUPPORT.md) include
 private security reports and example results.
 

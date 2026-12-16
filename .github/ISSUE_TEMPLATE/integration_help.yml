@@ -1,29 +1,27 @@
 name: Integration help
-description: Share how GoTipe worked in your project or ask for help with an integration.
+description: Ask where to start, get help with an integration or share a result.
 body:
   - type: markdown
     attributes:
       value: |
-        A short account of a successful task or a problem is welcome. You can skip the optional fields.
+        You can ask before installing GoTipe. A title and one sentence about your task are enough.
         This issue is public. Omit private text, file names, paths, credentials and customer data.
         If you include an example, use invented content.
         Report security problems through [private vulnerability reporting](https://github.com/veniameen/gotipe/security/advisories/new).
   - type: textarea
     id: goal
     attributes:
-      label: What was your goal?
-      description: Describe the task and whether you used a sample or tried it in your own project.
-      placeholder: I needed to edit one line in a Markdown plan without reformatting a table.
+      label: What do you want to do?
+      description: Tell us what matters in your project. If you need a first step, ask here.
+      placeholder: Can I edit one line of a Markdown plan in React and keep the YAML header exactly as it is?
     validations:
       required: true
   - type: textarea
     id: blocker
     attributes:
-      label: What happened?
-      description: Tell us what worked or where you got stuck. If you need help, include what you expected to happen.
+      label: What happened when you tried it?
+      description: If you tried GoTipe, say whether you used a sample or your own project and what worked or got in the way.
       placeholder: After reopening the plan, only my sentence had changed. The table spacing stayed intact.
-    validations:
-      required: true
   - type: input
     id: versions
     attributes:
@@ -34,3 +32,10 @@ body:
     attributes:
       label: Small example or error output
       description: A public reproduction link, relevant code or error text is enough. For content conversion, include a short input and the expected output. Leave this empty if you do not have an example yet.
+  - type: checkboxes
+    id: followup
+    attributes:
+      label: Optional follow-up
+      options:
+        - label: After I share a result, you can ask me once here in 3–7 days whether I used GoTipe again.
+          required: false
