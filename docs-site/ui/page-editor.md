@@ -25,35 +25,63 @@ npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotip
 
 ## Example
 
+Keep one Markdown buffer in the parent. Pass its current text as `file`.
+`updateBuffer` can be a React state setter. Loading a new version of the file
+shouldn't schedule a write of the previous version.
+
 ```tsx title="MarkdownPage.tsx"
 import "@gotipe/theme/base.css";
 import "@gotipe/theme/theme.css";
 import { PageEditor, type PageEditorHandle } from "@gotipe/block-editor";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
-export function MarkdownPage({ file, save }: { file: string; save: (text: string) => void }) {
+type Props = {
+  file: string;
+  updateBuffer: (text: string) => void;
+  openSource: (text: string) => void;
+};
+
+export function MarkdownPage({ file, updateBuffer, openSource }: Props) {
   const page = useRef<PageEditorHandle>(null);
-  const [draft, setDraft] = useState(file);
 
-  // Save one second after the last edit.
-  useEffect(() => {
-    if (draft === file) return;
-    const timer = setTimeout(() => save(draft), 1000);
-    return () => clearTimeout(timer);
-  }, [draft, file, save]);
+  function editSource() {
+    if (page.current) openSource(page.current.flush());
+  }
 
   return (
     <>
       <button type="button" onClick={() => page.current?.selectTitle()}>Rename</button>
-      <PageEditor ref={page} markdown={file} onChange={setDraft} titlePlaceholder="notes.md" />
+      <button type="button" onClick={editSource}>Edit source</button>
+      <PageEditor ref={page} markdown={file} onChange={updateBuffer} titlePlaceholder="notes.md" />
     </>
   );
 }
 ```
 
+The demo below shows the editor alone. The parent application supplies the
+source view and handles saving.
+
 ```demo
 page-editor
 ```
+
+### Switch to source without losing the last edit
+
+In the example component, type a word and click **Edit source** immediately.
+The `file` prop in that click handler can still hold the previous text.
+`flush()` returns the current Markdown without waiting for the next animation
+frame and calls `onChange` if there's a new draft. Use the returned text to
+open the source editor.
+
+If you debounce disk writes, start the timer from an edit. Comparing a local
+draft with a new `file` prop can mistake an external reload for a user edit and
+write the old draft back. Before replacing the buffer, resolve any unsaved
+edits and cancel the old timer. For writes already in flight, have the host
+check the file ID and expected revision before applying the write.
+
+Try loading a new revision without typing. Wait longer than the save delay
+and check that no write ran. Then edit a word, switch to source, add a second
+word and wait again. Both edits should still be there.
 
 ## The Markdown session
 
