@@ -69,8 +69,9 @@ installation is needed. Run `node scripts/check-plan.mjs`, then
 `node scripts/check-plan.mjs ../PLAN.md` with the chosen local file. The editor checks one
 in-memory insertion and reopens the plan. If the developer supplies an original and an edited
 copy, run `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` to replay the change
-in the leading plain text of one single-line paragraph. Report unexpected differences without
-sharing file contents or paths. See the [React guide](https://gotipe.com/docs/frameworks/react.md) for eligible lines.
+in the leading plain text of one single-line paragraph or top-level list item. Keep checkboxes
+and markup unchanged. On SKIP report the hint and leave the requested edit unverified.
+Report unexpected differences without sharing file contents or paths. See the [React guide](https://gotipe.com/docs/frameworks/react.md) for eligible lines.
 
 For an existing React TypeScript app with shadcn/ui, inspect the MIT
 [markdown-file registry item](https://gotipe.com/r/markdown-file.json) and run

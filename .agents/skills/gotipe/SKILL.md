@@ -141,12 +141,14 @@ UTF-8 file (up to 1 MiB), run `node scripts/check-plan.mjs ../PLAN.md`, replacin
 the path. The headless editor inserts one word in memory. It checks the original save,
 the edit and a second save after reopening. No file write or upload is needed.
 
-To replay a single edit to the leading plain text of a single-line paragraph, use
-`node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` with the original and
-the developer's edited copy. For two saves without editing, use `--roundtrip` instead.
+To replay the developer's edit, use `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`
+with the original and their edited copy. Change only the leading plain text of one single-line
+paragraph or top-level list item. Preserve markers, checkboxes and links. For two saves without
+editing, use `--roundtrip`.
 
 Report PASS only for the tested operation. On REVIEW, give the location of the first unexpected
-change. On SKIP, choose a single-line plain paragraph by appending its line number.
+change, which may be on an earlier line. On SKIP, share the hint and leave the requested edit
+unverified. A different paragraph or a save without edits tests a different operation.
 Keep the text and path private. [Read the example](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
 
 ## Minimal ready React editor

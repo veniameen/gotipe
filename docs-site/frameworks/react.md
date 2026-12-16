@@ -440,11 +440,24 @@ GoTipe opens the original and replaces the changed span in memory. The script
 compares every byte of the result with your edited copy, then reopens the result
 and checks again. Neither file is modified.
 
-Choose a single-line paragraph and edit the plain text before its first link or
-formatting. Identical files, a changed link destination or edits across paragraphs
-give **SKIP**. With `@gotipe/markdown@0.1.3`, changing a word beside `__bold__`
-can also turn the underscores into stars. That gives **REVIEW** even if both
-versions look the same in a preview.
+With `--expect`, you can also check a plan that contains only a list.
+Start with two tasks and change just the second “Ask” to “Tell” in your copy.
+
+```md
+- [ ] Ask **Sam** about [the build](./build.md).
+- [x] Ask **Sam** about [the build](./build.md).
+```
+
+Look for `PASS your edit on line 2` and `PASS reopen and save again`. Edit the
+leading plain text of a single-line paragraph or top-level list item. Keep the
+bullet, number, checkbox, formatting and links intact. A nested or multiline
+item, identical copies and changes to multiple lines give **SKIP**. Read the
+hint and keep the original task open.
+
+Try the same edit with `__Sam__` on both lines. The writer in
+`@gotipe/markdown@0.1.3` can turn both pairs of underscores into stars.
+**REVIEW** then reports a change on line 1 even though you edited line 2.
+The second save alone would miss that difference.
 
 ## Creation errors
 
