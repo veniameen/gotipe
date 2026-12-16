@@ -428,6 +428,17 @@ the entire file against the expected bytes in memory. It never writes or uploads
   To choose line 12, run `node scripts/check-plan.mjs ../PLAN.md 12`.
   Pick one plain line outside a list, heading or code block.
 
+**Save a checklist without editing it.** A file made up of tasks has no plain
+paragraph for the insertion above. To check whether the bytes survive two
+saves, run
+
+```sh
+node scripts/check-plan.mjs ../PLAN.md --roundtrip
+```
+
+Look for `PASS open and save` and `PASS reopen and save again`. Both lines
+refer to the unchanged file. To test a change to a task, use the two copies below.
+
 **Replay your own edit.** Make a separate copy of the original file. In the copy,
 change one phrase, for example `Ship Friday.` to `Ship Monday.` above a task list.
 Keep the encoding and line endings the same. From the extracted folder, run
