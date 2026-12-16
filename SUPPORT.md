@@ -26,6 +26,11 @@ the optional box. It covers one question in that issue 3–7 days after you shar
 
 ## Share a result
 
+For a Markdown plan, you can also [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+What did you need to preserve, and what happened? Mention whether you tried
+the sample or your own file. Both GitHub and Bluesky replies are public.
+Leave out document text, file names and paths.
+
 - [Markdown, Tiptap and export examples](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
   Put the example in the title. Tell us what you tried and what happened, even if it worked.
   For instance, which field needed a mapping in the Tiptap audit? Did the new price appear

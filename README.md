@@ -22,8 +22,8 @@ after checking the box.
 
 **What needs to survive an edit?** [Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
 in your browser. Change Friday to Monday and check the link and the task list.
-For a private file, the same guide has a local Node.js 24 check. It adds one word
-in memory and compares every byte without writing to disk.
+For a private file, the same guide shows how to replay your edit in Node.js 24
+and compare every byte with your expected copy. Both files stay on your machine.
 [Ask for a first step or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
 before or after installation. The issue is public. Omit file names, paths and private text.
 
