@@ -55,6 +55,12 @@ returns `null` until the editor exists.
 
 ## Edit an existing Markdown file
 
+[Try the two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/).
+Add `1` after **Draft A**, open **b.md** and add `2` after **Draft B**.
+Reopen **a.md**. You should see **Draft A1** in the editor. In the saved
+Markdown below it, look for both edits and the original YAML titles, `Alpha`
+and `Beta`. The demo keeps both files in memory. Refreshing resets them.
+
 For an existing React 18+ TypeScript app, install all three dependencies of
 [the file component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx).
 
@@ -65,14 +71,18 @@ npm install @gotipe/core @gotipe/markdown @gotipe/react
 Copy the file into your components directory. Projects with shadcn/ui can do both
 steps with `npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
 [Mount it in a client component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app)
-once your file has loaded. Keep the file ID stable and store the text from
-`onSave(fileId, text)` in your app.
+once your file has loaded. Keep `fileId` stable while typing and change it when
+switching files. Store the whole string from `onSave(fileId, text)` in your app.
+Pass the latest saved text as `source` when you reopen that file. Changing
+`source` alone leaves the current editor open.
 
-[Try the two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/)
-and [inspect the React component](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/src/MarkdownFile.tsx).
-It keeps a [source snapshot for each file](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter)
-to preserve the YAML front matter and line endings in both notes. The `getMarkdown()`
-call above exports canonical Markdown and omits the front matter.
+[The component](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/src/MarkdownFile.tsx)
+passes the open file's [source snapshot](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter)
+to `serializeMarkdown` and keeps the returned snapshot for the next edit.
+`editor.getMarkdown()` exports canonical Markdown without the YAML front matter.
+To see exactly what changes on the first save,
+[compare two copies locally](https://gotipe.com/docs/frameworks/react/#check-your-own-markdown-plan)
+with `--expect`.
 
 ## API
 
