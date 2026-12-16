@@ -390,7 +390,7 @@ paths and private text.
 as the React example. The editor runs in Node.js, so you can keep your file outside
 the project and leave the browser closed.
 
-[Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+[Download the offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
 Extract into a fresh folder and open a terminal in `gotipe-markdown-check`.
 You need Node.js 24. The editor and parser are included. You can disconnect
