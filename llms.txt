@@ -62,7 +62,10 @@ Extract into a new directory. Inside `gotipe-react-autosave` with Node.js 24, ru
 `npm test` and `npm run dev`. Append `?autosave=tab` to the Vite URL. The plain URL resets on reload.
 
 [Check your own Markdown plan locally](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
-After installing the autosave project above, run `node scripts/check-plan.mjs`, then
+[Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+Extract into a new directory. Inside `gotipe-markdown-check` with Node.js 24, no package
+installation is needed. Run `node scripts/check-plan.mjs`, then
 `node scripts/check-plan.mjs ../PLAN.md` with the chosen local file. The editor checks one
 in-memory insertion and reopens the plan. If the developer supplies an original and an edited
 copy, run `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` to replay the change

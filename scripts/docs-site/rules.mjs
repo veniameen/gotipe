@@ -220,6 +220,7 @@ export function readmeLinkErrors(links, fileExists) {
 const agentProjects = {
   react: "https://gotipe.com/examples/gotipe-react-markdown.zip",
   autosave: "https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip",
+  plan: "https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip",
   export: "https://gotipe.com/examples/gotipe-markdown-export.zip",
   collaboration: "https://gotipe.com/examples/gotipe-local-collaboration.zip",
 };

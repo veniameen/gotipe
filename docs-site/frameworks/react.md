@@ -390,12 +390,15 @@ paths and private text.
 as the React example. The editor runs in Node.js, so you can keep your file outside
 the project and leave the browser closed.
 
-[Download the project with the plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip)
-and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-react-autosave.zip.sha256).
-Extract it into a fresh folder. In `gotipe-react-autosave`, use Node.js 24 and run
+[Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+Extract into a fresh folder and open a terminal in `gotipe-markdown-check`.
+You need Node.js 24. The editor and parser are included. You can disconnect
+and run the check without installing packages. If you already installed the
+[React autosave project](#react-markdown-editor-with-autosave), the same
+commands work there.
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
 node scripts/check-plan.mjs
 ```
 

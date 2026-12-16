@@ -132,13 +132,20 @@ Use sample data. Disk or server writes belong to the host.
 
 ### Check your own Markdown plan
 
-Use the autosave ZIP above with Node.js 24. After installation, run
+[Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+Extract into a fresh folder. In `gotipe-markdown-check` use Node.js 24 without
+installing packages. Run
 `node scripts/check-plan.mjs` for the built-in plan. With the developer's chosen
 UTF-8 file (up to 1 MiB), run `node scripts/check-plan.mjs ../PLAN.md`, replacing
 the path. The headless editor inserts one word in memory. It checks the original save,
 the edit and a second save after reopening. No file write or upload is needed.
 
-Report PASS only for the tested edit. On REVIEW, give the location of the first unexpected
+To replay a single edit to the leading plain text of a single-line paragraph, use
+`node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` with the original and
+the developer's edited copy. For two saves without editing, use `--roundtrip` instead.
+
+Report PASS only for the tested operation. On REVIEW, give the location of the first unexpected
 change. On SKIP, choose a single-line plain paragraph by appending its line number.
 Keep the text and path private. [Read the example](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
 
