@@ -357,8 +357,34 @@ The source snapshot kept the YAML header and its three CRLF line endings.
 
 ### Check your own Markdown plan
 
-Will an edit to a local Markdown plan change the list below it? Run `check-plan.mjs`
-on an agent plan such as `PLAN.md` or `SKILL.md`. It uses the same GoTipe extensions
+Will an edit to a local Markdown plan change the list below it?
+
+**Try one sentence in the browser.** [Open the Markdown editor](https://gotipe.com/#try-markdown)
+in another tab. Replace the sample in **Markdown** with these four lines. On a
+narrow screen, use the **Markdown** and **Document** buttons to switch views.
+
+```md
+Ship Friday.
+
+- [ ] Read the [guide](./guide.md)
+- [ ] Check **0042**
+```
+
+In **Document**, change `Friday` to `Monday`. Look back at **Markdown**. Both
+checkboxes, the link to `./guide.md` and the stars around `0042` should still
+be there. Compare the text directly. The line counter uses the original demo
+as its starting point.
+
+Try a short version of your own example with made-up text and paths. Leave out
+images and private details. For private files or exact line endings, use the
+local check below.
+
+[Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+What were you editing, and what changed? Say whether you tried the sample or
+your own example. The report is public. Leave out the file, its name and its path.
+
+**Check the bytes locally.** Run `check-plan.mjs` on an agent plan such as
+`PLAN.md` or `SKILL.md`. It uses the same GoTipe extensions
 as the React example. The editor runs in Node.js, so you can keep your file outside
 the project and leave the browser closed.
 
@@ -396,10 +422,6 @@ the entire file against the expected bytes in memory. It never writes or uploads
 - **SKIP** means the script found no eligible paragraph at the requested location.
   To choose line 12, run `node scripts/check-plan.mjs ../PLAN.md 12`.
   Pick one plain line outside a list, heading or code block.
-
-[Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
-What did you need to preserve, and what happened? The report is public.
-Leave out the file, its name, its path and any private text.
 
 ## Creation errors
 
