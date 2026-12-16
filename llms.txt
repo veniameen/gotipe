@@ -67,7 +67,10 @@ and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markd
 Extract into a new directory. Inside `gotipe-markdown-check` with Node.js 24, no package
 installation is needed. Run `node scripts/check-plan.mjs`, then
 `node scripts/check-plan.mjs ../PLAN.md` with the chosen local file. The editor checks one
-in-memory insertion and reopens the plan. If the developer supplies an original and an edited
+in-memory insertion and reopens the plan. To check two saves without edits, run
+`node scripts/check-plan.mjs ../PLAN.md --roundtrip`. This also works for a checklist
+with no plain paragraph. An edit still needs its own check.
+If the developer supplies an original and an edited
 copy, run `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` to replay the change
 in the leading plain text of one single-line paragraph or top-level list item. Keep checkboxes
 and markup unchanged. On SKIP report the hint and leave the requested edit unverified.

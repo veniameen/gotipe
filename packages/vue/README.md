@@ -3,7 +3,7 @@
 The Vue 3 adapter for GoTipe: composables that create and observe an editor, and an
 `EditorContent` component that renders its document. It ships no CSS and no ready editor UI.
 
-[Docs](https://gotipe.com/docs/frameworks/vue/) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
+[Docs](https://gotipe.com/docs/frameworks/vue/?utm_source=package_readme&utm_medium=referral&utm_campaign=vue_adapter_docs) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
 
 [Try the live example](https://veniameen.github.io/gotipe-vue-headless-example/),
 [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
