@@ -379,9 +379,11 @@ Try a short version of your own example with made-up text and paths. Leave out
 images and private details. For private files or exact line endings, use the
 local check below.
 
-[Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
-What were you editing, and what changed? Say whether you tried the sample or
-your own example. The report is public. Leave out the file, its name and its path.
+[Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+on GitHub or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+What did you need to preserve, and what happened? Mention whether you tried the
+sample or your own file. Replies on both sites are public. Leave out file names,
+paths and private text.
 
 **Check the bytes locally.** Run `check-plan.mjs` on an agent plan such as
 `PLAN.md` or `SKILL.md`. It uses the same GoTipe extensions
@@ -422,6 +424,24 @@ the entire file against the expected bytes in memory. It never writes or uploads
 - **SKIP** means the script found no eligible paragraph at the requested location.
   To choose line 12, run `node scripts/check-plan.mjs ../PLAN.md 12`.
   Pick one plain line outside a list, heading or code block.
+
+**Replay your own edit.** Make a separate copy of the original file. In the copy,
+change one phrase, for example `Ship Friday.` to `Ship Monday.` above a task list.
+Keep the encoding and line endings the same. From the extracted folder, run
+
+```sh
+node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md
+```
+
+GoTipe opens the original and replaces the changed span in memory. The script
+compares every byte of the result with your edited copy, then reopens the result
+and checks again. Neither file is modified.
+
+Choose a single-line paragraph and edit the plain text before its first link or
+formatting. Identical files, a changed link destination or edits across paragraphs
+give **SKIP**. With `@gotipe/markdown@0.1.3`, changing a word beside `__bold__`
+can also turn the underscores into stars. That gives **REVIEW** even if both
+versions look the same in a preview.
 
 ## Creation errors
 
