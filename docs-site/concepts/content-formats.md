@@ -205,16 +205,17 @@ const text = await renderToText(doc);
 HTML for that block; the string is inserted as is, so escape what you put in it.
 
 `createHeadlessEditor` is an asynchronous JavaScript function imported from
-`@gotipe/core/server`. It runs in the calling process, not through an HTTP endpoint.
-`options.extensions` configures the returned editor's schema. The editor validates documents
-and runs commands and transactions. It has no `content` option; load with `setContent`:
+`@gotipe/core/server`. It runs in the calling process without HTTP.
+Its only option, `extensions`, takes a flat array that defines the editor's schema.
+`DefaultPreset` is already an array, so pass it directly. Once the editor is
+ready, validate the document and load it with the local `editor.setContent(doc)` call.
 
-```ts
+```ts title="to-markdown.ts"
 import { DefaultPreset } from "@gotipe/core/presets";
 import { createHeadlessEditor } from "@gotipe/core/server";
 
 export async function toMarkdown(doc: object): Promise<string> {
-  const editor = await createHeadlessEditor({ extensions: [DefaultPreset] });
+  const editor = await createHeadlessEditor({ extensions: DefaultPreset });
   try {
     if (!editor.validate(doc)) throw new Error("Not a valid document for this schema");
     editor.setContent(doc);

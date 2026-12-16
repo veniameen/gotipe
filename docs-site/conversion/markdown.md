@@ -106,8 +106,9 @@ async function proposeFee(reviewed) {
   const fee = matches[0].children[1];
   assert.deepEqual(fee.content, [{ text: "240", marks: [] }]);
 
-  const editor = await createHeadlessEditor({ extensions: [], content: doc });
+  const editor = await createHeadlessEditor({ extensions: [] });
   try {
+    editor.setContent(doc);
     const blockId = fee.id;
     const applied = editor.dispatch({
       steps: [
