@@ -90,10 +90,8 @@ describe("MarkdownSession.serialize on the editor's view", () => {
       expect(written.map).toEqual(plain.map);
       expect(kept()).toEqual(plain.snapshot);
     }
-    expect(session.serialize(editor).text).toContain("ЖHello [@Anna](mention:user-42) and *all*");
-    expect(session.serialize(editor).text).toContain("|---|:-:|");
-    expect(session.serialize(editor).text).toContain("* one\n* two\n");
-    expect(session.serialize(editor).text).toContain("😀xLast **paragraph**.");
+    const expected = PAGE.replace("Hello", "ЖHello").replace("Last", "😀xLast");
+    expect(session.serialize(editor).text).toBe(expected);
     expect(last(editor).type).toBe("paragraph");
     editor.destroy();
   });

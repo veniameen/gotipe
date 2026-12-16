@@ -85,6 +85,10 @@ For each top-level block of `doc`:
    (e.g. a callout `emoji`).
 2. Otherwise the block is serialized, re-parsed and compared with the input; the first rendering
    strategy that round-trips wins (delimiters → `<url>` autolinks → `<strong>`/`<em>`/`<s>` tags).
+   When a change leaves an emphasized range in the unchanged prefix or suffix, the writer
+   tries its original underscores. For example, adding `Now ` to `Ask __Sam__` gives
+   `Now Ask __Sam__`. Removing the space before the name gives `Ask**Sam**` because
+   underscores inside a word would lose the bold mark.
    A soft break is a space in the document, so the writer reads the block's old source from the
    snapshot again and writes a space back as the line ending it was while the words around it
    are still there (`serialization/line-breaks.ts`): an edit rewrites only the lines it touches.

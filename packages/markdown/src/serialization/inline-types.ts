@@ -1,3 +1,5 @@
+import type { UnderscoreIndex } from "./emphasis";
+
 /**
  * Where the inline content is written:
  * - `block`: paragraph-like content whose lines start at a block line start
@@ -11,6 +13,8 @@ export type InlineKind = "block" | "midline" | "heading" | "cell" | "alt";
 
 export interface InlineOptions {
   kind: InlineKind;
+  /** Matched underscore pairs in this block's text, keyed by mark and UTF-16 range. */
+  underscores?: UnderscoreIndex;
   eol: string;
   /**
    * A line ending with the continuation prefix: after a `\` for a line break ("\n") of `block`

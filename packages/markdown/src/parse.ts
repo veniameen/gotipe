@@ -45,6 +45,7 @@ export interface PNode {
   segs: RawSegment[];
   /** Offsets of the spaces of its own text that are soft line breaks (with segments only). */
   softBreaks?: number[];
+  underscores?: InlineResult["underscores"];
   children: PNode[];
 }
 
@@ -92,9 +93,10 @@ function mk(
   };
 }
 
-/** The node of rich text `r`, with its soft line breaks for the writer. */
+/** Keep the source spellings on the internal node, outside the document and snapshot. */
 function rich(node: PNode, r: InlineResult): PNode {
   if (r.softBreaks.length > 0) node.softBreaks = r.softBreaks;
+  if (r.underscores) node.underscores = r.underscores;
   return node;
 }
 
@@ -187,7 +189,7 @@ class Converter {
 
   heading(node: Heading, s: number, e: number): PNode {
     const r = this.inline(node.children, s, e, false, true);
-    return mk("heading", { level: node.depth }, r.spans, s, e, r.segs);
+    return rich(mk("heading", { level: node.depth }, r.spans, s, e, r.segs), r);
   }
 
   code(node: Code, s: number, e: number): PNode {
@@ -385,7 +387,7 @@ class Converter {
         const cs = this.start(cell) ?? rs;
         const ce = this.end(cell) ?? re;
         const r = this.inline(cell.children, cs, ce, true);
-        return mk(ri === 0 ? "tableHeader" : "tableCell", {}, r.spans, cs, ce, r.segs);
+        return rich(mk(ri === 0 ? "tableHeader" : "tableCell", {}, r.spans, cs, ce, r.segs), r);
       });
       return mk("tableRow", {}, null, rs, re, [], cells);
     });

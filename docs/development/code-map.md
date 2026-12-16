@@ -156,6 +156,11 @@ selection remains owned by the core. Token redraw is deferred until the native
 composition and its DOM reconciliation finish; listeners/frame are cleared when the
 editor changes, on destroy, and on unmount.
 
+Markdown emphasis with a source snapshot: `markdown/src/inline-parse.ts` records underscore
+pairs while reading source ranges. `serialization/emphasis.ts` matches unchanged UTF-16 ranges
+by mark type. `inline-serialize.ts` checks word boundaries and `renderVerified` retries canonical
+markers if a preserved spelling changes the parse. The snapshot format stays the same.
+
 Markdown line breaks (D-88): a soft break is read as a space in both readers
 (`markdown/src/grammar/inline.ts`, `crates/gotipe-export/src/markdown_parse/inline.rs`);
 the document's `"\n"` is written as a hard break in `inline-serialize.ts`. The Rust text writer is the

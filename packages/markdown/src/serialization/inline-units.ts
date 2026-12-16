@@ -2,6 +2,7 @@ import { EMOJI_NAME, isAtom, mathWritable, mentionHref, mentionLabel } from "../
 import { cssColor } from "../inline-html";
 import { linkAttrs, markKey } from "../model";
 import type { Mark, Span } from "../types";
+import { pairKey } from "./emphasis";
 import type { EmoPair, InlineOptions, Unit } from "./inline-types";
 
 interface Leaf {
@@ -150,6 +151,7 @@ function emphasisPair(type: string): EmoPair | null {
 
 function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
   const units: Unit[] = [];
+  const used = o.underscores ? new Set<number>() : undefined;
   const leaves = (node: MarkNode): Leaf[] =>
     node.children.flatMap((child) => (child.leaf ? [child] : leaves(child)));
   /** The length of the block's text: an image that is all of it is written apart. */
@@ -260,6 +262,17 @@ function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
       const type = child.mark.type;
       const pair = emphasisPair(type);
       if (pair) {
+        if (o.underscores && used && type !== "strikethrough") {
+          const inner = leaves(child);
+          const last = inner[inner.length - 1]!;
+          const id = o.underscores.get(
+            pairKey(type, inner[0]!.ti, last.ti + last.span.text.length),
+          );
+          if (id !== undefined && !used.has(id)) {
+            used.add(id);
+            pair.delim = "_".repeat(pair.delim.length);
+          }
+        }
         units.push({ k: "emo", pair, open: true });
         emit(child);
         units.push({ k: "emo", pair, open: false });

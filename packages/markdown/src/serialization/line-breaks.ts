@@ -1,5 +1,6 @@
 import { type PNode, parseInternal } from "../parse";
 import type { Block, InlineAtoms, SnapshotBlock, SnapshotNode } from "../types";
+import { type UnderscoreIndex, keptUnderscores } from "./emphasis";
 
 /**
  * Soft line breaks of an edited block (D-88). The reader makes a soft break a space, as
@@ -11,6 +12,7 @@ import type { Block, InlineAtoms, SnapshotBlock, SnapshotNode } from "../types";
 
 /** A block's text in the snapshot and the offsets of the spaces that were line endings. */
 export interface SnapshotLines {
+  underscores?: PNode["underscores"];
   text: string;
   breaks: number[];
   /**
@@ -23,6 +25,7 @@ export interface SnapshotLines {
 
 /** The line breaks an edited block keeps (`keptBreaks`). */
 export interface KeptBreaks {
+  underscores?: UnderscoreIndex;
   /** The spaces to write as soft line breaks. */
   soft: ReadonlySet<number>;
   /** The source to write for a line break, by the offset of its space or "\n" (D-93). */
@@ -83,7 +86,7 @@ export function snapshotLines(
 ): Map<string, SnapshotLines> {
   const lines = new Map<string, SnapshotLines>();
   const source = text.slice(block.start, block.end);
-  if (!/[\r\n]/.test(source)) return lines;
+  if (!/[\r\n_]/.test(source)) return lines;
   const parsed = parseInternal(source, true, atoms);
   const top = parsed.nodes.length === 1 ? parsed.nodes[0]! : null;
   const tree: SnapshotNode = block.tree ?? {
@@ -96,9 +99,16 @@ export function snapshotLines(
   const visit = (old: SnapshotNode, read: PNode): boolean => {
     if (old.type !== read.block.type || old.children.length !== read.children.length) return false;
     const text = blockText(read.block);
-    if (read.softBreaks?.length || (Array.isArray(read.block.content) && text.includes("\n"))) {
-      const spelling = spellings(source, read, text);
-      lines.set(old.id, { text, breaks: read.softBreaks ?? [], spelling });
+    const multiline =
+      read.softBreaks?.length || (Array.isArray(read.block.content) && text.includes("\n"));
+    if (multiline || read.underscores) {
+      const spelling = multiline ? spellings(source, read, text) : new Map<number, string>();
+      lines.set(old.id, {
+        text,
+        breaks: read.softBreaks ?? [],
+        spelling,
+        underscores: read.underscores,
+      });
     }
     return old.children.every((child, index) => visit(child, read.children[index]!));
   };
@@ -180,7 +190,9 @@ function matchWords(a: readonly string[], b: readonly string[]): Int32Array {
  * text where the snapshot had one, keeps its spelling (D-93).
  */
 export function keptBreaks(old: SnapshotLines, text: string): KeptBreaks {
-  if (old.text === text) return { soft: new Set(old.breaks), spelling: old.spelling };
+  const underscores = keptUnderscores(old.underscores, old.text, text);
+  if (old.text === text || (!old.breaks.length && !old.text.includes("\n")))
+    return { soft: new Set(old.breaks), spelling: old.spelling, underscores };
   const before = words(old.text);
   const after = words(text);
   const match = matchWords(before.words, after.words);
@@ -199,5 +211,5 @@ export function keptBreaks(old: SnapshotLines, text: string): KeptBreaks {
     const spelled = old.spelling.get(offset);
     if (spelled !== undefined) spelling.set(gap, spelled);
   });
-  return { soft, spelling };
+  return { soft, spelling, underscores };
 }

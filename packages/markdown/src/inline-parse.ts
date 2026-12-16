@@ -23,6 +23,13 @@ export interface InlineFlags {
   inCell: boolean;
 }
 
+/** Text range of an emphasis pair the reader actually parsed from underscores. */
+export interface UnderscorePair {
+  type: "bold" | "italic";
+  from: number;
+  to: number;
+}
+
 export interface InlineResult {
   spans: Span[];
   text: string;
@@ -34,6 +41,7 @@ export interface InlineResult {
    * Found through the segments, so only when they are computed.
    */
   softBreaks: number[];
+  underscores?: UnderscorePair[];
 }
 
 const BR_RE = /^<br[ \t]*\/?>$/i;
@@ -47,6 +55,7 @@ class Builder {
   text = "";
   segs: RawSegment[] = [];
   softBreaks: number[] = [];
+  underscores?: UnderscorePair[];
   private atoms = 0;
 
   atom(type: string, attrs?: Record<string, unknown>): Mark {
@@ -132,6 +141,7 @@ export function parseInline(
     text: b.text,
     segs: b.segs,
     softBreaks: b.softBreaks,
+    underscores: b.underscores,
   };
 }
 
@@ -251,6 +261,7 @@ function walkNode(
     case "delete": {
       const type =
         node.type === "emphasis" ? "italic" : node.type === "strong" ? "bold" : "strikethrough";
+      const from = b.text.length;
       walk(
         node.children,
         [...marks, { type }],
@@ -261,6 +272,10 @@ function walkNode(
         range?.[1] ?? 0,
         noSegs,
       );
+      if (wantSegs && type !== "strikethrough" && ctx.src[range[0]] === "_") {
+        b.underscores ??= [];
+        b.underscores.push({ type, from, to: b.text.length });
+      }
       return;
     }
     case "link": {
@@ -364,6 +379,9 @@ export function trimInlineStart(r: InlineResult, k: number): InlineResult {
     text: r.text.slice(k),
     segs,
     softBreaks: r.softBreaks.filter((at) => at >= k).map((at) => at - k),
+    underscores: r.underscores
+      ?.filter((pair) => pair.from >= k)
+      .map(({ type, from, to }) => ({ type, from: from - k, to: to - k })),
   };
 }
 

@@ -77,12 +77,26 @@ function renderVerified(
     found || emoji ? { ...found, ...(emoji ? { customEmoji: { ...emoji } } : {}) } : undefined;
   const print = (b: Block): string => fingerprint(asWritten(atoms ? carried(b) : b));
   const target = print(block);
+  const readsBack = (md: string): boolean => {
+    const p = parseInternal(md, false, atoms);
+    return p.nodes.length === 1 && print(p.nodes[0]!.block) === target;
+  };
   let first: { md: string; node: RNode } | null = null;
   for (const tier of tiers) {
     const r = renderTop(block, { eol, tier, ...extra });
     if (!first) first = r;
-    const p = parseInternal(r.md, false, atoms);
-    if (p.nodes.length === 1 && print(p.nodes[0]!.block) === target) return r;
+    if (readsBack(r.md)) return r;
+    // A changed delimiter run can have a different parse. Retry stars before switching to tags.
+    if (tier < 2 && options.softBreaks && options.spelling !== false) {
+      let underscores = false;
+      walkBlocks(block, (b) => {
+        if (options.softBreaks?.(b)?.underscores) underscores = true;
+      });
+      if (underscores) {
+        const retry = renderTop(block, { eol, tier, ...extra, canonicalEmphasis: true });
+        if (retry.md !== r.md && readsBack(retry.md)) return retry;
+      }
+    }
   }
   // a kept line ending that does not read back the same (a space at an edge, in code before
   // indentation): the block is written with the kept lines in canonical syntax, then without the
@@ -167,6 +181,7 @@ function withoutMathLine(kept: KeptBreaks, text: string): KeptBreaks {
   if (!lead) return kept;
   const after = (offset: number): boolean => offset >= lead[0].length;
   return {
+    ...kept,
     soft: new Set([...kept.soft].filter(after)),
     spelling: new Map([...kept.spelling].filter(([offset]) => after(offset))),
   };

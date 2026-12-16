@@ -37,15 +37,23 @@ export interface RenderOpts {
   softBreaks?: (block: Block) => KeptBreaks | undefined;
   /** `false`: the kept breaks are written in canonical syntax, not as the snapshot spelled them. */
   spelling?: boolean;
+  /** Retry a failed read-back with canonical emphasis, keeping line break spellings. */
+  canonicalEmphasis?: boolean;
 }
 
 /** The inline options of the line breaks `block` keeps. */
-function kept(block: Block, ro: RenderOpts): Pick<InlineOptions, "softBreaks" | "spelling"> {
+function kept(
+  block: Block,
+  ro: RenderOpts,
+): Pick<InlineOptions, "softBreaks" | "spelling" | "underscores"> {
   const breaks = ro.softBreaks?.(block);
   if (!breaks) return {};
-  return ro.spelling === false
-    ? { softBreaks: breaks.soft }
-    : { ...(breaks.soft.size ? { softBreaks: breaks.soft } : {}), spelling: breaks.spelling };
+  if (ro.spelling === false) return { softBreaks: breaks.soft };
+  return {
+    ...(breaks.soft.size ? { softBreaks: breaks.soft } : {}),
+    spelling: breaks.spelling,
+    underscores: ro.canonicalEmphasis ? undefined : breaks.underscores,
+  };
 }
 
 class Writer {
@@ -329,7 +337,12 @@ function renderTable(w: Writer, block: Block, indent: string, ro: RenderOpts, no
         segs: [],
         children: [],
       };
-      cellNode.segs = inline(w, richContent(cell), { kind: "cell", newline: " " }, ro);
+      cellNode.segs = inline(
+        w,
+        richContent(cell),
+        { kind: "cell", newline: " ", underscores: kept(cell, ro).underscores },
+        ro,
+      );
       cellNode.end = w.pos;
       rowNode.children.push(cellNode);
       w.write(" |");
@@ -373,7 +386,12 @@ function renderBlock(w: Writer, block: Block, indent: string, ro: RenderOpts): R
       w.write("#".repeat(clampLevel(attrs.level)));
       if (spans.length > 0) {
         w.write(" ");
-        node.segs = inline(w, spans, { kind: "heading", newline: " " }, ro);
+        node.segs = inline(
+          w,
+          spans,
+          { kind: "heading", newline: " ", underscores: lines.underscores },
+          ro,
+        );
       }
       break;
     case "blockquote":

@@ -166,6 +166,13 @@ export function writeInline(
         const run = units.slice(k, e) as Extract<Unit, { k: "emo" }>[];
         const before = classAt(k - 1, "last");
         const after = classAt(e, "first");
+        // An edit can put either end inside a word. Only asterisks can flank it there.
+        if (ch === "_" && before === 0 && after === 0) {
+          for (const r of run) r.pair.delim = "*".repeat(r.pair.delim.length);
+          changed = true;
+          k = e;
+          continue;
+        }
         const hasClose = run.some((r) => !r.open);
         const left = after !== 1 && (after !== 2 || before !== 0);
         const right = before !== 1 && (before !== 2 || after !== 0);
