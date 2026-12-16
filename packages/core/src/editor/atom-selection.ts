@@ -28,17 +28,17 @@ export function createAtomSelection(
   const point = (blockId: string, offset: number): Point => ({ blockId, offset });
 
   return {
-    /** Whether the schema declares any atomic mark. */
     get enabled() {
+      // Whether the schema declares any atomic mark.
       return atomic.size > 0;
     },
     isAtomic: (type: string) => atomic.has(type),
-    /** Stored marks without atomic ones: typed text never becomes part of an atom. */
     marks(value: MarkView[] | null): MarkView[] | null {
+      // Stored marks without atomic ones: typed text never becomes part of an atom.
       return value && atomic.size ? value.filter((mark) => !atomic.has(mark.type)) : value;
     },
-    /** `next` with its points moved off atoms; `previous` gives the direction. */
     snap(next: SelectionView, previous: SelectionView | null): SelectionView {
+      // `next` with its points moved off atoms; `previous` gives the direction.
       if (!atomic.size || next.type !== "text") return next;
       const { anchor, head } = next;
       const sameBlock = anchor.blockId === head.blockId;

@@ -17,8 +17,8 @@ const LIST_ITEM_TYPES = new Set(["listItem", "todoItem"]);
 /** List wrapping/lifting and indentation are planned into one caller-owned transaction. */
 export class ListCommands {
   constructor(private port: CommandPort) {}
-  /** The block gets the declared defaults; values outside an attribute's `values` stage nothing. */
   setBlockType(type: string, attrs?: Record<string, unknown>): this {
+    // The block gets the declared defaults; values outside an attribute's `values` stage nothing.
     const state = this.port.getState();
     const blockId = state.selection.anchor.blockId;
     const block = findBlockInTree(state.blocks, blockId);
@@ -124,8 +124,8 @@ export class ListCommands {
     return this;
   }
 
-  /** `dir` of `source` when `type` declares it: the direction stays with the text. */
   private direction(type: string, source: BlockView): Record<string, string> {
+    // `dir` of `source` when `type` declares it: the direction stays with the text.
     const { dir } = source.attrs;
     return typeof dir === "string" && this.port.schema.declares(type, "dir") ? { dir } : {};
   }

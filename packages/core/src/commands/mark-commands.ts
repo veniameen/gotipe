@@ -90,11 +90,9 @@ function formattingIn(range: TextRange): string[] {
 export class MarkCommands {
   constructor(private port: CommandPort) {}
 
-  /**
-   * Selected text that may carry `markType` (any text for `null`). Without selected
-   * characters the first range is the caret, which edits the stored marks.
-   */
   private ranges(markType: string | null, from?: number, to?: number): TextRange[] {
+    // Selected text that may carry `markType` (any text for `null`). Without selected
+    // characters the first range is the caret, which edits the stored marks.
     const ranges = coveredText(this.port.getState(), from, to).filter(
       (range) => markType === null || this.port.schema.acceptsMark(range.block.type, markType),
     );
@@ -102,8 +100,8 @@ export class MarkCommands {
     return selected.length ? selected : ranges.slice(0, 1);
   }
 
-  /** Removes the mark only when every selected character has it; adds it otherwise. */
   toggle(markType: string, attrs?: Record<string, unknown>): void {
+    // Removes the mark only when every selected character has it; adds it otherwise.
     const state = this.port.getState();
     const ranges = this.ranges(markType);
     const active = ranges.every((range) => range.from === range.to)
@@ -113,8 +111,8 @@ export class MarkCommands {
     else this.add(markType, undefined, undefined, attrs);
   }
 
-  /** Text that already has the mark takes the new attributes; omitted ones get their defaults. */
   add(markType: string, from?: number, to?: number, attrs?: Record<string, unknown>): void {
+    // Text that already has the mark takes the new attributes; omitted ones get their defaults.
     const mark = { type: markType, attrs: this.port.schema.withDefaults("mark", markType, attrs) };
     for (const { block, from: start, to: end } of this.ranges(markType, from, to)) {
       // A stored mark replaces the others of its exclusive group as the engine does for text.
@@ -142,8 +140,8 @@ export class MarkCommands {
       });
   }
 
-  /** Removes the formatting of the selection; inline atoms keep their atomic marks. */
   clear(): void {
+    // Removes the formatting of the selection; inline atoms keep their atomic marks.
     const state = this.port.getState();
     for (const range of this.ranges(null)) {
       // The caret's marks never include atomic ones (`getMarksAt`).

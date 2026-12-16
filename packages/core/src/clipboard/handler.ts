@@ -38,11 +38,9 @@ export class ClipboardHandler {
     this.drafts.clear();
   }
 
-  /**
-   * `modelCaret`: the native caret is not where the model's is yet (a renderer has not drawn
-   * the last edit), so the paste goes to the model's caret, as typing does.
-   */
   onPaste(event: ClipboardEvent, modelCaret = false): void {
+    // `modelCaret`: the native caret is not where the model's is yet (a renderer has not drawn
+    // the last edit), so the paste goes to the model's caret, as typing does.
     if (!this.editor.isEditable || this.disposed) return;
     if (!modelCaret) this.editor.syncSelectionFromDOM();
     this.request++;
@@ -70,11 +68,9 @@ export class ClipboardHandler {
     }
   }
 
-  /**
-   * Plain text: extensions may shorten it, then parse it into blocks. Parsed blocks that
-   * cannot go at the caret or outside the schema are pasted as plain paragraphs instead.
-   */
   private pasteText(text: string): void {
+    // Plain text: extensions may shorten it, then parse it into blocks. Parsed blocks that
+    // cannot go at the caret or outside the schema are pasted as plain paragraphs instead.
     const hooks = this.options.text;
     if (!hooks) {
       this.apply(plainTextPayload(text));
@@ -108,8 +104,8 @@ export class ClipboardHandler {
     this.apply(plainTextPayload(value));
   }
 
-  /** The native paste event owns insertion; a timer fallback can duplicate a delayed event. */
   onPasteShortcut(): void {
+    // The native paste event owns insertion; a timer fallback can duplicate a delayed event.
     this.request++;
   }
 
