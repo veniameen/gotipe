@@ -83,7 +83,11 @@ For each top-level block of `doc`:
    slice is emitted verbatim. Fingerprints ignore ids and Markdown style attrs (`marker`,
    `delimiter`, `spread`, and `breaks` of older documents) and attrs the codec does not use
    (e.g. a callout `emoji`).
-2. Otherwise the block is serialized, re-parsed and compared with the input; the first rendering
+2. If only task states changed in a list, the writer tries replacing the characters
+   inside the affected brackets. Unchanged rows keep their indentation, uppercase
+   `[X]` markers and original link spelling. The entire list must parse back to
+   the intended content. Adjacent lists may still need different bullets to stay separate.
+3. Otherwise the block is serialized, re-parsed and compared with the input; the first rendering
    strategy that round-trips wins (delimiters → `<url>` autolinks → `<strong>`/`<em>`/`<s>` tags).
    When a change leaves an emphasized range in the unchanged prefix or suffix, the writer
    tries its original underscores. For example, adding `Now ` to `Ask __Sam__` gives

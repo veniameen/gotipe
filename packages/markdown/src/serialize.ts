@@ -13,8 +13,10 @@ import {
   resolveHazards,
   riskyStart,
   writesNoLine,
+  written,
 } from "./serialization/hazards";
 import { type KeptBreaks, blockText, keptBreaks, snapshotLines } from "./serialization/line-breaks";
+import { preserveTaskMarkers } from "./serialization/task-markers";
 import type {
   Block,
   Doc,
@@ -394,8 +396,7 @@ function rnodeToSnapshot(n: RNode, segs: TextSegment[]): SnapshotNode {
 }
 
 /**
- * Serialize a document. Blocks whose id and fingerprint match the snapshot are
- * emitted verbatim (with their original gaps); others are re-serialized.
+ * Reuse unchanged source and verified task edits. Re-render other changed blocks.
  */
 export function serializeMarkdown(
   doc: Doc,
@@ -435,16 +436,16 @@ export function serializeMarkdown(
     if (!preserved && (empty || writesNoLine(block))) continue;
     items.push({ block, oi, preserved, fp, md: "", start: 0, end: 0 });
   }
-  resolveHazards(items, snap, fm, (item) => (snap ? sourceIndent(item, snap) : ""));
   // Names of the document's custom emoji: typed text that looks like one is escaped.
   const registry: InlineAtoms = {};
   for (const block of doc?.blocks ?? []) if (block) atomsIn(block, registry);
   const emoji = registry.customEmoji;
+  if (snap) preserveTaskMarkers(items, snap, sourceIndent, (b) => readerAtoms(b, emoji));
+  resolveHazards(items, snap, fm, (item) => (snap ? sourceIndent(item, snap) : ""));
 
   const render = (item: Item): void => {
     if (item.preserved && snap) {
-      const sb = snap.blocks[item.oi]!;
-      item.md = item.raw ?? snap.text.slice(sb.start, sb.end);
+      item.md = written(item, snap)!;
       item.node = undefined;
     } else {
       const r = renderVerified(item.block, eol, {

@@ -156,6 +156,11 @@ selection remains owned by the core. Token redraw is deferred until the native
 composition and its DOM reconciliation finish; listeners/frame are cleared when the
 editor changes, on destroy, and on unmount.
 
+In `markdown/src`, `sequence-match.ts` aligns block keys for id reuse and words for
+soft line breaks. `serialization/task-markers.ts` locates checkboxes by snapshot node,
+then verifies the edited list with its original indent. `serialization/hazards.ts`
+can still request another bullet when previously separate lists become neighbours.
+
 Markdown emphasis with a source snapshot: `markdown/src/inline-parse.ts` records underscore
 pairs and emphasis around a single explicit link. `serialization/emphasis.ts` matches unchanged
 UTF-16 ranges by mark type. `serialization/inline-units.ts` applies each hint at most once

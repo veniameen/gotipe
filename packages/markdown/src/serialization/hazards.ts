@@ -11,8 +11,10 @@ export interface Neighbour {
   block: Block;
   /** Its index in the snapshot; -1 for a block the snapshot does not hold. */
   oi: number;
-  /** Written as its source: its id and fingerprint match the snapshot. */
+  /** Reuses the source layout, including its ranges and leading indentation. */
   preserved: boolean;
+  /** Same layout with verified, single-character task edits. Discarded on a full rewrite. */
+  taskSource?: string;
   /** A divider written as `***`. */
   dividerAlt?: boolean;
   /** The bullet or numbering delimiter a list is written with instead of its own. */
@@ -102,12 +104,12 @@ function fromSource(s: string): string | null {
   return null;
 }
 
-/** The text a block is written with as it is: its source while untouched, or its raw text. */
-function written(item: Neighbour, snap: MarkdownSnapshot | undefined): string | null {
+/** Source text to reuse, or the literal content of a raw block. */
+export function written(item: Neighbour, snap: MarkdownSnapshot | undefined): string | null {
   if (item.raw !== undefined) return item.raw;
   if (item.preserved && snap) {
     const sb = snap.blocks[item.oi]!;
-    return snap.text.slice(sb.start, sb.end);
+    return item.taskSource ?? snap.text.slice(sb.start, sb.end);
   }
   return typeof item.block.content === "string" ? item.block.content : null;
 }

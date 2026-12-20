@@ -78,6 +78,19 @@ test.describe('PageEditor showcase', () => {
     ));
   });
 
+  test('checking one task keeps the indentation and spelling of its neighbours', async ({ page }) => {
+    const markdown = '# Plan\n\n  - [X] Read [[guide]]\n  - [ ] Write the summary\n';
+    await page.waitForFunction(() => typeof window.__GOTIPE_PAGE_EXAMPLE__?.setMarkdown === 'function');
+    await page.evaluate((text) => window.__GOTIPE_PAGE_EXAMPLE__!.setMarkdown(text), markdown);
+    const tasks = page.locator('[data-gotipe-page] [data-block-type="todoItem"]');
+    await expect(tasks).toHaveText(['Read [[guide]]', 'Write the summary']);
+    const second = tasks.nth(1).getByRole('checkbox');
+    await second.click();
+    await expect.poll(() => source(page).textContent()).toBe(markdown.replace('[ ]', '[x]'));
+    await second.click();
+    await expect.poll(() => source(page).textContent()).toBe(markdown);
+  });
+
   test('editing a wrapped paragraph keeps emphasis outside its link through undo', async ({ page }) => {
     const markdown = '# Notes\n\nSee **[guide](./guide.md)**.\nMeet on Friday.';
     await page.waitForFunction(() =>
