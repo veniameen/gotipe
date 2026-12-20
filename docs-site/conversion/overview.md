@@ -36,6 +36,7 @@ The Node.js project reads your Markdown file once and writes a PDF and an editab
 document (DOCX). The WebAssembly renderer in `@gotipe/export-wasm` runs locally. Once the
 packages are installed, you can export the note offline.
 
+Have a proposal with a logo? [Use your own Markdown and image](#use-your-own-logo).
 Want to convert a sample first? [Change one price and download both files](#try-the-proposal-in-your-browser).
 
 To try it with the included note, [download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
@@ -64,10 +65,20 @@ Each run creates a separate `review-*` directory. Compare the second list item
 in `note.pdf` and `note.docx`. The new files should say **Draft B3** and the
 first two should still say **Draft B2**.
 
-To export your own UTF-8 Markdown file, choose a note without images. From
-`markdown-to-pdf-docx`, run `npm start -- --input "../My note.md"`. Replace
-`../My note.md` with the path to your note relative to the current directory.
+### Export your own Markdown file
+
+Start with a UTF-8 note without images. Keep the note outside the project.
+Run the command from `markdown-to-pdf-docx`. Choose the path that matches your download.
+
+- **Small ZIP** from this guide. Put the note beside the extracted folder.
+  Run `npm start -- --input "../My note.md"`. npm echoes the filename.
+  To skip that echo, use `node export.mjs --input "../My note.md"`.
+- **Full GitHub project**. Put the note beside the repository folder.
+  Run `node export.mjs --input "../../My note.md"`.
+
 Open `document.pdf` and `document.docx` in the new `review-*` directory.
+Pick a sentence you changed and find it in both files. Keep the outputs and
+your terminal history private.
 
 The script calls `parseMarkdown` once, loads the resulting document into a headless
 editor and passes it to [`exportToPdf`](/docs/conversion/pdf) and
@@ -134,9 +145,48 @@ beside the script. It rejects any other path instead of opening a file or
 fetching a URL supplied by the document. Inline data images are handled by
 the exporters directly.
 
-[Report the proposal result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20proposal%20export).
+[Report the sample proposal result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20proposal%20export).
 Did the site visit change in both files? Say whether you used the browser or Node.js.
 Reports are public. Use the sample data and omit private documents, paths and credentials.
+
+### Use your own logo
+
+Follow the [Node.js setup](#convert-markdown-to-pdf-and-docx-in-nodejs).
+Put `My proposal.md` and a small `logo.png` together outside the project.
+In the Markdown, give the image its own line with a blank line on each side.
+
+```md
+![Company logo](./logo.png)
+
+| Item | Fee |
+| --- | ---: |
+| Site visit | EUR 250 |
+```
+
+Run one command from `markdown-to-pdf-docx`. The second argument selects the only
+external image file the script reads. Its name must match the name after `./`.
+
+**Small ZIP** from this guide, with the files beside `markdown-to-pdf-docx`
+
+```sh
+node with-logo.mjs "../My proposal.md" "../logo.png"
+```
+
+**Full GitHub project**, with the files beside the repository folder
+
+```sh
+node with-logo.mjs "../../My proposal.md" "../../logo.png"
+```
+
+Open `document.pdf` and `document.docx` in the new `review-*` folder. Check the
+logo and the fee. Change EUR 250 to EUR 260 in the Markdown and run the same
+command again. Look for EUR 260 in the new PDF and the editable Word cell.
+The first pair should still show EUR 250.
+
+[Ask for help or share a result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export).
+Did both files work for your task? Say which download you used and whether
+you tried your own document or the sample. The issue is public. Leave out
+documents, logos, filenames, paths, client details and actual amounts.
 
 ### Save the original proposal for comparison
 
