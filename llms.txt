@@ -70,6 +70,10 @@ installation is needed. Run `node scripts/check-plan.mjs`, then
 in-memory insertion and reopens the plan. To check two saves without edits, run
 `node scripts/check-plan.mjs ../PLAN.md --roundtrip`. This also works for a checklist
 with no plain paragraph. An edit still needs its own check.
+To toggle a checkbox with one file, run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4`.
+Use the chosen path and line number, counting from 1 including blank lines. Choose a
+single-line task in a top-level checklist. The checker edits in memory and compares all
+bytes after reopening. Add `--summary` to omit positions. Nothing is written or uploaded.
 If the developer supplies an original and an edited copy, run
 `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`. Replay either one
 checkbox change (`[ ]` to `[x]` or back) in a single-line top-level task or an edit

@@ -399,6 +399,44 @@ and run the check without installing packages. If you already installed the
 [React autosave project](#react-markdown-editor-with-autosave), the same
 commands work there.
 
+**Toggle a checkbox with one file.** To check a task in the four-line
+example, save it as `PLAN.md` next to the extracted folder. For your own plan,
+replace the path and `4` with the task’s line number. Count from 1, including blank lines. Pick a single-line task in a top-level checklist.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --toggle 4
+```
+
+GoTipe changes the checked state in memory. The checker expects just the
+character between the brackets to change. It compares all the bytes,
+including line endings, before the edit, after the edit and after reopening.
+The original file stays untouched.
+
+```text
+PASS open and save
+PASS checkbox toggle on line 4
+PASS reopen and save again
+```
+
+**REVIEW** means the result needs inspection. For example, a second task
+marked `[X]` may come back with a lowercase `x` even though you edited a
+different line. **SKIP** leaves the edit unverified. Check the line number
+and avoid nested tasks, multiline items and lists mixing tasks and plain
+bullets. To omit positions from the output, add `--summary`. Nothing is sent.
+If your checker lacks `--toggle`, extract the latest ZIP into a fresh folder.
+
+**Save a checklist without editing it.** To compare two saves without edits
+against the original bytes, use the same path with `--roundtrip`.
+
+```sh
+node scripts/check-plan.mjs ../PLAN.md --roundtrip
+```
+
+Look for `PASS open and save` and `PASS reopen and save again`. Both lines
+refer to the unchanged file. To test an edit, use `--toggle` or compare two copies.
+
+**Try a paragraph instead.** Start with the included sample.
+
 ```sh
 node scripts/check-plan.mjs
 ```
@@ -429,18 +467,8 @@ the entire file against the expected bytes in memory. It never writes or uploads
   To choose line 12, run `node scripts/check-plan.mjs ../PLAN.md 12`.
   Pick one plain line outside a list, heading or code block.
 
-**Save a checklist without editing it.** A file made up of tasks has no plain
-paragraph for the insertion above. To check whether the bytes survive two
-saves, run
-
-```sh
-node scripts/check-plan.mjs ../PLAN.md --roundtrip
-```
-
-Look for `PASS open and save` and `PASS reopen and save again`. Both lines
-refer to the unchanged file. To test a change to a task, use the two copies below.
-
-**Toggle a checkbox in your own file.** Make a separate copy of the original.
+**Compare with your own edit.** If you already have both files, use them here.
+Otherwise make a separate copy of the original.
 In the copy, check a task by changing `[ ]` to `[x]`, or reverse that change to
 uncheck it. Pick one single-line task in a top-level checklist. Keep the label,
 encoding and line endings the same. From the extracted folder, run
@@ -462,8 +490,7 @@ PASS reopen and save again
 
 If you see **REVIEW**, check the first difference before accepting the save.
 A checked box can look right even when another line has changed. **SKIP** means
-the edit is still unverified. If your copy of the checker predates checkbox
-support, download the ZIP above again and extract it in a fresh folder.
+the edit is still unverified. You can add `--summary` here too.
 
 **Replay a wording change.** Use the same command with a fresh copy. Change
 `Ship Friday.` to `Ship Monday.` or try a plan that contains only a list.

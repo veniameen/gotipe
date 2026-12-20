@@ -22,10 +22,11 @@ after checking the box.
 
 **What needs to survive an edit?** [Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
 in your browser. Change Friday to Monday and check the link and the task list.
-For a private file, the guide includes an offline check for Node.js 24. Mark one task
-done in a copy. GoTipe replays the change in memory and checks every byte against
-your copy, including the line endings. No package installation is needed.
-Both files stay on your machine.
+For a private plan, download the offline check from the guide. With Node.js 24,
+run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4` in the extracted folder.
+Use your path and the line number of one top-level task. GoTipe toggles the box
+in memory, reopens the plan and checks every byte. No installation or second
+file is needed. Your original stays on your machine and never changes.
 [Ask for a first step or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
 before or after installation. The issue is public. Omit file names, paths and private text.
 
