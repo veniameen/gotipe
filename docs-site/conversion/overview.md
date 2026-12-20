@@ -32,12 +32,12 @@ The server column is the native converter and GoTipe Cloud export jobs, describe
 
 ## Convert Markdown to PDF and DOCX in Node.js
 
-The Node.js project reads your Markdown file once and writes a PDF and an editable Word
-document (DOCX). The WebAssembly renderer in `@gotipe/export-wasm` runs locally. Once the
-packages are installed, you can export the note offline.
+Convert your own Markdown file to PDF and an editable Word document (DOCX).
+The Node.js project reads the file once. After installation, you can export it
+offline with the WebAssembly renderer in `@gotipe/export-wasm`.
 
-Have a proposal with a logo? [Use your own Markdown and image](#use-your-own-logo).
-Want to convert a sample first? [Change one price and download both files](#try-the-proposal-in-your-browser).
+[Change a sample price and download both files](#try-the-proposal-in-your-browser)
+or [use your own logo](#use-your-own-logo) with the local project.
 
 To try it with the included note, [download the Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256).
@@ -65,9 +65,8 @@ Each run creates a separate `review-*` directory. Compare the second list item
 in `note.pdf` and `note.docx`. The new files should say **Draft B3** and the
 first two should still say **Draft B2**.
 
-### Export your own Markdown file
-
-Start with a UTF-8 note without images. Keep the note outside the project.
+**Export a note from your computer.** Start with a UTF-8 Markdown file without
+images. Keep the note outside the project.
 Run the command from `markdown-to-pdf-docx`. Choose the path that matches your download.
 
 - **Small ZIP** from this guide. Put the note beside the extracted folder.
@@ -152,8 +151,9 @@ Reports are public. Use the sample data and omit private documents, paths and cr
 ### Use your own logo
 
 Follow the [Node.js setup](#convert-markdown-to-pdf-and-docx-in-nodejs).
-Put `My proposal.md` and a small `logo.png` together outside the project.
-In the Markdown, give the image its own line with a blank line on each side.
+Keep the Markdown file and a local image named `logo.png` together outside the project.
+Give the image its own line with a blank line on each side. The name after
+`./` must match the filename exactly.
 
 ```md
 ![Company logo](./logo.png)
@@ -164,7 +164,7 @@ In the Markdown, give the image its own line with a blank line on each side.
 ```
 
 Run one command from `markdown-to-pdf-docx`. The second argument selects the only
-external image file the script reads. Its name must match the name after `./`.
+external image file the script reads. Replace `My proposal.md` with your filename.
 
 **Small ZIP** from this guide, with the files beside `markdown-to-pdf-docx`
 
