@@ -3,14 +3,38 @@ title: Introduction
 description: Choose GoTipe npm packages for a Markdown or rich text editor, check licenses and try a working example for your framework.
 ---
 
-GoTipe is a library for building block-based rich-text editors on the web. It owns every
-layer of the editor: the document engine, transactions and history, the Markdown codec,
-collaboration and export. Use the headless core and draw your own interface, or drop a
-ready editor component into a React app.
+GoTipe is a block editor for web apps. Build your own interface with the
+headless packages or use the commercial [PageEditor](/docs/ui/page-editor) for React.
+
+**Check “Write the migration guide”** in the sample below. In the Markdown
+output, only `[ ]` should change to `[x]`. Look at the stars around `Tuesday`
+and the table. Uncheck the task to restore the original.
 
 ```demo
 page-editor
 ```
+
+## Check a task in your own Markdown file
+
+[Download the MIT offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+Extract it and open a terminal in `gotipe-markdown-check`. You need Node.js 24.
+
+The sample task is on line 6. Use your file path and the line number of
+a top-level task. GoTipe checks the edit in memory without changing your file.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --toggle 6 --summary
+```
+
+Look for three `PASS` lines covering the first save, the toggle and a save
+after reopening. For `SKIP` or `REVIEW`, omit `--summary` for local details.
+For a file without tasks, [try a wording change](/docs/frameworks/react#check-your-own-markdown-plan).
+
+[Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+What did you need to preserve? Did it survive on the sample or your own file?
+Both replies are public. Omit private text, file names and paths.
 
 ## What is in the box
 
