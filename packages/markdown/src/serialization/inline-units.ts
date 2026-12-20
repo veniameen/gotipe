@@ -3,6 +3,7 @@ import { cssColor } from "../inline-html";
 import { linkAttrs, markKey } from "../model";
 import type { Mark, Span } from "../types";
 import { pairKey } from "./emphasis";
+import { ENTITY_GLOBAL, longestRun } from "./escapes";
 import type { EmoPair, InlineOptions, Unit } from "./inline-types";
 
 interface Leaf {
@@ -40,7 +41,6 @@ const TAGS: Record<string, string> = {
   subscript: "sub",
 };
 
-const ENTITY_GLOBAL = /&(?=(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});)/g;
 const EMAIL_RE =
   /^[A-Za-z0-9.!#$%'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 /** A scheme in any case, `www.` in lower case, as the readers take an address (`autolinks.ts`). */
@@ -75,18 +75,6 @@ const lineBreakReference = (c: string): string => (c === "\r" ? "&#13;" : "&#10;
 export function linkTitle(title: string): string {
   const escaped = title.replace(/[\\"]/g, "\\$&").replace(ENTITY_GLOBAL, "\\&");
   return `"${escaped.replace(/\r|\n/g, lineBreakReference)}"`;
-}
-
-function longestRun(s: string, ch: string): number {
-  let best = 0;
-  let cur = 0;
-  for (const c of s) {
-    if (c === ch) {
-      cur++;
-      if (cur > best) best = cur;
-    } else cur = 0;
-  }
-  return best;
 }
 
 /** Builds the mark nesting tree from flat spans. */

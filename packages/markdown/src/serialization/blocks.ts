@@ -6,10 +6,12 @@ import {
   listStart,
   normalizeAlign,
   richContent,
+  str,
 } from "../model";
 import type { Block, RawSegment, Span } from "../types";
 import { normalizeEol } from "../util";
 import { closingLine, copiesOpener } from "./closing";
+import { ENTITY_GLOBAL, longestRun } from "./escapes";
 import { LIST_TYPES, siblingBlocks, writesNoLine } from "./hazards";
 import type { KeptBreaks } from "./line-breaks";
 import { hasMergedCells, tableHtml } from "./table-html";
@@ -66,10 +68,6 @@ class Writer {
   }
 }
 
-function str(v: unknown): string {
-  return typeof v === "string" ? v : v === undefined || v === null ? "" : String(v);
-}
-
 function inline(
   w: Writer,
   spans: Span[],
@@ -82,8 +80,6 @@ function inline(
   return r.segs.map((s) => ({ ...s, mdFrom: s.mdFrom + at, mdTo: s.mdTo + at }));
 }
 
-const ENTITY_GLOBAL = /&(?=(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});)/g;
-
 /** Older documents store plain text as `plain`/`plaintext`; new ones store "". */
 const PLAIN_LANGUAGE = /^plain(?:text)?$/i;
 
@@ -91,18 +87,6 @@ function infoString(language: string, meta: string): string {
   const lang = !meta && PLAIN_LANGUAGE.test(language) ? "" : language;
   const info = (meta ? `${lang} ${meta}` : lang).replace(/\r\n?|\n/g, " ");
   return info.replace(/\\(?=[!-/:-@[-`{-~])/g, "\\\\").replace(ENTITY_GLOBAL, "\\&");
-}
-
-function longestRun(s: string, ch: string): number {
-  let best = 0;
-  let cur = 0;
-  for (const c of s) {
-    if (c === ch) {
-      cur++;
-      if (cur > best) best = cur;
-    } else cur = 0;
-  }
-  return best;
 }
 
 function plainAlt(text: string, ro: RenderOpts): string {

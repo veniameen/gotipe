@@ -2,6 +2,23 @@ import { emojiEnd } from "../atoms";
 import { isAsciiPunct } from "../util";
 import type { Unit } from "./inline-types";
 
+/** Character references in code info strings, link destinations and titles. */
+export const ENTITY_GLOBAL =
+  /&(?=(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});)/g;
+
+/** Both inline code and fenced blocks need a delimiter longer than any run in the text. */
+export function longestRun(s: string, ch: string): number {
+  let best = 0;
+  let cur = 0;
+  for (const c of s) {
+    if (c === ch) {
+      cur++;
+      if (cur > best) best = cur;
+    } else cur = 0;
+  }
+  return best;
+}
+
 /**
  * Step 6 of `writeInline`: the escapes that depend on what is written after a character —
  * typed backslashes, the dollars that would open a formula, the colons that would start a

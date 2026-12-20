@@ -207,7 +207,7 @@ function semanticAttrs(block: Block): Record<string, unknown> {
   }
 }
 
-function str(v: unknown): string {
+export function str(v: unknown): string {
   return typeof v === "string" ? v : v === undefined || v === null ? "" : String(v);
 }
 
