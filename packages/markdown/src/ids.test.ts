@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { counterIds } from "./__fixtures__/helpers";
 import { WIKI_PAGE } from "./__fixtures__/wiki-page";
-import { lcsPairs } from "./ids";
 import { parseMarkdown, serializeMarkdown } from "./index";
+import { matchingIndices } from "./sequence-match";
 import type { Block } from "./types";
 
 const ids = (blocks: Block[]): string[] => blocks.map((b) => b.id);
@@ -104,14 +104,31 @@ describe("id reuse after an external change", () => {
   });
 });
 
-describe("lcsPairs", () => {
-  it("finds the longest common subsequence", () => {
-    expect(lcsPairs(["a", "b", "c", "d"], ["a", "c", "x", "d"])).toEqual([
-      [0, 0],
-      [2, 1],
-      [3, 3],
-    ]);
-    expect(lcsPairs([], ["a"])).toEqual([]);
-    expect(lcsPairs(["a", "a"], ["a"])).toEqual([[0, 0]]);
+describe("matchingIndices", () => {
+  it.each(["words", "blocks"] as const)("keeps the longest subsequence of %s", (kind) => {
+    const indices = (a: string[], b: string[]) => Array.from(matchingIndices(a, b, kind));
+    expect(indices(["a", "b", "c", "d"], ["a", "c", "x", "d"])).toEqual([0, -1, 1, 3]);
+    expect(indices([], ["a"])).toEqual([]);
+    expect(indices(["a", "a"], ["a"])).toEqual([0, -1]);
+    expect(indices(["a", "b"], ["b", "a"])).toEqual([-1, 0]);
+  });
+
+  it("limits word alignment to the two ends before block alignment falls back to greedy matches", () => {
+    const rows = (n: number, label: string) => [
+      "start",
+      label,
+      "common",
+      ...Array<string>(n - 2).fill(label),
+      "end",
+    ];
+    for (const n of [999, 1000, 2000, 2001]) {
+      const a = rows(n, "a");
+      const b = rows(n, "b");
+      const words = matchingIndices(a, b, "words");
+      expect(words[0]).toBe(0);
+      expect(words[2]).toBe(n < 1000 ? 2 : -1);
+      expect(words.at(-1)).toBe(n + 1);
+      expect(matchingIndices(a, b, "blocks")[2]).toBe(2);
+    }
   });
 });

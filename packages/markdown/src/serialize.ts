@@ -1,4 +1,5 @@
 import { atomsIn, carried } from "./atoms";
+import { snapshotTree } from "./ids";
 import { writeInline } from "./inline-serialize";
 import { RICH_TYPES, asWritten, fingerprint, isBlockEmpty, richContent } from "./model";
 import { parseInternal } from "./parse";
@@ -536,11 +537,7 @@ export function serializeMarkdown(
     if (item.preserved && snap) {
       const sb = snap.blocks[item.oi]!;
       const ids = new Map<string, string>();
-      tree = remapTree(
-        sb.tree ?? { id: sb.id, type: sb.type, start: 0, end: sb.end - sb.start, children: [] },
-        item.block,
-        ids,
-      );
+      tree = remapTree(snapshotTree(sb), item.block, ids);
       segs = (sb.segments ?? []).map((s) => ({ ...s, blockId: ids.get(s.blockId) ?? s.blockId }));
     } else {
       segs = [];

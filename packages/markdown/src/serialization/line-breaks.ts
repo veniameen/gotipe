@@ -1,4 +1,6 @@
+import { snapshotTree } from "../ids";
 import { type PNode, parseInternal } from "../parse";
+import { matchingIndices } from "../sequence-match";
 import type { Block, InlineAtoms, SnapshotBlock, SnapshotNode } from "../types";
 import { type EmphasisIndex, keptEmphasis } from "./emphasis";
 
@@ -89,13 +91,6 @@ export function snapshotLines(
   if (!/[\r\n_]|\*\[/.test(source)) return lines;
   const parsed = parseInternal(source, true, atoms);
   const top = parsed.nodes.length === 1 ? parsed.nodes[0]! : null;
-  const tree: SnapshotNode = block.tree ?? {
-    id: block.id,
-    type: block.type,
-    start: 0,
-    end: block.end - block.start,
-    children: [],
-  };
   const visit = (old: SnapshotNode, read: PNode): boolean => {
     if (old.type !== read.block.type || old.children.length !== read.children.length) return false;
     const text = blockText(read.block);
@@ -112,7 +107,7 @@ export function snapshotLines(
     }
     return old.children.every((child, index) => visit(child, read.children[index]!));
   };
-  if (!top || !visit(tree, top)) lines.clear();
+  if (!top || !visit(snapshotTree(block), top)) lines.clear();
   return lines;
 }
 
@@ -121,65 +116,11 @@ export function snapshotLines(
  * each word: a typed line break next to a soft one leaves the words around them matching.
  */
 function words(text: string): { words: string[]; gaps: number[] } {
-  const list: string[] = [];
-  const gaps: number[] = [];
-  let start = 0;
-  for (let index = 0; index < text.length; index++) {
-    const c = text[index];
-    if (c !== " " && c !== "\n") continue;
-    list.push(text.slice(start, index));
-    gaps.push(index);
-    start = index + 1;
-  }
-  list.push(text.slice(start));
-  return { words: list, gaps };
-}
-
-/** Pairs of a longest common subsequence above this many cells are not searched. */
-const LCS_CELLS = 1_000_000;
-
-/** For every word of `a`, the index of the same word in `b` it is matched with, or -1. */
-function matchWords(a: readonly string[], b: readonly string[]): Int32Array {
-  const match = new Int32Array(a.length).fill(-1);
-  let head = 0;
-  while (head < a.length && head < b.length && a[head] === b[head]) {
-    match[head] = head;
-    head++;
-  }
-  let tail = 0;
-  while (
-    tail < a.length - head &&
-    tail < b.length - head &&
-    a[a.length - 1 - tail] === b[b.length - 1 - tail]
-  ) {
-    match[a.length - 1 - tail] = b.length - 1 - tail;
-    tail++;
-  }
-  const rows = a.length - head - tail;
-  const columns = b.length - head - tail;
-  if (rows === 0 || columns === 0 || (rows + 1) * (columns + 1) > LCS_CELLS) return match;
-  // lengths of the longest common subsequence of the suffixes, then one walk forward
-  const width = columns + 1;
-  const table = new Uint32Array((rows + 1) * width);
-  for (let i = rows - 1; i >= 0; i--) {
-    for (let j = columns - 1; j >= 0; j--) {
-      table[i * width + j] =
-        a[head + i] === b[head + j]
-          ? table[(i + 1) * width + j + 1]! + 1
-          : Math.max(table[(i + 1) * width + j]!, table[i * width + j + 1]!);
-    }
-  }
-  let i = 0;
-  let j = 0;
-  while (i < rows && j < columns) {
-    if (a[head + i] === b[head + j]) {
-      match[head + i] = head + j;
-      i++;
-      j++;
-    } else if (table[(i + 1) * width + j]! >= table[i * width + j + 1]!) i++;
-    else j++;
-  }
-  return match;
+  const boundary = /[ \n]/g;
+  return {
+    words: text.split(boundary),
+    gaps: Array.from(text.matchAll(boundary), (gap) => gap.index),
+  };
 }
 
 /**
@@ -195,7 +136,7 @@ export function keptBreaks(old: SnapshotLines, text: string): KeptBreaks {
     return { soft: new Set(old.breaks), spelling: old.spelling, emphasis };
   const before = words(old.text);
   const after = words(text);
-  const match = matchWords(before.words, after.words);
+  const match = matchingIndices(before.words, after.words, "words");
   const breaks = new Set(old.breaks);
   const soft = new Set<number>();
   const spelling = new Map<number, string>();
