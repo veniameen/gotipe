@@ -28,19 +28,31 @@ As Bob, type `Main` and a space at the start. Click back in Alice’s editor and
 
 **What needs to survive an edit?** [Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
 in your browser. Change Friday to Monday and check the link and the task list.
-For a private plan, download the offline check from the guide. Run the included sample
-in the extracted folder with Node.js 24. No package installation is needed.
+For a private plan, download the offline check from the guide. In the extracted
+folder, use Node.js 24 without installing packages. Pick the edit you need.
+
+**A paragraph.** Replace the path below with your own Markdown file. GoTipe inserts
+`Reviewed ` at the start of one plain paragraph in memory. If you see `SKIP` with
+a suggested line, inspect it before adding its number after the path.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md"
+```
+
+**A checkbox.** Run the included checklist first. For your own plan, replace the
+path and `4` with your file and the line number of a top-level task.
 
 ```sh
 node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
-You should see three `PASS` lines. For your own plan, replace the path and `4` with
-your file and the line number of a top-level task. GoTipe toggles the box in memory,
-reopens the plan and checks every byte. Your original stays on your machine unchanged.
+Look for three `PASS` lines covering the first save, the edit and a save after
+reopening. Both commands compare every byte and leave the original untouched.
+Append `--summary` to omit positions from the output.
 
 [Ask for a first step or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
-before or after installation. The issue is public. Omit file names, paths and private text.
+before or after installation. If you tried your own file, what needed to stay
+intact and did it? The issue is public. Omit file names, paths and private text.
 
 [![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo)
 

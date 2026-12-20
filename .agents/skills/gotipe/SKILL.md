@@ -140,12 +140,16 @@ installing packages. Run
 UTF-8 file (up to 1 MiB), run `node scripts/check-plan.mjs ../PLAN.md`, replacing
 the path. The headless editor inserts one word in memory. It checks the original save,
 the edit and a second save after reopening. No file write or upload is needed.
+If the checker suggests a formatted paragraph, inspect it locally before choosing
+the line. For example, `node scripts/check-plan.mjs "../PLAN.md" 12 --summary`
+tests line 12. Append `--summary` to any file check to omit positions from the result.
+Leave it off to see suggested lines locally.
 
 To test one checkbox with just the original, run
 `node scripts/check-plan.mjs "../PLAN.md" --toggle 4`. Substitute the chosen file and the
 developer's task line, counting from 1 including blank lines. Use a single-line task in
 a top-level checklist. GoTipe toggles the task in memory and checks every byte after
-reopening. Leave the original alone. Append `--summary` to omit positions from the output.
+reopening. Leave the original alone.
 
 To replay the developer's edit, use `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`
 with the original and their edited copy. To check a task, toggle one checkbox between
