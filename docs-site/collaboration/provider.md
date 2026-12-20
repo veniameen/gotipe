@@ -346,6 +346,11 @@ Extract it into a new directory. In `gotipe-local-collaboration`, use Node.js 24
 The browser example and the ZIP use the same React component and MIT GoTipe packages.
 The [remote cursor demo](/docs/collaboration/overview) uses the commercial `BlockEditor`.
 
+The bridge shares edits in memory. To keep them when switching notes,
+[save the full replica before unmounting](/docs/collaboration/offline#keep-edits-across-reloads).
+Try switching immediately after Alice's Undo. Reopening the first note should still
+show Bob's word, `Main`.
+
 To add the example to an existing React and TypeScript app, install the packages below.
 In Vite, add the WASM exclusion to your existing configuration so the development
 server can find the binary.

@@ -64,8 +64,12 @@ the matching file revision separately.
 
 The provider keeps unconfirmed operations in memory only. It does not write to IndexedDB or
 any other storage, so edits the server has not confirmed are lost when the tab closes,
-unless your app saved them. Save the baseline you loaded and its `generation` together
-with the replica's full state:
+unless your app saved them. Keep the baseline you loaded and its `generation` together
+with the replica's full state.
+
+For a small note with one local writer, save on each update. A timer can lose the last
+edit if the user switches documents before it fires. Call the returned function when
+you want to close the note. It retries a failed write and keeps listening on failure.
 
 ```ts title="local-copy.ts"
 import type { CollaborationState } from "@gotipe/collaboration";
@@ -77,30 +81,51 @@ export function keepLocalCopy(
   editor: GoTipeEditor,
   key: string,
   loaded: CollaborationState,
-): () => void {
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  status: HTMLElement,
+): () => boolean {
+  let pending = false;
   const save = () => {
-    const state: CollaborationState = {
-      baseline: loaded.baseline,
-      generation: loaded.generation,
-      // Without options: the full state, which a new replica can start from.
-      updates: [decoder.decode(editor.getCollaborationUpdate())],
-    };
-    localStorage.setItem(key, JSON.stringify(state));
+    try {
+      const state: CollaborationState = {
+        baseline: loaded.baseline,
+        generation: loaded.generation,
+        // Without options: the full state, which a new replica can start from.
+        updates: [decoder.decode(editor.getCollaborationUpdate())],
+      };
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch (error) {
+      pending = true;
+      status.textContent = "Local save failed. Keep this note open and retry.";
+      console.error("Could not save the local copy", error);
+      return;
+    }
+    pending = false;
+    status.textContent = "Saved on this device";
   };
-  const stop = editor.on("update", () => {
-    clearTimeout(timer);
-    timer = setTimeout(save, 500);
-  });
+  const stop = editor.on("update", save);
   return () => {
-    clearTimeout(timer);
+    if (pending) save();
+    if (pending) return false;
     stop();
+    return true;
   };
 }
 
 export function readLocalCopy(key: string): CollaborationState | null {
   const saved = localStorage.getItem(key);
-  return saved ? (JSON.parse(saved) as CollaborationState) : null;
+  if (saved === null) return null;
+  const state: unknown = JSON.parse(saved);
+  if (
+    !state || typeof state !== "object" ||
+    !("baseline" in state) || !state.baseline || typeof state.baseline !== "object" ||
+    Array.isArray(state.baseline) ||
+    !("updates" in state) || !Array.isArray(state.updates)
+  ) throw new Error("Cannot read the local copy");
+  const generation = "generation" in state ? state.generation : undefined;
+  if (generation !== undefined && (typeof generation !== "string" || !generation)) {
+    throw new Error("Invalid local generation");
+  }
+  return { baseline: state.baseline, generation, updates: state.updates };
 }
 ```
 
@@ -115,7 +140,11 @@ import { FullPreset } from "@gotipe/core/presets";
 import { keepLocalCopy, readLocalCopy } from "./local-copy";
 
 const documentId = "doc-123";
-const key = `gotipe:${documentId}`;
+// Use the signed-in account and workspace IDs from your app.
+const key = JSON.stringify(["gotipe", "account-1", "workspace-1", documentId]);
+const status = document.querySelector<HTMLElement>("#local-save");
+const root = document.querySelector<HTMLElement>("#editor");
+if (!status || !root) throw new Error("Missing editor or local save status");
 const getToken = async () => (await fetch("/api/gotipe-token")).text();
 
 async function loadFromCloud(): Promise<CollaborationState> {
@@ -140,12 +169,32 @@ const provider = new CollaborationProvider({
   user: { name: "Alice", color: "#3264ab" },
 });
 provider.connect(editor);
-keepLocalCopy(editor, key, initialState);
-editor.mount(document.querySelector<HTMLElement>("#editor")!);
+const closeCopy = keepLocalCopy(editor, key, initialState, status);
+editor.mount(root);
+
+export function closeDocument(): boolean {
+  if (!closeCopy()) return false;
+  provider.destroy();
+  editor.destroy();
+  return true;
+}
 ```
 
-This code assumes your app renders the blocks in `#editor`. For React, use the
-[`Editor` component](/docs/collaboration/provider#sync-two-react-editors-without-a-server) in place of the last line.
+Give the app a separate `#local-save` status element and an `#editor` container for the
+blocks. Local success says nothing about the server's acknowledgement. If loading or
+replay fails, surface the error and keep the existing copy for recovery.
+
+Call `closeDocument()` **before** switching files. On `false`, keep this document open
+and offer a retry or a way to export the work. On `true`, open the next document with
+its own storage key. In [React](/docs/collaboration/provider#sync-two-react-editors-without-a-server),
+check the result in the switch handler before changing the component key. An effect
+cleanup runs too late to cancel the switch. Use `closeCopy()` for this check in React
+and let the adapter destroy its editor on unmount.
+
+Try this offline with two disposable notes. Add a word in the first note and switch to
+the second immediately. Edit that note and reopen the first. Its new replica should
+show the added word. If you undo the word before leaving, a teammate's edit should
+still be there when you return.
 
 Rules for the stored copy:
 
@@ -156,8 +205,10 @@ Rules for the stored copy:
   different content.
 - Keep `generation` with the copy. Without it the provider falls back to the first
   protocol, whose frames repeat the baseline and cannot carry a large document.
-- The log only grows: it holds every operation since the baseline. Prefer IndexedDB to
-  `localStorage` for large documents.
+- Each write serializes the whole log and blocks the main thread. For large documents,
+  use IndexedDB, serialize writes per key and await the last commit before switching.
+  Coordinate writers across tabs. Independent writes to one key can overwrite each other.
+  Browser storage can be cleared or unavailable. Use it only where local copies are allowed.
 - If the server's baseline changed, because the document was replaced over REST or a
   version was restored, the stored operations no longer apply. The provider stops at the
   handshake and calls `onBaselineReplaced`; drop the local copy and load the document again
