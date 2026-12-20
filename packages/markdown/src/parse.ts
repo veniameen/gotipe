@@ -45,7 +45,7 @@ export interface PNode {
   segs: RawSegment[];
   /** Offsets of the spaces of its own text that are soft line breaks (with segments only). */
   softBreaks?: number[];
-  underscores?: InlineResult["underscores"];
+  emphasis?: InlineResult["emphasis"];
   children: PNode[];
 }
 
@@ -96,7 +96,7 @@ function mk(
 /** Keep the source spellings on the internal node, outside the document and snapshot. */
 function rich(node: PNode, r: InlineResult): PNode {
   if (r.softBreaks.length > 0) node.softBreaks = r.softBreaks;
-  if (r.underscores) node.underscores = r.underscores;
+  if (r.emphasis) node.emphasis = r.emphasis;
   return node;
 }
 

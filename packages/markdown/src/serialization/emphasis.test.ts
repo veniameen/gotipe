@@ -80,3 +80,73 @@ describe("emphasis in a rewritten snapshot block", () => {
     expect(serializeMarkdown(doc).text).toBe("Ask **Sam** and *Sue*.\n");
   });
 });
+
+describe("emphasis around a Markdown link", () => {
+  it.each([
+    "Keep **[guide](./guide.md)**.\nMeet on Friday.",
+    "Meet on Friday.\r\nKeep *[guide](./guide.md)*.",
+    'Keep __[guide](./guide.md "See it")__ on Friday.',
+    "Meet on Friday with _[guide](./guide.md)_.",
+    "Friday **[https://example.org](https://example.org)**.",
+    "Friday **[guide](a)** and [**guide**](b) and **[guide](c)**.",
+    "Friday **[see the \u0060guide\u0060](a)**.",
+    "> [!NOTE]\r\n> Friday **[guide](./guide.md)**",
+    "| Day | Notes |\n| --- | --- |\n| Friday **[guide](a)** | OK |",
+    "# Friday **[guide](a)**",
+    "- Friday **[guide](a)**\n- Two",
+  ])("keeps the original nesting, offsets and second save in %j", (source) => {
+    const { doc, snapshot } = parseMarkdown(source);
+    const block = findBlock(doc, (b) => flatText(b).includes("Friday"));
+    if (!Array.isArray(block.content)) throw new Error("expected rich text");
+    const day = block.content.find((s) => s.text.includes("Friday"))!;
+    day.text = day.text.replace("Friday", "Пн 🐾 e\u0301");
+    const saved = serializeMarkdown(doc, clone(snapshot));
+    expect(saved.text).toBe(source.replace("Friday", "Пн 🐾 e\u0301"));
+    const reopened = parseMarkdown(saved.text);
+    expect(fingerprint(reopened.doc.blocks[0]!)).toBe(fingerprint(doc.blocks[0]!));
+    expect(serializeMarkdown(reopened.doc, reopened.snapshot).text).toBe(saved.text);
+    const label = block.content.find((s) => s.marks.some((m) => m.type === "link"))!;
+    const offset = flatText(block).indexOf(label.text) + 1;
+    const md = textOffsetToMd(saved.map, block.id, offset)!;
+    expect(saved.text[md]).toBe(flatText(block)[offset]);
+    expect(mdOffsetToText(saved.map, md)).toEqual({ blockId: block.id, offset });
+    day.text = day.text.replace("Пн 🐾 e\u0301", "Monday");
+    expect(serializeMarkdown(doc, clone(saved.snapshot)).text).toBe(
+      source.replace("Friday", "Monday"),
+    );
+  });
+
+  it("disables bare autolinks only inside the restored label", () => {
+    const link = "**[https://example.org](https://example.org)**";
+    const { doc, snapshot } = parseMarkdown(`See ${link} today.`);
+    const spans = doc.blocks[0]!.content;
+    if (!Array.isArray(spans)) throw new Error("expected rich text");
+    spans[2]!.text = " or https://example.net";
+    const saved = serializeMarkdown(doc, snapshot);
+    expect(saved.text).toBe(`See ${link} or https\\://example.net`);
+    expect(fingerprint(parseMarkdown(saved.text).doc.blocks[0]!)).toBe(fingerprint(doc.blocks[0]!));
+  });
+
+  it("uses the current destination and title, and never restores a removed link", () => {
+    const { doc, snapshot } = parseMarkdown("Visit **[guide](old)**.");
+    const spans = doc.blocks[0]!.content;
+    if (!Array.isArray(spans)) throw new Error("expected rich text");
+    const label = spans[1]!;
+    label.marks.find((m) => m.type === "link")!.attrs = { href: "new", title: "Now" };
+    expect(serializeMarkdown(doc, snapshot).text).toBe('Visit **[guide](new "Now")**.');
+    label.marks = [{ type: "bold" }];
+    expect(serializeMarkdown(doc, snapshot).text).toBe("Visit **guide**.");
+  });
+
+  it("does not copy the wrapper to another occurrence or an edited label", () => {
+    const { doc, snapshot } = parseMarkdown("Visit **[guide](a)**.");
+    const spans = doc.blocks[0]!.content;
+    if (!Array.isArray(spans)) throw new Error("expected rich text");
+    expect(serializeMarkdown(doc).text).toBe("Visit [**guide**](a).\n");
+    spans.splice(2, 0, { text: " or ", marks: [] }, clone(spans[1]!));
+    expect(serializeMarkdown(doc, snapshot).text).toBe("Visit **[guide](a)** or [**guide**](a).");
+    spans.splice(2, 2);
+    spans[1]!.text = "map";
+    expect(serializeMarkdown(doc, snapshot).text).toBe("Visit [**map**](a).");
+  });
+});

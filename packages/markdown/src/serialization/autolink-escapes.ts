@@ -11,8 +11,9 @@ import type { Unit } from "./inline-types";
  */
 export function escapeAutolinks(units: readonly Unit[], rend: string[]): void {
   for (let k = 0; k < units.length; ) {
-    if (units[k]!.k !== "t") {
-      k++;
+    const first = units[k]!;
+    if (first.k !== "t") {
+      k = first.k === "syn" && first.labelEnd !== undefined ? first.labelEnd : k + 1;
       continue;
     }
     let text = "";

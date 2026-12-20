@@ -47,14 +47,14 @@ export interface RenderOpts {
 function kept(
   block: Block,
   ro: RenderOpts,
-): Pick<InlineOptions, "softBreaks" | "spelling" | "underscores"> {
+): Pick<InlineOptions, "softBreaks" | "spelling" | "emphasis"> {
   const breaks = ro.softBreaks?.(block);
   if (!breaks) return {};
   if (ro.spelling === false) return { softBreaks: breaks.soft };
   return {
     ...(breaks.soft.size ? { softBreaks: breaks.soft } : {}),
     spelling: breaks.spelling,
-    underscores: ro.canonicalEmphasis ? undefined : breaks.underscores,
+    emphasis: ro.canonicalEmphasis ? undefined : breaks.emphasis,
   };
 }
 
@@ -324,7 +324,7 @@ function renderTable(w: Writer, block: Block, indent: string, ro: RenderOpts, no
       cellNode.segs = inline(
         w,
         richContent(cell),
-        { kind: "cell", newline: " ", underscores: kept(cell, ro).underscores },
+        { kind: "cell", newline: " ", emphasis: kept(cell, ro).emphasis },
         ro,
       );
       cellNode.end = w.pos;
@@ -373,7 +373,7 @@ function renderBlock(w: Writer, block: Block, indent: string, ro: RenderOpts): R
         node.segs = inline(
           w,
           spans,
-          { kind: "heading", newline: " ", underscores: lines.underscores },
+          { kind: "heading", newline: " ", emphasis: lines.emphasis },
           ro,
         );
       }

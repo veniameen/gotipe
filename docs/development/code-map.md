@@ -157,9 +157,11 @@ composition and its DOM reconciliation finish; listeners/frame are cleared when 
 editor changes, on destroy, and on unmount.
 
 Markdown emphasis with a source snapshot: `markdown/src/inline-parse.ts` records underscore
-pairs while reading source ranges. `serialization/emphasis.ts` matches unchanged UTF-16 ranges
-by mark type. `inline-serialize.ts` checks word boundaries and `renderVerified` retries canonical
-markers if a preserved spelling changes the parse. The snapshot format stays the same.
+pairs and emphasis around a single explicit link. `serialization/emphasis.ts` matches unchanged
+UTF-16 ranges by mark type. `serialization/inline-units.ts` applies each hint at most once
+and writes the current link attributes. `inline-serialize.ts` checks word boundaries and
+`renderVerified` retries canonical nesting and markers if a preserved spelling changes the parse.
+The snapshot format stays the same.
 
 Markdown line breaks (D-88): a soft break is read as a space in both readers
 (`markdown/src/grammar/inline.ts`, `crates/gotipe-export/src/markdown_parse/inline.rs`);

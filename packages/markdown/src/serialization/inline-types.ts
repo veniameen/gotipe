@@ -1,4 +1,4 @@
-import type { UnderscoreIndex } from "./emphasis";
+import type { EmphasisIndex } from "./emphasis";
 
 /**
  * Where the inline content is written:
@@ -13,8 +13,8 @@ export type InlineKind = "block" | "midline" | "heading" | "cell" | "alt";
 
 export interface InlineOptions {
   kind: InlineKind;
-  /** Matched underscore pairs in this block's text, keyed by mark and UTF-16 range. */
-  underscores?: UnderscoreIndex;
+  /** Matched emphasis spellings in this block's text, keyed by mark and UTF-16 range. */
+  emphasis?: EmphasisIndex;
   eol: string;
   /**
    * A line ending with the continuation prefix: after a `\` for a line break ("\n") of `block`
@@ -54,7 +54,7 @@ export type Unit =
   /** A line break ("\n"), or a space that the source wrote as a line ending (`soft`). */
   | { k: "nl"; ti: number; soft?: true }
   /** Syntax; `math` marks the `$` that opens (1) or closes (2) an inline formula. */
-  | { k: "syn"; s: string; math?: 1 | 2 }
+  | { k: "syn"; s: string; math?: 1 | 2; labelEnd?: number }
   /**
    * Source written as is for `len` characters of text (as many as it has when omitted);
    * `emoji` marks a custom emoji, which no letter or digit may touch.

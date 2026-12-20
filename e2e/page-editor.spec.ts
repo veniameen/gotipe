@@ -78,6 +78,19 @@ test.describe('PageEditor showcase', () => {
     ));
   });
 
+  test('editing a wrapped paragraph keeps emphasis outside its link through undo', async ({ page }) => {
+    const markdown = '# Notes\n\nSee **[guide](./guide.md)**.\nMeet on Friday.';
+    await page.waitForFunction(() => typeof window.__GOTIPE_PAGE_EXAMPLE__?.setMarkdown === 'function');
+    await page.evaluate((text) => window.__GOTIPE_PAGE_EXAMPLE__!.setMarkdown(text), markdown);
+    const body = '[data-gotipe-page] [data-block-type="paragraph"]';
+    await expect(page.locator(body)).toHaveText('See guide. Meet on Friday.');
+    await caretToEnd(page, body);
+    await page.keyboard.type(' Later.');
+    await expect.poll(() => source(page).textContent()).toBe(markdown + ' Later.');
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect.poll(() => source(page).textContent()).toBe(markdown);
+  });
+
   test('Unicode input lands once, with native IME composition in Chromium', async ({ page, browserName }) => {
     await caretToEnd(page, '[data-block-type="todoItem"] [data-gotipe-todo-content]', 2);
     await page.keyboard.type(' — отдельно');

@@ -46,7 +46,7 @@ const PAGE = [
   "const a = 1;",
   "```",
   "",
-  "Last __paragraph__.",
+  "Last __paragraph__. See **[guide](guide.md)**.",
   "",
 ].join("\n");
 

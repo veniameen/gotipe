@@ -54,6 +54,15 @@ function verificationTiers(block: Block): number[] | null {
   return marks ? [1, 2] : [1];
 }
 
+/** Both the snapshot and the rendered block use the document's custom emoji registry. */
+function readerAtoms(
+  block: Block,
+  emoji?: Readonly<Record<string, string>>,
+): InlineAtoms | undefined {
+  const atoms = atomsIn(block);
+  return emoji ? { ...atoms, customEmoji: { ...emoji } } : (atoms ?? undefined);
+}
+
 /**
  * Render a top-level block; the output is re-parsed and the first rendering
  * strategy that round-trips (same fingerprint) wins.
@@ -66,15 +75,13 @@ function renderVerified(
     "dividerAlt" | "markerOverride" | "emoji" | "softBreaks" | "spelling"
   > = {},
 ): { md: string; node: RNode } {
-  const emoji = options.emoji ?? atomsIn(block)?.customEmoji;
+  const atoms = readerAtoms(block, options.emoji);
+  const emoji = atoms?.customEmoji;
   const extra = emoji ? { ...options, emoji } : options;
   const tiers = verificationTiers(block);
   if (!tiers) return renderTop(block, { eol, tier: 1, ...extra });
   // Atoms are read back when asked for, with the reader's own keys: compare what is carried.
   // Custom emoji are read with every name the document registers.
-  const found = atomsIn(block);
-  const atoms =
-    found || emoji ? { ...found, ...(emoji ? { customEmoji: { ...emoji } } : {}) } : undefined;
   const print = (b: Block): string => fingerprint(asWritten(atoms ? carried(b) : b));
   const target = print(block);
   const readsBack = (md: string): boolean => {
@@ -86,13 +93,13 @@ function renderVerified(
     const r = renderTop(block, { eol, tier, ...extra });
     if (!first) first = r;
     if (readsBack(r.md)) return r;
-    // A changed delimiter run can have a different parse. Retry stars before switching to tags.
+    // A changed delimiter run can have a different parse. Retry canonical nesting and markers before using tags.
     if (tier < 2 && options.softBreaks && options.spelling !== false) {
-      let underscores = false;
+      let emphasis = false;
       walkBlocks(block, (b) => {
-        if (options.softBreaks?.(b)?.underscores) underscores = true;
+        if (options.softBreaks?.(b)?.emphasis) emphasis = true;
       });
-      if (underscores) {
+      if (emphasis) {
         const retry = renderTop(block, { eol, tier, ...extra, canonicalEmphasis: true });
         if (retry.md !== r.md && readsBack(retry.md)) return retry;
       }
@@ -151,10 +158,7 @@ function keptLines(
   block: Block,
   emoji: Readonly<Record<string, string>> | undefined,
 ): RenderOpts["softBreaks"] {
-  const found = atomsIn(block);
-  const atoms =
-    found || emoji ? { ...found, ...(emoji ? { customEmoji: { ...emoji } } : {}) } : undefined;
-  const lines = snapshotLines(text, old, atoms);
+  const lines = snapshotLines(text, old, readerAtoms(block, emoji));
   if (lines.size === 0) return undefined;
   const cache = new Map<string, KeptBreaks | undefined>();
   return (inner) => {

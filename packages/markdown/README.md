@@ -89,6 +89,10 @@ For each top-level block of `doc`:
    tries its original underscores. For example, adding `Now ` to `Ask __Sam__` gives
    `Now Ask __Sam__`. Removing the space before the name gives `Ask**Sam**` because
    underscores inside a word would lose the bold mark.
+   The writer also tries to keep bold or italic markers outside a single explicit link.
+   For example, changing Friday to Monday in `See **[guide](guide.md)** on Friday.`
+   keeps `**[guide](guide.md)**`. The current link supplies its destination and title.
+   A changed label or a new word boundary can still require different syntax.
    A soft break is a space in the document, so the writer reads the block's old source from the
    snapshot again and writes a space back as the line ending it was while the words around it
    are still there (`serialization/line-breaks.ts`): an edit rewrites only the lines it touches.

@@ -1,5 +1,6 @@
 import { EMOJI_NAME, isAtom, mathWritable, mentionHref, mentionLabel } from "../atoms";
 import { cssColor } from "../inline-html";
+import type { EmphasisHint } from "../inline-parse";
 import { linkAttrs, markKey } from "../model";
 import type { Mark, Span } from "../types";
 import { pairKey } from "./emphasis";
@@ -139,7 +140,7 @@ function emphasisPair(type: string): EmoPair | null {
 
 function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
   const units: Unit[] = [];
-  const used = o.underscores ? new Set<number>() : undefined;
+  const used = o.emphasis ? new Set<EmphasisHint>() : undefined;
   const leaves = (node: MarkNode): Leaf[] =>
     node.children.flatMap((child) => (child.leaf ? [child] : leaves(child)));
   /** The length of the block's text: an image that is all of it is written apart. */
@@ -240,6 +241,23 @@ function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
     }
     return true;
   };
+  // For equal extents the tree normally puts the link first. Only invert that
+  // nesting for a matched pair enclosing a single explicit link in the source.
+  const matchedPair = (node: MarkNode, outsideLink = false): EmoPair | null => {
+    const type = node.mark.type;
+    const pair = emphasisPair(type);
+    if (pair && o.emphasis && used && type !== "strikethrough") {
+      const inner = leaves(node);
+      const last = inner[inner.length - 1]!;
+      const hint = o.emphasis.get(pairKey(type, inner[0]!.ti, last.ti + last.span.text.length));
+      if (hint && !used.has(hint) && (!outsideLink || hint.wrapsLink)) {
+        used.add(hint);
+        if (hint.underscore) pair.delim = "_".repeat(pair.delim.length);
+        return pair;
+      }
+    }
+    return outsideLink ? null : pair;
+  };
   const emit = (node: MarkNode): void => {
     for (const child of node.children) {
       if (child.leaf) {
@@ -248,19 +266,8 @@ function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
       }
       if (isAtom(child.mark) && emitAtom(child)) continue;
       const type = child.mark.type;
-      const pair = emphasisPair(type);
+      const pair = matchedPair(child);
       if (pair) {
-        if (o.underscores && used && type !== "strikethrough") {
-          const inner = leaves(child);
-          const last = inner[inner.length - 1]!;
-          const id = o.underscores.get(
-            pairKey(type, inner[0]!.ti, last.ti + last.span.text.length),
-          );
-          if (id !== undefined && !used.has(id)) {
-            used.add(id);
-            pair.delim = "_".repeat(pair.delim.length);
-          }
-        }
         units.push({ k: "emo", pair, open: true });
         emit(child);
         units.push({ k: "emo", pair, open: false });
@@ -320,8 +327,15 @@ function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
         return;
       }
     }
-    units.push({ k: "syn", s: "[" });
-    emit(node);
+    const wrapper = only && !only.leaf && o.emphasis ? only : undefined;
+    const pair = wrapper && matchedPair(wrapper, true);
+    if (pair) units.push({ k: "emo", pair, open: true });
+    const bracket: Unit = { k: "syn", s: "[" };
+    units.push(bracket);
+    emit(pair ? wrapper : node);
+    // The reader disables bare autolinks inside a label. Keep a restored
+    // [https://…](…) label literal without bypassing other character escapes.
+    if (pair) bracket.labelEnd = units.length;
     let dest = linkDestination(href);
     if (o.kind === "cell") dest = dest.replace(/\|/g, "\\|");
     let tail = `](${dest}`;
@@ -331,6 +345,7 @@ function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
       tail += ` ${t}`;
     }
     units.push({ k: "syn", s: `${tail})` });
+    if (pair) units.push({ k: "emo", pair, open: false });
   };
   emit(root);
   return units;

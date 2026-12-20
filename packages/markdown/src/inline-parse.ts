@@ -23,9 +23,11 @@ export interface InlineFlags {
   inCell: boolean;
 }
 
-/** Text range of an emphasis pair the reader actually parsed from underscores. */
-export interface UnderscorePair {
+/** Source spelling that flat marks omit. Offsets refer to the block text. */
+export interface EmphasisHint {
   type: "bold" | "italic";
+  underscore: boolean;
+  wrapsLink: boolean;
   from: number;
   to: number;
 }
@@ -41,7 +43,7 @@ export interface InlineResult {
    * Found through the segments, so only when they are computed.
    */
   softBreaks: number[];
-  underscores?: UnderscorePair[];
+  emphasis?: EmphasisHint[];
 }
 
 const BR_RE = /^<br[ \t]*\/?>$/i;
@@ -55,7 +57,7 @@ class Builder {
   text = "";
   segs: RawSegment[] = [];
   softBreaks: number[] = [];
-  underscores?: UnderscorePair[];
+  emphasis?: EmphasisHint[];
   private atoms = 0;
 
   atom(type: string, attrs?: Record<string, unknown>): Mark {
@@ -141,7 +143,7 @@ export function parseInline(
     text: b.text,
     segs: b.segs,
     softBreaks: b.softBreaks,
-    underscores: b.underscores,
+    emphasis: b.emphasis,
   };
 }
 
@@ -272,9 +274,15 @@ function walkNode(
         range?.[1] ?? 0,
         noSegs,
       );
-      if (wantSegs && type !== "strikethrough" && ctx.src[range[0]] === "_") {
-        b.underscores ??= [];
-        b.underscores.push({ type, from, to: b.text.length });
+      if (wantSegs && type !== "strikethrough") {
+        const underscore = ctx.src[range[0]] === "_";
+        const only = node.children.length === 1 ? node.children[0] : undefined;
+        const linkStart = only?.type === "link" ? startOf(only, ctx) : null;
+        const wrapsLink = linkStart !== null && ctx.src[linkStart] === "[";
+        if (underscore || wrapsLink) {
+          b.emphasis ??= [];
+          b.emphasis.push({ type, from, to: b.text.length, underscore, wrapsLink });
+        }
       }
       return;
     }
@@ -379,9 +387,9 @@ export function trimInlineStart(r: InlineResult, k: number): InlineResult {
     text: r.text.slice(k),
     segs,
     softBreaks: r.softBreaks.filter((at) => at >= k).map((at) => at - k),
-    underscores: r.underscores
+    emphasis: r.emphasis
       ?.filter((pair) => pair.from >= k)
-      .map(({ type, from, to }) => ({ type, from: from - k, to: to - k })),
+      .map((pair) => ({ ...pair, from: pair.from - k, to: pair.to - k })),
   };
 }
 
