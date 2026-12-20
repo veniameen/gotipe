@@ -513,9 +513,22 @@ If you see **REVIEW**, check the first difference before accepting the save.
 A checked box can look right even when another line has changed. **SKIP** means
 the edit is still unverified. You can add `--summary` here too.
 
-**Replay a wording change.** Use the same command with a fresh copy. Change
-`Ship Friday.` to `Ship Monday.` or try a plan that contains only a list.
-Start with two tasks and change just the second “Ask” to “Tell” in your copy.
+**Edit one word in a wrapped paragraph.** An agent can split a paragraph
+across several lines in the file. Try the same command with two copies of
+this paragraph. Change only `Friday` to `Monday` in the second copy.
+
+```md
+Review [the plan](./plan.md) before the meeting
+on Friday and bring the checklist.
+```
+
+Look for `PASS your edit on line 2` and `PASS reopen and save again`. The
+line break and link must survive. Edit plain text on one source line. Leave
+the wrapping unchanged. The one-file insertion check still needs a single-line
+paragraph. [Try this on a file of agent instructions](https://github.com/veniameen/gotipe-react-markdown-example#check-agentsmd-or-skillmd).
+
+**Replay a wording change in a list.** Start with two tasks and change just
+the second “Ask” to “Tell” in your copy.
 
 ```md
 - [ ] Ask **Sam** about [the build](./build.md).
@@ -524,8 +537,8 @@ Start with two tasks and change just the second “Ask” to “Tell” in your 
 
 Look for `PASS your edit on line 2` and `PASS reopen and save again`. Edit the
 leading plain text of a single-line paragraph or top-level list item. Keep the
-bullet, number, checkbox, formatting and links intact for a wording change. A nested or multiline
-item, identical copies and changes to multiple lines give **SKIP**. Read the
+bullet, number, checkbox, formatting and links intact. A nested or multiline
+list item, identical copies and changes to multiple lines give **SKIP**. Read the
 hint and keep the original task open.
 
 Try the same edit with `__Sam__` on both lines. The writer in

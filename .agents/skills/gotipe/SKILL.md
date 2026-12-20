@@ -155,7 +155,9 @@ To replay the developer's edit, use `node scripts/check-plan.mjs ../PLAN.md --ex
 with the original and their edited copy. To check a task, toggle one checkbox between
 `[ ]` and `[x]` on a single-line top-level task. Keep its label intact. To test a wording
 change instead, edit the leading plain text of one single-line paragraph or top-level
-list item and keep all markers intact. For two saves without editing, use `--roundtrip`.
+list item and keep all markers intact. In a wrapped paragraph, change one plain word
+on one source line and preserve the line breaks. Use `--expect` with both copies.
+A multiline list item stays outside this check. For two saves without editing, use `--roundtrip`.
 
 Report PASS only for the tested operation. On REVIEW, give the location of the first unexpected
 change, which may be on an earlier line. On SKIP, share the hint and leave the requested edit
