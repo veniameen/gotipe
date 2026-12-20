@@ -11,6 +11,9 @@ and files are shown read-only; their editing UI is the separate `@gotipe/react/m
 entry. It ships no CSS. The ready [BlockEditor](/docs/ui/block-editor) and
 [PageEditor](/docs/ui/page-editor) are built on it.
 
+Already have a Markdown plan? [Check one edit on a local copy](#check-your-own-markdown-plan)
+with Node.js 24 before installing React. The check leaves the original file untouched.
+
 To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-react/)
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 Both use the [commercial UI and theme](/docs/resources/licensing#commercial).
