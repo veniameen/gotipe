@@ -61,6 +61,20 @@ Reopen **a.md**. You should see **Draft A1** in the editor. In the saved
 Markdown below it, look for both edits and the original YAML titles, `Alpha`
 and `Beta`. The demo keeps both files in memory. Refreshing resets them.
 
+To check a private file before installing the component,
+[download the offline check](https://gotipe.com/docs/frameworks/react/#check-your-own-markdown-plan).
+From the extracted folder, run the included sample with Node.js 24.
+
+```sh
+node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
+```
+
+Look for three `PASS` lines. To try your own file, replace the path and `4` with
+the file path and the line number of a top-level task. The checker toggles the
+box in memory and verifies that only the marker changes, even after reopening.
+It leaves your file untouched. For a different edit, use `--expect` with a
+second copy containing the change you want.
+
 For an existing React 18+ TypeScript app, install all three dependencies of
 [the file component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx).
 
@@ -80,9 +94,6 @@ Pass the latest saved text as `source` when you reopen that file. Changing
 passes the open file's [source snapshot](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter)
 to `serializeMarkdown` and keeps the returned snapshot for the next edit.
 `editor.getMarkdown()` exports canonical Markdown without the YAML front matter.
-To see exactly what changes on the first save,
-[compare two copies locally](https://gotipe.com/docs/frameworks/react/#check-your-own-markdown-plan)
-with `--expect`.
 
 ## API
 

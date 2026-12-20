@@ -6,7 +6,7 @@
 
 <p align="center">
   A block editor for apps that store Markdown.<br>
-  Edit the document. Keep the Markdown diff focused.
+  Edit together. Keep the Markdown diff focused.
 </p>
 
 <p align="center">
@@ -20,13 +20,25 @@
 Look at the Markdown pane. Only `[ ]` should change to `[x]`. On a phone, switch to **Markdown**
 after checking the box.
 
+[Try collaborative editing in React](https://gotipe.com/examples/react-collaboration/).
+Two editors share a note in one tab. As Alice, type a space and `at six` after `doors open`.
+As Bob, type `Main` and a space at the start. Click back in Alice’s editor and press
+**Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
+[Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
+
 **What needs to survive an edit?** [Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
 in your browser. Change Friday to Monday and check the link and the task list.
-For a private plan, download the offline check from the guide. With Node.js 24,
-run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4` in the extracted folder.
-Use your path and the line number of one top-level task. GoTipe toggles the box
-in memory, reopens the plan and checks every byte. No installation or second
-file is needed. Your original stays on your machine and never changes.
+For a private plan, download the offline check from the guide. Run the included sample
+in the extracted folder with Node.js 24. No package installation is needed.
+
+```sh
+node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
+```
+
+You should see three `PASS` lines. For your own plan, replace the path and `4` with
+your file and the line number of a top-level task. GoTipe toggles the box in memory,
+reopens the plan and checks every byte. Your original stays on your machine unchanged.
+
 [Ask for a first step or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
 before or after installation. The issue is public. Omit file names, paths and private text.
 
@@ -99,11 +111,6 @@ Compare a 203-character string with the Markdown source, then check the two rows
 [Render saved GoTipe JSON to HTML and plain text in Node.js](https://github.com/veniameen/gotipe-node-render-example).
 The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
 after installing the example's dependencies.
-
-[Sync two React editors without a server](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
-[Try it in your browser](https://gotipe.com/examples/react-collaboration/). Add a time as Alice
-and a word as Bob, then undo Alice's edit. Bob's word stays in both editors.
-The demo and downloadable Vite project use the same MIT packages.
 
 [Merge two offline edits in Rust](https://github.com/veniameen/gotipe-collaboration-restore-example/tree/main/rust).
 Two peers type into the same paragraph. Deliver an update twice and check that each word appears once.
