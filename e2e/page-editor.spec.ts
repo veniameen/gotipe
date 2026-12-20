@@ -80,10 +80,14 @@ test.describe('PageEditor showcase', () => {
 
   test('editing a wrapped paragraph keeps emphasis outside its link through undo', async ({ page }) => {
     const markdown = '# Notes\n\nSee **[guide](./guide.md)**.\nMeet on Friday.';
-    await page.waitForFunction(() => typeof window.__GOTIPE_PAGE_EXAMPLE__?.setMarkdown === 'function');
+    await page.waitForFunction(() =>
+      typeof window.__GOTIPE_PAGE_EXAMPLE__?.setMarkdown === 'function' &&
+      typeof window.__GOTIPE_EDITOR__?.getJSON === 'function',
+    );
     await page.evaluate((text) => window.__GOTIPE_PAGE_EXAMPLE__!.setMarkdown(text), markdown);
     const body = '[data-gotipe-page] [data-block-type="paragraph"]';
-    await expect(page.locator(body)).toHaveText('See guide. Meet on Friday.');
+    // Wait for the example's two original paragraphs to be replaced together.
+    await expect(page.locator(body)).toHaveText(['See guide. Meet on Friday.']);
     await caretToEnd(page, body);
     await page.keyboard.type(' Later.');
     await expect.poll(() => source(page).textContent()).toBe(markdown + ' Later.');
