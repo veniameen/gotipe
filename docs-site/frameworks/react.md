@@ -402,9 +402,34 @@ and run the check without installing packages. If you already installed the
 [React autosave project](#react-markdown-editor-with-autosave), the same
 commands work there.
 
-**Toggle a checkbox with one file.** To check a task in the four-line
-example, save it as `PLAN.md` next to the extracted folder. For your own plan,
-replace the path and `4` with the task’s line number. Count from 1, including blank lines. Pick a single-line task in a top-level checklist.
+To save a checklist without editing it, use `--roundtrip` for two saves
+without edits. To test a change, pick a paragraph or a checkbox.
+
+**Check a paragraph in your own file.** Replace the path with a local
+UTF-8 Markdown file up to 1 MiB. Keep the quotes around paths with spaces.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md"
+```
+
+GoTipe inserts “Reviewed” and a space at the start of one plain paragraph
+in memory. Three **PASS** lines cover the first save, the insertion and
+a save after reopening. If you see **SKIP** with a suggested line, inspect
+the paragraph before choosing it. To try line 12 and hide positions, run
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" 12 --summary
+```
+
+**Toggle a checkbox with one file.** The ZIP includes the four-line example
+in `samples/CHECKLIST.md`. Try the second task from the extracted folder.
+
+```sh
+node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
+```
+
+For your own file, replace the path and `4` with the task’s line number.
+Count from 1, including blank lines. Pick a single-line task in a top-level checklist.
 
 ```sh
 node scripts/check-plan.mjs "../PLAN.md" --toggle 4
@@ -425,20 +450,21 @@ PASS reopen and save again
 marked `[X]` may come back with a lowercase `x` even though you edited a
 different line. **SKIP** leaves the edit unverified. Check the line number
 and avoid nested tasks, multiline items and lists mixing tasks and plain
-bullets. To omit positions from the output, add `--summary`. Nothing is sent.
-If your checker lacks `--toggle`, extract the latest ZIP into a fresh folder.
+bullets. To omit positions from any file check, add `--summary` at the end.
+Nothing is sent. Run again without it for local line suggestions. If the checker
+prints usage for a command above, extract the latest ZIP into a fresh folder.
 
-**Save a checklist without editing it.** To compare two saves without edits
-against the original bytes, use the same path with `--roundtrip`.
+**Check an unchanged save.** To compare both saves against the original
+bytes, run
 
 ```sh
 node scripts/check-plan.mjs ../PLAN.md --roundtrip
 ```
 
 Look for `PASS open and save` and `PASS reopen and save again`. Both lines
-refer to the unchanged file. To test an edit, use `--toggle` or compare two copies.
+refer to the unchanged file. You still need a separate check for an edit.
 
-**Try a paragraph instead.** Start with the included sample.
+**Try a paragraph in the built-in sample.** Run the checker without a file.
 
 ```sh
 node scripts/check-plan.mjs
@@ -452,16 +478,8 @@ PASS one insertion on line 10
 PASS reopen and save again
 ```
 
-Replace `../PLAN.md` with the path to your own UTF-8 file (up to 1 MiB).
-
-```sh
-node scripts/check-plan.mjs ../PLAN.md
-```
-
 The [script](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/scripts/check-plan.mjs)
-checks the first save without edits, inserts the word “Reviewed” and a space at the
-start of one plain paragraph, then opens and saves the result again. It compares
-the entire file against the expected bytes in memory. It never writes or uploads the file.
+checks the same insertion as it does on a local file. It never writes or uploads the file.
 
 - **PASS** on all three steps means this edit left the rest of the file intact.
 - **REVIEW** gives the first unexpected difference. Byte and line numbers start at 1.
