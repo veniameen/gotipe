@@ -357,7 +357,8 @@ The source snapshot kept the YAML header and its three CRLF line endings.
 
 ### Check your own Markdown plan
 
-Will an edit to a local Markdown plan change the list below it?
+How can I check my Markdown plan without uploading it? Use the offline check
+below on a local copy. The browser exercise uses a four-line sample.
 
 **Try one sentence in the browser.** [Open the Markdown editor](https://gotipe.com/#try-markdown)
 in another tab. Replace the sample in **Markdown** with these four lines. On a
@@ -439,19 +440,33 @@ node scripts/check-plan.mjs ../PLAN.md --roundtrip
 Look for `PASS open and save` and `PASS reopen and save again`. Both lines
 refer to the unchanged file. To test a change to a task, use the two copies below.
 
-**Replay your own edit.** Make a separate copy of the original file. In the copy,
-change one phrase, for example `Ship Friday.` to `Ship Monday.` above a task list.
-Keep the encoding and line endings the same. From the extracted folder, run
+**Toggle a checkbox in your own file.** Make a separate copy of the original.
+In the copy, check a task by changing `[ ]` to `[x]`, or reverse that change to
+uncheck it. Pick one single-line task in a top-level checklist. Keep the label,
+encoding and line endings the same. From the extracted folder, run
 
 ```sh
-node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md
+node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md"
 ```
 
-GoTipe opens the original and replaces the changed span in memory. The script
-compares every byte of the result with your edited copy, then reopens the result
-and checks again. Neither file is modified.
+GoTipe opens the original and changes that task's checked state in memory.
+The script compares every byte with your edited copy, reopens the result
+and checks again. Neither file is modified. For the four lines above, checking
+the second task should give these three results.
 
-With `--expect`, you can also check a plan that contains only a list.
+```text
+PASS open and save
+PASS your edit on line 4
+PASS reopen and save again
+```
+
+If you see **REVIEW**, check the first difference before accepting the save.
+A checked box can look right even when another line has changed. **SKIP** means
+the edit is still unverified. If your copy of the checker predates checkbox
+support, download the ZIP above again and extract it in a fresh folder.
+
+**Replay a wording change.** Use the same command with a fresh copy. Change
+`Ship Friday.` to `Ship Monday.` or try a plan that contains only a list.
 Start with two tasks and change just the second “Ask” to “Tell” in your copy.
 
 ```md
@@ -461,7 +476,7 @@ Start with two tasks and change just the second “Ask” to “Tell” in your 
 
 Look for `PASS your edit on line 2` and `PASS reopen and save again`. Edit the
 leading plain text of a single-line paragraph or top-level list item. Keep the
-bullet, number, checkbox, formatting and links intact. A nested or multiline
+bullet, number, checkbox, formatting and links intact for a wording change. A nested or multiline
 item, identical copies and changes to multiple lines give **SKIP**. Read the
 hint and keep the original task open.
 
