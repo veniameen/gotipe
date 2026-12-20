@@ -83,6 +83,47 @@ Try loading a new revision without typing. Wait longer than the save delay
 and check that no write ran. Then edit a word, switch to source, add a second
 word and wait again. Both edits should still be there.
 
+### Check for unsaved edits before a disk reload
+
+You tick a checkbox in a Markdown file. An agent changes Friday to Thursday
+on disk. If your file watcher reloads the file before the next animation frame,
+the last `onChange` can still show an unchecked task. The reload can undo your
+tick before you press Save.
+
+Keep the last shared file text as `saved`. When a read finishes, first check
+that it still belongs to the open file and the latest requested revision.
+Then compare the incoming text with the editor's current draft.
+
+```ts title="check-disk-change.ts"
+import type { PageEditorHandle } from "@gotipe/block-editor";
+
+export function checkDiskChange(page: PageEditorHandle, saved: string, disk: string) {
+  const local = page.flush();
+  if (local === disk) return { action: "adopt" } as const;
+  if (disk === saved) return { action: "keep" } as const;
+  if (local === saved) return { action: "reload", text: disk } as const;
+  return { action: "conflict", local, disk } as const;
+}
+```
+
+With the editor ready, run
+`const result = checkDiskChange(page.current, saved, disk)`.
+`flush()` can call `onChange` synchronously. Let that callback update the draft
+without writing to disk. Pause any queued autosave until you have a decision.
+
+| Action | What the host does |
+| --- | --- |
+| `adopt` | Record the new disk revision as saved. The editor already has its text. |
+| `keep` | Leave the local edit in place. Record the observed disk revision if it changed without a change in text. |
+| `reload` | Pass the new text to `page.current.setMarkdown(result.text)` and update the host's saved text and revision. |
+| `conflict` | Keep the editor open. Retain the saved, local and disk versions for review. |
+
+In the task example, expect `conflict`. The local version has the tick. The disk
+version has Thursday. Check both versions before choosing how to combine them.
+If you wait for a decision, read the current draft and revision again before
+applying it. The comparison alone cannot prevent another writer changing the
+file between the read and the write.
+
 ## The Markdown session
 
 - **Loading.** `markdown` is parsed when the editor is created. Later, a value that differs
