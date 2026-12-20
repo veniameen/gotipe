@@ -70,10 +70,11 @@ installation is needed. Run `node scripts/check-plan.mjs`, then
 in-memory insertion and reopens the plan. To check two saves without edits, run
 `node scripts/check-plan.mjs ../PLAN.md --roundtrip`. This also works for a checklist
 with no plain paragraph. An edit still needs its own check.
-If the developer supplies an original and an edited
-copy, run `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md` to replay the change
-in the leading plain text of one single-line paragraph or top-level list item. Keep checkboxes
-and markup unchanged. On SKIP report the hint and leave the requested edit unverified.
+If the developer supplies an original and an edited copy, run
+`node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`. Replay either one
+checkbox change (`[ ]` to `[x]` or back) in a single-line top-level task or an edit
+in the leading plain text of one single-line paragraph or top-level list item.
+Keep everything else unchanged. On SKIP report the hint and leave the requested edit unverified.
 Report unexpected differences without sharing file contents or paths. See the [React guide](https://gotipe.com/docs/frameworks/react.md) for eligible lines.
 
 For an existing React TypeScript app with shadcn/ui, inspect the MIT

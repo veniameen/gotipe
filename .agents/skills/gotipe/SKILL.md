@@ -142,9 +142,10 @@ the path. The headless editor inserts one word in memory. It checks the original
 the edit and a second save after reopening. No file write or upload is needed.
 
 To replay the developer's edit, use `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`
-with the original and their edited copy. Change only the leading plain text of one single-line
-paragraph or top-level list item. Preserve markers, checkboxes and links. For two saves without
-editing, use `--roundtrip`.
+with the original and their edited copy. To check a task, toggle one checkbox between
+`[ ]` and `[x]` on a single-line top-level task. Keep its label intact. To test a wording
+change instead, edit the leading plain text of one single-line paragraph or top-level
+list item and keep all markers intact. For two saves without editing, use `--roundtrip`.
 
 Report PASS only for the tested operation. On REVIEW, give the location of the first unexpected
 change, which may be on an earlier line. On SKIP, share the hint and leave the requested edit
