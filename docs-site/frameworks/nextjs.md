@@ -86,6 +86,9 @@ Undo history starts fresh after a reload. For a database, check access in your a
 and keep a separate document ID and revision for each save. The starter sends no edits
 to a server.
 
+### Get help with a missing draft
+
+Did you reload the same tab or open a new one? Try the same tab first.
 [Report a different result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Next.js%20draft%20reload)
 with the page you opened, your browser and the sample text you saw after reload.
 For a local run, include your Next.js version. Leave private documents out of the public issue.

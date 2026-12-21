@@ -133,4 +133,14 @@ your app
 | Save a shared Markdown file after offline edits | [Reopen a collaborative Markdown file](/docs/collaboration/overview#reopen-a-collaborative-markdown-file) |
 | Render documents on a server | [Server rendering](/docs/conversion/server) |
 
+## Help, feedback and problem reports
+
+Contact us on GitHub. These forms are public. Omit private text, paths and credentials.
+
+- [Ask an integration question](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml) before you install. What should the first save preserve?
+- [Send feedback](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml). Share a result from the example or your own file.
+- [Report a bug](https://github.com/veniameen/gotipe/issues/new?template=bug_report.yml). Describe the issue and how to reproduce it.
+
+[Report a vulnerability privately](/docs/resources/security#report-a-vulnerability).
+
 Next: [install the packages](/docs/getting-started/installation).

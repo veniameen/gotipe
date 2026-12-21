@@ -60,10 +60,11 @@ keeps the selection in the editor until the click runs the command. The button r
 
 To add Undo and Redo, see the [toolbar in NotesEditor.vue](https://github.com/veniameen/gotipe-vue-headless-example/blob/8af552dad1eb6eb43c874d55bea0c742e4dc63cf/src/NotesEditor.vue).
 
-If Bold affects the wrong word, try the sample sentence above and check whether
-the selection disappears when you press the button. In a
-[public Vue question on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml),
-include your browser version and which words changed.
+### Why did Bold change the wrong word?
+
+Try the sample sentence above. Does the selection disappear when you press the button?
+For help, [ask a Vue question on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Include your browser version and which words changed. The issue is public, so use the sample text.
 
 ## API
 
