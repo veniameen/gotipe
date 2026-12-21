@@ -174,9 +174,19 @@ list item and keep all markers intact. In a wrapped paragraph, change one plain 
 on one source line and preserve the line breaks. Use `--expect` with both copies.
 A multiline list item stays outside this check. For two saves without editing, use `--roundtrip`.
 
-A passing replay checks the edit against the supplied original. If another writer
-may have changed the file, compare the version opened with the latest saved copy
-before suggesting a write. The host must check the revision as part of the write.
+If an agent changed only the YAML front matter while the developer edited the
+body, use the three existing copies. Start with the version they opened, put
+their draft after `--expect` and the current disk copy after `--latest`.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --latest "../LATEST.md" --summary
+```
+
+The draft must keep the original header. If the disk copy changes even a final
+newline in the body, stop and compare locally. Three passes mean the edit
+survived reopening with the newer header in memory. All files stay untouched.
+Confirm the edit still makes sense with the new metadata. For any save, the
+host must check the revision as part of the write and stop if it changed.
 
 For an edit, require all three passes (original save, edit, reopened save).
 `PASS open and save` alone says nothing about the edit. On REVIEW, give the first unexpected
