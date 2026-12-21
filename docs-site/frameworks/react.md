@@ -517,6 +517,27 @@ If you see **REVIEW**, check the first difference before accepting the save.
 A checked box can look right even when another line has changed. **SKIP** means
 the edit is still unverified. You can add `--summary` here too.
 
+**Did an agent change the meeting time?** In the ZIP, you changed “Update the
+schedule” to “Confirm the schedule”. An agent moved the meeting from 16:30 to
+17:00 in the YAML front matter and added a status. Try the three copies together.
+
+```sh
+node scripts/check-plan.mjs samples/PLAN.md --expect samples/EDITED.md --latest samples/LATEST.md
+```
+
+Look for `PASS your edit on line 9` between the two passing save checks.
+The new status moved the sentence down a line. GoTipe replays your edit on the
+latest copy in memory, then checks that the new time, its quotes and the
+comment all survive reopening. The files on disk stay untouched.
+
+For your own files, start with the version you opened. Put your draft after
+`--expect` and the current disk copy after `--latest`. Add `--summary` to hide
+positions. Your draft must keep the original header. If the body on disk
+changed, even by a final newline, stop and compare the copies locally.
+
+Before saving, decide whether you meant to confirm the new time. Have the
+host check the disk revision as part of the write and stop if it changed.
+
 **Edit one word in a wrapped paragraph.** An agent can split a paragraph
 across several lines in the file. Try the same command with two copies of
 this paragraph. Change only `Friday` to `Monday` in the second copy.
