@@ -443,8 +443,18 @@ checked. If the editor changes the indentation, the check reports `REVIEW`.
 of the sample. The task moved to line 5. Line 4 now checks **Read the guide**.
 Both can pass. Find the label in the current file before choosing the line.
 
-For your own file, replace the path and `4` with the task’s current line number.
-Count from 1, including blank lines. Pick a task or subtask that fits on one line.
+**Find a task line in your own file.** Replace the path with one to a local copy.
+To list possible lines without printing the text, run
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --task-lines
+```
+
+For the original sample, expect `Task lines: 3, 4`. After adding the heading,
+expect `Task lines: 4, 5`. This step only lists line numbers. Check the label in
+your editor before you toggle a task. Count from 1, including blank lines.
+
+Replace `4` below with the current number of a task or subtask that fits on one line.
 
 ```sh
 node scripts/check-plan.mjs "../PLAN.md" --toggle 4

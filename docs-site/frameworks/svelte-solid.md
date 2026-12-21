@@ -223,6 +223,12 @@ and type **X**. You should see **SoXlid** in bold. Press Ctrl+Z (⌘Z on Mac).
 The X should disappear and **Solid** should stay bold. Try the same edit after
 the final period. This time the X should have normal weight.
 
+**Will the rest of my Markdown stay intact?** The Solid demo keeps its paragraph
+in memory. Before connecting storage, [compare two local copies](/docs/frameworks/react#check-your-own-markdown-plan)
+with the offline checker. The Node.js command runs without React. Change one plain
+word in the second copy and use `--expect`. Then repeat the edit in your Solid app
+and reopen the saved file to check the app’s write path.
+
 The project pins Solid 1.9.20. If your app reports a missing `onMount` export,
 check `npm ls solid-js` from the app directory. The adapter uses the Solid 1.x API.
 [Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)

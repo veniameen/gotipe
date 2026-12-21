@@ -20,9 +20,18 @@ page-editor
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
 Extract it and open a terminal in `gotipe-markdown-check`. Use Node.js 22, 24 or 26.
 
-The sample task is on line 6. In your file, find the task by its label and
-use its current line number. Count from 1, including blank lines. Pick a
-task or subtask that fits on one line. GoTipe checks the edit in memory.
+To find a task line without printing the text, try the included meeting notes.
+
+```sh
+node scripts/check-plan.mjs samples/MEETING.md --task-lines
+```
+
+Look for `Task lines: 5, 6`. The command only lists candidates. Open the sample
+to check the labels. **Write the migration guide** is on line 6.
+
+For your own file, replace the path with one to a local copy. Find the task by
+its label and use its current line number in place of `6`. Count from 1,
+including blank lines. GoTipe checks the edit in memory.
 
 ```sh
 node scripts/check-plan.mjs "../PLAN.md" --toggle 6 --summary
