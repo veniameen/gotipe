@@ -1,5 +1,5 @@
 name: Integration help
-description: Ask where to start, get help with an integration or share a result.
+description: Ask where to start, get help with an integration or share a result from your own file.
 body:
   - type: markdown
     attributes:
@@ -11,8 +11,8 @@ body:
   - type: textarea
     id: goal
     attributes:
-      label: What do you want to do?
-      description: Tell us what matters in your project. If you need a first step, ask here.
+      label: What are you trying to do?
+      description: Ask for a first step or share a result. For a file edit, what did you need to preserve and what survived reopening?
       placeholder: Can I edit one line of a Markdown plan in React and keep the YAML header exactly as it is?
     validations:
       required: true

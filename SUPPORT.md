@@ -31,7 +31,9 @@ What did you need to preserve, and what happened? Mention whether you tried
 the sample or your own file. Both GitHub and Bluesky replies are public.
 Leave out document text, file names and paths.
 
-- [Markdown, Tiptap and export examples](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
+- [Your own file or project](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+  Tell us what you needed to preserve and what happened when you reopened the file.
+- [Markdown, Tiptap and export examples with sample data](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
   Put the example in the title. Tell us what you tried and what happened, even if it worked.
   For instance, which field needed a mapping in the Tiptap audit? Did the new price appear
   in both the PDF and DOCX? If you tried the offline notes in another editor, name it.

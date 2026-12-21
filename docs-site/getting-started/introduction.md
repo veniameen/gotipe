@@ -135,10 +135,10 @@ your app
 
 ## Help, feedback and problem reports
 
-Contact us on GitHub. These forms are public. Omit private text, paths and credentials.
+These GitHub forms are public. Omit private text, paths and credentials.
 
-- [Ask an integration question](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml) before you install. What should the first save preserve?
-- [Send feedback](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml). Share a result from the example or your own file.
+- [Ask an integration question or share a result from your own file](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml). You can ask before you install.
+- [Send feedback on a sample](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml). Name the example.
 - [Report a bug](https://github.com/veniameen/gotipe/issues/new?template=bug_report.yml). Describe the issue and how to reproduce it.
 
 [Report a vulnerability privately](/docs/resources/security#report-a-vulnerability).

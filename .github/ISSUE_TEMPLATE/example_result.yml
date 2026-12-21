@@ -1,9 +1,11 @@
 name: Example result
-description: Share what happened when you tried a GoTipe example or starter.
+description: Share what happened when you tried a GoTipe example or starter with sample data.
 body:
   - type: markdown
     attributes:
       value: |
+        Used your own file? [Share your result or ask for help with your project](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+
         Name the example in the title. This report will be public. Use only the sample data.
         Leave out private files, paths, URLs and credentials. For security concerns, use
         [private reporting](https://github.com/veniameen/gotipe/security/advisories/new).
