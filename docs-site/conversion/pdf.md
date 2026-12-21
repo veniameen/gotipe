@@ -155,11 +155,34 @@ records the producer and the page count, and the title, author and language when
 ## Long code blocks and page breaks
 
 If a Markdown editor cuts off code blocks in a PDF, check the right edge and
-the page break separately. Compare [long-code.md](https://github.com/veniameen/gotipe-node-render-example/blob/main/long-code.md)
-with the [two-page PDF](https://github.com/veniameen/gotipe-node-render-example/blob/main/media/long-code.pdf).
+the page break separately.
+
+**Starting with Markdown?** [Export your own file](https://github.com/veniameen/gotipe-node-render-example#export-your-own-markdown-file)
+and open `document.pdf` in the new `review-*` folder. Put two pages side by
+side. Find the last visible line on the first page in your source. Does the
+next page pick up where it left off? A long line can wrap across the break.
+
+**Already have a PDF?** [Download the full project](https://github.com/veniameen/gotipe-node-render-example/archive/refs/heads/main.zip)
+for the [clipped text check](https://github.com/veniameen/gotipe-node-render-example#check-your-pdf-for-clipped-text).
+The smaller exporter ZIP omits `check-pages.mjs`. Run it from the full
+project root with Node.js 24 and Poppler (`pdftotext -cropbox -tsv`).
+Replace the quoted path locally. No npm install is needed.
+
+```sh
+node check-pages.mjs "../My report.pdf"
+```
+
+Open any page marked `REVIEW` in your viewer. `UNKNOWN` means the checker
+couldn't measure the text on that page. Even an `OK` result can miss a line
+that never made it into the PDF.
+[Ask about your export](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=GoTipe%20PDF%20page%20check)
+with a made-up example. The report is public. Omit documents, paths and client details.
+
+**Compare with the sample.** Open [long-code.md](https://github.com/veniameen/gotipe-node-render-example/blob/main/long-code.md)
+beside the [two-page PDF](https://github.com/veniameen/gotipe-node-render-example/blob/main/media/long-code.pdf).
 Use [check-code.mjs](https://github.com/veniameen/gotipe-node-render-example/blob/main/check-code.mjs)
-to compare the extracted text. Look at the page too. Text extraction can still
-find a clipped character.
+to compare the extracted text with this specific sample. Look at the page too.
+Text extraction can still find a clipped character.
 
 - **Right edge.** GoTipe wraps the 203 characters between the quotes onto four
   lines. The last line of the string ends with `062063064FINISH";`.
