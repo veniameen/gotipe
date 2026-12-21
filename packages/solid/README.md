@@ -50,6 +50,34 @@ export function EditorError() {
 `data-block-type` and call `editor.mount(element)`; the renderer contract and a full example
 are in the [docs](https://gotipe.com/docs/frameworks/svelte-solid/#render-the-document-yourself).
 
+## Check an edit before connecting storage
+
+Your app owns saving and loading. The Solid demo keeps a paragraph in memory.
+To see what GoTipe would save for a Markdown file, try the
+[offline checker](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+with Node.js 22, 24 or 26. Verify the [checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256),
+extract the ZIP and open a terminal in `gotipe-markdown-check`. The checker
+includes the editor and Markdown parser. You can disconnect now.
+
+```sh
+node scripts/check-plan.mjs samples/PLAN.md --expect samples/EDITED.md --summary
+```
+
+The sample changes “Update” to “Confirm”. Look for `PASS paragraph wording`
+between two save checks. The time `16:30`, ID `0042` and table should stay
+byte-for-byte identical.
+
+For your own file, make two local copies. Change one plain word in a paragraph
+in the second copy. Substitute their paths in the command, original first.
+The checker replays the edit in memory, compares the saved bytes with the
+edited copy and reopens the result. It leaves both files alone. A `SKIP` means
+the edit is still unverified.
+
+Once you connect storage, repeat the edit in your app and reopen the saved file.
+[What survived, or where did you get stuck?](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Solid%20Markdown%20save)
+Say whether you used the local check or your Solid app. Replies are public.
+Omit file names, paths, private text and credentials.
+
 ## License
 
 MIT. See [LICENSE](https://github.com/veniameen/gotipe/blob/main/packages/solid/LICENSE).

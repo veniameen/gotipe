@@ -69,12 +69,21 @@ From the extracted folder, run the included sample with Node.js 22, 24 or 26.
 node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
-Look for three `PASS` lines. To try your own file, replace the path and `4` with
-your file path and the line number of a task or subtask. Check the task on that
-line again after any edits. A different checkbox can pass too. The checker toggles the
-box in memory and verifies that only the marker changes, even after reopening.
-It leaves your file untouched. For a different edit, use `--expect` with a
-second copy containing the change you want.
+Look for three `PASS` lines. For your own plan, start by finding the task.
+Replace the path below with a path to a local copy.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --task-lines
+```
+
+This lists line numbers without showing the task text. It makes no edit.
+Check the label in your file, then replace `--task-lines` with `--toggle` and
+the number you chose. If the file changed, check the label again. A different
+checkbox can pass too.
+
+The checker toggles the box in memory and verifies that only the marker
+changes, even after reopening. It leaves your file untouched. For a different
+edit, use `--expect` with a second copy containing the change you want.
 
 For an existing React 18+ TypeScript app, install all three dependencies of
 [the file component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx).
