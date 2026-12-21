@@ -70,7 +70,8 @@ node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
 Look for three `PASS` lines. To try your own file, replace the path and `4` with
-the file path and the line number of a top-level task. The checker toggles the
+the file path and the line number of a top-level task. Check the task on that
+line again after any edits. A different checkbox can pass too. The checker toggles the
 box in memory and verifies that only the marker changes, even after reopening.
 It leaves your file untouched. For a different edit, use `--expect` with a
 second copy containing the change you want.
@@ -94,6 +95,13 @@ Pass the latest saved text as `source` when you reopen that file. Changing
 passes the open file's [source snapshot](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter)
 to `serializeMarkdown` and keeps the returned snapshot for the next edit.
 `editor.getMarkdown()` exports canonical Markdown without the YAML front matter.
+
+**Did the edit reach disk?** Change one word in a copy of your own file. Wait for
+your app to finish writing, then reopen the copy from disk.
+[Compare the saved bytes](https://github.com/veniameen/gotipe/tree/main/examples/markdown-file#did-your-app-save-the-edit)
+to catch a changed line ending even when the words look right.
+[Ask for help or share what survived](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=React%20Markdown%20save)
+without posting file contents, names or paths.
 
 ## API
 

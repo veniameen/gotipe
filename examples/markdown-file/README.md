@@ -38,4 +38,30 @@ For a new external revision, resolve unsaved edits before remounting with a diff
 React key. Keep unrelated file reads and delayed writes out of the active draft.
 See [how to reload a snapshot](https://gotipe.com/docs/conversion/markdown/#external-changes).
 
+## Did your app save the edit?
+
+An editor can display the right words even if a save changed every line ending.
+Try this locally once your app writes files to disk.
+
+1. Make two copies of a Markdown file you use. Call them `expected.md` and `saved.md`.
+   Keep the original untouched.
+2. In a plain text editor, change one word in a paragraph of `expected.md`.
+   Preserve the encoding and line endings. Make the same edit in `saved.md` through your app.
+3. Wait for the write to finish. Close the document and read it again from disk.
+   Check that the word survived. On macOS or Linux, compare the two files in their folder.
+
+```sh
+cmp expected.md saved.md && echo "Files match"
+```
+
+`Files match` means every byte agrees, including the YAML header and final newline.
+If the files differ, compare the last `text` passed to `onSave` with the expected
+text locally. If those match, check which file your app wrote and whether it
+converted line endings. If the files match but the editor shows the old word,
+check which revision you passed as `source` when you reopened it.
+
+[Ask for help or share the result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=React%20Markdown%20save).
+Say what you tried in your app and what you saw after reopening. The issue is public.
+Keep file contents, paths and names private.
+
 This example is [MIT licensed](../../LICENSE-MIT).
