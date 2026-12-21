@@ -229,27 +229,53 @@ data later, or read the fields your application has its own attributes for by `b
 
 ## Trace a missing link or a changed URL in JSON
 
-The link still says “route A”, but clicking it takes you to route B. Both versions
-pass schema validation. To find out when the URL changed, keep the
-original Draft.js raw export and the Tiptap JSON you imported into GoTipe.
+The link still says “route A”, but opens route B. Both documents can pass schema
+validation. If you have the original Draft.js raw export and the Tiptap JSON,
+you can check where the destination changed. The checker compares existing
+exports. It cannot convert Draft.js to Tiptap.
 
-Download the [link checker](https://github.com/veniameen/gotipe-draftjs-migration-example)
-and run these commands in its directory with Node.js 24.
+With Node.js 24, download the [offline link checker](https://gotipe.com/examples/tiptap-audit/gotipe-link-check.zip),
+verify its [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-link-check.zip.sha256)
+and extract it. Run these commands inside `gotipe-link-check`. The demo uses
+samples only. Use `check.mjs` for files you choose.
 
 ```sh
-npm ci --ignore-scripts
-npm run demo
+node demo.mjs
 node check.mjs fixtures/draft.json fixtures/changed.json
 ```
 
-The demo shows a working link, a missing link and a changed destination. The last
-command isolates the third case. It exits with code `1` and reports `different target`
-in paragraph 1 at the `Draft.js to Tiptap` step. The URL was already wrong before
-GoTipe read the file.
+The second command exits with code `1`. It reports `different target` in
+paragraph 1 at the `Draft.js to Tiptap` step. GoTipe received the wrong URL.
+The [example repository](https://github.com/veniameen/gotipe-draftjs-migration-example)
+also includes tests. In a clone, run `npm ci --ignore-scripts` before using it.
 
-For exports containing only paragraphs, replace the two paths in the same order. The checker
-compares text and links across the two exports, then checks the Tiptap document
-against what GoTipe reads back. It cannot convert Draft.js to Tiptap.
+### What if both exports contain the same wrong URL?
+
+Both might store a literal `&amp;` where the address needs `&`. Comparing the
+exports alone gives `MATCH`. To catch that mistake, copy `fixtures/expected.json`
+next to your exports. Set `paragraph` to the paragraph number starting at 1,
+`label` to the entire clickable text and `href` to the URL from an independent
+source, such as an approved routing table. If the label occurs twice, add
+`start`, counting Unicode code points from zero in that paragraph.
+
+```sh
+node check.mjs ../copies/draft.json ../copies/tiptap.json --expect-link ../copies/expected.json
+```
+
+Replace the three paths with yours. Read `expectedLink` in order. It compares
+the reference with Draft.js, Tiptap and the document read back from GoTipe.
+If all three say `different target`, check the original and the reference,
+even when `differences` is empty.
+
+The full check expects flat paragraphs. For a link under a heading, insert
+`--blocks 2 3` before `--expect-link` to compare just Draft.js block 2 with
+Tiptap block 3. Count all top-level entries from 1, including headings and
+blank paragraphs. Set `paragraph` to the Draft.js block number, here `2`.
+A `BLOCK_MATCH` covers only that pair.
+
+[Ask about your result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Draft.js%20link%20check).
+Say whether you used samples or your own exports and which step found the change.
+The issue is public. Omit documents, labels, URLs and file paths.
 
 ## Limitations
 
