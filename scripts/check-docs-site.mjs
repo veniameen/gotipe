@@ -174,14 +174,19 @@ if (rootArg < 0) {
   const skill = ".agents/skills/gotipe/SKILL.md";
   for (const [name, links, projects] of [
     ["README.md", readme, ["plan"]],
-    ["llms.txt", index, ["react", "autosave", "plan", "export", "collaboration"]],
-    [skill, repositoryLinks(skill), ["react", "autosave", "plan", "export", "collaboration"]],
+    ["llms.txt", index, ["react", "autosave", "plan", "export", "collaboration", "drafts"]],
+    [
+      skill,
+      repositoryLinks(skill),
+      ["react", "autosave", "plan", "export", "collaboration", "drafts"],
+    ],
     [
       "getting-started/installation",
       pages.get("getting-started/installation")?.links ?? [],
       ["plan"],
     ],
     ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["react", "autosave", "plan"]],
+    ["collaboration/overview", pages.get("collaboration/overview")?.links ?? [], ["drafts"]],
     ["collaboration/provider", pages.get("collaboration/provider")?.links ?? [], ["collaboration"]],
     ["conversion/overview", pages.get("conversion/overview")?.links ?? [], ["export"]],
     ["conversion/server", pages.get("conversion/server")?.links ?? [], ["export"]],

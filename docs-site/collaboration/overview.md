@@ -111,21 +111,26 @@ example commits a change.
 ### Merge two Markdown drafts offline
 
 Can a teammate change the release date while an agent changes the reviewer?
-Use the script above with three local UTF-8 files of up to 64 KiB each.
-Keep the original. Make two copies from it before editing either one.
+Check these concurrent Markdown edits locally with Node.js 24.
+[Download the two drafts example (ZIP)](https://gotipe.com/examples/gotipe-two-drafts.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-two-drafts.zip.sha256).
+Extract the whole ZIP into a fresh folder. All four packages are included.
+You can disconnect now.
+
+Use the original and two copies made from it. Each must be UTF-8 and at most 64 KiB.
 
 1. In the first copy, change one plain paragraph, for example `Ship Friday.` to `Ship Monday.`
 2. In the second copy, change a different paragraph, for example `Sam reviews.` to `Jo reviews.`
 3. Keep each paragraph on one line, with a blank line between paragraphs.
    Leave the YAML header, formatting, line endings and final newline as they were.
 
-Run this in the directory where you installed the packages. Substitute your three paths in order.
+Open a terminal in `gotipe-two-drafts`. Replace the paths below, original first.
 
 ```sh
 node reopen-collaborative-markdown.mjs --merge "../PLAN.md" "../DATE.md" "../REVIEW.md"
 ```
 
-The check runs locally. It reads the three files and writes none. Each peer starts
+The check leaves your files alone and produces no merged file. Each peer starts
 from the same document. GoTipe replaces one paragraph per peer, delivers the updates
 in both orders and repeats the first update each time. A fresh process reopens
 each result from the saved operations and source snapshot.
@@ -137,6 +142,15 @@ each result from the saved operations and source snapshot.
   plain paragraphs first.
 - **REVIEW** means the check could not verify the result. Compare each copy with
   the original locally before deciding what to keep.
+
+To try the supplied files first, run this from the same directory.
+
+```sh
+node reopen-collaborative-markdown.mjs --merge samples/PLAN.md samples/DATE.md samples/REVIEW.md
+```
+
+Expect **PASS**. In `samples/EXPECTED.md`, the release moved to Monday and Jo is
+the reviewer. The header still says `review: Friday`. Does that date still make sense?
 
 [Ask about your own edit](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 Say which changes you needed to keep and whether they survived reopening.

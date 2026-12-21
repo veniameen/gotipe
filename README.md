@@ -25,8 +25,10 @@ Two editors share a note in one tab. As Alice, type a space and `at six` after `
 As Bob, type `Main` and a space at the start. Click back in Alice’s editor and press
 **Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
 [Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
-[Check two edits to your own Markdown](https://gotipe.com/docs/collaboration/overview/#reopen-a-collaborative-markdown-file)
-with Node.js. See whether both changes survive reopening with the YAML header intact.
+
+**Already have two drafts?** [Check both edits offline](https://gotipe.com/docs/collaboration/overview/#merge-two-markdown-drafts-offline)
+with the original and your two copies. See whether both edits survive reopening
+with the YAML header intact. The ZIP includes all packages. You need Node.js 24.
 
 **What needs to survive an edit?** [Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
 or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).

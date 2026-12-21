@@ -241,12 +241,12 @@ describe("repository guide for agents", () => {
 
   it("requires the offline Markdown checker and its own checksum", () => {
     const base = "https://veniameen.github.io/gotipe-react-markdown-example/";
-    const zip = base + "gotipe-markdown-check.zip";
-    const other = base + "gotipe-react-autosave.zip";
-    assert.deepEqual(agentProjectErrors([zip, zip + ".sha256"], "plan"), []);
-    assert.equal(agentProjectErrors([zip, other + ".sha256"], "plan").length, 1);
-    assert.equal(agentProjectErrors([other, zip + ".sha256"], "plan").length, 1);
-    assert.equal(agentProjectErrors([other, other + ".sha256"], "plan").length, 2);
+    const zip = `${base}gotipe-markdown-check.zip`;
+    const other = `${base}gotipe-react-autosave.zip`;
+    assert.deepEqual(agentProjectErrors([zip, `${zip}.sha256`], "plan"), []);
+    assert.equal(agentProjectErrors([zip, `${other}.sha256`], "plan").length, 1);
+    assert.equal(agentProjectErrors([other, `${zip}.sha256`], "plan").length, 1);
+    assert.equal(agentProjectErrors([other, `${other}.sha256`], "plan").length, 2);
   });
 
   it("checks the Node export ZIP and its checksum independently of the React project", () => {
@@ -269,6 +269,18 @@ describe("repository guide for agents", () => {
       assert.equal(agentProjectErrors(links, "collaboration").length, 1);
     }
     assert.equal(agentProjectErrors([single, `${single}.sha256`], "collaboration").length, 2);
+  });
+
+  it("requires the offline draft check and its own checksum", () => {
+    const zip = "https://gotipe.com/examples/gotipe-two-drafts.zip";
+    const react = "https://gotipe.com/examples/gotipe-local-collaboration.zip";
+    assert.deepEqual(agentProjectErrors([zip, `${zip}.sha256`], "drafts"), []);
+    for (const links of [
+      [zip, `${react}.sha256`],
+      [react, `${zip}.sha256`],
+    ]) {
+      assert.equal(agentProjectErrors(links, "drafts").length, 1);
+    }
   });
 
   it("accepts listed source pages alongside external references", () => {

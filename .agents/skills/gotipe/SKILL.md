@@ -16,7 +16,8 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 ## Workflow
 
 To [check a task or replay an edit in a local Markdown file](#check-your-own-markdown-plan),
-go straight to the offline checker. You can explain the command without opening
+use the plan checker. For two independent edits to the same original,
+[check both drafts](#check-two-markdown-drafts). You can explain the command without opening
 the project. For an app integration, follow the steps below.
 
 1. Identify the application's framework and bundler, the `@gotipe/*` versions already in its
@@ -76,6 +77,25 @@ Extract into a fresh directory. With Node.js 24, run `cd gotipe-local-collaborat
 `LocalCollaborationBridge` connects editors in memory on one page. Reloading resets
 both. A second tab starts with its own copy.
 For an existing app, see [shared IDs and cleanup](references/content-and-features.md#two-editors-on-one-page).
+
+## Check two Markdown drafts
+
+Use this for two copies that each changed a different plain, single-line paragraph.
+For a change to the YAML header and a separate body edit, use
+[the plan checker's `--latest` option](#check-your-own-markdown-plan) instead.
+
+[Download the offline draft checker (ZIP)](https://gotipe.com/examples/gotipe-two-drafts.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-two-drafts.zip.sha256).
+Extract into a fresh folder. In `gotipe-two-drafts` use Node.js 24. No npm install is needed.
+Put the original first, followed by both copies. Each must be UTF-8 and at most 64 KiB.
+
+```sh
+node reopen-collaborative-markdown.mjs --merge "../PLAN.md" "../DATE.md" "../REVIEW.md"
+```
+
+PASS verifies both edits and all other bytes after duplicate delivery in both orders
+and reopening. The checker writes no files. Leave the outcome open on SKIP or REVIEW.
+Keep paths and text local. Have the developer confirm both changes still make sense together.
 
 ## Export Markdown in Node.js
 

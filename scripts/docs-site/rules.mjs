@@ -223,6 +223,7 @@ const agentProjects = {
   plan: "https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip",
   export: "https://gotipe.com/examples/gotipe-markdown-export.zip",
   collaboration: "https://gotipe.com/examples/gotipe-local-collaboration.zip",
+  drafts: "https://gotipe.com/examples/gotipe-two-drafts.zip",
 };
 
 /** Agents can receive a copy of the docs with its code fences stripped. */
