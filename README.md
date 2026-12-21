@@ -16,7 +16,7 @@
   <a href="https://gotipe.com/docs/resources/changelog/">Changelog</a>
 </p>
 
-[Try the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo) and check **Cut the release note**.
+[Try the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown) and check **Cut the release note**.
 Look at the Markdown pane. Only `[ ]` should change to `[x]`. On a phone, switch to **Markdown**
 after checking the box.
 
@@ -64,7 +64,7 @@ If you tried it, was it a sample or your own file? What needed to stay intact
 and what happened after reopening? Both replies are public. Leave out file
 names, paths, private text and credentials.
 
-[![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo)
+[![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown)
 
 [Watch the 16-second recording](https://github.com/veniameen/gotipe/raw/refs/heads/main/.github/assets/markdown-edit-demo.mp4)
 or [run the byte check](https://gotipe.com/docs/guides/edit-markdown-without-reformatting/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_guide).
