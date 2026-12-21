@@ -364,8 +364,8 @@ How can I check my Markdown plan without uploading it? Use the offline check
 below on a local copy. The browser exercise uses a four-line sample.
 
 **Try one sentence in the browser.** [Open the Markdown editor](https://gotipe.com/#try-markdown)
-in another tab. Replace the sample in **Markdown** with these four lines. On a
-narrow screen, use the **Markdown** and **Document** buttons to switch views.
+in another tab. In **Markdown**, select all the sample text and paste these
+four lines. On a narrow screen, switch panes with **Markdown** and **Document**.
 
 ```md
 Ship Friday.
@@ -374,10 +374,11 @@ Ship Friday.
 - [ ] Check **0042**
 ```
 
-In **Document**, change `Friday` to `Monday`. Look back at **Markdown**. Both
-checkboxes, the link to `./guide.md` and the stars around `0042` should still
-be there. Compare the text directly. The line counter uses the original demo
-as its starting point.
+The counter starts at **0 rewritten** when you paste over the entire source.
+In **Document**, change `Friday` to `Monday`. Look for **1 rewritten**, then
+check **Markdown**. Both checkboxes, the link to `./guide.md` and the stars
+around `0042` should still be there. Undo the edit in **Document** to get back
+to zero. Pasting over just one word counts as an edit.
 
 Try a short version of your own example with made-up text and paths. Leave out
 images and private details. For private files or exact line endings, use the
