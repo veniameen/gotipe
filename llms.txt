@@ -64,7 +64,7 @@ Extract into a new directory. Inside `gotipe-react-autosave` with Node.js 24, ru
 [Check your own Markdown plan locally](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
 [Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
-Extract into a new directory. Inside `gotipe-markdown-check` with Node.js 24, no package
+Extract into a new directory. Inside `gotipe-markdown-check` with Node.js 22, 24 or 26, no package
 installation is needed. Run `node scripts/check-plan.mjs`, then
 `node scripts/check-plan.mjs ../PLAN.md` with the chosen local file. The editor checks one
 in-memory insertion and reopens the plan. To check two saves without edits, run
@@ -74,15 +74,15 @@ paragraph, review the suggested line locally before choosing it. For example, us
 `node scripts/check-plan.mjs "../PLAN.md" 12 --summary` for line 12 without printing positions.
 To toggle a checkbox with one file, run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4`.
 Use the chosen path and line number, counting from 1 including blank lines. Choose a
-single-line task in a top-level checklist. The checker edits in memory and compares all
+single-line task or subtask in a checklist. The checker edits in memory and compares all
 bytes after reopening. Add `--summary` to any file check to omit positions. Nothing is written or uploaded.
 A different checkbox on the same line can pass too. Ask the developer to confirm
 the task locally in the current file. If it moved, toggle just that task in a fresh
 copy and compare both files. Keep the label private.
 If the developer supplies an original and an edited copy, run
-`node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`. Replay either one
-checkbox change (`[ ]` to `[x]` or back) in a single-line top-level task or an edit
-in the leading plain text of one single-line paragraph or top-level list item.
+`node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`. Replay a single
+checkbox change (`[ ]` to `[x]` or back) in a task or subtask that fits on one line.
+Alternatively, edit the leading plain text of one single-line paragraph or top-level list item.
 For a wrapped paragraph, change one plain word on one source line and keep the line breaks.
 Keep everything else unchanged. On SKIP report the hint and leave the requested edit unverified.
 Report unexpected differences without sharing file contents or paths. See the [React guide](https://gotipe.com/docs/frameworks/react.md) for eligible lines.

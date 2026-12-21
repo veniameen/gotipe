@@ -63,14 +63,14 @@ and `Beta`. The demo keeps both files in memory. Refreshing resets them.
 
 To check a private file before installing the component,
 [download the offline check](https://gotipe.com/docs/frameworks/react/#check-your-own-markdown-plan).
-From the extracted folder, run the included sample with Node.js 24.
+From the extracted folder, run the included sample with Node.js 22, 24 or 26.
 
 ```sh
 node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
 Look for three `PASS` lines. To try your own file, replace the path and `4` with
-the file path and the line number of a top-level task. Check the task on that
+your file path and the line number of a task or subtask. Check the task on that
 line again after any edits. A different checkbox can pass too. The checker toggles the
 box in memory and verifies that only the marker changes, even after reopening.
 It leaves your file untouched. For a different edit, use `--expect` with a

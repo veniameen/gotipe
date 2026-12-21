@@ -305,7 +305,7 @@ command with a placeholder path. Don't open my file or run the command.
 
 [Download the Node.js checker](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
-Extract it into a fresh folder. From `gotipe-markdown-check`, use Node.js 24.
+Extract it into a fresh folder. From `gotipe-markdown-check`, use Node.js 22, 24 or 26.
 You can disconnect now. The checker needs no npm install.
 
 ```sh
@@ -313,7 +313,7 @@ node scripts/check-plan.mjs "../My plan.md" --toggle 5 --summary
 ```
 
 Replace the path and `5` locally. Count lines from 1, including the YAML header
-and blank lines. Choose a single-line task at the top level of a task list.
+and blank lines. Choose a task or subtask that fits on one line.
 The checker toggles it in memory and leaves the file untouched.
 
 Look for three passes. The first checks the original save, the second checks that

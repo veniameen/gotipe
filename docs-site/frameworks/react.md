@@ -12,7 +12,7 @@ entry. It ships no CSS. The ready [BlockEditor](/docs/ui/block-editor) and
 [PageEditor](/docs/ui/page-editor) are built on it.
 
 Already have a Markdown plan? [Check one edit on a local copy](#check-your-own-markdown-plan)
-with Node.js 24 before installing React. The check leaves the original file untouched.
+with Node.js 22, 24 or 26 before installing React. The check leaves the original file untouched.
 
 To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-react/)
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
@@ -397,7 +397,7 @@ the project and leave the browser closed.
 [Download the offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
 Extract into a fresh folder and open a terminal in `gotipe-markdown-check`.
-You need Node.js 24. The editor and parser are included. You can disconnect
+Use Node.js 22, 24 or 26. The ZIP includes the editor and parser. You can disconnect
 and run the check without installing packages. If you already installed the
 [React autosave project](#react-markdown-editor-with-autosave), the same
 commands work there.
@@ -428,12 +428,22 @@ in `samples/CHECKLIST.md`. The second task is **Check 0042**.
 node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
+**Can I tick a subtask by itself?** The release plan in `samples/SUBTASKS.md`
+has two tasks under **Check the preview**. On line 5, tick **Follow the download link**.
+
+```sh
+node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5
+```
+
+Look for three `PASS` lines. The parent stays open and the first subtask stays
+checked. If the editor changes the indentation, the check reports `REVIEW`.
+
 **Did the wrong checkbox change?** Add a heading on a new first line in a copy
 of the sample. The task moved to line 5. Line 4 now checks **Read the guide**.
 Both can pass. Find the label in the current file before choosing the line.
 
 For your own file, replace the path and `4` with the task’s current line number.
-Count from 1, including blank lines. Pick a single-line task in a top-level checklist.
+Count from 1, including blank lines. Pick a task or subtask that fits on one line.
 
 ```sh
 node scripts/check-plan.mjs "../PLAN.md" --toggle 4
@@ -453,8 +463,7 @@ PASS reopen and save again
 **REVIEW** means the result needs inspection. For example, a second task
 marked `[X]` may come back with a lowercase `x` even though you edited a
 different line. **SKIP** leaves the edit unverified. Check the line number
-and avoid nested tasks, multiline items and lists mixing tasks and plain
-bullets. To omit positions from any file check, add `--summary` at the end.
+and use a checklist with one task per line and checkboxes at every level. To omit positions from any file check, add `--summary` at the end.
 Nothing is sent. Run again without it for local line suggestions. If the checker
 prints usage for a command above, extract the latest ZIP into a fresh folder.
 
@@ -495,7 +504,7 @@ checks the same insertion as it does on a local file. It never writes or uploads
 **Compare with your own edit.** If you already have both files, use them here.
 Otherwise make a fresh copy of the latest plan. Find the task by its label.
 In the copy, check a task by changing `[ ]` to `[x]`, or reverse that change to
-uncheck it. Pick one single-line task in a top-level checklist. Keep the label,
+uncheck it. Pick one single-line task or subtask. Keep the label,
 encoding and line endings the same. From the extracted folder, run
 
 ```sh

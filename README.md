@@ -41,7 +41,7 @@ in your browser. Change Friday to Monday and check the link and the task list.
 
 **Check a task offline.** [Download the Markdown checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
-Extract it and open a terminal in `gotipe-markdown-check`. You only need Node.js 24.
+Extract it and open a terminal in `gotipe-markdown-check`. Use Node.js 22, 24 or 26.
 You can disconnect now. To tick **Cut the release note** in the homepage example, run
 
 ```sh
@@ -59,8 +59,9 @@ node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
 **Your own checklist.** Replace `samples/CHECKLIST.md` with the quoted path to
-your file and `4` with the current line of a single-line, top-level task. Count
-from 1, including blank lines and any YAML header.
+your file and `4` with the current line of a task or subtask. Count
+from 1, including blank lines and any YAML header. Use one task per line.
+For a nested checklist, try `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`.
 
 **Your own edit.** Make a copy of the file. Change one plain word in a paragraph,
 for example `Friday` to `Monday`. Keep the line endings. Replace the first path

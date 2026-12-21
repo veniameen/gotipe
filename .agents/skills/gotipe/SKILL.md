@@ -142,7 +142,7 @@ working directory below. Use `--summary` to omit positions from output.
 
 [Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
-Extract into a fresh folder. In `gotipe-markdown-check` use Node.js 24 without
+Extract into a fresh folder. In `gotipe-markdown-check` use Node.js 22, 24 or 26 without
 installing packages. Run
 `node scripts/check-plan.mjs` for the built-in plan. With the developer's chosen
 UTF-8 file (up to 1 MiB), run `node scripts/check-plan.mjs ../PLAN.md`, replacing
@@ -155,9 +155,10 @@ Leave it off to see suggested lines locally.
 
 To test one checkbox with just the original, run
 `node scripts/check-plan.mjs "../PLAN.md" --toggle 4`. Substitute the chosen file and the
-developer's task line, counting from 1 including blank lines. Use a single-line task in
-a top-level checklist. GoTipe toggles the task in memory and checks every byte after
-reopening. Leave the original alone.
+developer's task line, counting from 1 including blank lines. Use a single-line task or
+subtask in a checklist. GoTipe toggles the task in memory and checks every byte after
+reopening. Leave the original alone. To demonstrate a nested task on sample data,
+use `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`. The parent stays open.
 
 A different task on the same line can also pass. Ask the developer to check the
 label locally in the current file. If the task moved, have them toggle just that
@@ -168,7 +169,7 @@ the developer verifies the choice. Never ask them to paste the label.
 
 To replay the developer's edit, use `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`
 with the original and their edited copy. To check a task, toggle one checkbox between
-`[ ]` and `[x]` on a single-line top-level task. Keep its label intact. To test a wording
+`[ ]` and `[x]` on a single-line task or subtask. Keep its label intact. To test a wording
 change instead, edit the leading plain text of one single-line paragraph or top-level
 list item and keep all markers intact. In a wrapped paragraph, change one plain word
 on one source line and preserve the line breaks. Use `--expect` with both copies.
