@@ -159,6 +159,13 @@ developer's task line, counting from 1 including blank lines. Use a single-line 
 a top-level checklist. GoTipe toggles the task in memory and checks every byte after
 reopening. Leave the original alone.
 
+A different task on the same line can also pass. Ask the developer to check the
+label locally in the current file. If the task moved, have them toggle just that
+box in a fresh copy and compare the two files with
+`node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --summary`.
+A pass confirms the supplied edit. Leave the intended task unconfirmed until
+the developer verifies the choice. Never ask them to paste the label.
+
 To replay the developer's edit, use `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`
 with the original and their edited copy. To check a task, toggle one checkbox between
 `[ ]` and `[x]` on a single-line top-level task. Keep its label intact. To test a wording
