@@ -101,9 +101,10 @@ node scripts/check-plan.mjs "../PLAN.md"
 The first `PASS` only checks the unchanged file. Read the next line, too.
 
 - **Three `PASS` lines** mean the edit matched byte for byte, even after reopening.
-- **`REVIEW`** means something else changed. Keep the original and rerun without
-  `--summary` to locate the first difference. For example, `--toggle 2` on
-  `samples/INDENTED.md` also changes the indentation on line 1.
+- **`REVIEW`** means the editor declined the edit or the saved bytes differed
+  from what you expected. Keep the original. If the checker reports a difference,
+  rerun without `--summary` to find the first affected line. For example,
+  `--toggle 2` on `samples/INDENTED.md` also changes the indentation on line 1.
 - **`SKIP`** means the edit is unverified. If the checker suggests a line,
   confirm it’s the one you meant before trying again.
 
