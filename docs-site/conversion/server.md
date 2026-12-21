@@ -95,18 +95,50 @@ Save this table as `fees.md`.
 | Route map | EUR 120 |
 ```
 
-Parse the Markdown once. Both writers take the resulting GoTipe JSON as input.
-The shell replaces the three output files on each run.
+If the shell can't overwrite a read-only DOCX, you can end up with a new price
+in the PDF and the old one in Word. Save this script as `export-pair.sh` next
+to `fees.md`. It creates a new directory for each revision and reads the Markdown
+once, so both writers start from the same JSON.
 
 ```sh
-./tools/bin/gotipe-convert parse-markdown < fees.md > fees.json &&
-  ./tools/bin/gotipe-convert pdf < fees.json > fees.pdf &&
-  ./tools/bin/gotipe-convert docx < fees.json > fees.docx
+set -eu
+umask 077
+out="./revision-${2:?Give the revision number}"
+mkdir "$out"
+./tools/bin/gotipe-convert parse-markdown < "$1" > "$out/estimate.json"
+./tools/bin/gotipe-convert pdf < "$out/estimate.json" > "$out/estimate.pdf"
+./tools/bin/gotipe-convert docx < "$out/estimate.json" > "$out/estimate.docx"
+printf 'Ready for review in %s\n' "$out"
 ```
 
-Change `EUR 240` to `EUR 250` in `fees.md` and rerun all three commands. Look for
-`EUR 250` beside “Site visit” in the PDF and in the first data row of the editable
-Word table. If you skip the first command, both files still show the old price.
+Run it once with the original price.
+
+```sh
+sh export-pair.sh fees.md 1
+```
+
+Change `EUR 240` to `EUR 250` in `fees.md`, save it and run the next revision.
+
+```sh
+sh export-pair.sh fees.md 2
+```
+
+Open `estimate.pdf` and `estimate.docx` in `revision-2`. The site visit should
+cost EUR 250 in both files. Click the fee in Word to check that you can edit
+the table cell. The route map should still cost EUR 120. Both files in
+`revision-1` should still show EUR 240 for the visit.
+
+If the folder exists, the script stops before writing. If a command fails,
+the new folder may contain incomplete files. Fix the error and use a fresh
+number. Only review a pair after you see `Ready for review`.
+
+For your own proposal, run the script from a private folder outside Git that
+contains `tools` and `export-pair.sh`. Replace `fees.md` with the path to your
+Markdown file, in quotes if it contains spaces. Keep the JSON private.
+
+You can [ask for help or share what happened](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Rust%20CLI%20proposal%20export)
+by saying whether the revised fee survived in both files. Leave out the files,
+paths, prices and client details.
 
 The CLI cannot read a relative image path such as `./logo.png`. For a Markdown
 file with a local logo, use the [Node.js example](/docs/conversion/overview#export-a-table-and-a-local-image).
