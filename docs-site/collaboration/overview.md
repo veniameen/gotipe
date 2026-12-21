@@ -108,6 +108,42 @@ It also tries three invalid saves. A snapshot from the wrong file, a stale revis
 and a snapshot whose source text differs from the stored text all fail before the
 example commits a change.
 
+### Merge two Markdown drafts offline
+
+Can a teammate change the release date while an agent changes the reviewer?
+Use the script above with three local UTF-8 files of up to 64 KiB each.
+Keep the original. Make two copies from it before editing either one.
+
+1. In the first copy, change one plain paragraph, for example `Ship Friday.` to `Ship Monday.`
+2. In the second copy, change a different paragraph, for example `Sam reviews.` to `Jo reviews.`
+3. Keep each paragraph on one line, with a blank line between paragraphs.
+   Leave the YAML header, formatting, line endings and final newline as they were.
+
+Run this in the directory where you installed the packages. Substitute your three paths in order.
+
+```sh
+node reopen-collaborative-markdown.mjs --merge "../PLAN.md" "../DATE.md" "../REVIEW.md"
+```
+
+The check runs locally. It reads the three files and writes none. Each peer starts
+from the same document. GoTipe replaces one paragraph per peer, delivers the updates
+in both orders and repeats the first update each time. A fresh process reopens
+each result from the saved operations and source snapshot.
+
+- **PASS** means both results matched the two replacements byte for byte, including
+  after reopening. Check that you picked the intended paragraphs in your local diff.
+- **SKIP** means the check could not run. If both copies changed the same paragraph,
+  review the conflict yourself. For a list, heading or formatted paragraph, try two
+  plain paragraphs first.
+- **REVIEW** means the check could not verify the result. Compare each copy with
+  the original locally before deciding what to keep.
+
+[Ask about your own edit](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Say which changes you needed to keep and whether they survived reopening.
+The discussion is public. Omit file names, paths and private text.
+
+### Save a shared Markdown file in your app
+
 For co-editing in React, use a headless editor or `BlockEditor` with `engine: "wasm"`.
 When saving Markdown after offline edits, keep the file and its snapshot in sync.
 

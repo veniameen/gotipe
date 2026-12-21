@@ -346,10 +346,16 @@ Extract it into a new directory. In `gotipe-local-collaboration`, use Node.js 24
 The browser example and the ZIP use the same React component and MIT GoTipe packages.
 The [remote cursor demo](/docs/collaboration/overview) uses the commercial `BlockEditor`.
 
-The bridge shares edits in memory. To keep them when switching notes,
+The hosted demo and the default app have one note and reset on reload.
+To switch notes, follow **Keep edits across note switches** in the ZIP's
+`README.md`. It replaces `src/App.tsx` with a two-note example that saves in
+`sessionStorage` for the current tab. In your own app,
 [save the full replica before unmounting](/docs/collaboration/offline#keep-edits-across-reloads).
 Try switching immediately after Alice's Undo. Reopening the first note should still
 show Bob's word, `Main`.
+
+For a Markdown file with YAML, [check two edits on local copies](/docs/collaboration/overview#merge-two-markdown-drafts-offline).
+The Node.js check compares the entire file after the edits merge and the document reopens.
 
 To add the example to an existing React and TypeScript app, install the packages below.
 In Vite, add the WASM exclusion to your existing configuration so the development
