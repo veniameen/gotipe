@@ -26,7 +26,17 @@ As Bob, type `Main` and a space at the start. Click back in Alice’s editor and
 **Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
 [Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
 
-**What needs to survive an edit?** [Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
+**What needs to survive an edit?** [Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
+or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+We can suggest a check before you install GoTipe. One sentence is enough.
+
+> Can I tick a task in an AI-generated plan without changing the YAML header?
+
+If you’ve tried it, say whether you used a sample or your own file and what
+changed after reopening. Both replies are public. Leave out file names, paths,
+private text and credentials.
+
+[Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
 in your browser. Change Friday to Monday and check the link and the task list.
 For a private plan, download the offline check from the guide. Extract it and
 open a terminal in `gotipe-markdown-check`. With Node.js 24 you can run the
@@ -57,12 +67,6 @@ node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 Look for three `PASS` lines covering the first save, the edit and a save after
 reopening. GoTipe compares every byte and leaves your files untouched. If you see
 `SKIP`, the edit is unverified. Run without `--summary` for local hints.
-
-[Ask for a first step or share a result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
-or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
-If you tried it, was it a sample or your own file? What needed to stay intact
-and what happened after reopening? Both replies are public. Leave out file
-names, paths, private text and credentials.
 
 [![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown)
 
