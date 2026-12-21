@@ -383,7 +383,7 @@ Try a short version of your own example with made-up text and paths. Leave out
 images and private details. For private files or exact line endings, use the
 local check below.
 
-[Share an outcome or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+[Share an outcome or ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
 on GitHub or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
 What did you need to preserve, and what happened? Mention whether you tried the
 sample or your own file. Replies on both sites are public. Leave out file names,

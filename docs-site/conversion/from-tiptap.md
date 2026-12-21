@@ -24,6 +24,13 @@ Issues are public. Keep your own exports, paths and logs private.
 Still have the original Slate values? [Compare the Slate and Tiptap imports](/docs/conversion/migration#migrate-from-slate-and-tiptap)
 to catch differences that disappear from the converted document.
 
+## Get help with a Tiptap migration
+
+If the audit flags a field, [get advice on its mapping](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Give the node type, a made-up value and what you need after reopening the document.
+For example, should a heading owner be editable or just survive a save?
+The GitHub issue is public. Keep the original JSON private.
+
 ## What moves and what does not
 
 Moves automatically, with `@gotipe/migration`:
