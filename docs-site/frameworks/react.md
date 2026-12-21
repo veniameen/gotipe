@@ -422,13 +422,17 @@ node scripts/check-plan.mjs "../PLAN.md" 12 --summary
 ```
 
 **Toggle a checkbox with one file.** The ZIP includes the four-line example
-in `samples/CHECKLIST.md`. Try the second task from the extracted folder.
+in `samples/CHECKLIST.md`. The second task is **Check 0042**.
 
 ```sh
 node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
-For your own file, replace the path and `4` with the task’s line number.
+**Did the wrong checkbox change?** Add a heading on a new first line in a copy
+of the sample. The task moved to line 5. Line 4 now checks **Read the guide**.
+Both can pass. Find the label in the current file before choosing the line.
+
+For your own file, replace the path and `4` with the task’s current line number.
 Count from 1, including blank lines. Pick a single-line task in a top-level checklist.
 
 ```sh
@@ -438,7 +442,7 @@ node scripts/check-plan.mjs "../PLAN.md" --toggle 4
 GoTipe changes the checked state in memory. The checker expects just the
 character between the brackets to change. It compares all the bytes,
 including line endings, before the edit, after the edit and after reopening.
-The original file stays untouched.
+The original file stays untouched. Here is the result for the unmodified sample.
 
 ```text
 PASS open and save
@@ -489,7 +493,7 @@ checks the same insertion as it does on a local file. It never writes or uploads
   Pick one plain line outside a list, heading or code block.
 
 **Compare with your own edit.** If you already have both files, use them here.
-Otherwise make a separate copy of the original.
+Otherwise make a fresh copy of the latest plan. Find the task by its label.
 In the copy, check a task by changing `[ ]` to `[x]`, or reverse that change to
 uncheck it. Pick one single-line task in a top-level checklist. Keep the label,
 encoding and line endings the same. From the extracted folder, run

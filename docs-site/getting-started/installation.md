@@ -321,8 +321,19 @@ only the marker changed, and the third checks the bytes after reopening.
 If `SKIP edit` follows `PASS open and save`, the task change is untested.
 For nearby task lines, run again locally without `--summary`.
 
+Check the label on that line in the latest file. If an agent added a heading,
+line 5 could now point to a different task and still pass. To check the task
+you meant, make a fresh copy and toggle just its box in the copy.
+
+```sh
+node scripts/check-plan.mjs "../My plan.md" --expect "../Edited plan.md" --summary
+```
+
+Replace both paths locally. The checker replays the difference in memory.
+Neither file changes. Keep both files out of the chat.
+
 [Ask for help or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20task%20check).
-One sentence about what you tried on your own plan and what survived is enough.
+Did the intended task change after reopening? One sentence about your result is enough.
 The issue is public. Omit file names, paths, document text and terminal output.
 
 ## Starter projects

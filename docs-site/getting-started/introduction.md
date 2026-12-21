@@ -20,16 +20,20 @@ page-editor
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
 Extract it and open a terminal in `gotipe-markdown-check`. You need Node.js 24.
 
-The sample task is on line 6. Use your file path and the line number of
-a top-level task. GoTipe checks the edit in memory without changing your file.
+The sample task is on line 6. In your file, find the task by its label and
+use its current line number. Count from 1, including blank lines. Pick a
+top-level task that fits on one line. GoTipe checks the edit in memory.
 
 ```sh
 node scripts/check-plan.mjs "../PLAN.md" --toggle 6 --summary
 ```
 
 Look for three `PASS` lines covering the first save, the toggle and a save
-after reopening. For `SKIP` or `REVIEW`, omit `--summary` for local details.
-For a file without tasks, [try a wording change](/docs/frameworks/react#check-your-own-markdown-plan).
+after reopening. A different task on the same line can pass too. If the
+file changed, [check a fresh copy](/docs/frameworks/react#check-your-own-markdown-plan)
+with only the intended box toggled. For `SKIP` or `REVIEW`, omit `--summary`
+for local details. The original stays untouched. For a file without tasks,
+[try a wording change](/docs/frameworks/react#check-your-own-markdown-plan).
 
 [Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
 or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
