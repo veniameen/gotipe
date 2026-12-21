@@ -77,7 +77,18 @@ inserts `Reviewed ` at the start of a plain paragraph in memory.
 node scripts/check-plan.mjs "../PLAN.md"
 ```
 
-If you see `SKIP`, the edit is unverified. Run without `--summary` for local hints.
+The first `PASS` only checks the unchanged file. Read the next line, too.
+
+- **Three `PASS` lines** mean the edit matched byte for byte, even after reopening.
+- **`REVIEW`** means something else changed. Keep the original and rerun without
+  `--summary` to locate the first difference. For example, `--toggle 2` on
+  `samples/INDENTED.md` also changes the indentation on line 1.
+- **`SKIP`** means the edit is unverified. If the checker suggests a line,
+  confirm it’s the one you meant before trying again.
+
+[Share your Markdown result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check).
+Was it a sample or your own file? What did you need to preserve, and did it
+survive reopening? The issue is public. Omit private text, paths and credentials.
 
 [![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown)
 
