@@ -68,9 +68,15 @@ For the four-line plan from the React guide, run
 node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 ```
 
-**Your own checklist.** Replace `samples/CHECKLIST.md` with the quoted path to
-your file and `4` with the current line of a task or subtask. Count
-from 1, including blank lines and any YAML header. Use one task per line.
+**Your own checklist.** Replace the quoted path with a local copy of your plan.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --task-lines
+```
+
+This lists line numbers without showing your task text. Check the label in your
+editor, then replace `--task-lines` with `--toggle` and that number. The listing
+alone tests no edit. If the file changes, check the row again before toggling it.
 For a nested checklist, try `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`.
 
 **Your own edit.** Make a copy of the file. Change one plain word in a paragraph,

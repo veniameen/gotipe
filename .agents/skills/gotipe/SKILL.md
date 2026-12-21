@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
+description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Find checkbox lines in a private Markdown plan and check a task or subtask offline with GoTipe. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -156,9 +156,9 @@ Use sample data. Disk or server writes belong to the host.
 
 ## Check your own Markdown plan
 
-For a command-only request, use a quoted placeholder path and the requested line.
-Leave the file and command to the developer. Include the download, checksum and
-working directory below. Use `--summary` to omit positions from output.
+For a command-only request, give a quoted placeholder path. Leave the file and
+commands to the developer. Include the download, checksum and working directory
+below. If the task line is unknown, start with `--task-lines`.
 
 [Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
@@ -173,6 +173,13 @@ the line. For example, `node scripts/check-plan.mjs "../PLAN.md" 12 --summary`
 tests line 12. Append `--summary` to any file check to omit positions from the result.
 Leave it off to see suggested lines locally.
 
+To find a task without sharing the file, have the developer run
+`node scripts/check-plan.mjs "../PLAN.md" --task-lines` in their terminal.
+It lists candidate line numbers without showing the task text. “No edit was tested”
+means the listing finished. Have them check the label locally in the current file.
+They can keep the number private too. Adding `--summary` hides the numbers.
+If the checker finds no candidates, leave the toggle unverified.
+
 To test one checkbox with just the original, run
 `node scripts/check-plan.mjs "../PLAN.md" --toggle 4`. Substitute the chosen file and the
 developer's task line, counting from 1 including blank lines. Use a single-line task or
@@ -180,8 +187,8 @@ subtask in a checklist. GoTipe toggles the task in memory and checks every byte 
 reopening. Leave the original alone. To demonstrate a nested task on sample data,
 use `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`. The parent stays open.
 
-A different task on the same line can also pass. Ask the developer to check the
-label locally in the current file. If the task moved, have them toggle just that
+A different task on the same line can also pass. If the file changed since the
+listing, check the label again. If the task moved, have them toggle just that
 box in a fresh copy and compare the two files with
 `node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --summary`.
 A pass confirms the supplied edit. Leave the intended task unconfirmed until

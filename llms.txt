@@ -72,6 +72,9 @@ in-memory insertion and reopens the plan. To check two saves without edits, run
 with no plain paragraph. An edit still needs its own check. If the insertion skips a formatted
 paragraph, review the suggested line locally before choosing it. For example, use
 `node scripts/check-plan.mjs "../PLAN.md" 12 --summary` for line 12 without printing positions.
+If the task line is unknown, give the developer `node scripts/check-plan.mjs "../PLAN.md" --task-lines`
+to run locally. It lists candidate lines without task text. Check the label in the current file.
+Listing alone tests no edit. Leave off `--summary` to see the numbers.
 To toggle a checkbox with one file, run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4`.
 Use the chosen path and line number, counting from 1 including blank lines. Choose a
 single-line task or subtask in a checklist. The checker edits in memory and compares all
