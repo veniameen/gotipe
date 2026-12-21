@@ -26,9 +26,15 @@ As Bob, type `Main` and a space at the start. Click back in Alice’s editor and
 **Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
 [Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
 
-**Already have two drafts?** [Check both edits offline](https://gotipe.com/docs/collaboration/overview/#merge-two-markdown-drafts-offline)
-with the original and your two copies. See whether both edits survive reopening
-with the YAML header intact. The ZIP includes all packages. You need Node.js 24.
+**Did an agent change the file while you were editing?** Keep the original, your draft
+and the latest copy from disk. Compare each copy with the original.
+
+- **The agent changed only the YAML header.** Use `--latest` with the Markdown checker
+  below to replay your edit on the new header.
+- **Each copy changed a different paragraph.** [Check both edits offline](https://gotipe.com/docs/collaboration/overview/#merge-two-markdown-drafts-offline)
+  with `--merge` and Node.js 24. Each edit must fit in one plain, single-line paragraph.
+
+If the agent changed both the header and the body, review the differences locally.
 
 **What needs to survive an edit?** [Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
 or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
@@ -74,6 +80,16 @@ with the original and the second with your edited copy.
 ```sh
 node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --summary
 ```
+
+**New YAML on disk?** Keep the original header in your draft. Use the latest
+copy from disk as the third file. Only its YAML header may differ from the original.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --latest "../LATEST.md" --summary
+```
+
+Check the meaning, too. If you wrote “Confirm the meeting” and the agent moved
+it to 17:00, is that the time you meant?
 
 **Only have one file?** To try a paragraph, replace the path below. The checker
 inserts `Reviewed ` at the start of a plain paragraph in memory.
