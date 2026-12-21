@@ -293,6 +293,38 @@ both accents and all three CRLF line endings. A byte count alone can miss a chan
 [See how the byte check works](/docs/guides/edit-markdown-without-reformatting)
 or [get help with installation](#if-installation-fails).
 
+### Keep a private file out of the chat
+
+Ask for a command you can run in your own terminal.
+
+```text
+Use the gotipe skill. How can I check whether toggling a task on line 5
+changes anything else after I reopen my Markdown file? Give me the offline
+command with a placeholder path. Don't open my file or run the command.
+```
+
+[Download the Node.js checker](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+Extract it into a fresh folder. From `gotipe-markdown-check`, use Node.js 24.
+You can disconnect now. The checker needs no npm install.
+
+```sh
+node scripts/check-plan.mjs "../My plan.md" --toggle 5 --summary
+```
+
+Replace the path and `5` locally. Count lines from 1, including the YAML header
+and blank lines. Choose a single-line task at the top level of a task list.
+The checker toggles it in memory and leaves the file untouched.
+
+Look for three passes. The first checks the original save, the second checks that
+only the marker changed, and the third checks the bytes after reopening.
+If `SKIP edit` follows `PASS open and save`, the task change is untested.
+For nearby task lines, run again locally without `--summary`.
+
+[Ask for help or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20task%20check).
+One sentence about what you tried on your own plan and what survived is enough.
+The issue is public. Omit file names, paths, document text and terminal output.
+
 ## Starter projects
 
 Both starters use published GoTipe packages. [Download the Vite and React project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip)

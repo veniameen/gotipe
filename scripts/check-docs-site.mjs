@@ -175,6 +175,7 @@ if (rootArg < 0) {
   for (const [name, links, projects] of [
     ["llms.txt", index, ["react", "autosave", "plan", "export", "collaboration"]],
     [skill, repositoryLinks(skill), ["react", "autosave", "plan", "export", "collaboration"]],
+    ["getting-started/installation", pages.get("getting-started/installation")?.links ?? [], ["plan"]],
     ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["react", "autosave", "plan"]],
     ["collaboration/provider", pages.get("collaboration/provider")?.links ?? [], ["collaboration"]],
     ["conversion/overview", pages.get("conversion/overview")?.links ?? [], ["export"]],

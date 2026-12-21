@@ -15,6 +15,10 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 
 ## Workflow
 
+To [check a task or replay an edit in a local Markdown file](#check-your-own-markdown-plan),
+go straight to the offline checker. You can explain the command without opening
+the project. For an app integration, follow the steps below.
+
 1. Identify the application's framework and bundler, the `@gotipe/*` versions already in its
    `package.json` or lockfile, and the feature the developer asked for.
 2. Choose the entry point (below). Read the matching docs page as Markdown and, if the
@@ -130,7 +134,11 @@ file and distinguish a missing key from an empty string. If storage fails, keep
 the edits accessible and warn before reload. This demo uses temporary `sessionStorage`.
 Use sample data. Disk or server writes belong to the host.
 
-### Check your own Markdown plan
+## Check your own Markdown plan
+
+For a command-only request, use a quoted placeholder path and the requested line.
+Leave the file and command to the developer. Include the download, checksum and
+working directory below. Use `--summary` to omit positions from output.
 
 [Download the offline Markdown check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
@@ -159,8 +167,13 @@ list item and keep all markers intact. In a wrapped paragraph, change one plain 
 on one source line and preserve the line breaks. Use `--expect` with both copies.
 A multiline list item stays outside this check. For two saves without editing, use `--roundtrip`.
 
-Report PASS only for the tested operation. On REVIEW, give the location of the first unexpected
-change, which may be on an earlier line. On SKIP, share the hint and leave the requested edit
+A passing replay checks the edit against the supplied original. If another writer
+may have changed the file, compare the version opened with the latest saved copy
+before suggesting a write. The host must check the revision as part of the write.
+
+For an edit, require all three passes (original save, edit, reopened save).
+`PASS open and save` alone says nothing about the edit. On REVIEW, give the first unexpected
+location if requested and available. On SKIP, share the hint and leave the requested edit
 unverified. A different paragraph or a save without edits tests a different operation.
 Keep the text and path private. [Read the example](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
 
