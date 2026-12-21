@@ -188,11 +188,22 @@ build tools that has no fix and is the only one ignored.
 
 ## Native and Cloud security boundary
 
-Cloud pins Go 1.26.11 through `apps/cloud/go.mod` (1.26.11 fixes GO-2026-6859 in
-`net/http`, found by govulncheck on 2026-11-17); CI reads that file and the
-Docker builder uses the same patch. The AWS S3, pgx, JWT, compression and x/*
-modules include current advisory fixes. `x/crypto` pins the upstream OpenPGP
-removal commit `2f1f834330b2`; GoTipe uses maintained crypto packages, not OpenPGP.
+The workspace requires `serde_json` 1.0.157 or newer for
+[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html),
+[RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
+and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html).
+The editor and export WASM packages both include this dependency. Rebuild both
+modules from the lockfile, regenerate their notices with
+`python3 scripts/collect-rust-licenses.py` and check the packed files.
+Consumers of prebuilt WASM need the updated binaries.
+
+Cloud pins Go 1.26.12 through `apps/cloud/go.mod` to cover the December 21
+`govulncheck` findings in `net/http` and `mime/multipart` (GO-2026-7037, GO-2026-7039,
+GO-2026-7049, GO-2026-7051 and GO-2026-7052). CI reads that file and the
+Docker builder uses the same patch. The Linux API links `x/net/proxy` and
+`x/net/internal/socks`. Recheck the module graph if a dependency brings in
+`x/net/http2`. The `x/crypto` pin at `2f1f834330b2` includes the upstream
+OpenPGP removal. GoTipe uses the maintained crypto packages.
 `govulncheck ./...` and `go mod verify` are mandatory and must be rerun after
 module changes. Regenerate linked-module notices with the module graph.
 

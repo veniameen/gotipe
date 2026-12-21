@@ -137,17 +137,17 @@
   },
   {
     "name": "pin-project-lite",
-    "version": "0.2.17",
+    "version": "0.2.19",
     "license": "Apache-2.0 OR MIT",
     "source": "https://github.com/taiki-e/pin-project-lite",
     "resolved_source": "registry+https://github.com/rust-lang/crates.io-index",
     "notices": [
       {
-        "file": "pin-project-lite-0.2.17-LICENSE-APACHE",
+        "file": "pin-project-lite-0.2.19-LICENSE-APACHE",
         "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
       },
       {
-        "file": "pin-project-lite-0.2.17-LICENSE-MIT",
+        "file": "pin-project-lite-0.2.19-LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ]
@@ -205,17 +205,17 @@
   },
   {
     "name": "serde",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
     "source": "https://github.com/serde-rs/serde",
     "resolved_source": "registry+https://github.com/rust-lang/crates.io-index",
     "notices": [
       {
-        "file": "serde-1.0.229-LICENSE-APACHE",
+        "file": "serde-1.0.230-LICENSE-APACHE",
         "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
       },
       {
-        "file": "serde-1.0.229-LICENSE-MIT",
+        "file": "serde-1.0.230-LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ]
@@ -235,51 +235,51 @@
   },
   {
     "name": "serde_core",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
     "source": "https://github.com/serde-rs/serde",
     "resolved_source": "registry+https://github.com/rust-lang/crates.io-index",
     "notices": [
       {
-        "file": "serde_core-1.0.229-LICENSE-APACHE",
+        "file": "serde_core-1.0.230-LICENSE-APACHE",
         "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
       },
       {
-        "file": "serde_core-1.0.229-LICENSE-MIT",
+        "file": "serde_core-1.0.230-LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ]
   },
   {
     "name": "serde_derive",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
     "source": "https://github.com/serde-rs/serde",
     "resolved_source": "registry+https://github.com/rust-lang/crates.io-index",
     "notices": [
       {
-        "file": "serde_derive-1.0.229-LICENSE-APACHE",
+        "file": "serde_derive-1.0.230-LICENSE-APACHE",
         "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
       },
       {
-        "file": "serde_derive-1.0.229-LICENSE-MIT",
+        "file": "serde_derive-1.0.230-LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ]
   },
   {
     "name": "serde_json",
-    "version": "1.0.154",
+    "version": "1.0.157",
     "license": "MIT OR Apache-2.0",
     "source": "https://github.com/serde-rs/json",
     "resolved_source": "registry+https://github.com/rust-lang/crates.io-index",
     "notices": [
       {
-        "file": "serde_json-1.0.154-LICENSE-APACHE",
+        "file": "serde_json-1.0.157-LICENSE-APACHE",
         "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
       },
       {
-        "file": "serde_json-1.0.154-LICENSE-MIT",
+        "file": "serde_json-1.0.157-LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ]

@@ -56,10 +56,10 @@ Original texts and hashes are in `cargo/`; bundled font provenance is in `fonts/
 | rustc-hash | 2.1.3 | Apache-2.0 OR MIT |
 | rustversion | 1.0.23 | MIT OR Apache-2.0 |
 | ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 |
-| serde | 1.0.229 | MIT OR Apache-2.0 |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 |
-| serde_json | 1.0.154 | MIT OR Apache-2.0 |
+| serde | 1.0.230 | MIT OR Apache-2.0 |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 |
+| serde_derive | 1.0.230 | MIT OR Apache-2.0 |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 |
 | simd-adler32 | 0.3.10 | MIT |
 | skrifa | 0.42.1 | MIT OR Apache-2.0 |
 | smallvec | 1.16.5 | MIT OR Apache-2.0 |
