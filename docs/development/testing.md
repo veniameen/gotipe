@@ -159,7 +159,7 @@ them with the real public WASM export. The independent validator uses Poppler
 pagination, marks, links, images, merged tables, and explicit errors. These tools
 are needed locally. Hosted CI, E2E and release jobs share
 `.github/actions/setup-pdf-validators/`: apt installs `poppler-utils`, `actions/setup-python`
-selects Python 3.12, and a virtual environment under `RUNNER_TEMP` installs the pypdf 6.9.2
+selects Python 3.12, and a virtual environment under `RUNNER_TEMP` installs the pypdf 6.21.4
 wheel from PyPI. The action's `requirements.txt` owns the version and SHA256 pin; pip uses
 `--require-hashes --only-binary=:all:`. The environment's `bin` directory is added to
 `GITHUB_PATH`, so the existing `python3` validator calls use that isolated installation.
