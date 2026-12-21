@@ -38,9 +38,29 @@ private text and credentials.
 
 [Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#check-your-own-markdown-plan)
 in your browser. Change Friday to Monday and check the link and the task list.
-For a private plan, download the offline check from the guide. Extract it and
-open a terminal in `gotipe-markdown-check`. With Node.js 24 you can run the
-check offline without an account or an npm install.
+
+**Check a task offline.** [Download the Markdown checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+Extract it and open a terminal in `gotipe-markdown-check`. You only need Node.js 24.
+You can disconnect now. To tick **Cut the release note** in the homepage example, run
+
+```sh
+node scripts/check-plan.mjs samples/LAUNCH.md --toggle 10
+```
+
+Look for three `PASS` lines. GoTipe saves the Markdown in memory, ticks the box
+and reopens the result. It checks every byte against the expected edit.
+The file on disk stays unchanged.
+
+For the four-line plan from the React guide, run
+
+```sh
+node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
+```
+
+**Your own checklist.** Replace `samples/CHECKLIST.md` with the quoted path to
+your file and `4` with the current line of a single-line, top-level task. Count
+from 1, including blank lines and any YAML header.
 
 **Your own edit.** Make a copy of the file. Change one plain word in a paragraph,
 for example `Friday` to `Monday`. Keep the line endings. Replace the first path
@@ -57,16 +77,7 @@ inserts `Reviewed ` at the start of a plain paragraph in memory.
 node scripts/check-plan.mjs "../PLAN.md"
 ```
 
-**Checking off a task?** Try line 4 of the included checklist. For your own plan,
-replace the path and `4` with your file and the line number of a top-level task.
-
-```sh
-node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
-```
-
-Look for three `PASS` lines covering the first save, the edit and a save after
-reopening. GoTipe compares every byte and leaves your files untouched. If you see
-`SKIP`, the edit is unverified. Run without `--summary` for local hints.
+If you see `SKIP`, the edit is unverified. Run without `--summary` for local hints.
 
 [![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown)
 

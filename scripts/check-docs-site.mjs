@@ -165,17 +165,22 @@ function repositoryLinks(name) {
 // A standalone --root fixture contains only docs-site, without the repository files.
 if (rootArg < 0) {
   const fileExists = (file) => statSync(path.join(repo, file), { throwIfNoEntry: false })?.isFile();
-  for (const message of readmeLinkErrors(repositoryLinks("README.md"), fileExists))
-    errors.push(`README.md: ${message}`);
+  const readme = repositoryLinks("README.md");
+  for (const message of readmeLinkErrors(readme, fileExists)) errors.push(`README.md: ${message}`);
   const config = readFileSync(path.join(repo, "context7.json"), "utf8");
   for (const message of context7Errors(config)) errors.push(`context7.json: ${message}`);
   const index = repositoryLinks("llms.txt");
   for (const message of agentIndexErrors(index, pages)) errors.push(`llms.txt: ${message}`);
   const skill = ".agents/skills/gotipe/SKILL.md";
   for (const [name, links, projects] of [
+    ["README.md", readme, ["plan"]],
     ["llms.txt", index, ["react", "autosave", "plan", "export", "collaboration"]],
     [skill, repositoryLinks(skill), ["react", "autosave", "plan", "export", "collaboration"]],
-    ["getting-started/installation", pages.get("getting-started/installation")?.links ?? [], ["plan"]],
+    [
+      "getting-started/installation",
+      pages.get("getting-started/installation")?.links ?? [],
+      ["plan"],
+    ],
     ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["react", "autosave", "plan"]],
     ["collaboration/provider", pages.get("collaboration/provider")?.links ?? [], ["collaboration"]],
     ["conversion/overview", pages.get("conversion/overview")?.links ?? [], ["export"]],
