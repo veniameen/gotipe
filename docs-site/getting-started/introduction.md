@@ -44,10 +44,32 @@ with only the intended box toggled. For `SKIP` or `REVIEW`, omit `--summary`
 for local details. The original stays untouched. For a file without tasks,
 [try a wording change](/docs/frameworks/react#check-your-own-markdown-plan).
 
-[Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
+For your own file, [ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
 or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
-What did you need to preserve? Did it survive on the sample or your own file?
+What did you need to preserve? What survived reopening?
 Both replies are public. Omit private text, file names and paths.
+
+### Example result with the meeting notes
+
+To try the same check on the supplied file, run
+
+```sh
+node scripts/check-plan.mjs samples/MEETING.md --toggle 6
+```
+
+The checker marks **Write the migration guide** as done in memory. It compares
+every byte with the expected edit and checks again after reopening. The file
+on disk stays untouched.
+
+```text
+PASS open and save
+PASS checkbox toggle on line 6
+PASS reopen and save again
+```
+
+[Report a sample result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
+Name the sample and the step that worked or failed. The issue is public.
+Keep your own files private.
 
 ## What is in the box
 
@@ -144,11 +166,17 @@ your app
 
 ## Help, feedback and problem reports
 
-These GitHub forms are public. Omit private text, paths and credentials.
+GitHub issues and Bluesky replies are public. Omit private text, file names,
+paths and credentials.
 
-- [Ask an integration question or share a result from your own file](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml). You can ask before you install.
-- [Send feedback on a sample](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml). Name the example.
-- [Report a bug](https://github.com/veniameen/gotipe/issues/new?template=bug_report.yml). Describe the issue and how to reproduce it.
+- [Ask an integration question or share a result from your own file](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+- [Send feedback on a sample](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
+- [Report a bug](https://github.com/veniameen/gotipe/issues/new?template=bug_report.yml).
+- To share Markdown feedback without a GitHub account, [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+
+You can ask before installing. If you tried a file, say whether it was your
+own or a sample. What did you need to keep intact? Did it survive reopening?
+For a bug, include steps we can repeat with made-up data.
 
 [Report a vulnerability privately](/docs/resources/security#report-a-vulnerability).
 
