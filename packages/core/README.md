@@ -6,6 +6,10 @@ built on it.
 
 [Docs](https://gotipe.com/docs/getting-started/quick-start/) · [Website](https://gotipe.com) · [Repository](https://github.com/veniameen/gotipe)
 
+Before installing, [check a task in your own Markdown file](https://gotipe.com/docs/getting-started/introduction/#check-a-task-in-your-own-markdown-file).
+The offline example includes the core and Markdown packages. With Node.js 22, 24 or 26,
+you can try an edit in memory and see whether the rest of the file stays byte-for-byte intact.
+
 ## Install
 
 ```sh

@@ -11,6 +11,11 @@ Lossless GFM Markdown ⇄ GoTipe document codec for editing Markdown files that 
   grammar (`src/grammar`). No side effects on import, no Node-only APIs, no
   `eval`/`new Function`, no WASM (CSP note below).
 
+Will ticking one task also change the indentation of the list?
+[Check a local copy of your Markdown file](https://gotipe.com/docs/getting-started/introduction/#check-a-task-in-your-own-markdown-file)
+with the offline example. It compares the saved bytes with the change you expected
+and leaves the original alone. You need Node.js 22, 24 or 26.
+
 ## Install and get started
 
 ```sh

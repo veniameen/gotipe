@@ -9,6 +9,11 @@ Four ways to get an editor running. The first two use the ready UI from
 controls. All four run on the JS engine, so they need no WebAssembly setup and build without
 `@gotipe/wasm`, in Next.js too.
 
+Already have a Markdown file? [Try ticking one task offline](/docs/getting-started/introduction/#check-a-task-in-your-own-markdown-file)
+before installing GoTipe in your project. The MIT download runs on Node.js 22, 24 or 26.
+It checks whether only the checkbox changed after saving and reopening in memory.
+Your file stays untouched.
+
 For [Svelte 5](/docs/getting-started/installation/#install-the-svelte-5-adapter) or
 [SolidJS](/docs/getting-started/installation/#install-the-solidjs-adapter), start with the adapter
 and a working example. Your app renders the document in both frameworks.
