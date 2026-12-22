@@ -11,9 +11,10 @@ A release note in Git needs one word changed from `queued` to `ready`. Its autho
 
 ## Compare a one-word edit with the latest draft
 
-Start with the **current** file. In the example above, both copies should already
-say `Owner: Casey.` If you use an older copy, changing the owner and status
-together gives you two changed lines. The checker skips that comparison.
+How do I compare two Markdown files after a one-word edit? Start with the
+**current** draft and a copy with just that edit. In the example above, both
+files should already say `Owner: Casey.` If you change the owner and status
+together, the checker sees two changed lines and skips the comparison.
 
 1. Copy your latest Markdown file to `CURRENT.md`. Make a second copy called
    `EXPECTED.md`. Change one word in a plain paragraph in the second copy.

@@ -360,8 +360,27 @@ The source snapshot kept the YAML header and its three CRLF line endings.
 
 ### Check your own Markdown plan
 
-How can I check my Markdown plan without uploading it? Use the offline check
-below on a local copy. The browser exercise uses a four-line sample.
+How can I check if my Markdown file changed on save? Use `--roundtrip` to test
+saving your plan twice without edits. GoTipe compares both results with the
+original bytes in memory. You can check a private file without uploading it.
+
+[Download the offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+Extract it into a fresh folder. With Node.js 22, 24 or 26 you can run the
+check offline without installing packages. The commands also work in the
+[React autosave project](#react-markdown-editor-with-autosave).
+
+To save a checklist without editing it, put a copy named `PLAN.md` beside the
+`gotipe-markdown-check` folder (UTF-8, up to 1 MiB). In a terminal inside that folder, run
+
+```sh
+node scripts/check-plan.mjs ../PLAN.md --roundtrip
+```
+
+Look for `PASS open and save` and `PASS reopen and save again`. Both lines
+refer to the copy you supplied. The check cannot recover an earlier version.
+If you have a second copy with one word changed,
+[compare it with the current draft](/docs/guides/edit-markdown-without-reformatting#compare-a-one-word-edit-with-the-latest-draft).
 
 **Try one sentence in the browser.** [Open the Markdown editor](https://gotipe.com/#try-markdown)
 in another tab. In **Markdown**, select all the sample text and paste these
@@ -382,7 +401,7 @@ to zero. Pasting over just one word counts as an edit.
 
 Try a short version of your own example with made-up text and paths. Leave out
 images and private details. For private files or exact line endings, use the
-local check below.
+local check above.
 
 [Share an outcome or ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
 on GitHub or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
@@ -390,21 +409,8 @@ What did you need to preserve, and what happened? Mention whether you tried the
 sample or your own file. Replies on both sites are public. Leave out file names,
 paths and private text.
 
-**Check the bytes locally.** Run `check-plan.mjs` on an agent plan such as
-`PLAN.md` or `SKILL.md`. It uses the same GoTipe extensions
-as the React example. The editor runs in Node.js, so you can keep your file outside
-the project and leave the browser closed.
-
-[Download the offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
-and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
-Extract into a fresh folder and open a terminal in `gotipe-markdown-check`.
-Use Node.js 22, 24 or 26. The ZIP includes the editor and parser. You can disconnect
-and run the check without installing packages. If you already installed the
-[React autosave project](#react-markdown-editor-with-autosave), the same
-commands work there.
-
-To save a checklist without editing it, use `--roundtrip` for two saves
-without edits. To test a change, pick a paragraph or a checkbox.
+**Check the bytes locally.** For an agent plan such as `PLAN.md` or `SKILL.md`,
+`check-plan.mjs` uses the same extensions as the React example.
 
 **Check a paragraph in your own file.** Replace the path with a local
 UTF-8 Markdown file up to 1 MiB. Keep the quotes around paths with spaces.
@@ -477,16 +483,6 @@ different line. **SKIP** leaves the edit unverified. Check the line number
 and use a checklist with one task per line and checkboxes at every level. To omit positions from any file check, add `--summary` at the end.
 Nothing is sent. Run again without it for local line suggestions. If the checker
 prints usage for a command above, extract the latest ZIP into a fresh folder.
-
-**Check an unchanged save.** To compare both saves against the original
-bytes, run
-
-```sh
-node scripts/check-plan.mjs ../PLAN.md --roundtrip
-```
-
-Look for `PASS open and save` and `PASS reopen and save again`. Both lines
-refer to the unchanged file. You still need a separate check for an edit.
 
 **Try a paragraph in the built-in sample.** Run the checker without a file.
 
