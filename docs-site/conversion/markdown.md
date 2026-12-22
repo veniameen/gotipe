@@ -11,6 +11,10 @@ After an edit the serializer reuses the source of unchanged blocks wherever the 
 
 The package has no dependencies, no side effects on import and no Node-only APIs. It does not touch the DOM, use `eval` or `new Function`, or load WebAssembly, so it runs under a strict Content Security Policy. Both editor engines use it for `getMarkdown()`, and `PageEditor` is built on it.
 
+Does an unchanged save pass but a one-word edit change another line?
+[Compare both saves on a copy of your own file](/docs/guides/edit-markdown-without-reformatting#compare-a-one-word-edit-with-the-latest-draft).
+The offline checker reopens the result and leaves the files on disk untouched.
+
 For a complete file-editing example, [change one paragraph and verify every untouched byte](/docs/guides/edit-markdown-without-reformatting), including the BOM, front matter and CRLF line endings.
 
 [Check a map embed after a one-word fix](/docs/guides/edit-markdown-without-reformatting#check-wikilinks-after-fixing-a-typo). The same edit can leave `![[pier|map]]` intact in its own paragraph and escape its brackets in the edited one.
