@@ -19,46 +19,76 @@ npm install @gotipe/collaboration @gotipe/core @gotipe/wasm
 
 ## Example
 
-This React component shows the carets of other people in `BlockEditor` from the commercial
-`@gotipe/block-editor`. `state` is the document's `collaboration_state`, loaded as in
-[Connect to GoTipe Cloud](/docs/collaboration/overview#connect-to-gotipe-cloud).
+For this example, also [install the React packages](/docs/getting-started/installation#install-the-react-packages)
+for the commercial `BlockEditor`. Replace the WebSocket URL with your sync endpoint.
+Pass the document's [collaboration state](/docs/collaboration/overview#connect-to-gotipe-cloud)
+as `state`. The same component can [switch shared documents](#switch-shared-documents-in-react).
 
 ```tsx title="shared-document.tsx"
 import { BlockEditor } from "@gotipe/block-editor";
 import { CollaborationProvider, type CollaborationState } from "@gotipe/collaboration";
-import { createId } from "@gotipe/core";
 import { FullPreset } from "@gotipe/core/presets";
 import { useEditor } from "@gotipe/react";
-import { useEffect, useMemo } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
-export function SharedDocument(props: {
+type SharedProps = {
   documentId: string;
   state: CollaborationState;
   getToken: () => Promise<string>;
-}) {
-  const { documentId, state, getToken } = props;
-  const editor = useEditor({ engine: "wasm", content: state.baseline, extensions: [FullPreset] });
-  // One peer ID per editor replica, kept across reconnects.
-  const peerId = useMemo(() => createId(), [editor]);
+};
 
-  useEffect(() => {
+export function SharedDocument(props: SharedProps) {
+  const key = JSON.stringify([props.documentId, props.state.generation]);
+  return <Replica key={key} {...props} />;
+}
+
+function Replica({ documentId, state, getToken }: SharedProps) {
+  // A fresh object from a parent render should not restart a live session.
+  const [initialState] = useState(state);
+  const editor = useEditor({
+    engine: "wasm",
+    content: initialState.baseline,
+    extensions: [FullPreset],
+  });
+  const token = useRef(getToken);
+  useLayoutEffect(() => {
+    token.current = getToken;
+  }, [getToken]);
+
+  useLayoutEffect(() => {
     if (!editor) return;
     const provider = new CollaborationProvider({
       documentId,
       wsUrl: "wss://sync.example.com/sync",
-      peerId,
-      initialState: state,
-      token: getToken,
+      initialState,
+      token: () => token.current(),
       user: { name: "Alice", color: "#2c62d4" },
     });
     provider.connect(editor);
     return () => provider.destroy();
-  }, [editor, peerId, documentId, state, getToken]);
+  }, [editor, documentId, initialState]);
 
-  // BlockEditor draws the people the provider writes into the editor's `collaboration` layer.
   return <BlockEditor editor={editor} />;
 }
 ```
+
+## Switch shared documents in React
+
+Open an agenda, add a word and render the same note again. The word should stay.
+Open the minutes and press Undo. You should still see the minutes, even if both
+notes use the same paragraph ID.
+
+`useEditor` reads the baseline once. The React key belongs on `Replica`, which
+creates the editor and provider. A different document ID or a new Cloud
+`generation` starts a fresh editor, undo history and connection. A new token
+callback alone leaves the session running. The next connection uses that callback.
+
+Before switching, wait for pending edits to be saved or keep a
+[local copy](/docs/collaboration/offline#keep-edits-across-reloads).
+Pass the ID, loaded state and token callback together once the requested document
+is ready. Ignore a late response for an earlier selection. If your server omits
+`generation`, change the key on `SharedDocument` when you deliberately reload
+a replacement for the same ID. Keep the key stable while typing.
 
 ## Options
 
