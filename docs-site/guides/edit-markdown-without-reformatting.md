@@ -9,10 +9,41 @@ A release note in Git needs one word changed from `queued` to `ready`. Its autho
 
 [Run a 60-byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). In this smaller note a second writer has already changed the owner to Casey. Look for `Owner: Casey.` and `Status: ready.` in the saved text. The check compares all 60 bytes, including the line endings. [Run the same check in Node.js and try two identical status lines](/docs/guides/apply-ai-edits-after-the-document-changes#change-one-of-two-identical-lines-in-markdown).
 
-Already have a plan from a coding agent? [Check your own file in memory](/docs/frameworks/react#check-your-own-markdown-plan)
-with the headless editor. It makes one test edit and leaves the original on disk untouched.
+## Compare a one-word edit with the latest draft
 
-The Node.js example below checks the bytes before it creates a new file.
+Start with the **current** file. In the example above, both copies should already
+say `Owner: Casey.` If you use an older copy, changing the owner and status
+together gives you two changed lines. The checker skips that comparison.
+
+1. Copy your latest Markdown file to `CURRENT.md`. Make a second copy called
+   `EXPECTED.md`. Change one word in a plain paragraph in the second copy.
+   Keep the line endings. Use UTF-8 files up to 1 MiB each.
+2. [Download the offline checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+   and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
+   Extract it and put the two files next to the `gotipe-markdown-check` folder.
+3. Open a terminal inside that folder. With Node.js 22, 24 or 26 you can run
+   both checks offline. Neither command writes to your files.
+
+```sh
+node scripts/check-plan.mjs "../CURRENT.md" --roundtrip
+node scripts/check-plan.mjs "../CURRENT.md" --expect "../EXPECTED.md"
+```
+
+The first command checks two saves without edits. The second asks GoTipe to
+replay your change in memory. Three **PASS** lines in that second run mean the
+saved bytes matched your expected copy, even after reopening. Check the reported
+line against the word you meant to change.
+
+**SKIP** leaves the edit unverified. Check for a second change or converted line
+endings. **REVIEW** points to an unexpected difference. Keep the original and
+inspect that location locally.
+
+[Ask for help on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
+or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+What did you need to preserve, and did it survive reopening your file?
+Both replies are public. Leave out paths, filenames and document text.
+
+Have just one copy? [Test a task by line number](/docs/frameworks/react#check-your-own-markdown-plan).
 If your notes use `[[links]]`, [try a one-word change next to a map](/docs/guides/edit-markdown-without-reformatting#check-wikilinks-after-fixing-a-typo).
 
 ## Make a file with details worth preserving

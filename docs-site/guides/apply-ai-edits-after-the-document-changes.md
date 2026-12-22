@@ -35,6 +35,12 @@ The Markdown byte check at the top of the output compares all 60 bytes of a sepa
 
 If the output differs, [report the sample result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20byte%20check). Include your browser or Node.js version and the first unexpected line from the sample. The report is public. Leave out private documents.
 
+Already have a proposed change to your own file?
+[Check one edit against the latest copy on disk](/docs/guides/edit-markdown-without-reformatting#compare-a-one-word-edit-with-the-latest-draft).
+Start with the version that includes the other writer’s changes. This checks
+the bytes GoTipe would save for that edit. You still need to decide which
+of two identical lines the proposal should change.
+
 The next example applies two proposals together. Both examples work without a model account.
 
 ## Install the published packages
