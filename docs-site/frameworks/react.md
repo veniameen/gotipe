@@ -358,6 +358,35 @@ reload the same tab. Why does the blank note still have 24 bytes? The JSON below
 the editor shows `---\r\ntitle: Alpha\r\n---\r\n`. The selection covered the body.
 The source snapshot kept the YAML header and its three CRLF line endings.
 
+### Try a four-line plan in the browser
+
+[Open the Markdown editor](https://gotipe.com/#try-markdown) in another tab.
+In **Markdown**, select all the sample text and paste these four lines.
+On a narrow screen, switch panes with **Markdown** and **Document**.
+
+```md
+Ship Friday.
+
+- [ ] Read the [guide](./guide.md)
+- [ ] Check **0042**
+```
+
+The counter starts at **0 rewritten** when you paste over the entire source.
+In **Document**, change `Friday` to `Monday`. Look for **1 rewritten**, then
+check **Markdown**. Both checkboxes, the link to `./guide.md` and the stars
+around `0042` should still be there. Undo the edit in **Document** to get back
+to zero. Pasting over just one word counts as an edit.
+
+Which line would you change in your own plan, and what must stay exactly as
+it is? [Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
+or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+We can help you set up a local check and read the result after reopening.
+If you tried it, mention whether you used the sample or your own file.
+
+Both replies are public. Leave out file names, paths and private text.
+Use made-up text and paths in the browser. For private files or exact line
+endings, [run the check offline](#check-your-own-markdown-plan).
+
 ### Check your own Markdown plan
 
 How can I check if my Markdown file changed on save? Use `--roundtrip` to test
@@ -382,32 +411,8 @@ refer to the copy you supplied. The check cannot recover an earlier version.
 If you have a second copy with one word changed,
 [compare it with the current draft](/docs/guides/edit-markdown-without-reformatting#compare-a-one-word-edit-with-the-latest-draft).
 
-**Try one sentence in the browser.** [Open the Markdown editor](https://gotipe.com/#try-markdown)
-in another tab. In **Markdown**, select all the sample text and paste these
-four lines. On a narrow screen, switch panes with **Markdown** and **Document**.
-
-```md
-Ship Friday.
-
-- [ ] Read the [guide](./guide.md)
-- [ ] Check **0042**
-```
-
-The counter starts at **0 rewritten** when you paste over the entire source.
-In **Document**, change `Friday` to `Monday`. Look for **1 rewritten**, then
-check **Markdown**. Both checkboxes, the link to `./guide.md` and the stars
-around `0042` should still be there. Undo the edit in **Document** to get back
-to zero. Pasting over just one word counts as an edit.
-
-Try a short version of your own example with made-up text and paths. Leave out
-images and private details. For private files or exact line endings, use the
-local check above.
-
-[Share an outcome or ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml)
-on GitHub or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
-What did you need to preserve, and what happened? Mention whether you tried the
-sample or your own file. Replies on both sites are public. Leave out file names,
-paths and private text.
+If a save changes an unrelated line, [ask for React integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Describe the change without posting the file. The issue is public.
 
 **Check the bytes locally.** For an agent plan such as `PLAN.md` or `SKILL.md`,
 `check-plan.mjs` uses the same extensions as the React example.
@@ -520,7 +525,7 @@ node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md"
 
 GoTipe opens the original and changes that task's checked state in memory.
 The script compares every byte with your edited copy, reopens the result
-and checks again. Neither file is modified. For the four lines above, checking
+and checks again. Neither file is modified. For the [four-line plan](#try-a-four-line-plan-in-the-browser), checking
 the second task should give these three results.
 
 ```text
