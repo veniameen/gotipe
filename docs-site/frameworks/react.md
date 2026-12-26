@@ -105,16 +105,17 @@ the originals by just two digits. Check the YAML titles and line endings first.
 To edit a file in a React 18+ TypeScript app, keep your entry point and your
 installed React and React DOM versions. Choose one way to add the MIT component.
 
-**With shadcn/ui** in an initialized project, inspect the [registry item](https://gotipe.com/r/markdown-file.json)
-and run this command from the project directory.
+**With shadcn/ui**, run this command in your initialized app. It reads the
+[component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
+directly from the GoTipe repository.
 
 ```sh
-npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+npx shadcn@latest add veniameen/gotipe/markdown-file
 ```
 
-To preview the changes, append `--dry-run` before running the install.
-For [registry search with an agent](/docs/getting-started/installation#find-the-editor-with-shadcn-mcp),
-see how installing by name changes the project configuration.
+Append `--dry-run` to preview the changes first. Check for local edits at the
+destination. You can [set up registry search for an agent](/docs/getting-started/installation#find-the-editor-with-shadcn-mcp)
+separately.
 
 The CLI writes `markdown-file.tsx` under your configured components alias. It adds
 `@gotipe/core`, `@gotipe/markdown` and `@gotipe/react`. The item name is local to

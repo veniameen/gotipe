@@ -96,18 +96,20 @@ Use the original, the draft with the original header and the current disk copy i
 Require three passes. If the body changed on disk, stop and compare locally.
 Confirm the edit still makes sense with the new header. Check the disk revision as part of the write.
 
-For an existing React TypeScript app with shadcn/ui, inspect the MIT
-[markdown-file registry item](https://gotipe.com/r/markdown-file.json).
-If shadcn MCP reports `NOT_CONFIGURED`, pass the item URL to `view_items_in_registries`
-or follow “Find the editor with shadcn MCP” in the [installation guide](https://gotipe.com/docs/getting-started/installation.md).
+For an existing React TypeScript app with shadcn/ui, install the MIT file component
+from GitHub. This works even if shadcn MCP reports `NOT_CONFIGURED` for `@gotipe`.
+Inspect `npx shadcn@4.24.1 view veniameen/gotipe/markdown-file`.
 For blank or YAML-only files, check that the component omits `content` for zero body blocks
 and restores the original snapshot when undo takes the file back to an empty body.
+Preview `npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run`.
+For a new file, repeat without `--dry-run`. If the preview says `overwrite`,
+replace `--dry-run` with `--diff` and merge local edits manually.
+Import the named `MarkdownFile` from the path shown by the CLI.
 
-- If either check fails or the app has no shadcn/ui, skip the CLI. Review local edits,
-  copy [markdown-file.tsx](https://raw.githubusercontent.com/veniameen/gotipe/main/examples/markdown-file/markdown-file.tsx)
-  and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`.
-- If the item passes, preview `npx shadcn@latest add https://gotipe.com/r/markdown-file.json --dry-run`.
-  Check the target file before installing. Repeat without `--dry-run` and import the named `MarkdownFile` from the path shown by the CLI.
+Without shadcn/ui, copy [markdown-file.tsx](https://raw.githubusercontent.com/veniameen/gotipe/main/examples/markdown-file/markdown-file.tsx)
+and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`.
+For a website registry or ZIP, [check the source](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/references/setup.md#headless-react)
+against GitHub before using an older copy.
 
 Mount after the source loads. Store edits from `onSave(fileId, text)` in the host.
 Keep the file ID stable until switching files. An empty string is a loaded file.

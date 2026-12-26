@@ -7,14 +7,19 @@ the controls and the place to save the text. No theme or commercial UI is requir
 ## Add the component
 
 In a React TypeScript project initialized with shadcn/ui, review the
-[registry item](https://gotipe.com/r/markdown-file.json) and run the following command.
+[source file](markdown-file.tsx) and run the following command from your app.
+The CLI reads the [registry](../../registry.json) in this repository.
 
 ```sh
-npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+npx shadcn@latest add veniameen/gotipe/markdown-file
 ```
 
-With the default alias, this creates `components/markdown-file.tsx`. If you already have
-a file at that path, review the changes before replacing it.
+Append `--dry-run` to preview the path under `aliases.components`. If the preview
+says `overwrite`, compare the files locally and merge the changes you need.
+
+```sh
+npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --diff
+```
 
 Without shadcn/ui, copy [markdown-file.tsx](markdown-file.tsx) into your components
 directory and run `npm install @gotipe/core @gotipe/markdown @gotipe/react` in your app.

@@ -93,7 +93,7 @@ npm install @gotipe/core @gotipe/markdown @gotipe/react
 ```
 
 Copy the file into your components directory. Projects with shadcn/ui can do both
-steps with `npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
+steps with `npx shadcn@latest add veniameen/gotipe/markdown-file`.
 [Mount it in a client component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app)
 once your file has loaded. Keep `fileId` stable while typing and change it when
 switching files. Store the whole string from `onSave(fileId, text)` in your app.

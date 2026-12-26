@@ -219,10 +219,15 @@ Already using React and shadcn/ui? For a Markdown file with your own controls, a
 [MIT component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app). It sends your app the edited text through `onSave(fileId, text)`.
 
 ```sh
-npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+npx shadcn@latest add veniameen/gotipe/markdown-file
 ```
 
-Append `--dry-run` to preview the file path and dependencies first.
+The CLI reads [the component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
+directly from GitHub.
+Append `--dry-run` to see the destination and dependencies before installing.
+To check the first save, open an empty file and type `1`. The second argument
+to `onSave` should be `"1\n"`. Undo should restore `""`.
+
 To [enable registry search in your coding agent](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
 check the project's `components.json`.
 

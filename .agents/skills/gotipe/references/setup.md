@@ -132,20 +132,28 @@ https://gotipe.com/docs/ui/page-editor.md.
 ### Headless React
 
 For an existing React TypeScript app, keep its React dependencies and entry point.
-If the app can open blank notes or files with only front matter, inspect the
-registry or ZIP source. Skip the CLI and use the manual install below if either
-[the editable paragraph or the undo fix](#the-first-edit-in-an-empty-file) is missing.
+In an initialized shadcn/ui project, read the MIT component from GitHub.
+These commands work even when the project has no `@gotipe` registry configured.
 
-The shadcn item `markdown-file` adds `markdown-file.tsx` to the configured components directory.
-Check `aliases.components` in `components.json` and the path in the CLI preview.
-With shadcn 4.24.1, if the project has no `@gotipe` registry, call
-`view_items_in_registries` with `items: ["https://gotipe.com/r/markdown-file.json"]`.
-Installing by URL leaves registry settings alone. If the developer wants future
-[MCP searches](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
-install by name instead with `npx shadcn@4.24.1 add @gotipe/markdown-file`.
-This also registers `@gotipe` in the project. For a URL install, preview
-`npx shadcn@4.24.1 add https://gotipe.com/r/markdown-file.json --dry-run`.
-Check for local edits before running it without `--dry-run`. Choose one route.
+```sh
+npx shadcn@4.24.1 view veniameen/gotipe/markdown-file
+npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run
+```
+
+Check [the editable paragraph and undo behavior](#the-first-edit-in-an-empty-file)
+for blank notes and files with only front matter. The preview should show
+`markdown-file.tsx` under `aliases.components` and the three MIT packages below.
+For a new file, repeat the add command without `--dry-run` to install. This
+leaves registry settings alone. If the preview says `overwrite`, inspect
+`npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --diff` locally.
+Merge the needed changes by hand and install only missing dependencies.
+
+The site and GitHub can serve different revisions. If you need to inspect the site
+with shadcn MCP, call `view_items_in_registries` with
+`items: ["https://gotipe.com/r/markdown-file.json"]`. Compare its source with
+the GitHub version, including the handling of an empty body. Use the reviewed GitHub
+version if the site lacks either fix. Configure [MCP searches](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp)
+separately. Install the component once.
 
 Without the CLI, copy [the component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
 and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`. The item is a source

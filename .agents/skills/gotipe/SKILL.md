@@ -119,18 +119,20 @@ for text supplied by an application.
 ## Switch Markdown files in React and Vite
 
 In an existing React TypeScript app, keep the entry point and persist edits in
-the host. For shadcn/ui, inspect the [MIT registry item](https://gotipe.com/r/markdown-file.json).
-If shadcn MCP reports `NOT_CONFIGURED`, [inspect it by URL](references/setup.md#headless-react).
+the host. For shadcn/ui, use the [GitHub registry](references/setup.md#headless-react).
+It works even if shadcn MCP reports `NOT_CONFIGURED` for `@gotipe`.
 
-For blank or YAML-only files, check that the component omits `content` for zero
-blocks and [restores the original snapshot on undo](references/setup.md#the-first-edit-in-an-empty-file).
-
-- If either check fails, skip the CLI. Follow the [manual install](references/setup.md#headless-react)
-  with the [MIT source](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx).
-  Use this route without shadcn/ui too.
-- If the item passes, preview `npx shadcn@latest add https://gotipe.com/r/markdown-file.json --dry-run`.
-  Check the destination for local edits. To install, repeat without `--dry-run`.
-  Import the named `MarkdownFile` from the path the CLI reports.
+1. Inspect `npx shadcn@4.24.1 view veniameen/gotipe/markdown-file`. For blank or
+   YAML-only files, check that the component omits `content` for zero body blocks
+   and [restores the original snapshot on undo](references/setup.md#the-first-edit-in-an-empty-file).
+2. Preview `npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run`.
+   If the preview says `overwrite`, [review the diff](references/setup.md#headless-react)
+   and merge local edits manually. For a new file, repeat without `--dry-run`.
+   Import the named `MarkdownFile` from the path shown by the CLI.
+3. Without shadcn/ui, use the [manual install](references/setup.md#headless-react).
+   If a registry or ZIP supplies an older copy, compare it with
+   [markdown-file.tsx](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
+   before merging any changes. Verify the first edit and undo with sample data.
 
 For a working example with the MIT adapter, see the [React guide](https://gotipe.com/docs/frameworks/react.md).
 The [in-memory Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip) includes the

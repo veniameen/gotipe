@@ -33,10 +33,10 @@ Type a letter in the middle of the bold word, undo, then try it after the period
 
 The [MIT Markdown file component](markdown-file) works in a React app with your own controls.
 It supplies a file ID and the whole updated source to your callback. In a project with shadcn/ui
-you can install it with one command.
+you can install it straight from this repository.
 
 ```sh
-npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+npx shadcn@latest add veniameen/gotipe/markdown-file
 ```
 
 For the ready UI from the starters, use the block editor item.
