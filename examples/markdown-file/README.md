@@ -33,6 +33,10 @@ is available, pass these three props.
 | `source` | Initial Markdown string, including any front matter. An empty string opens an empty file. |
 | `onSave(fileId, text)` | Update the host's copy of this file after each edit. The component never writes to disk. |
 
+A file with only a YAML header also opens with a place to type. Opening the file
+leaves it untouched. Type a word and undo that edit to check the original string,
+including blank lines after the header.
+
 Changing `source` for the same file ID leaves the current draft in place.
 For a new external revision, resolve unsaved edits before remounting with a different
 React key. Keep unrelated file reads and delayed writes out of the active draft.

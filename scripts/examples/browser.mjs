@@ -1,5 +1,5 @@
 import { chromium, expect } from "@playwright/test";
-import { note } from "./markdown-file.mjs";
+import { header, note } from "./markdown-file.mjs";
 
 const TYPED = " Typed by the starter check.";
 /**
@@ -67,18 +67,45 @@ export async function checkMarkdownFilePage(url, { channel } = {}) {
   await visit(url, channel, async (page) => {
     const content = page.getByRole("textbox", { name: "Markdown file", exact: true });
     await content.waitFor({ timeout: 60_000 });
-    const checkSaved = async (text) => {
-      await page.waitForFunction(
-        (expected) => document.querySelector("pre[data-saved]")?.textContent === expected,
-        JSON.stringify({ "a.md": text }),
-        { timeout: 5_000 },
-      );
+    const saved = page.locator("pre[data-saved]");
+    const files = { "a.md": note, "blank.md": "", "header.md": header };
+    const checkSaved = () => expect(saved).toHaveJSProperty("textContent", JSON.stringify(files));
+    const open = async (name) => {
+      await page.getByRole("button", { name, exact: true }).click();
+      await content.waitFor();
     };
-    await checkSaved(note);
+    await checkSaved();
+    await open("Blank");
+    await open("Header");
+    await open("Note");
+    await expect(saved).toHaveAttribute("data-writes", "0");
     await content.getByText("Draft A", { exact: true }).click();
     await page.keyboard.press("End");
     await page.keyboard.type("1");
-    await checkSaved(note.replace("Draft A", "Draft A1"));
+    files["a.md"] = note.replace("Draft A", "Draft A1");
+    await checkSaved();
+
+    for (const [name, id, original, eol] of [
+      ["Blank", "blank.md", "", "\n"],
+      ["Header", "header.md", header, "\r\n"],
+    ]) {
+      await open(name);
+      await content.click();
+      await page.keyboard.insertText("Текст 🚀");
+      files[id] = `${original}Текст 🚀${eol}`;
+      await checkSaved();
+      await page.keyboard.press("ControlOrMeta+z");
+      files[id] = original;
+      await checkSaved();
+      await page.keyboard.type("First");
+      files[id] = `${original}First${eol}`;
+      await checkSaved();
+      await open("Note");
+      await content.getByText("Draft A1", { exact: true }).waitFor();
+      await open(name);
+      await content.getByText("First", { exact: true }).waitFor();
+      await checkSaved();
+    }
   });
 }
 

@@ -34,6 +34,8 @@ export function checkMarkdownInstall(project, host) {
 
 export const note = "---\r\ntitle: Alpha\r\n---\r\n\r\n__Keep this__\r\n\r\nDraft A\r\n";
 
+export const header = "---\r\ntitle: Empty\r\n---\r\n\r\n";
+
 /** JSON escapes CRLF so browser text normalization cannot hide a change on save. */
 export const markdownPage = `"use client";
 
@@ -41,15 +43,27 @@ import { useState } from "react";
 import { MarkdownFile } from "@/widgets/markdown-file";
 
 export default function Home() {
-  const [files, setFiles] = useState({ "a.md": ${JSON.stringify(note)} });
+  const [files, setFiles] = useState({
+    "a.md": ${JSON.stringify(note)},
+    "blank.md": "",
+    "header.md": ${JSON.stringify(header)},
+  });
+  const [active, setActive] = useState<keyof typeof files>("a.md");
+  const [writes, setWrites] = useState(0);
   return (
     <main>
+      <button type="button" onClick={() => setActive("a.md")}>Note</button>
+      <button type="button" onClick={() => setActive("blank.md")}>Blank</button>
+      <button type="button" onClick={() => setActive("header.md")}>Header</button>
       <MarkdownFile
-        fileId="a.md"
-        source={files["a.md"]}
-        onSave={(id, text) => setFiles((previous) => ({ ...previous, [id]: text }))}
+        fileId={active}
+        source={files[active]}
+        onSave={(id, text) => {
+          setFiles((previous) => ({ ...previous, [id]: text }));
+          setWrites((count) => count + 1);
+        }}
       />
-      <pre data-saved>{JSON.stringify(files)}</pre>
+      <pre data-saved data-writes={writes}>{JSON.stringify(files)}</pre>
     </main>
   );
 }
