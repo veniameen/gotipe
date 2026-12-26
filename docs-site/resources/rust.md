@@ -45,6 +45,26 @@ The document engine, the collaboration CRDT, versions, review state and the PDF 
 
 `@gotipe/core` loads `@gotipe/wasm` with a dynamic import only when the engine is `"auto"` or `"wasm"`; `@gotipe/core/js` never references it. Both engines follow one contract for documents, transactions, UTF-16 offsets, errors and history (see [Engines](/docs/getting-started/engines)). The PDF and DOCX module is a separate download that `@gotipe/export` initializes on the first PDF or DOCX export; the editor never loads it.
 
+## Export Markdown and editable DOCX from one Rust document
+
+For a desktop app that writes both files, run this in the crate that handles export.
+
+```sh
+cargo add gotipe-export@=0.1.0 --features docx
+```
+
+Keep the default features enabled. The Markdown writer published in 0.1.0 uses
+helpers from the HTML feature. The [price example](https://github.com/veniameen/gotipe/tree/main/crates/gotipe-export#write-markdown-and-docx-from-the-same-document)
+reads the document once and passes the same snapshot to `to_markdown` and `to_docx`.
+Run the example in a fresh directory. Check that `estimate.md` contains
+`**EUR 240**` and that the price appears in bold in `estimate.docx`.
+
+Will a numbered list renumber after an edit? The DOCX writer puts the number in
+the paragraph as text. In a document with a numbered list, duplicate a paragraph
+such as “2. Send quote”. Both copies will still say “2.” unless the editor applies
+its own list formatting.
+The [DOCX format guide](/docs/conversion/docx) covers links, tables and images.
+
 ## Use a crate from Rust
 
 This example takes the same Launch plan document through three exporters. You only need
