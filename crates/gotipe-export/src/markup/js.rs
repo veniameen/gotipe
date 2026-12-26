@@ -23,6 +23,7 @@ pub(crate) fn trim(value: &str) -> &str {
 }
 
 /// JavaScript truthiness; a missing attribute is `undefined`.
+#[cfg(feature = "html")]
 pub(crate) fn truthy(value: Option<&AttrValue>) -> bool {
     match value {
         None | Some(AttrValue::Null) => false,
@@ -61,6 +62,7 @@ pub(crate) fn string(value: &AttrValue) -> String {
 }
 
 /// `Number(value)`; a missing attribute is `undefined`, which is `NaN`.
+#[cfg(feature = "html")]
 pub(crate) fn number(value: Option<&AttrValue>) -> f64 {
     match value {
         None | Some(AttrValue::Object(_)) => f64::NAN,
@@ -72,6 +74,7 @@ pub(crate) fn number(value: Option<&AttrValue>) -> f64 {
     }
 }
 
+#[cfg(feature = "html")]
 fn string_to_number(value: &str) -> f64 {
     let text = trim(value);
     match text {
@@ -104,6 +107,7 @@ fn string_to_number(value: &str) -> f64 {
 /// StrDecimalLiteral without `Infinity`: `[+-]? (digits [. digits?] | . digits) ([eE] [+-]? digits)?`.
 /// The value is read by the JSON number reader serde_json already links into the editor
 /// WASM, instead of a second float parser.
+#[cfg(feature = "html")]
 fn decimal(text: &str) -> Option<f64> {
     let (sign, unsigned) = match text.strip_prefix('-') {
         Some(rest) => ("-", rest),
@@ -205,6 +209,7 @@ pub(crate) fn number_to_string(value: f64) -> String {
 }
 
 /// `Number.isInteger(value)`.
+#[cfg(feature = "html")]
 pub(crate) fn is_integer(value: f64) -> bool {
     value.is_finite() && value.trunc() == value
 }
@@ -212,10 +217,12 @@ pub(crate) fn is_integer(value: f64) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use AttrValue::{Array, Bool, Null, Number, Object, String as Text};
+    use AttrValue::{Array, Bool, Null, String as Text};
 
+    #[cfg(feature = "html")]
     #[test]
-    fn conversions_match_javascript() {
+    fn numeric_conversions_match_javascript() {
+        use AttrValue::{Number, Object};
         let cases = [
             (Text(" 0x1F ".into()), 31.0),
             (Text("1e3".into()), 1000.0),
@@ -247,6 +254,11 @@ mod tests {
             assert!(number(Some(&value)).is_nan(), "{value:?}");
         }
         assert!(number(None).is_nan());
+        assert!(!truthy(Some(&Number(f64::NAN))) && truthy(Some(&Array(vec![]))));
+    }
+
+    #[test]
+    fn string_conversions_match_javascript() {
         for (value, text) in [
             (5.0, "5"),
             (-0.0, "0"),
@@ -272,6 +284,5 @@ mod tests {
         );
         assert_eq!(trim("\u{feff}\u{a0} x \u{3000}"), "x");
         assert_eq!(trim("\u{85}x"), "\u{85}x");
-        assert!(!truthy(Some(&Number(f64::NAN))) && truthy(Some(&Array(vec![]))));
     }
 }

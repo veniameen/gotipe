@@ -40,6 +40,7 @@ fn scheme(value: &str) -> Option<&str> {
 }
 
 /// Raster `data:` images are allowed; executable data and non-web schemes are not.
+#[cfg(feature = "html")]
 pub(crate) fn safe_image_src(src: &str) -> Option<String> {
     let value = js::trim(src);
     if raster_data_url(value) {
@@ -53,6 +54,7 @@ pub(crate) fn safe_image_src(src: &str) -> Option<String> {
 }
 
 /// `^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=\s]+$` (case-insensitive).
+#[cfg(feature = "html")]
 fn raster_data_url(value: &str) -> bool {
     ["png", "jpeg", "gif", "webp"].iter().any(|format| {
         let prefix = format!("data:image/{format};base64,");
@@ -109,6 +111,11 @@ mod tests {
         ] {
             assert_eq!(safe_href(unsafe_href), None, "{unsafe_href:?}");
         }
+    }
+
+    #[cfg(feature = "html")]
+    #[test]
+    fn image_sources_follow_the_editor_rules() {
         assert!(safe_image_src("data:image/webp;base64,UklG RkY=").is_some());
         assert!(safe_image_src("DATA:IMAGE/PNG;BASE64,iVBO").is_some());
         assert!(safe_image_src("data:image/svg+xml;base64,PHN2Zz4=").is_none());

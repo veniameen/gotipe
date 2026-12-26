@@ -18,6 +18,7 @@ pub(crate) enum Link<'a> {
     Internal(&'a str),
 }
 
+#[cfg(any(feature = "pdf", test))]
 impl Link<'_> {
     /// The form PDF text styles carry: the address, or `#` and the block ID.
     pub fn encoded(&self) -> String {

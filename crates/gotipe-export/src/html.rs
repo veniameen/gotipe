@@ -2,22 +2,14 @@
 //! `serializeHtml` in @gotipe/core, which `editor.getHTML()` uses on both engines;
 //! `tests/fixtures/html-parity.json` holds the cases both test suites check.
 mod atoms;
-mod js;
-mod safety;
 mod sanitizer;
 mod styles;
 mod text_style;
 
 use gotipe_core::{AttrValue, Block, BlockContent, Document, Mark, TextSpan};
 
+use crate::markup::{js, safety, safety::escape};
 use crate::{ConvertError, ExportOptions};
-use safety::escape;
-pub(crate) use safety::safe_color;
-// the Markdown writer's HTML table of merged cells (markdown/table_html.rs)
-#[cfg(feature = "markdown")]
-pub(crate) use js::string_or;
-#[cfg(feature = "markdown")]
-pub(crate) use safety::{escape as escape_html, safe_href};
 pub use sanitizer::HtmlSanitizer;
 
 struct Options<'a> {

@@ -140,6 +140,7 @@ fn styled_inline_colors_survive_edits_without_executable_css() {
         }
     }
     assert!(!to_markdown(&doc).contains("position:"));
+    #[cfg(feature = "html")]
     assert!(
         !gotipe_export::html::to_html(&doc, &gotipe_export::ExportOptions::default())
             .unwrap()

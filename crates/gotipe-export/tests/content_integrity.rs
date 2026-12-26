@@ -1,4 +1,4 @@
-use gotipe_core::{AttrValue, Block, BlockContent, Document, Mark, TextSpan};
+use gotipe_core::{AttrValue, Block, BlockContent, Document, TextSpan};
 use gotipe_export::{
     input::document_from_json,
     markdown::{from_markdown, to_markdown},
@@ -86,8 +86,11 @@ fn markdown_serialization_keeps_nested_content_and_safe_fences() {
     assert!(md.contains("  nested"));
     assert!(md.contains("````\n"));
 }
+#[cfg(feature = "html")]
 #[test]
 fn html_escapes_attributes_and_keeps_nested_data() {
+    use gotipe_core::Mark;
+
     let mut heading = paragraph("outer");
     heading.block_type = "heading".into();
     heading.children.push(paragraph("child"));

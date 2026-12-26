@@ -202,8 +202,10 @@ HTML/SSR: `packages/core/src/serialization/html.ts` owns the canonical serialize
 call this implementation; the WASM module has no HTML, Markdown or sanitizer exports
 (D-73). The native `crates/gotipe-export/src/html.rs` (Cloud, `gotipe-convert html`) is
 the only other writer, a separate port that must stay byte-identical: both suites
-check `crates/gotipe-export/tests/fixtures/html-parity.json`. `html/js.rs` mirrors the
-JavaScript attribute conversions, `html/safety.rs` the URL and color checks.
+check `crates/gotipe-export/tests/fixtures/html-parity.json`. The HTML and Markdown
+writers share JavaScript attribute conversions in `markup/js.rs` and URL and color
+checks in `markup/safety.rs`. Markdown uses these for inline markup and merged cells
+even when the HTML renderer and its sanitizer are disabled.
 
 Native IME: `core/src/input/composition.ts` plans one input transaction, with its own undo
 step; it does not continue the typing step;

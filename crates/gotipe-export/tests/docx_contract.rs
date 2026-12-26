@@ -359,3 +359,31 @@ fn short_rows_keep_continuations_in_their_column_and_no_row_is_empty() {
         tables[1].split("<w:tr>").skip(1).map(row_layout).collect();
     assert_eq!(second, [vec![('t', 1)], vec![('f', 1)]]);
 }
+
+#[cfg(feature = "markdown")]
+#[test]
+fn one_snapshot_exports_styled_link_text_to_both_formats() {
+    let source = json!({"blocks": [{
+        "id": "p", "type": "paragraph", "content": [
+            {"text": "📝 "},
+            {"text": "Guide", "marks": [
+                {"type": "bold"},
+                {"type": "link", "attrs": {"href": "https://example.com/guide"}}
+            ]},
+            {"text": " saved", "marks": [{"type": "strikethrough"}]}
+        ]
+    }]});
+    let doc = document_from_json(&source.to_string()).unwrap();
+    assert_eq!(
+        gotipe_export::markdown::to_markdown(&doc),
+        "📝 [**Guide**](https://example.com/guide)<s> saved</s>\n"
+    );
+    let bytes = to_docx(&doc, &DocxOptions::default()).unwrap();
+    let xml = part(&bytes, "word/document.xml");
+    let (before, rest) = xml.split_once("<w:hyperlink ").unwrap();
+    let (linked, after) = rest.split_once("</w:hyperlink>").unwrap();
+    assert!(before.contains("📝 "));
+    assert!(linked.contains("<w:b/>") && linked.contains(">Guide</w:t>"));
+    assert!(after.contains("<w:strike/>") && after.contains("> saved</w:t>"));
+    assert!(part(&bytes, "word/_rels/document.xml.rels").contains("https://example.com/guide"));
+}

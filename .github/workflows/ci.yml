@@ -40,6 +40,9 @@ jobs:
       - name: Verify distributed dependency notices
         run: python3 scripts/collect-rust-licenses.py --check
 
+      - name: Export Markdown and DOCX without HTML
+        run: cargo test --locked -p gotipe-export --no-default-features --features markdown,docx
+
       - name: Unit tests
         env:
           GOTIPE_PDF_CORPUS_OUTPUT: ${{ github.workspace }}/output/pdf-native-corpus

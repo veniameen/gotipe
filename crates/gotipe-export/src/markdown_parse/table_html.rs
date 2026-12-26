@@ -76,7 +76,7 @@ fn open_tag(tag: &str) -> Option<(Mark, &'static str)> {
     }
     let found = re!(r#"^<(span|mark) style="(color|background-color):([^"]*)">$"#).captures(tag)?;
     let span = &found[1] == "span";
-    if span != (&found[2] == "color") || !crate::html::safe_color(&found[3]) {
+    if span != (&found[2] == "color") || !crate::markup::safety::safe_color(&found[3]) {
         return None;
     }
     let color = vec![("color", found[3].to_owned())];

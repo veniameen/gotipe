@@ -83,7 +83,7 @@ fn paired(value: &str) -> Option<(String, Mark)> {
     let tag = captures[1].to_ascii_lowercase();
     let property = captures[2].to_ascii_lowercase();
     let color = captures[3].trim();
-    if !crate::html::safe_color(color)
+    if !crate::markup::safety::safe_color(color)
         || (tag == "span" && property != "color")
         || (tag == "mark" && property == "color")
     {

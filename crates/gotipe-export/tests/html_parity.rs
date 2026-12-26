@@ -1,6 +1,8 @@
 //! The server's HTML equals `serializeHtml` from @gotipe/core, which `editor.getHTML()` uses
 //! on both engines. The fixture's HTML is written by the TS serializer and checked there too
 //! (packages/core/tests/html-parity.test.ts).
+#![cfg(feature = "html")]
+
 use gotipe_export::{html::to_html, input::document_from_json, ExportOptions};
 use serde_json::Value;
 

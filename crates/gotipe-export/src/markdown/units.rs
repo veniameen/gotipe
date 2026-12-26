@@ -533,7 +533,8 @@ impl Builder<'_> {
                 self.push(Unit::Emphasis { pair, open: false });
                 continue;
             }
-            let color = text_attr(&mark, "color").filter(|color| crate::html::safe_color(color));
+            let color =
+                text_attr(&mark, "color").filter(|color| crate::markup::safety::safe_color(color));
             if mark.mark_type == "textColor" {
                 if let Some(color) = color {
                     self.syntax(format!("<span style=\"color:{color}\">"));

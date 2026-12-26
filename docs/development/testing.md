@@ -7,6 +7,7 @@ CSS order, keys/mount, subscriptions, and formats. A test does not repeat the im
 |---|---|
 | Transactions/schema/history | atomicity, invalid inputs, raw/nested, undo/redo, Unicode |
 | JS/WASM | the same semantic scenarios on both engines |
+| Rust Markdown and DOCX | Run the feature pair with Cargo defaults off. Check link targets, formatting, merged cells and reader/writer parity. Keep the HTML suite in the all-features run. |
 | Markdown/clipboard | structure/marks/bytes, nested selection, safe cut, roundtrip |
 | Adapters | StrictMode/late resolve/destroy, creation failure without an unhandled rejection, subscriptions, stable snapshot, SSR |
 | UI/menus/DnD | real gestures, keyboard/focus/read-only, resize/scroll, light/dark |
@@ -41,6 +42,7 @@ pnpm check:cargo-release
 python3 scripts/collect-rust-licenses.py --check
 python3 scripts/collect-cloud-licenses.py --check
 cargo fmt --all -- --check
+cargo test --locked -p gotipe-export --no-default-features --features markdown,docx
 CARGO_BUILD_JOBS=2 cargo test --locked --workspace --all-features
 cargo clippy --all-targets --all-features -- -D warnings
 pnpm build:wasm

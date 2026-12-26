@@ -6,8 +6,10 @@
 //! (`packages/markdown/src/serialization/table-html.ts`).
 use gotipe_core::{AttrValue, Block, BlockContent, Mark};
 
-use crate::html::{escape_html, safe_color, safe_href, string_or};
-
+use crate::markup::{
+    js::string_or,
+    safety::{escape as escape_html, safe_color, safe_href},
+};
 use crate::table_span::cell_span;
 
 pub(crate) fn has_merged_cells(table: &Block) -> bool {

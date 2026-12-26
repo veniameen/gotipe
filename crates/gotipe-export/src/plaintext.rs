@@ -26,6 +26,7 @@ fn block_to_plain(block: &Block, indent: usize) -> String {
     result
 }
 
+#[cfg(any(feature = "markdown", feature = "pdf"))]
 pub(crate) fn block_text(block: &Block) -> String {
     match &block.content {
         BlockContent::RichText(spans) => spans.iter().map(|span| span.text.as_str()).collect(),

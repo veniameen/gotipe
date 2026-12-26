@@ -17,7 +17,15 @@ pub mod json;
 #[cfg(any(feature = "pdf", feature = "docx"))]
 mod links;
 pub mod plaintext;
+#[cfg(any(feature = "markdown", feature = "docx", feature = "pdf"))]
 mod table_span;
+
+// Both writers emit inline markup. The HTML renderer and sanitizer are optional.
+#[cfg(any(feature = "html", feature = "markdown"))]
+mod markup {
+    pub(super) mod js;
+    pub(super) mod safety;
+}
 
 #[cfg(feature = "html")]
 pub mod html;
