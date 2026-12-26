@@ -46,8 +46,19 @@ If you’ve tried it, say whether you used a sample or your own file and what
 changed after reopening. Both replies are public. Leave out file names, paths,
 private text and credentials.
 
-[Try a four-line Markdown plan](https://gotipe.com/docs/frameworks/react/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#try-a-four-line-plan-in-the-browser)
-in your browser. Change Friday to Monday and check the link and the task list.
+**Try a four-line plan.** Copy these lines, then [open the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#try-markdown).
+In **Markdown**, select all the sample text and paste.
+
+```md
+Ship Friday.
+
+- [ ] Read the [guide](./guide.md)
+- [ ] Check **0042**
+```
+
+In **Document**, change `Friday` to `Monday`. Look for **1 rewritten**.
+Check **Markdown** again. The link, both checkboxes and the stars around
+`0042` should still be there. Undo in **Document** to get back to zero.
 
 **Check a task offline.** [Download the Markdown checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
