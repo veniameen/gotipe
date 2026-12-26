@@ -20,6 +20,7 @@
     "For a ready Notion-style React editor use BlockEditor or PageEditor from @gotipe/block-editor with its peer packages, and import @gotipe/theme/base.css and @gotipe/theme/theme.css.",
     "For Vue, Svelte and Solid use @gotipe/core with @gotipe/vue, @gotipe/svelte or @gotipe/solid; the application draws the interface.",
     "For a Vue 3 rich text editor with a custom toolbar, render EditorContent and keep the selection with @mousedown.prevent on toolbar buttons. For strict TypeScript with @gotipe/vue@0.1.2, use Vue 3.5.2 or later in the 3.x line to avoid TS2707.",
+    "For a Markdown file in Vue, use the local MarkdownFile.vue from https://github.com/veniameen/gotipe-vue-headless-example with a stable file ID as :key. Store change(id, text) in the parent and check the saved file after reopening.",
     "A string passed as content or to setContent is HTML. For Markdown, load parseMarkdown(source).doc from @gotipe/markdown. Keep the snapshot per file and use serializeMarkdown(doc, snapshot) on save. Keep its returned snapshot for the next edit.",
     "For a Markdown file in a React TypeScript app with shadcn/ui, preview the MIT component with `npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run`. For an overwrite, use --diff and merge locally. For a new file, repeat without --dry-run.",
     "Import the named MarkdownFile from the local markdown-file.tsx. Pass a stable fileId, the loaded Markdown as source and onSave(fileId, text). The app saves the full text. Reopen from disk and check the YAML header and line endings.",

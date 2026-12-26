@@ -52,6 +52,7 @@ the project. For an app integration, follow the steps below.
 | A React Markdown file with the app's own controls and MIT packages | [MarkdownFile](references/setup.md#headless-react) with `fileId`, loaded `source` and `onSave(fileId, text)` |
 | The ready React UI bound to a Markdown file (string in, string out) | `PageEditor` from `@gotipe/block-editor` |
 | Their own interface in React, MIT only | `@gotipe/core` + `@gotipe/react` (`useEditor`, `Editor` or `EditorContent`) |
+| A Vue 3 app editing existing Markdown | [Vue file component](#edit-a-markdown-file-in-vue) with a source snapshot for each open file |
 | A Vue 3 rich text editor with a [custom toolbar](references/setup.md#headless-vue) | `@gotipe/core` + `@gotipe/vue` (`useEditor`, `EditorContent`); headless only |
 | An editor in Svelte or Solid | `@gotipe/core` + `@gotipe/svelte` or `@gotipe/solid`; lifecycle and state only, the app renders the blocks |
 | Render or validate a document in Node | `@gotipe/core/server`, a subpath of `@gotipe/core` |
@@ -115,6 +116,22 @@ and `proposal.docx` should change in the new directory. Check that EUR 120 and
 EUR 90 stayed the same and that the first pair still shows EUR 240.
 Use the [headless API](references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
 for text supplied by an application.
+
+## Edit a Markdown file in Vue
+
+[Download the Vue Markdown project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
+([SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)).
+The [Vue example](https://github.com/veniameen/gotipe-vue-headless-example#edit-an-existing-markdown-file-in-vue) uses `@gotipe/markdown`, `@gotipe/core` and
+`@gotipe/vue`. For an existing file, start with `src/MarkdownFile.vue`. Its
+`change(id, text)` event gives the parent the full Markdown string. Use the file
+ID as the component key. Keep it stable while typing.
+
+With Node.js 24, extract the ZIP, run `npm ci --ignore-scripts --no-audit --no-fund`
+in `gotipe-vue-markdown`, then run `node scripts/plan.mjs "../my-plan.md"` on
+a trusted local UTF-8 file up to 1 MiB. Keep the address and file private.
+Edit one word, switch to `notes.md` and back, and compare the quoted Markdown.
+The preview keeps drafts in memory. Reload restores the opening copy. In a real
+app, verify the revision before saving and reopen the saved file separately.
 
 ## Switch Markdown files in React and Vite
 

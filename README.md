@@ -182,6 +182,8 @@ or [see how each file keeps its own snapshot](https://gotipe.com/docs/frameworks
 [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
 or [run it locally](https://github.com/veniameen/gotipe-vue-headless-example).
 It demonstrates Bold, Undo/Redo and creation-error handling with application-owned styles.
+For an existing file, [edit a Markdown plan in Vue](https://github.com/veniameen/gotipe-vue-headless-example#edit-an-existing-markdown-file-in-vue).
+Change a deadline, switch notes and check the YAML header when you return.
 
 [Edit a bold word in Svelte 5](https://veniameen.github.io/gotipe-svelte-store-example/typing.html).
 Type `x` after **Sv** in **Svelte**, then undo. The whole word should still be bold.

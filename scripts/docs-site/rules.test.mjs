@@ -239,6 +239,17 @@ describe("repository guide for agents", () => {
     assert.equal(agentProjectErrors([plain, `${plain}.sha256`], "autosave").length, 2);
   });
 
+  it("pairs the Vue file project with its own checksum", () => {
+    const base = "https://veniameen.github.io/gotipe-vue-headless-example/";
+    const zip = `${base}gotipe-vue-markdown.zip`;
+    const digest = `${zip}.sha256`;
+    const react = "https://gotipe.com/examples/gotipe-react-markdown.zip";
+    assert.deepEqual(agentProjectErrors([zip, digest], "vue"), []);
+    assert.equal(agentProjectErrors([base, digest], "vue").length, 1);
+    assert.equal(agentProjectErrors([zip, `${react}.sha256`], "vue").length, 1);
+    assert.equal(agentProjectErrors([react, `${react}.sha256`], "vue").length, 2);
+  });
+
   it("requires the offline Markdown checker and its own checksum", () => {
     const base = "https://veniameen.github.io/gotipe-react-markdown-example/";
     const zip = `${base}gotipe-markdown-check.zip`;

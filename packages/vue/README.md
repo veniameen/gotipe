@@ -10,6 +10,7 @@ The Vue 3 adapter for GoTipe: composables that create and observe an editor, and
 or [run the source locally](https://github.com/veniameen/gotipe-vue-headless-example).
 It uses the MIT core and Vue adapter with application-owned CSS; the separate commercial
 editor UI and themes are not included.
+For an existing file, [try the local Markdown exercise](#edit-an-existing-markdown-file).
 
 ## Install
 
@@ -56,6 +57,32 @@ function toggleBold() {
 - `useEditorState(editor, selector)`: a `ShallowRef` updated on every view change.
 - `EditorContent`: the document surface; props `editor`, `blockViews` and `ariaLabel`.
 - `editorKey`, `useEditorContext()`: provide an editor to child components and read it.
+
+## Edit an existing Markdown file
+
+[Download the Vue Markdown project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
+([SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)).
+The toolbar demo above starts with HTML. This [two-file example](https://github.com/veniameen/gotipe-vue-headless-example#edit-an-existing-markdown-file-in-vue)
+keeps a source snapshot for each open file.
+
+Extract the ZIP and open a terminal in `gotipe-vue-markdown`. With Node.js 24 and npm,
+install the dependencies. Then you can disconnect. Keep a trusted UTF-8 file up to
+1 MiB outside the project and substitute its path below.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+node scripts/plan.mjs "../my-plan.md"
+```
+
+Open the local address printed in the terminal. Keep it private. In `plan.md`, edit
+one word, switch to `notes.md` and return. Compare the quoted Markdown with your
+original. Did the YAML header, line endings and links survive? Reload to discard
+the edit. The preview keeps drafts in memory and leaves the file on disk untouched.
+Avoid following links in private drafts. Stop the server with Ctrl+C.
+
+[Ask for help or share what survived](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Vue%20Markdown%20file).
+Say whether you used a sample or your own file. The issue is public. Omit file names,
+paths, links and private text.
 
 ## License
 
