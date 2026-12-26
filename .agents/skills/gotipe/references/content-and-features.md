@@ -34,6 +34,9 @@ truth is a Markdown file, keep the file's source snapshot alongside the document
 For files kept in Git, React's `PageEditor` manages the snapshot and passes updated file text
 to `onChange`. In a headless integration, configure the editor with the
 [Markdown schema](https://gotipe.com/docs/conversion/markdown.md#with-an-editor).
+Use the function below for files with body blocks. For a blank or YAML-only file in
+React, follow [the first edit example](setup.md#the-first-edit-in-an-empty-file).
+
 Call `openMarkdownFile` for each file. The returned function reads that editor and uses that
 file's snapshot. If you reuse the editor for another file, replace the previous save function.
 The host writes the returned text to storage. Detach the previous save listener before

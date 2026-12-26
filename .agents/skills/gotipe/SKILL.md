@@ -118,14 +118,19 @@ for text supplied by an application.
 
 ## Switch Markdown files in React and Vite
 
-In an existing React TypeScript app with shadcn/ui, inspect the
-[MIT registry item](https://gotipe.com/r/markdown-file.json) and add it with
-`npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
-Preview with `--dry-run` first. Import the named `MarkdownFile` from the path the CLI
-reports. If shadcn MCP reports `NOT_CONFIGURED`, use the item URL to
-[inspect it without adding a registry](references/setup.md#headless-react).
-Keep the existing entry point and persist edits in the host. For a manual install
-see [Headless React](references/setup.md#headless-react).
+In an existing React TypeScript app, keep the entry point and persist edits in
+the host. For shadcn/ui, inspect the [MIT registry item](https://gotipe.com/r/markdown-file.json).
+If shadcn MCP reports `NOT_CONFIGURED`, [inspect it by URL](references/setup.md#headless-react).
+
+For blank or YAML-only files, check that the component omits `content` for zero
+blocks and [restores the original snapshot on undo](references/setup.md#the-first-edit-in-an-empty-file).
+
+- If either check fails, skip the CLI. Follow the [manual install](references/setup.md#headless-react)
+  with the [MIT source](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx).
+  Use this route without shadcn/ui too.
+- If the item passes, preview `npx shadcn@latest add https://gotipe.com/r/markdown-file.json --dry-run`.
+  Check the destination for local edits. To install, repeat without `--dry-run`.
+  Import the named `MarkdownFile` from the path the CLI reports.
 
 For a working example with the MIT adapter, see the [React guide](https://gotipe.com/docs/frameworks/react.md).
 The [in-memory Vite project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip) includes the
@@ -148,6 +153,11 @@ In a fresh extraction, enter `gotipe-react-autosave` and run `npm ci --ignore-sc
 `npm test` and `npm run dev` with Node.js 24. Append `?autosave=tab` to the Vite URL.
 Repeat the two edits above. Reload the same tab and compare both Markdown strings.
 The plain URL resets both notes.
+
+To check the first edit after clearing the body, select all **inside** note A,
+press Backspace and reload the autosave tab. The saved string should still contain
+`---\r\ntitle: Alpha\r\n---\r\n`. Type `First` and reload again. Expect
+`First\r\n` after that header. Check that note B still shows Draft B2.
 
 In a host app, read each saved source before mounting its editor. Use one key per
 file and distinguish a missing key from an empty string. If storage fails, keep

@@ -97,15 +97,22 @@ Require three passes. If the body changed on disk, stop and compare locally.
 Confirm the edit still makes sense with the new header. Check the disk revision as part of the write.
 
 For an existing React TypeScript app with shadcn/ui, inspect the MIT
-[markdown-file registry item](https://gotipe.com/r/markdown-file.json) and run
-`npx shadcn@latest add https://gotipe.com/r/markdown-file.json`.
-Preview with `--dry-run`. Import the named `MarkdownFile` from the path shown by the CLI.
+[markdown-file registry item](https://gotipe.com/r/markdown-file.json).
 If shadcn MCP reports `NOT_CONFIGURED`, pass the item URL to `view_items_in_registries`
 or follow “Find the editor with shadcn MCP” in the [installation guide](https://gotipe.com/docs/getting-started/installation.md).
-Without shadcn/ui, copy [markdown-file.tsx](https://raw.githubusercontent.com/veniameen/gotipe/main/examples/markdown-file/markdown-file.tsx)
-and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`.
+For blank or YAML-only files, check that the component omits `content` for zero body blocks
+and restores the original snapshot when undo takes the file back to an empty body.
+
+- If either check fails or the app has no shadcn/ui, skip the CLI. Review local edits,
+  copy [markdown-file.tsx](https://raw.githubusercontent.com/veniameen/gotipe/main/examples/markdown-file/markdown-file.tsx)
+  and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`.
+- If the item passes, preview `npx shadcn@latest add https://gotipe.com/r/markdown-file.json --dry-run`.
+  Check the target file before installing. Repeat without `--dry-run` and import the named `MarkdownFile` from the path shown by the CLI.
+
 Mount after the source loads. Store edits from `onSave(fileId, text)` in the host.
-Keep the file ID stable until switching files.
+Keep the file ID stable until switching files. An empty string is a loaded file.
+[Check the first edit and undo](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/references/setup.md#the-first-edit-in-an-empty-file)
+with sample data, including a file with only YAML front matter.
 
 The [in-memory MIT React project (ZIP)](https://gotipe.com/examples/gotipe-react-markdown.zip)
 contains the three source files from the [React guide](https://gotipe.com/docs/frameworks/react.md)

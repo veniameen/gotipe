@@ -45,7 +45,7 @@ the alias under [Bundlers](#bundlers), for Next.js to build. With `@gotipe/wasm`
 | --- | --- |
 | New Next.js app with the ready editor | `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs` |
 | New Vite and React app with the ready editor | `npx degit veniameen/gotipe/examples/vite-react my-editor` |
-| Existing shadcn/ui app with its own UI, editing Markdown files | `npx shadcn@latest add https://gotipe.com/r/markdown-file.json` |
+| Existing shadcn/ui app editing Markdown files | [Inspect the item and choose an install method](#headless-react) |
 | Existing shadcn/ui project that wants the ready UI | `npx shadcn@latest add @gotipe/block-editor`, or by URL, which older CLI versions take too: `npx shadcn@latest add https://gotipe.com/r/block-editor.json` |
 
 The block editor item installs the eight packages of the ready UI and writes
@@ -132,6 +132,10 @@ https://gotipe.com/docs/ui/page-editor.md.
 ### Headless React
 
 For an existing React TypeScript app, keep its React dependencies and entry point.
+If the app can open blank notes or files with only front matter, inspect the
+registry or ZIP source. Skip the CLI and use the manual install below if either
+[the editable paragraph or the undo fix](#the-first-edit-in-an-empty-file) is missing.
+
 The shadcn item `markdown-file` adds `markdown-file.tsx` to the configured components directory.
 Check `aliases.components` in `components.json` and the path in the CLI preview.
 With shadcn 4.24.1, if the project has no `@gotipe` registry, call
@@ -139,7 +143,9 @@ With shadcn 4.24.1, if the project has no `@gotipe` registry, call
 Installing by URL leaves registry settings alone. If the developer wants future
 [MCP searches](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
 install by name instead with `npx shadcn@4.24.1 add @gotipe/markdown-file`.
-This also registers `@gotipe` in the project. Choose one route.
+This also registers `@gotipe` in the project. For a URL install, preview
+`npx shadcn@4.24.1 add https://gotipe.com/r/markdown-file.json --dry-run`.
+Check for local edits before running it without `--dry-run`. Choose one route.
 
 Without the CLI, copy [the component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
 and run `npm install @gotipe/core @gotipe/markdown @gotipe/react`. The item is a source
@@ -149,7 +155,7 @@ Pass a stable `fileId`, the loaded `source` string and an `onSave(fileId, text)`
 in a client component. Wait for the selected file's contents before mounting. Empty
 text is valid. Update the host's copy in the callback. A new string for the same ID
 does not overwrite the draft. Resolve outstanding edits before remounting for an
-external revision. See the [usage example](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app).
+external revision. See the [two-file host example](https://github.com/veniameen/gotipe-react-markdown-example#use-markdownfile-in-your-react-app).
 
 To test switching files with YAML front matter, follow the
 [two-note example](https://gotipe.com/docs/frameworks/react.md). In that Vite project,
@@ -160,6 +166,26 @@ latest snapshot when [saving Markdown](content-and-features.md#saving-markdown-f
 
 The ready Vite starter mounts `Editor` directly. Adding `App.tsx` alone leaves that editor
 on screen.
+
+#### The first edit in an empty file
+
+`parseMarkdown("")` returns zero body blocks. A file with just a YAML header can
+do the same. In both cases omit `content` when creating the editor so it starts
+with an editable paragraph. When both the original and the saved snapshot have
+zero blocks, use the original snapshot's text so undo restores blank lines. Compare any
+local changes with the [MIT component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
+before replacing an older copy.
+
+Try two disposable notes in memory, one with `source=""` and one with the string
+`"---\r\ntitle: Empty\r\n---\r\n\r\n"`. For each note, check the following.
+
+1. Opening the note makes no `onSave` call. Insert one character, then undo.
+   Compare the saved string with the original, including the final blank line.
+2. Type `First`. Expect `"First\n"` for the empty file. For the other note, expect
+   the original header and blank line followed by `"First\r\n"`.
+3. Switch files and come back. Load the saved string and check for `First`.
+
+#### A formatting button for HTML
 
 Select a word and click **Bold**. Reload the page and the word returns to plain text.
 This example starts with HTML and keeps edits in memory.
