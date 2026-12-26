@@ -77,11 +77,14 @@ node scripts/check-plan.mjs "../PLAN.md" --task-lines
 ```
 
 This lists line numbers without showing the task text. It makes no edit.
-Check the label in your file, then replace `--task-lines` with `--toggle` and
-the number you chose. If the file changed, check the label again. A different
-checkbox can pass too.
+Check the label in the current file. A different checkbox can pass too.
+For line 4 replace `--task-lines` with `--check 4` to tick the box or `--uncheck 4`
+to clear it. If the box already has that state, expect `SKIP`. Use `--toggle 4` to
+reverse its state. To verify an agent ticked that specific task, use the original
+and the agent's copy with `--expect "../EDITED.md" --check 4 --summary`.
+Substitute the original task line for 4.
 
-The checker toggles the box in memory and verifies that only the marker
+The checker replays the change in memory and verifies that only the marker
 changes, even after reopening. It leaves your file untouched. For a different
 edit, use `--expect` with a second copy containing the change you want.
 
@@ -92,8 +95,12 @@ For an existing React 18+ TypeScript app, install all three dependencies of
 npm install @gotipe/core @gotipe/markdown @gotipe/react
 ```
 
-Copy the file into your components directory. Projects with shadcn/ui can do both
-steps with `npx shadcn@latest add veniameen/gotipe/markdown-file`.
+Copy the file into your components directory. With shadcn/ui you can combine both
+steps. Preview `npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run`.
+For a new file, run it again without `--dry-run`. If it says `overwrite`,
+replace the flag with `--diff` to inspect and merge local changes by hand.
+Import the named `MarkdownFile` from the local `markdown-file.tsx` module.
+
 [Mount it in a client component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app)
 once your file has loaded. Keep `fileId` stable while typing and change it when
 switching files. Store the whole string from `onSave(fileId, text)` in your app.

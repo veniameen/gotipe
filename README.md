@@ -85,9 +85,19 @@ node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
 node scripts/check-plan.mjs "../PLAN.md" --task-lines
 ```
 
-This lists line numbers without showing your task text. Check the label in your
-editor, then replace `--task-lines` with `--toggle` and that number. The listing
-alone tests no edit. If the file changes, check the row again before toggling it.
+The list shows candidate lines without task text. Find the label in your editor.
+For a task on line 4, replace `--task-lines` with `--check 4` to tick it or
+`--uncheck 4` to clear it. These checks run in memory. An already checked task
+returns `SKIP` for `--check`. Use `--toggle` only to reverse the current state.
+
+**Did the agent tick the right task?** Adding a heading can move a different task
+to line 4. Check the label in the original, then compare it with the agent’s copy.
+
+`node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --check 4 --summary`
+
+Replace both paths and the line number locally. If the agent ticked another box,
+the checker returns `SKIP`.
+
 For a nested checklist, try `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`.
 
 **Your own edit.** Make a copy of the file. Change one plain word in a paragraph,

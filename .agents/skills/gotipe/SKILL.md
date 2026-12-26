@@ -190,27 +190,29 @@ To find a task without sharing the file, have the developer run
 It lists candidate line numbers without showing the task text. “No edit was tested”
 means the listing finished. Have them check the label locally in the current file.
 They can keep the number private too. Adding `--summary` hides the numbers.
-If the checker finds no candidates, leave the toggle unverified.
+If there are no candidates, leave the edit unverified.
 
-To test one checkbox with just the original, run
-`node scripts/check-plan.mjs "../PLAN.md" --toggle 4`. Substitute the chosen file and the
-developer's task line, counting from 1 including blank lines. Use a single-line task or
-subtask in a checklist. GoTipe toggles the task in memory and checks every byte after
-reopening. Leave the original alone. To demonstrate a nested task on sample data,
-use `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`. The parent stays open.
+**One file.** Follow the requested direction. For a task on line 4 use
+`node scripts/check-plan.mjs "../PLAN.md" --check 4` to tick it or replace
+`--check 4` with `--uncheck 4` to clear it. A task already in the requested
+state returns `SKIP`. Use `--toggle 4` only to reverse the current state.
+This simulates a change in memory. It cannot verify an earlier edit by an agent.
+For a nested example, `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`
+changes one subtask and leaves its parent open.
 
-A different task on the same line can also pass. If the file changed since the
-listing, check the label again. If the task moved, have them toggle just that
-box in a fresh copy and compare the two files with
-`node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --summary`.
-A pass confirms the supplied edit. Leave the intended task unconfirmed until
-the developer verifies the choice. Never ask them to paste the label.
+**Original and agent's copy.** To verify that the agent ticked just the intended
+task, run `node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --check 4 --summary`.
+To verify that the agent cleared the box, use `--uncheck 4`. Substitute the paths
+and the task line in the original, counting from 1 including blank lines. A new
+heading can move a different task to the same line. Have the developer confirm
+the label locally. A change to another box or in the opposite direction returns
+`SKIP`. Keep the label private.
 
 To replay the developer's edit, use `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`
-with the original and their edited copy. To check a task, toggle one checkbox between
-`[ ]` and `[x]` on a single-line task or subtask. Keep its label intact. To test a wording
-change instead, edit the leading plain text of one single-line paragraph or top-level
-list item and keep all markers intact. In a wrapped paragraph, change one plain word
+with the original and their edited copy. Without the line and direction flags, this
+accepts one checkbox change either way on a single-line task or subtask. Keep the
+label intact. For a wording change, edit the leading plain text of one single-line
+paragraph or top-level list item and keep all markers intact. In a wrapped paragraph, change one plain word
 on one source line and preserve the line breaks. Use `--expect` with both copies.
 A multiline list item stays outside this check. For two saves without editing, use `--roundtrip`.
 

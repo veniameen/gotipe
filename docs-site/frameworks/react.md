@@ -471,6 +471,20 @@ For the original sample, expect `Task lines: 3, 4`. After adding the heading,
 expect `Task lines: 4, 5`. This step only lists line numbers. Check the label in
 your editor before you toggle a task. Count from 1, including blank lines.
 
+**Did an agent tick the right task?** Keep the original and the edited copy.
+For a task on line 4 of the original, run this from the extracted folder.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --check 4 --summary
+```
+
+Replace both paths and the line number locally. A change to another box or a
+change in the opposite direction returns `SKIP`. Use `--uncheck 4` to verify
+that the agent cleared the box. Leave off `--summary` for line hints.
+
+**Only have one file?** Try `node scripts/check-plan.mjs "../PLAN.md" --check 4`.
+This simulates ticking the task. An already checked box returns `SKIP`.
+Use `--uncheck 4` to clear it. To reverse its state either way, use `--toggle`.
 Replace `4` below with the current number of a task or subtask that fits on one line.
 
 ```sh

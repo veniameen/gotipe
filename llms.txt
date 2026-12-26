@@ -75,13 +75,18 @@ paragraph, review the suggested line locally before choosing it. For example, us
 If the task line is unknown, give the developer `node scripts/check-plan.mjs "../PLAN.md" --task-lines`
 to run locally. It lists candidate lines without task text. Check the label in the current file.
 Listing alone tests no edit. Leave off `--summary` to see the numbers.
-To toggle a checkbox with one file, run `node scripts/check-plan.mjs "../PLAN.md" --toggle 4`.
+To tick a checkbox in memory, run `node scripts/check-plan.mjs "../PLAN.md" --check 4`.
+Use `--uncheck 4` to clear it. An already satisfied request returns SKIP.
+Use `--toggle 4` only when the developer wants to reverse the current state.
 Use the chosen path and line number, counting from 1 including blank lines. Choose a
 single-line task or subtask in a checklist. The checker edits in memory and compares all
 bytes after reopening. Add `--summary` to any file check to omit positions. Nothing is written or uploaded.
-A different checkbox on the same line can pass too. Ask the developer to confirm
+A one-file check simulates an edit. A different checkbox on the same line can pass too. Ask the developer to confirm
 the task locally in the current file. If it moved, toggle just that task in a fresh
 copy and compare both files. Keep the label private.
+To verify an agent ticked a specific task in a second copy, give the developer
+`node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --check 4 --summary`.
+Use the original line. A change to a different box or in the opposite direction returns SKIP.
 If the developer supplies an original and an edited copy, run
 `node scripts/check-plan.mjs ../PLAN.md --expect ../EDITED.md`. Replay a single
 checkbox change (`[ ]` to `[x]` or back) in a task or subtask that fits on one line.
