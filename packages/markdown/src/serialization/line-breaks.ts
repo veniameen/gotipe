@@ -3,6 +3,7 @@ import { type PNode, parseInternal } from "../parse";
 import { matchingIndices } from "../sequence-match";
 import type { Block, InlineAtoms, SnapshotBlock, SnapshotNode } from "../types";
 import { type EmphasisIndex, keptEmphasis } from "./emphasis";
+import { keptBrackets, plainParagraph } from "./labels";
 
 /**
  * Soft line breaks of an edited block (D-88). The reader makes a soft break a space, as
@@ -14,6 +15,7 @@ import { type EmphasisIndex, keptEmphasis } from "./emphasis";
 
 /** A block's text in the snapshot and the offsets of the spaces that were line endings. */
 export interface SnapshotLines {
+  labelSegments?: PNode["segs"];
   emphasis?: PNode["emphasis"];
   text: string;
   breaks: number[];
@@ -27,6 +29,7 @@ export interface SnapshotLines {
 
 /** The line breaks an edited block keeps (`keptBreaks`). */
 export interface KeptBreaks {
+  brackets?: ReadonlySet<number>;
   emphasis?: EmphasisIndex;
   /** The spaces to write as soft line breaks. */
   soft: ReadonlySet<number>;
@@ -85,10 +88,12 @@ export function snapshotLines(
   text: string,
   block: SnapshotBlock,
   atoms?: InlineAtoms,
+  allowLabels = false,
 ): Map<string, SnapshotLines> {
   const lines = new Map<string, SnapshotLines>();
   const source = text.slice(block.start, block.end);
-  if (!/[\r\n_]|\*\[/.test(source)) return lines;
+  const labelsAllowed = allowLabels && block.type === "paragraph" && source.includes("[");
+  if (!labelsAllowed && !/[\r\n_]|\*\[/.test(source)) return lines;
   const parsed = parseInternal(source, true, atoms);
   const top = parsed.nodes.length === 1 ? parsed.nodes[0]! : null;
   const visit = (old: SnapshotNode, read: PNode): boolean => {
@@ -96,13 +101,16 @@ export function snapshotLines(
     const text = blockText(read.block);
     const multiline =
       read.softBreaks?.length || (Array.isArray(read.block.content) && text.includes("\n"));
-    if (multiline || read.emphasis) {
+    const labelSegments =
+      labelsAllowed && read === top && plainParagraph(read.block) ? read.segs : undefined;
+    if (multiline || read.emphasis || labelSegments) {
       const spelling = multiline ? spellings(source, read, text) : new Map<number, string>();
       lines.set(old.id, {
         text,
         breaks: read.softBreaks ?? [],
         spelling,
         emphasis: read.emphasis,
+        labelSegments,
       });
     }
     return old.children.every((child, index) => visit(child, read.children[index]!));
@@ -132,8 +140,9 @@ function words(text: string): { words: string[]; gaps: number[] } {
  */
 export function keptBreaks(old: SnapshotLines, text: string): KeptBreaks {
   const emphasis = keptEmphasis(old.emphasis, old.text, text);
+  const brackets = keptBrackets(old.labelSegments, old.text, text);
   if (old.text === text || (!old.breaks.length && !old.text.includes("\n")))
-    return { soft: new Set(old.breaks), spelling: old.spelling, emphasis };
+    return { soft: new Set(old.breaks), spelling: old.spelling, emphasis, brackets };
   const before = words(old.text);
   const after = words(text);
   const match = matchingIndices(before.words, after.words, "words");
@@ -152,5 +161,5 @@ export function keptBreaks(old: SnapshotLines, text: string): KeptBreaks {
     const spelled = old.spelling.get(offset);
     if (spelled !== undefined) spelling.set(gap, spelled);
   });
-  return { soft, spelling, emphasis };
+  return { soft, spelling, emphasis, brackets };
 }

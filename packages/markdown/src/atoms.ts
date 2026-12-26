@@ -105,17 +105,24 @@ export function imageText(src: string, alt: string): string {
 }
 
 /** The atoms a reader must produce to read the Markdown of `block` back, or null. */
-export function atomsIn(block: Block, found: InlineAtoms = {}): InlineAtoms | null {
+export function atomsIn(
+  block: Block,
+  found: InlineAtoms = {},
+  raw?: { present: boolean },
+): InlineAtoms | null {
+  // A raw block or span can contain a link definition outside the paragraph being written.
+  if (raw && block.type === "markdownRaw") raw.present = true;
   if (Array.isArray(block.content))
     for (const span of block.content)
       for (const mark of span.marks ?? []) {
+        if (raw && mark.type === "mdRaw") raw.present = true;
         if (mark.type === "customEmoji") {
           found.customEmoji ??= {};
           found.customEmoji[String(mark.attrs?.name)] = String(mark.attrs?.src ?? "");
         } else if (isAtom(mark))
           found[mark.type as "mention" | "inlineMath" | "inlineImage"] = true;
       }
-  for (const child of block.children ?? []) atomsIn(child, found);
+  for (const child of block.children ?? []) atomsIn(child, found, raw);
   return Object.keys(found).length ? found : null;
 }
 

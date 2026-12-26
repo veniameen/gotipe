@@ -15,6 +15,7 @@ import {
   writesNoLine,
   written,
 } from "./serialization/hazards";
+import { plainParagraph } from "./serialization/labels";
 import { type KeptBreaks, blockText, keptBreaks, snapshotLines } from "./serialization/line-breaks";
 import { preserveTaskMarkers } from "./serialization/task-markers";
 import type {
@@ -160,8 +161,10 @@ function keptLines(
   old: SnapshotBlock,
   block: Block,
   emoji: Readonly<Record<string, string>> | undefined,
+  allowLabels: boolean,
 ): RenderOpts["softBreaks"] {
-  const lines = snapshotLines(text, old, readerAtoms(block, emoji));
+  const labels = allowLabels && plainParagraph(block);
+  const lines = snapshotLines(text, old, readerAtoms(block, emoji), labels);
   if (lines.size === 0) return undefined;
   const cache = new Map<string, KeptBreaks | undefined>();
   return (inner) => {
@@ -438,7 +441,8 @@ export function serializeMarkdown(
   }
   // Names of the document's custom emoji: typed text that looks like one is escaped.
   const registry: InlineAtoms = {};
-  for (const block of doc?.blocks ?? []) if (block) atomsIn(block, registry);
+  const raw = { present: false };
+  for (const block of doc?.blocks ?? []) if (block) atomsIn(block, registry, raw);
   const emoji = registry.customEmoji;
   if (snap) preserveTaskMarkers(items, snap, sourceIndent, (b) => readerAtoms(b, emoji));
   resolveHazards(items, snap, fm, (item) => (snap ? sourceIndent(item, snap) : ""));
@@ -454,7 +458,7 @@ export function serializeMarkdown(
         emoji,
         softBreaks:
           item.oi >= 0 && snap
-            ? keptLines(snap.text, snap.blocks[item.oi]!, item.block, emoji)
+            ? keptLines(snap.text, snap.blocks[item.oi]!, item.block, emoji, !raw.present)
             : undefined,
       });
       item.md = item.raw ?? r.md;

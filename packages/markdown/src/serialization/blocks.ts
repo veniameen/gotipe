@@ -47,13 +47,14 @@ export interface RenderOpts {
 function kept(
   block: Block,
   ro: RenderOpts,
-): Pick<InlineOptions, "softBreaks" | "spelling" | "emphasis"> {
+): Pick<InlineOptions, "softBreaks" | "spelling" | "emphasis" | "brackets"> {
   const breaks = ro.softBreaks?.(block);
   if (!breaks) return {};
   if (ro.spelling === false) return { softBreaks: breaks.soft };
   return {
     ...(breaks.soft.size ? { softBreaks: breaks.soft } : {}),
     spelling: breaks.spelling,
+    brackets: breaks.brackets,
     emphasis: ro.canonicalEmphasis ? undefined : breaks.emphasis,
   };
 }

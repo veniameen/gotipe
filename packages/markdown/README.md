@@ -102,6 +102,10 @@ For each top-level block of `doc`:
    For example, changing Friday to Monday in `See **[guide](guide.md)** on Friday.`
    keeps `**[guide](guide.md)**`. The current link supplies its destination and title.
    A changed label or a new word boundary can still require different syntax.
+   In a plain paragraph, editing `five` in `[03:12] Wait five minutes.` can leave
+   the timestamp exactly as written. The writer only keeps literal, standalone labels
+   in an unchanged prefix or suffix. It still escapes newly typed brackets. Raw Markdown
+   elsewhere can introduce reference definitions, so it disables this shortcut.
    A soft break is a space in the document, so the writer reads the block's old source from the
    snapshot again and writes a space back as the line ending it was while the words around it
    are still there (`serialization/line-breaks.ts`): an edit rewrites only the lines it touches.

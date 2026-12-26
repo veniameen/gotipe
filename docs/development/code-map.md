@@ -5,7 +5,7 @@
 | Document/transactions | `crates/gotipe-core`, `gotipe-schema` | blocks, marks, UTF-16 offsets, atomicity |
 | JS and DOM input | `packages/core/src` | createEditor, extensions, selection/history/clipboard |
 | WASM | `crates/gotipe-wasm`, `packages/wasm`, core/wasm-bridge | the same contract, explicit loading; in Node the `node` condition (`packages/wasm/node.js`) reads the binary from the package |
-| Markdown | `packages/markdown/src` | parser/serializer/source-map, untouched bytes |
+| Markdown | `packages/markdown/src` | parser/serializer/source-map, untouched bytes, literal labels in `serialization/labels.ts` |
 | Sync | `crates/gotipe-crdt`, `packages/collaboration` | convergence, transport, awareness |
 | Adapters | `packages/react`, `vue`, `svelte`, `solid` | render/subscription/lifecycle, one document; a creation failure surfaces as `error` and `onError` in all four (React, Vue, and Solid also have `useEditorStatus`), Svelte creates only in the browser |
 | UI | `packages/block-editor`, `block-editor-vue`, `ai-ui` | views/commands through the public core |

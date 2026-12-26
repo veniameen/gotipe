@@ -15,6 +15,8 @@ export interface InlineOptions {
   kind: InlineKind;
   /** Matched emphasis spellings in this block's text, keyed by mark and UTF-16 range. */
   emphasis?: EmphasisIndex;
+  /** Literal bracket positions of unchanged standalone labels from a plain paragraph. */
+  brackets?: ReadonlySet<number>;
   eol: string;
   /**
    * A line ending with the continuation prefix: after a `\` for a line break ("\n") of `block`

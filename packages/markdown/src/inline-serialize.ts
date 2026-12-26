@@ -248,9 +248,11 @@ export function writeInline(
         mode = wsEnt[k] ? "ent" : "lit";
         break;
       case "`":
+        mode = "esc";
+        break;
       case "[":
       case "]":
-        mode = "esc";
+        mode = o.brackets?.has(u.ti) ? "lit" : "esc";
         break;
       case "*":
         if (bs && (nextIsWs(k) || THEMATIC_RE.test(lineRest(k)))) mode = "esc";
