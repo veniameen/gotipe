@@ -228,7 +228,7 @@ If GoTipe would be useful in your project, star the repository to keep it handy.
 ## Get started
 
 Already using React and shadcn/ui? For a Markdown file with your own controls, add the
-[MIT component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app). It sends your app the edited text through `onSave(fileId, text)`.
+[MIT component](https://github.com/veniameen/gotipe/tree/main/examples/markdown-file#add-the-component). It sends your app the edited text through `onSave(fileId, text)`.
 
 ```sh
 npx shadcn@latest add veniameen/gotipe/markdown-file
@@ -238,7 +238,8 @@ The CLI reads [the component](https://github.com/veniameen/gotipe/blob/main/exam
 directly from GitHub.
 Append `--dry-run` to see the destination and dependencies before installing.
 To check the first save, open an empty file and type `1`. The second argument
-to `onSave` should be `"1\n"`. Undo should restore `""`.
+to `onSave` should be `"1\n"`. Undo should restore `""`. If only existing notes
+save, [check how your copy opens an empty file](https://github.com/veniameen/gotipe/tree/main/examples/markdown-file#the-first-word-doesnt-save).
 
 To [enable registry search in your coding agent](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
 check the project's `components.json`.

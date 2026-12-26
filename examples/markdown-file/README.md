@@ -28,7 +28,7 @@ Run `npm install` and `npm run build` here to check the types.
 
 ## Open a file
 
-[Mount the component](https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app)
+[Mount the component](https://github.com/veniameen/gotipe-react-markdown-example#use-markdownfile-in-your-react-app)
 in a client component. Keep your app's entry point. Once the source for the selected file
 is available, pass these three props.
 
@@ -46,6 +46,24 @@ Changing `source` for the same file ID leaves the current draft in place.
 For a new external revision, resolve unsaved edits before remounting with a different
 React key. Keep unrelated file reads and delayed writes out of the active draft.
 See [how to reload a snapshot](https://gotipe.com/docs/conversion/markdown/#external-changes).
+
+## The first word doesn't save
+
+Type `First` in a disposable empty note. If `onSave` fires for an existing paragraph
+but stays silent here, check the component you copied. An older example passes
+`content: parsed.doc` even when the file has no body blocks. A note containing
+only YAML front matter can have the same problem.
+
+Compare your file with [the current source](markdown-file.tsx) or review the
+[two changes](https://github.com/veniameen/gotipe-react-markdown-example/blob/main/first-edit.patch).
+Keep your app's save logic. Omit `content` when the initial body is empty so the
+editor creates a paragraph. When undo takes an initially empty body back to zero
+blocks, restore the original snapshot to keep the blank lines after the header.
+
+Try again. For the empty note, expect `"First\n"` and then `""` on undo.
+For the YAML note, compare the entire string after undo with the original.
+Redo the edit, wait for the write and reopen the note. If the callback had the
+right text but the word is gone, check the saved file below.
 
 ## Did your app save the edit?
 
