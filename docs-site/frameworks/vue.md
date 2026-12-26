@@ -1,6 +1,6 @@
 ---
 title: Vue
-description: Build a Vue 3 rich text editor with a custom toolbar. Use the MIT GoTipe adapter to format a selection and keep focus when clicking Bold.
+description: Build a Vue 3 rich text editor with a custom toolbar or edit a Markdown file with a source snapshot and check the YAML header after switching files.
 packages: ["@gotipe/vue"]
 ---
 
@@ -14,7 +14,8 @@ this release; the Vue block editor is in development and not published yet.
 or [run its source locally](https://github.com/veniameen/gotipe-vue-headless-example).
 It demonstrates Bold, Undo/Redo, component cleanup and creation-error handling with
 application-owned CSS. The initial notes use HTML; the displayed Markdown is converted
-output, without a source snapshot.
+output, without a source snapshot. For a plan or a note on disk,
+[try the two-file example](#edit-an-existing-markdown-file).
 
 ## Install
 
@@ -65,6 +66,40 @@ To add Undo and Redo, see the [toolbar in NotesEditor.vue](https://github.com/ve
 Try the sample sentence above. Does the selection disappear when you press the button?
 For help, [ask a Vue question on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 Include your browser version and which words changed. The issue is public, so use the sample text.
+
+## Edit an existing Markdown file
+
+[Download the Vue Markdown project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
+([SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)).
+
+Extract the ZIP and open a terminal in `gotipe-vue-markdown`. With Node.js 24 and npm,
+install the dependencies. Then you can disconnect. Keep a trusted UTF-8 file up to
+1 MiB outside the project and substitute its path below.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+node scripts/plan.mjs "../my-plan.md"
+```
+
+Open the local address printed in the terminal. Keep it private. In `plan.md`, edit
+one word, switch to `notes.md` and return. Compare the quoted Markdown with your
+original. Did the YAML header, line endings and links survive? Reload to discard
+the edit. The preview keeps drafts in memory and leaves the file on disk untouched.
+Avoid following links in private drafts. Stop the server with Ctrl+C.
+
+In your app, start with the [file component](https://github.com/veniameen/gotipe-vue-headless-example/blob/main/src/MarkdownFile.vue)
+and the [Vue parent](https://github.com/veniameen/gotipe-vue-headless-example#edit-an-existing-markdown-file-in-vue). Pass a stable file ID as both `:key` and
+`:file-id`, and the loaded string as `:source`. The component emits `change(id, text)`
+with the updated Markdown. Update that draft in the parent. Switching files creates
+a new editor and undo history. Keep the key stable while typing.
+
+If an agent can edit the same file, compare the current revision with the one you
+opened before writing. When they differ, keep both versions for review. After a
+successful write, reopen the saved file to check the actual result.
+
+[Ask about your Vue integration](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Vue%20Markdown%20file).
+Describe what you tried to preserve and what happened. Leave file names, paths,
+links and private text out of the public issue.
 
 ## API
 

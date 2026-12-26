@@ -395,24 +395,25 @@ For a React app with its own controls, use the [MIT Markdown file component](/do
 It gives your app `onSave(fileId, text)` and keeps the original Markdown snapshot while you edit.
 
 ```sh
-npx shadcn@latest add https://gotipe.com/r/markdown-file.json
+npx shadcn@latest add veniameen/gotipe/markdown-file
 ```
 
 ## Find the editor with shadcn MCP
 
-If the shadcn MCP server reports `NOT_CONFIGURED` for `@gotipe`, you can still inspect
-the MIT file editor. Ask your agent to call `view_items_in_registries` with
-`items: ["https://gotipe.com/r/markdown-file.json"]`. To see the destination and
-dependencies before installing, run this preview in your initialized project.
+If the shadcn MCP server reports `NOT_CONFIGURED` for `@gotipe`, the GitHub
+install above still works. In an initialized shadcn/ui project you can inspect
+the source, then preview the destination and dependencies.
 
 ```sh
-npx shadcn@4.24.1 add https://gotipe.com/r/markdown-file.json --dry-run
+npx shadcn@4.24.1 view veniameen/gotipe/markdown-file
+npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run
 ```
 
-In shadcn 4.24.1, installing by URL leaves your registry settings alone. If you also
-want the server to search GoTipe, install by name instead with
-`npx shadcn@4.24.1 add @gotipe/markdown-file`. This adds the registry to
-`components.json` when absent. Choose one installation method.
+The GitHub install leaves registry settings alone. The website and repository
+can update at different times. Before using the site's item, ask the agent to
+call `view_items_in_registries` with `items: ["https://gotipe.com/r/markdown-file.json"]`.
+Compare the source with the GitHub preview, especially for files with no body.
+If the versions differ, use the GitHub command above. Install just one copy.
 
 To enable search without installing a component, merge the following entry into
 `components.json`. Keep your other registries, aliases and style settings.
