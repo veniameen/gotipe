@@ -65,20 +65,32 @@ function toggleBold() {
 The toolbar demo above starts with HTML. This [two-file example](https://github.com/veniameen/gotipe-vue-headless-example#edit-an-existing-markdown-file-in-vue)
 keeps a source snapshot for each open file.
 
-Extract the ZIP and open a terminal in `gotipe-vue-markdown`. With Node.js 24 and npm,
-install the dependencies. Then you can disconnect. Keep a trusted UTF-8 file up to
-1 MiB outside the project and substitute its path below.
+Verify the checksum and extract the ZIP. With Node.js 22, 24 or 26 you can
+disconnect now. In `gotipe-vue-markdown`, run the included build on a trusted
+UTF-8 file up to 1 MiB. Keep it outside the extracted folder.
+
+```sh
+node preview.mjs "../my-plan.md"
+```
+
+Open the printed address on this computer and keep it private. In `plan.md`,
+change one word, switch to `notes.md` and back. Press **Ctrl+S** (**Cmd+S** on
+macOS) to download a separate `plan-copy.md`. In the notes tab the same shortcut
+downloads `notes-copy.md`. Reopen the saved plan in a text editor. Did just
+that word change? Check the YAML header, links and line endings.
+
+Reloading discards edits. The preview holds a snapshot in memory and leaves the
+original file untouched. If an agent changed it, compare revisions before using
+your copy. Avoid following links in private drafts. Stop the server with Ctrl+C.
+
+To test changes to the Vue source, use Node.js 24 and npm. This builds your
+edited project each time you start the preview. The shorter command above
+always uses the bundled version.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 node scripts/plan.mjs "../my-plan.md"
 ```
-
-Open the local address printed in the terminal. Keep it private. In `plan.md`, edit
-one word, switch to `notes.md` and return. Compare the quoted Markdown with your
-original. Did the YAML header, line endings and links survive? Reload to discard
-the edit. The preview keeps drafts in memory and leaves the file on disk untouched.
-Avoid following links in private drafts. Stop the server with Ctrl+C.
 
 [Ask for help or share what survived](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Vue%20Markdown%20file).
 Say whether you used a sample or your own file. The issue is public. Omit file names,
