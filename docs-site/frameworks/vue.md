@@ -69,21 +69,28 @@ Include your browser version and which words changed. The issue is public, so us
 
 ## Edit an existing Markdown file
 
-[Download the Vue Markdown project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
-([SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)).
-
-Verify the checksum and extract the ZIP. Open `Open.html` in a desktop
-browser. You can disconnect before opening it. Choose a trusted UTF-8
-`.md` file up to 1 MiB. This option needs no Node.js or npm.
+To try this on your computer, [download one HTML file from the demo](https://veniameen.github.io/gotipe-vue-headless-example/#offline)
+and verify its [SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256). Open the saved `Open.html` in a desktop browser.
+The file picker works offline. Choose a trusted UTF-8 `.md` file up to 1 MiB.
+You can disconnect before opening it. This option needs no Node.js or npm.
 
 Reloading discards edits. The preview holds a snapshot in memory. If an
 agent changed the original, compare revisions before using your copy.
 
 In `plan.md`, change one word, switch to `notes.md` and back. Press
 **Ctrl+S** (**Cmd+S** on macOS) to download a separate `plan-copy.md`.
-Keep the original. In the notes tab the same shortcut downloads `notes-copy.md`.
-Reopen the saved plan in a text editor. Did just that word change? Check
-the YAML header, links and line endings.
+Keep the original. In the same browser tab, choose the saved plan to compare
+it with the last download.
+**Copy matches** means the bytes agree. Check the line number and reopen the
+copy in a text editor to confirm the intended change. The optional GitHub
+reply is public. Leave out file names, paths and text.
+
+When `notes.md` is active, the same shortcut downloads `notes-copy.md`.
+
+[Download the Vue Markdown project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
+([SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)).
+
+Verify the ZIP checksum and extract it for the source and terminal examples.
 
 Prefer a terminal? With Node.js 22, 24 or 26, run the bundled preview in
 `gotipe-vue-markdown`. Keep your file outside the extracted folder.
