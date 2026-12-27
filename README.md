@@ -23,8 +23,14 @@ On a phone, use the **Document** and **Markdown** tabs to switch panes.
 **Try a sentence of your own.** Once you see **Synced**, select all the text in
 **Markdown** and paste a short, non-sensitive sentence. Change one word in
 **Document**. Look for **1 rewritten**, then undo to get back to **0**.
-To keep the change, redo it and copy the text from **Markdown**. For private notes,
-[check your file offline](#check-your-file-offline).
+To keep the change, redo it and copy the text from **Markdown**.
+
+**Edit your own file offline.** [Download the editor (ZIP)](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256).
+Extract it, then open `Open.html` in a desktop browser. No terminal needed.
+Choose a trusted UTF-8 `.md` file up to 1 MiB. Change a word in `plan.md`.
+Press **Ctrl+S** (**⌘S** on Mac) and reopen `plan-copy.md` to check the change.
+Reloading discards unsaved edits. Prefer a terminal? [Check the diff with Node.js](#check-your-file-offline).
 
 **Tried your own file?** [Reply in the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
 with what changed after reopening or where you got stuck. One sentence is enough.

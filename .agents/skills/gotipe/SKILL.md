@@ -126,14 +126,16 @@ The [Vue example](https://github.com/veniameen/gotipe-vue-headless-example#edit-
 `change(id, text)` event gives the parent the full Markdown string. Use the file
 ID as the component key. Keep it stable while typing.
 
-For a local trial, verify the ZIP checksum and extract it. With Node.js 22, 24
-or 26, run `node preview.mjs "../my-plan.md"` in `gotipe-vue-markdown`.
-The included build runs offline without npm. Use a placeholder path in chat.
-Keep the local address and the trusted UTF-8 file (up to 1 MiB) private.
+For a local trial, verify the ZIP checksum and extract it. Open `Open.html`
+in a desktop browser. The user can choose a trusted UTF-8 `.md` file up to
+1 MiB without Node.js. Do not ask for its path or contents. The editor runs
+offline. Change one word in `plan.md`, switch to `notes.md` and back, then
+press Ctrl+S or Cmd+S to download `plan-copy.md`. Reopen the copy from disk
+and check the actual diff against the original. Reload discards unsaved edits.
 
-Change one word, switch to `notes.md` and back, then press Ctrl+S or Cmd+S
-to download `plan-copy.md`. Reopen the copy from disk and check the actual
-diff against the original. Reload discards unsaved edits. Stop with Ctrl+C.
+For a terminal preview without npm, use Node.js 22, 24 or 26 and run
+`node preview.mjs "../my-plan.md"` in `gotipe-vue-markdown`. Use a placeholder
+path in chat. Keep the local address private. Stop the server with Ctrl+C.
 For an integration with source changes, use Node.js 24, run
 `npm ci --ignore-scripts --no-audit --no-fund` and use
 `node scripts/plan.mjs "../my-plan.md"` to build from the edited source.

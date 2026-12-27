@@ -72,23 +72,28 @@ Include your browser version and which words changed. The issue is public, so us
 [Download the Vue Markdown project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
 ([SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)).
 
-Verify the checksum and extract the ZIP. With Node.js 22, 24 or 26 you can
-disconnect now. In `gotipe-vue-markdown`, run the included build on a trusted
-UTF-8 file up to 1 MiB. Keep it outside the extracted folder.
+Verify the checksum and extract the ZIP. Open `Open.html` in a desktop
+browser. You can disconnect before opening it. Choose a trusted UTF-8
+`.md` file up to 1 MiB. This option needs no Node.js or npm.
+
+In `plan.md`, change one word, switch to `notes.md` and back. Press
+**Ctrl+S** (**Cmd+S** on macOS) to download a separate `plan-copy.md`.
+Keep the original. In the notes tab the same shortcut downloads `notes-copy.md`.
+Reopen the saved plan in a text editor. Did just that word change? Check
+the YAML header, links and line endings.
+
+Reloading discards edits. The preview holds a snapshot in memory. If an
+agent changed the original, compare revisions before using your copy.
+
+Prefer a terminal? With Node.js 22, 24 or 26, run the bundled preview in
+`gotipe-vue-markdown`. Keep your file outside the extracted folder.
 
 ```sh
 node preview.mjs "../my-plan.md"
 ```
 
-Open the printed address on this computer and keep it private. In `plan.md`,
-change one word, switch to `notes.md` and back. Press **Ctrl+S** (**Cmd+S** on
-macOS) to download a separate `plan-copy.md`. In the notes tab the same shortcut
-downloads `notes-copy.md`. Reopen the saved plan in a text editor. Did just
-that word change? Check the YAML header, links and line endings.
-
-Reloading discards edits. The preview holds a snapshot in memory and leaves the
-original file untouched. If an agent changed it, compare revisions before using
-your copy. Avoid following links in private drafts. Stop the server with Ctrl+C.
+Open the printed address on this computer and keep it private. Avoid
+following links in private drafts. Stop the server with Ctrl+C.
 
 To test changes to the Vue source, use Node.js 24 and npm. This builds your
 edited project each time you start the preview. The shorter command above
