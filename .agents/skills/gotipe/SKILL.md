@@ -126,13 +126,17 @@ The [Vue example](https://github.com/veniameen/gotipe-vue-headless-example#edit-
 `change(id, text)` event gives the parent the full Markdown string. Use the file
 ID as the component key. Keep it stable while typing.
 
-For a local trial, verify the ZIP checksum and extract it. Open `Open.html`
-in a desktop browser. The user can choose a trusted UTF-8 `.md` file up to
-1 MiB without Node.js. Do not ask for its path or contents. The editor runs
-offline. Change one word in `plan.md`, switch to `notes.md` and back, then
-press Ctrl+S or Cmd+S to download `plan-copy.md`. Reopen the copy from disk
-and check the actual diff against the original. Reload discards unsaved edits.
+For a local trial, [download one HTML file from the demo](https://veniameen.github.io/gotipe-vue-headless-example/#offline) and
+[verify SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256). Open the saved `Open.html` in a desktop browser.
+The same file is in the ZIP. The user can choose a trusted UTF-8 `.md` file
+up to 1 MiB without Node.js. Do not ask for its path or contents.
+Change a word in `plan.md`, switch to `notes.md` and back, then press
+Ctrl+S or Cmd+S to download `plan-copy.md`. Select that copy in the same tab.
+**Copy matches** verifies the saved bytes. Check the intended line and reopen
+the file. Keep the original and compare newer edits from an agent separately.
+Reload discards unsaved edits. Any GitHub reply is optional and public.
 
+For the source and terminal commands, verify the ZIP checksum and extract it.
 For a terminal preview without npm, use Node.js 22, 24 or 26 and run
 `node preview.mjs "../my-plan.md"` in `gotipe-vue-markdown`. Use a placeholder
 path in chat. Keep the local address private. Stop the server with Ctrl+C.

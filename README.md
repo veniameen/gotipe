@@ -20,27 +20,29 @@
 Check **Cut the release note**. Only `[ ]` should change to `[x]` in **Markdown**.
 On a phone, use the **Document** and **Markdown** tabs to switch panes.
 
-**Try a sentence of your own.** Once you see **Synced**, select all the text in
-**Markdown** and paste a short, non-sensitive sentence. Change one word in
-**Document**. Look for **1 rewritten**, then undo to get back to **0**.
-To keep the change, redo it and copy the text from **Markdown**.
-
-**Edit your own file offline.** [Download the editor (ZIP)](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
-and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256).
-Extract it, then open `Open.html` in a desktop browser. No terminal needed.
-Choose a trusted UTF-8 `.md` file up to 1 MiB. Change a word in `plan.md`.
-Press **Ctrl+S** (**⌘S** on Mac) and reopen `plan-copy.md` to check the change.
-Reloading discards unsaved edits. Prefer a terminal? [Check the diff with Node.js](#check-your-file-offline).
-
-**Tried your own file?** [Reply in the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
-with what changed after reopening or where you got stuck. One sentence is enough.
-Replies are public. Leave out document text, file names and paths.
-
 [Try collaborative editing in React](https://gotipe.com/examples/react-collaboration/).
 Two editors share a note in one tab. As Alice, type a space and `at six` after `doors open`.
 As Bob, type `Main` and a space at the start. Click back in Alice’s editor and press
 **Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
 [Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
+
+**Editing your own Markdown file?** [Get the offline editor](https://veniameen.github.io/gotipe-vue-headless-example/#offline) as a single HTML file
+([HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256)). The [Vue source ZIP](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
+([ZIP checksum](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)) contains the same editor.
+
+Open the saved `Open.html` in a desktop browser. Choose a trusted UTF-8 `.md` file
+up to 1 MiB and change a word in `plan.md`. Press **Ctrl+S** (**⌘S** on Mac).
+Select `plan-copy.md` in the same tab. **Copy matches** means the file matches
+your draft at download. Check which line changed. Reloading discards unsaved edits.
+
+**Tried your own file?** [Reply in the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
+with what changed after reopening or where you got stuck. One sentence is enough.
+Replies are public. Leave out document text, file names and paths.
+
+**Try a sentence in the web demo.** Once you see **Synced**, replace the text in
+**Markdown** with a short, non-sensitive sentence. Change a word in **Document**.
+Look for **1 rewritten**, then undo to get back to **0**. Redo and copy the Markdown
+to keep the edit. Prefer a terminal? [Check the diff with Node.js](#check-your-file-offline).
 
 **Did an agent change the file while you were editing?** Keep the original, your draft
 and the latest copy from disk. Compare each copy with the original.
