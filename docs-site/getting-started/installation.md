@@ -400,20 +400,24 @@ npx shadcn@latest add veniameen/gotipe/markdown-file
 
 ## Find the editor with shadcn MCP
 
-If the shadcn MCP server reports `NOT_CONFIGURED` for `@gotipe`, the GitHub
-install above still works. In an initialized shadcn/ui project you can inspect
-the source, then preview the destination and dependencies.
+Ask your agent to call `view_items_in_registries` with
+`items: ["veniameen/gotipe/markdown-file"]`. This GitHub path works even when
+`@gotipe/markdown-file` returns `NOT_CONFIGURED`. The shadcn 4.24.1 MCP server
+lists the dependencies and file count without showing the TSX. To read the
+source and preview its destination, run these commands in your initialized
+shadcn/ui project.
 
 ```sh
 npx shadcn@4.24.1 view veniameen/gotipe/markdown-file
 npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run
 ```
 
-The GitHub install leaves registry settings alone. The website and repository
-can update at different times. Before using the site's item, ask the agent to
-call `view_items_in_registries` with `items: ["https://gotipe.com/r/markdown-file.json"]`.
-Compare the source with the GitHub preview, especially for files with no body.
-If the versions differ, use the GitHub command above. Install just one copy.
+The CLI's `view` command returns the source in `files[0].content` of the item.
+If you already use [the website registry](https://gotipe.com/r/markdown-file.json),
+compare that field in both versions. Identical MCP details can hide differences
+in how the editor opens a blank file and handles undo. If the versions differ, use
+the GitHub version. Install just one copy. The GitHub install leaves registry
+settings alone.
 
 To enable search without installing a component, merge the following entry into
 `components.json`. Keep your other registries, aliases and style settings.

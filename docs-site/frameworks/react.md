@@ -198,7 +198,11 @@ initial content once. Changing a prop alone can leave the first file on screen.
 If the titles disappear, check how you save. `editor.getMarkdown()` writes
 canonical Markdown without the YAML front matter. Pass the original
 [Markdown snapshot](/docs/conversion/markdown#with-an-editor) to `serializeMarkdown`
-and keep the snapshot it returns for the next edit.
+and keep the snapshot it returns for the next edit. Keep the opening snapshot as well.
+After selecting all of **a.md**, deleting the contents and undoing, look for
+`__Keep this__` and the blank line after the YAML header. The example restores
+the opening bytes when every saved block matches the opening sequence of IDs
+and fingerprints.
 
 The Vite project uses React, TypeScript and the JavaScript engine. Its Markdown editor
 is the [same component](#add-markdownfile-to-an-existing-app) with a capitalized filename. The ZIP already includes all dependencies in its manifest.
@@ -240,11 +244,15 @@ function OpenFile({ fileId, source, onSave }: FileProps) {
     if (!editor) return;
     return editor.on("update", () => {
       const saved = serializeMarkdown(editor.getJSON(), snapshot.current);
-      // Undoing the first edit must restore the original header and blank lines.
-      snapshot.current =
-        !parsed.snapshot.blocks.length && !saved.snapshot.blocks.length
-          ? parsed.snapshot
-          : saved.snapshot;
+      // Undo can restore the blocks after their original Markdown spelling was lost.
+      const opening = parsed.snapshot.blocks;
+      const restored =
+        saved.snapshot.blocks.length === opening.length &&
+        saved.snapshot.blocks.every((block, index) => {
+          const original = opening[index];
+          return original?.id === block.id && original.fingerprint === block.fingerprint;
+        });
+      snapshot.current = restored ? parsed.snapshot : saved.snapshot;
       onSave(fileId, snapshot.current.text);
     });
   }, [editor, fileId, onSave, parsed]);
