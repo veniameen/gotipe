@@ -69,14 +69,14 @@ Verify the checksum and extract the ZIP. Open `Open.html` in a desktop
 browser. You can disconnect before opening it. Choose a trusted UTF-8
 `.md` file up to 1 MiB. This option needs no Node.js or npm.
 
+Reloading discards edits. The preview holds a snapshot in memory. If an
+agent changed the original, compare revisions before using your copy.
+
 In `plan.md`, change one word, switch to `notes.md` and back. Press
 **Ctrl+S** (**Cmd+S** on macOS) to download a separate `plan-copy.md`.
 Keep the original. In the notes tab the same shortcut downloads `notes-copy.md`.
 Reopen the saved plan in a text editor. Did just that word change? Check
 the YAML header, links and line endings.
-
-Reloading discards edits. The preview holds a snapshot in memory. If an
-agent changed the original, compare revisions before using your copy.
 
 Prefer a terminal? With Node.js 22, 24 or 26, run the bundled preview in
 `gotipe-vue-markdown`. Keep your file outside the extracted folder.
