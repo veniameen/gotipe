@@ -20,24 +20,25 @@
 Check **Cut the release note**. Only `[ ]` should change to `[x]` in **Markdown**.
 On a phone, use the **Document** and **Markdown** tabs to switch panes.
 
-[Try collaborative editing in React](https://gotipe.com/examples/react-collaboration/).
-Two editors share a note in one tab. As Alice, type a space and `at six` after `doors open`.
-As Bob, type `Main` and a space at the start. Click back in Alice’s editor and press
-**Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
-[Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
-
 **Editing your own Markdown file?** [Get the offline editor](https://veniameen.github.io/gotipe-vue-headless-example/#offline) as a single HTML file
 ([HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256)). The [Vue source ZIP](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
 ([ZIP checksum](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)) contains the same editor.
 
 Open the saved `Open.html` in a desktop browser. Choose a trusted UTF-8 `.md` file
 up to 1 MiB and change a word in `plan.md`. Press **Ctrl+S** (**⌘S** on Mac).
-Select `plan-copy.md` in the same tab. **Copy matches** means the file matches
-your draft at download. Check which line changed. Reloading discards unsaved edits.
+Use the same file picker to select `plan-copy.md`. **Copy matches** means the
+file matches your draft at download. Check which line changed. Reload the tab
+to open another file. Reloading discards unsaved edits.
 
 **Tried your own file?** [Reply in the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
 with what changed after reopening or where you got stuck. One sentence is enough.
 Replies are public. Leave out document text, file names and paths.
+
+[Try collaborative editing in React](https://gotipe.com/examples/react-collaboration/).
+Two editors share a note in one tab. As Alice, type a space and `at six` after `doors open`.
+As Bob, type `Main` and a space at the start. Click back in Alice’s editor and press
+**Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
+[Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
 
 **Try a sentence in the web demo.** Once you see **Synced**, replace the text in
 **Markdown** with a short, non-sensitive sentence. Change a word in **Document**.
@@ -82,9 +83,19 @@ Check **Markdown** again. The link, both checkboxes and the stars around
 
 [Download the Markdown checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
-Extract it and open a terminal in `gotipe-markdown-check`. Use Node.js 22, 24 or 26.
-You can disconnect now. [Check one word](#check-one-word) in a copy of your file
-or try the checkbox in the homepage example.
+Extract the ZIP into a fresh folder. You can disconnect now.
+
+**In a desktop browser**, open `Open.html` from the extracted folder.
+Choose `samples/LAUNCH.md` and tick **Cut the release note** in `plan.md`.
+Press **Ctrl+S** (**⌘S** on Mac). Use the same file picker to select the
+downloaded `plan-copy.md`. Look for **Only line 10 changed** and **One byte changed**.
+
+Reload the tab to open your own trusted UTF-8 `.md` file up to 1 MiB.
+Reloading discards unsaved edits. Tick a task, save under a new name and
+check the reported line against the task you meant to tick.
+
+**With Node.js 22, 24 or 26**, open a terminal in `gotipe-markdown-check`.
+[Check one word](#check-one-word) in your file or try the same checkbox.
 
 ```sh
 node scripts/check-plan.mjs samples/LAUNCH.md --toggle 10

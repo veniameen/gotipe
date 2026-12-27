@@ -61,9 +61,19 @@ Reopen **a.md**. You should see **Draft A1** in the editor. In the saved
 Markdown below it, look for both edits and the original YAML titles, `Alpha`
 and `Beta`. The demo keeps both files in memory. Refreshing resets them.
 
-To check a private file before installing the component,
-[download the offline check](https://gotipe.com/docs/frameworks/react/#check-your-own-markdown-plan).
-From the extracted folder, run the included sample with Node.js 22, 24 or 26.
+**Try your own file before installing React.** [Download the offline checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip),
+verify the [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256)
+and extract the ZIP. You can disconnect now.
+
+Open `Open.html` in a desktop browser. This standalone editor uses Vue.
+Choose a trusted UTF-8 `.md` file up to 1 MiB and tick a task in `plan.md`.
+Press **Ctrl+S** (**⌘S** on Mac) and save a separate copy. Use the same
+file picker to select the downloaded `plan-copy.md`. Look for **One byte changed**
+and check the line number against the task you meant to tick. Reload the tab
+to open another file. Reloading discards unsaved edits.
+
+**Using Node.js 22, 24 or 26?** [Check a plan in memory](https://gotipe.com/docs/frameworks/react/#check-your-own-markdown-plan).
+Run the sample from the extracted folder.
 
 ```sh
 node scripts/check-plan.mjs samples/CHECKLIST.md --toggle 4
@@ -116,8 +126,10 @@ to `serializeMarkdown` and keeps the returned snapshot for the next edit.
 your app to finish writing, then reopen the copy from disk.
 [Compare the saved bytes](https://github.com/veniameen/gotipe/tree/main/examples/markdown-file#did-your-app-save-the-edit)
 to catch a changed line ending even when the words look right.
-[Ask for help or share what survived](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=React%20Markdown%20save)
-without posting file contents, names or paths.
+[Reply in the existing thread](https://github.com/veniameen/gotipe/issues/2)
+with what changed after reopening or where you got stuck. For a reproducible
+integration problem, [open a detailed report](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=React%20Markdown%20save).
+Both are public. Leave out file contents, names and paths.
 
 ## API
 

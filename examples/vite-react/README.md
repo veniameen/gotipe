@@ -56,6 +56,9 @@ once, when the editor is created. See [content formats](https://gotipe.com/docs/
 
 ## Open a Markdown file
 
+Already have a Markdown plan? [Check a copy offline](https://github.com/veniameen/gotipe#check-your-file-offline)
+before wiring up storage. Tick one task and check which line changed after saving.
+
 For the ready UI, give [PageEditor](https://gotipe.com/docs/ui/page-editor/)
 the file text in `markdown`. Use the value returned by `ref.current.flush()` when
 saving. Your application reads and writes the file. Passing Markdown to this
