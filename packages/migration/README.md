@@ -54,6 +54,20 @@ The [migration guide](https://gotipe.com/docs/conversion/migration/) covers all
 three input formats. To review real files before importing them, follow the
 [Tiptap JSON audit](https://gotipe.com/docs/guides/audit-tiptap-json-before-migration/).
 
+## Does a link still cover both lines?
+
+If a Tiptap link spans Shift+Enter, inspect the `marks` on the `hardBreak` itself.
+Two runs of linked text can have an unlinked newline between them. The 0.1.1
+npm release drops marks on the newline even when the source explicitly links it.
+The converter in this checkout keeps explicit marks on both `hardBreak` and
+`hard_break`. A break without marks stays plain.
+
+If you have the original Draft.js raw export, [compare the two files and the
+GoTipe readback](https://github.com/veniameen/gotipe-draftjs-migration-example).
+Check the converter version before interpreting the result. Keep the originals
+private. [Ask about an import](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Link%20after%20migration)
+with the source format and what changed, omitting input files, text and URLs.
+
 ## What the converter preserves
 
 Common paragraphs, headings, lists (including nested and checked lists), links,

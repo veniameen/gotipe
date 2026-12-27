@@ -115,16 +115,27 @@ export function convertProseMirrorToGoTipe(
   }
 
   function inline(value: SourceNode, path: string, notes: Note[]): TextSpan[] | null {
-    if (value.type === "hard_break" || value.type === "hardBreak")
-      return [{ text: "\n", marks: [] }];
-    if (value.type !== "text") return null;
-    if (typeof value.text !== "string") throw new Error("ProseMirror text node requires text");
-    if (Object.keys(metadata(value, ["type", "text", "marks"])).length)
-      throw new UnsupportedContent("Unsupported text node metadata");
+    let text: string;
+    if (value.type === "hard_break" || value.type === "hardBreak") {
+      if (value.content !== undefined || value.text !== undefined)
+        throw new UnsupportedContent("A hard break cannot contain text or child nodes");
+      text = "\n";
+      notes.push(
+        { path, sourceType: value.type, fields: metadata(value, ["type", "attrs", "marks"]) },
+        { path: `${path}.attrs`, sourceType: value.type, fields: attributes(value) },
+      );
+    } else {
+      if (value.type !== "text") return null;
+      if (typeof value.text !== "string") throw new Error("ProseMirror text node requires text");
+      if (Object.keys(metadata(value, ["type", "text", "marks"])).length)
+        throw new UnsupportedContent("Unsupported text node metadata");
+      text = value.text;
+    }
+    // A hard break can carry a link of its own, even between two identical links.
     const styles = children(value, "marks", path).flatMap((item, index) =>
       mark(item, `${path}.marks[${index}]`, notes),
     );
-    return [{ text: value.text, marks: styles }];
+    return [{ text, marks: styles }];
   }
 
   function convert(value: SourceNode, path: string, parent: string | null): Block {

@@ -45,6 +45,11 @@ it has no marks or blocks outside the preset (`subscript`, `superscript`, types 
 schema rules. Preserved subtrees need a `markdownRaw` node
 (`markdownRawNodeSpec` from `@gotipe/markdown`).
 
+A ProseMirror `hard_break` or Tiptap `hardBreak` contributes one `\n` with its own
+marks. An unmarked break stays unmarked even between links with the same address.
+Report extra break fields and attributes against the containing block. Unsupported
+marks use the same preservation and strict-mode rules as marks on text.
+
 Attributes. A block and a mark get the attributes declared by the schema, with a value of the
 declared type: `level`, `start`, `checked`, `language`/`meta`,
 `colspan`/`rowspan`/`align`, `align` of a paragraph and heading, `colWidths`,

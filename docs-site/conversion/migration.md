@@ -249,6 +249,17 @@ paragraph 1 at the `Draft.js to Tiptap` step. GoTipe received the wrong URL.
 The [example repository](https://github.com/veniameen/gotipe-draftjs-migration-example)
 also includes tests. In a clone, run `npm ci --ignore-scripts` before using it.
 
+### Does a link span a line break?
+
+In Tiptap JSON, look at the `hardBreak` between the two runs of text. A link mark
+on the break means the newline belongs to the link. Without that mark, the two
+runs are separate even if their URLs match. ProseMirror uses `hard_break`.
+
+The published `@gotipe/migration@0.1.1` drops marks on the break. A clean warning
+list alone cannot confirm the range. For a paragraph with a hard break, use the
+[GitHub checker](https://github.com/veniameen/gotipe-draftjs-migration-example)
+and compare the two stages separately. Older offline copies can stop at that node.
+
 ### What if both exports contain the same wrong URL?
 
 Both might store a literal `&amp;` where the address needs `&`. Comparing the

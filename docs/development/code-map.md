@@ -121,6 +121,7 @@ owns XMP. The same Rust path runs natively and in optional
 export WASM; no Typst compiler or host browser printing is used.
 JSON migration: `packages/migration/src` contains a separate converter for each
 source and a shared owner of IDs/warnings/preservation of unknown data.
+`prosemirror.ts` maps marks on text and hard breaks for Tiptap and ProseMirror.
 The supported API and boundaries: [migration-contract.md](migration-contract.md).
 
 Handle gestures: `block-editor/src/interaction/use-touch-drag.ts` owns a single touch/pen
