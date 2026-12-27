@@ -16,9 +16,15 @@
   <a href="https://gotipe.com/docs/resources/changelog/">Changelog</a>
 </p>
 
-[Try the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown) and check **Cut the release note**.
-Look at the Markdown pane. Only `[ ]` should change to `[x]`. On a phone, switch to **Markdown**
-after checking the box.
+[Try the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown).
+Check **Cut the release note**. Only `[ ]` should change to `[x]` in **Markdown**.
+On a phone, use the **Document** and **Markdown** tabs to switch panes.
+
+**Try a sentence of your own.** Once you see **Synced**, select all the text in
+**Markdown** and paste a short, non-sensitive sentence. Change one word in
+**Document**. Look for **1 rewritten**, then undo to get back to **0**.
+To keep the change, redo it and copy the text from **Markdown**. For private notes,
+[check your file offline](#check-your-file-offline).
 
 [Try collaborative editing in React](https://gotipe.com/examples/react-collaboration/).
 Two editors share a note in one tab. As Alice, type a space and `at six` after `doors open`.
@@ -60,10 +66,13 @@ In **Document**, change `Friday` to `Monday`. Look for **1 rewritten**.
 Check **Markdown** again. The link, both checkboxes and the stars around
 `0042` should still be there. Undo in **Document** to get back to zero.
 
-**Check a task offline.** [Download the Markdown checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
+## Check your file offline
+
+[Download the Markdown checker (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
 Extract it and open a terminal in `gotipe-markdown-check`. Use Node.js 22, 24 or 26.
-You can disconnect now. To tick **Cut the release note** in the homepage example, run
+You can disconnect now. [Check one word](#check-one-word) in a copy of your file
+or try the checkbox in the homepage example.
 
 ```sh
 node scripts/check-plan.mjs samples/LAUNCH.md --toggle 10
@@ -100,13 +109,19 @@ the checker returns `SKIP`.
 
 For a nested checklist, try `node scripts/check-plan.mjs samples/SUBTASKS.md --toggle 5`.
 
-**Your own edit.** Make a copy of the file. Change one plain word in a paragraph,
+### Check one word
+
+Make a copy of the file. Change one plain word in a paragraph,
 for example `Friday` to `Monday`. Keep the line endings. Replace the first path
 with the original and the second with your edited copy.
 
 ```sh
-node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --summary
+node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --one-word --summary
 ```
+
+Suppose your note says `Ship Friday with Sam.` Changing both the day and the
+name returns `SKIP`. Changing just the name passes even if you meant to change
+the day. Check the diff to confirm which word changed.
 
 **New YAML on disk?** Keep the original header in your draft. Use the latest
 copy from disk as the third file. Only its YAML header may differ from the original.
@@ -138,6 +153,8 @@ The first `PASS` only checks the unchanged file. Read the next line, too.
 [Share your Markdown result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check).
 Was it a sample or your own file? What did you need to preserve, and did it
 survive reopening? The issue is public. Omit private text, paths and credentials.
+
+## How GoTipe preserves Markdown
 
 [![Check and uncheck a task: its Markdown marker changes while the other lines stay intact](.github/assets/markdown-edit-demo.gif)](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown)
 
