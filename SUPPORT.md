@@ -26,7 +26,8 @@ the optional box. It covers one question in that issue 3–7 days after you shar
 
 ## Share a result
 
-For a Markdown plan, you can also [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+For a Markdown plan, [leave a comment on the existing thread](https://github.com/veniameen/gotipe/issues/2)
+or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
 What did you need to preserve, and what happened? Mention whether you tried
 the sample or your own file. Both GitHub and Bluesky replies are public.
 Leave out document text, file names and paths.

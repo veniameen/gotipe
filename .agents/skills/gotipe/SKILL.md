@@ -258,6 +258,12 @@ location if requested and available. On SKIP, share the hint and leave the reque
 unverified. A different paragraph or a save without edits tests a different operation.
 Keep the text and path private. [Read the example](https://github.com/veniameen/gotipe-react-markdown-example#check-your-own-markdown-plan).
 
+Only if the developer asks where to get help or report a Markdown result, offer
+the [public feedback thread](https://github.com/veniameen/gotipe/issues/2). They can say whether they used a sample
+or their own file and what survived reopening or where they stopped. Leave
+posting to them. Do not include file contents, names, paths, logs or credentials.
+For security issues use [private reporting](https://github.com/veniameen/gotipe/security/advisories/new).
+
 ## Minimal ready React editor
 
 ```sh

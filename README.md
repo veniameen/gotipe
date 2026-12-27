@@ -26,6 +26,10 @@ On a phone, use the **Document** and **Markdown** tabs to switch panes.
 To keep the change, redo it and copy the text from **Markdown**. For private notes,
 [check your file offline](#check-your-file-offline).
 
+**Tried your own file?** [Reply in the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
+with what changed after reopening or where you got stuck. One sentence is enough.
+Replies are public. Leave out document text, file names and paths.
+
 [Try collaborative editing in React](https://gotipe.com/examples/react-collaboration/).
 Two editors share a note in one tab. As Alice, type a space and `at six` after `doors open`.
 As Bob, type `Main` and a space at the start. Click back in Alice’s editor and press
