@@ -65,6 +65,18 @@ For the YAML note, compare the entire string after undo with the original.
 Redo the edit, wait for the write and reopen the note. If the callback had the
 right text but the word is gone, check the saved file below.
 
+## Undo changes the Markdown spelling
+
+Open a disposable note containing `Plan __today__` with no final newline.
+Select all, delete the text and undo. Compare the string in `onSave` with the
+opening string. The preview looks the same if the editor writes `**today**`
+or adds a newline.
+
+Keep the opening snapshot alongside the latest one. When the saved blocks
+match the opening blocks in order, ID and fingerprint, restore the opening
+snapshot. For any other edit, keep the newest snapshot. See the
+[component](markdown-file.tsx) before merging this change into a local copy.
+
 ## Did your app save the edit?
 
 An editor can display the right words even if a save changed every line ending.

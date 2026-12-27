@@ -79,6 +79,25 @@ export async function checkMarkdownFilePage(url, { channel } = {}) {
     await open("Header");
     await open("Note");
     await expect(saved).toHaveAttribute("data-writes", "0");
+
+    // Undo must recover the original underscores, CRLF and blank line after YAML.
+    await content.getByText("Draft A", { exact: true }).click();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.press("Backspace");
+    const frontMatter = "---\r\ntitle: Alpha\r\n---\r\n";
+    files["a.md"] = frontMatter;
+    await checkSaved();
+    await page.keyboard.press("ControlOrMeta+z");
+    files["a.md"] = note;
+    await checkSaved();
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    files["a.md"] = frontMatter;
+    await checkSaved();
+    await page.keyboard.press("ControlOrMeta+z");
+    files["a.md"] = note;
+    await checkSaved();
+    await open("Blank");
+    await open("Note");
     await content.getByText("Draft A", { exact: true }).click();
     await page.keyboard.press("End");
     await page.keyboard.type("1");

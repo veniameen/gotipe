@@ -148,11 +148,14 @@ leaves registry settings alone. If the preview says `overwrite`, inspect
 `npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --diff` locally.
 Merge the needed changes by hand and install only missing dependencies.
 
-The site and GitHub can serve different revisions. If you need to inspect the site
-with shadcn MCP, call `view_items_in_registries` with
-`items: ["https://gotipe.com/r/markdown-file.json"]`. Compare its source with
-the GitHub version, including the handling of an empty body. Use the reviewed GitHub
-version if the site lacks either fix. Configure [MCP searches](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp)
+With shadcn MCP, call `view_items_in_registries` with
+`items: ["veniameen/gotipe/markdown-file"]`. This works even if
+`@gotipe/markdown-file` returns `NOT_CONFIGURED`. The 4.24.1 MCP response omits
+the TSX and can match across revisions. Read the source in `files[0].content` of
+the item returned by the CLI's `view` command. For an older copy from the
+[website registry](https://gotipe.com/r/markdown-file.json), compare that field
+in both versions. Use the reviewed GitHub version if the site lacks a fix.
+Configure [MCP searches](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp)
 separately. Install the component once.
 
 Without the CLI, copy [the component](https://github.com/veniameen/gotipe/blob/main/examples/markdown-file/markdown-file.tsx)
@@ -192,6 +195,11 @@ Try two disposable notes in memory, one with `source=""` and one with the string
 2. Type `First`. Expect `"First\n"` for the empty file. For the other note, expect
    the original header and blank line followed by `"First\r\n"`.
 3. Switch files and come back. Load the saved string and check for `First`.
+
+For a populated note, open `Plan __today__` without a final newline. Select all,
+delete and undo. Check the exact string from `onSave`. The current component
+restores the original snapshot when all saved blocks match the opening IDs
+and fingerprints in order. Other edits keep the latest snapshot.
 
 #### A formatting button for HTML
 
