@@ -160,6 +160,13 @@ malicious peer that sends Ping frames while no longer reading replies. This grap
 belongs to development tooling; a dependency audit does not establish an exposed
 production endpoint or reproduce the upstream memory-exhaustion issue.
 
+## HTML sanitizer (2026-12-28)
+
+The `html` feature of `gotipe-export` requires `ammonia` 4.2.7 or a compatible later
+release to address [RUSTSEC-2026-0716](https://rustsec.org/advisories/RUSTSEC-2026-0716.html).
+Keep the workspace requirement and lockfile in sync. The PDF and DOCX WASM exporter
+builds without the HTML feature. Check its dependency inventory separately.
+
 ## Release audit (2026-11-17)
 
 The checks of the v0.1.0 release found two Rust advisories, both fixed, and one npm advisory in the

@@ -3,7 +3,7 @@ title: Changelog
 description: Release notes of GoTipe, newest first, grouped by package.
 ---
 
-## 0.1.8
+## 0.1.9
 
 All GoTipe packages in this release are [free under MIT](/docs/resources/licensing).
 The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui` are
@@ -16,6 +16,13 @@ The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/a
 | 0.1.4 | `markdown`, `i18n`, `comments`, `suggestions` |
 | 0.1.3 | `ai`, `wasm`, `export` |
 | 0.1.2 | `migration`, `export-wasm`, `collaboration`, `versions` |
+
+### HTML export in Rust
+
+- The optional HTML exporter uses [ammonia 4.2.7](https://rustsec.org/advisories/RUSTSEC-2026-0716.html)
+  for sanitization. The PDF and DOCX WebAssembly build does not enable HTML.
+- The v0.1.8 source tag did not publish npm packages. Its security check stopped the
+  release before publication.
 
 ### React editor and theme
 
