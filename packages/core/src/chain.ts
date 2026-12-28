@@ -127,7 +127,6 @@ export class ChainableCommands {
     return state;
   }
 
-  // Text formatting
   toggleBold(): this {
     return this.toggleMark("bold");
   }
@@ -192,7 +191,6 @@ export class ChainableCommands {
     return this;
   }
 
-  // Block operations
   setBlockAttrs(blockId: string, attrs: Record<string, unknown>): this {
     this.steps.push({
       type: "setBlockAttrs",
@@ -297,8 +295,6 @@ export class ChainableCommands {
     return this;
   }
 
-  // Lists
-
   /**
    * Wrap the current paragraph into a bulletList > listItem structure,
    * or unwrap a listItem back to a paragraph.
@@ -315,8 +311,8 @@ export class ChainableCommands {
     return this.toggleList("todoList", "todoItem");
   }
 
-  // Idempotent list setters for slash/turn-into flows (no unwrap on same type).
   setBulletList(): this {
+    // The list setters used by slash commands keep a matching list wrapped.
     return this.toggleList("bulletList", "listItem", undefined, false);
   }
 
@@ -328,7 +324,6 @@ export class ChainableCommands {
     return this.toggleList("todoList", "todoItem", undefined, false);
   }
 
-  // Block splitting/merging
   splitBlock(): this {
     const state = this.getViewState();
     const sel = state.selection;
@@ -403,7 +398,6 @@ export class ChainableCommands {
     this._cellNavigated = true;
   }
 
-  // Selection
   selectAll(): this {
     const blocks = flattenBlocks(this.getViewState().blocks).filter(
       (block) => block.content !== null,
@@ -431,7 +425,6 @@ export class ChainableCommands {
     return this;
   }
 
-  // Text
   insertText(text: string): this {
     const state = this.getViewState();
     const sel = state.selection;
@@ -461,7 +454,6 @@ export class ChainableCommands {
     return this;
   }
 
-  // History
   private _undo = false;
   private _redo = false;
 
@@ -475,7 +467,6 @@ export class ChainableCommands {
     return this;
   }
 
-  // Focus
   focus(_position?: "start" | "end"): this {
     this._focusPosition = _position;
     return this;
@@ -496,8 +487,8 @@ export class ChainableCommands {
     return chainSelection(staged, this.steps, this.editor.getViewState().blocks, blocks);
   }
 
-  // Execute all queued commands as single Transaction
   run(): boolean {
+    // Dispatch the queued commands as one transaction.
     let didFocus = false;
     if (this._focusPosition !== null) {
       this.editor.focus(this._focusPosition);

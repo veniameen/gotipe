@@ -38,6 +38,7 @@ export interface CodeBlockOptions {
   syntaxHighlight: boolean;
 }
 
+// An empty language means plain text and produces a bare fence or <pre><code>.
 export const CodeBlock = defineExtension<CodeBlockOptions>({
   name: "codeBlock",
   options: {
@@ -62,7 +63,6 @@ export const CodeBlock = defineExtension<CodeBlockOptions>({
       group: ["block"],
       content: "rawText",
       attrs: {
-        // "" is plain text: a new block writes a bare fence and a bare <pre><code>.
         language: { type: "string", default: "" },
         meta: { type: "string" },
       },

@@ -1,6 +1,7 @@
 import { convertTyped } from "../input/block-rule";
 import { defineExtension } from "../types/extension";
 
+// Typing a bullet inside a list preserves the current item.
 export const BulletList = defineExtension({
   name: "bulletList",
   nodes: [
@@ -19,7 +20,6 @@ export const BulletList = defineExtension({
   inputRules: [
     {
       pattern: /^[-*]\s$/,
-      // In a bullet list the item stays as it is.
       handler: (editor) => convertTyped(editor, 2, (chain) => chain.setBulletList()),
     },
   ],
@@ -51,6 +51,7 @@ export const BulletList = defineExtension({
   ],
 });
 
+// TextDirection sets the dir attribute on a list item.
 export const ListItem = defineExtension({
   name: "listItem",
   nodes: [
@@ -58,7 +59,6 @@ export const ListItem = defineExtension({
       name: "listItem",
       group: ["listItem"],
       content: "richText",
-      // `TextDirection` sets it.
       attrs: { dir: { type: "enum", values: ["ltr", "rtl", "auto"] } },
       topLevel: false,
       marksAllowed: "all",
@@ -68,6 +68,7 @@ export const ListItem = defineExtension({
   ],
 });
 
+// Typing [] or [x] followed by a space sets the checked state. An empty task keeps its ID.
 export const TodoList = defineExtension({
   name: "todoList",
   nodes: [
@@ -105,7 +106,6 @@ export const TodoList = defineExtension({
   inputRules: [
     {
       pattern: /^\[\]\s$/,
-      // `[ ]` in Markdown: an unchecked task; in an empty checked task the rule unchecks it.
       handler: (editor) =>
         convertTyped(editor, 3, (chain, id) =>
           chain.setTodoList().setBlockAttrs(id, { checked: false }),
@@ -113,7 +113,6 @@ export const TodoList = defineExtension({
     },
     {
       pattern: /^\[x\]\s$/,
-      // The task keeps the block's ID; in an empty task the rule checks it.
       handler: (editor) =>
         convertTyped(editor, 4, (chain, id) =>
           chain.setTodoList().setBlockAttrs(id, { checked: true }),

@@ -174,8 +174,8 @@ export async function createEditorWithLoader(
     },
     isAtomic: atoms.enabled ? atoms.isAtomic : null,
     atoms: htmlSchema.atoms,
-    // `origin: "repair"` tells listeners (TrailingNode) this is not a local edit.
     repair: (transaction) => {
+      // Listeners such as TrailingNode distinguish repairs from local edits by origin.
       const metadata = { ...transaction.metadata, origin: "repair" };
       transactions.dispatch({ ...transaction, metadata });
     },
