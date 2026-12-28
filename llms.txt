@@ -45,6 +45,12 @@ at `/draft` and `/`.
 The wrapper validates the stored JSON before opening the editor. The tab draft is temporary.
 The starter, ready UI and theme are MIT licensed.
 
+In an existing React TypeScript project with shadcn/ui, preview the ready editor
+from GitHub with `npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run`.
+Use `--diff` in place of `--dry-run` to review an existing file. To add a new file,
+repeat without `--dry-run`. Import the named `Editor` from the generated `editor.tsx`.
+Check the installed package licenses if a registry description differs.
+
 ## Switch Markdown files in React and Vite
 
 [Try the two notes in a browser](https://veniameen.github.io/gotipe-react-markdown-example/) or read

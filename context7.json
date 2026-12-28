@@ -35,6 +35,6 @@
     "Collaboration needs engine: \"wasm\" (BlockEditor or a headless editor); PageEditor and engine: \"js\" cannot collaborate. CollaborationProvider talks to a GoTipe Cloud the application runs itself; there is no hosted service.",
     "All GoTipe packages in this release are free under MIT. The first MIT versions of @gotipe/block-editor, @gotipe/theme and @gotipe/ai-ui are 0.1.7. Check the lockfile and the license shipped with each installed version.",
     "Add @gotipe/wasm only for the Rust engine (collaboration): apps build without it, in Next.js too. With @gotipe/core 0.1.5 or older, Next.js needs @gotipe/wasm installed or @gotipe/core aliased to @gotipe/core/js.",
-    "For a new app see examples/nextjs or examples/vite-react. For the ready UI preview `npx shadcn@4.24.1 add @gotipe/block-editor --dry-run`. Installing can add @gotipe to components.json. Local editor.tsx exports Editor with onChange."
+    "For a new app see examples/nextjs or examples/vite-react. For the ready UI preview `npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run`. Use --diff for an existing file. Local editor.tsx exports Editor with onChange."
   ]
 }

@@ -321,14 +321,18 @@ save, [check how your copy opens an empty file](https://github.com/veniameen/got
 To [enable registry search in your coding agent](https://gotipe.com/docs/getting-started/installation/#find-the-editor-with-shadcn-mcp),
 check the project's `components.json`.
 
-For the ready-made editor with its own toolbar and slash menu, use this item instead.
+For the ready-made editor with a toolbar and slash menu, preview the
+[React component](https://github.com/veniameen/gotipe/blob/main/examples/nextjs/components/editor.tsx)
+directly from GitHub.
 
 ```sh
-npx shadcn@latest add @gotipe/block-editor
+npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run
 ```
 
-The registry item installs the editor and its required packages. For headless packages or
-manual installation, follow the
+If `editor.tsx` would be new, repeat without `--dry-run` to install the component
+and its packages. If your app already has that file, replace `--dry-run` with
+`--diff` to review the changes. Keep your local edits.
+For headless packages or manual installation, follow the
 [installation guide](https://gotipe.com/docs/getting-started/installation/) and
 [quick start](https://gotipe.com/docs/getting-started/quick-start/).
 

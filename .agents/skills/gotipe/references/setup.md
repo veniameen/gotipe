@@ -46,12 +46,15 @@ the alias under [Bundlers](#bundlers), for Next.js to build. With `@gotipe/wasm`
 | New Next.js app with the ready editor | `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs` |
 | New Vite and React app with the ready editor | `npx degit veniameen/gotipe/examples/vite-react my-editor` |
 | Existing shadcn/ui app editing Markdown files | [Inspect the item and choose an install method](#headless-react) |
-| Existing shadcn/ui project that wants the ready UI | `npx shadcn@latest add @gotipe/block-editor`, or by URL, which older CLI versions take too: `npx shadcn@latest add https://gotipe.com/r/block-editor.json` |
+| Existing shadcn/ui project that wants the ready UI | Preview the GitHub item with `npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run`. Replace `--dry-run` with `--diff` for an existing file or remove it to add a new file. |
 
 The block editor item installs the eight packages of the ready UI and writes
 `editor.tsx` in the configured components directory. The named export `Editor` accepts
 `initialContent` (GoTipe JSON or HTML) and `onChange(editor)`. Its theme follows
 a `light` or `dark` class on `<html>`.
+
+To inspect the item before installing, run `npx shadcn@4.24.1 view veniameen/gotipe/block-editor`.
+If a registry description differs, check the [locked package versions and license files](packages-and-licensing.md#licensing).
 
 ### Styles of the ready UI
 

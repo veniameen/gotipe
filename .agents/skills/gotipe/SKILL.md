@@ -316,9 +316,11 @@ input revision. It cannot verify the output on disk.
 npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom
 ```
 
-In Next.js, put the editor in a client component (`"use client"`). In a project that uses
-shadcn/ui, `npx shadcn@latest add @gotipe/block-editor` installs the packages and writes
-`editor.tsx` in the configured components directory. It exports `Editor` with
+In Next.js, put the editor in a client component (`"use client"`). In an existing
+shadcn/ui project, preview `npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run`.
+This reads the component from GitHub. If `editor.tsx` exists, use `--diff` in place
+of `--dry-run` and preserve local edits. For a new file, remove `--dry-run` to install
+the packages and write the component. It exports `Editor` with
 `initialContent` and `onChange`. For a new project, copy a starter:
 `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs`
 or `npx degit veniameen/gotipe/examples/vite-react my-editor`.
