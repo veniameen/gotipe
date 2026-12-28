@@ -1,5 +1,12 @@
 # @gotipe/vue
 
+## 0.1.7
+
+### Patch Changes
+
+- 92057c8: Refresh the npm README with current examples and package guidance for the MIT release.
+- c2f85fa: Make the `EditorContent` declaration compatible with Vue 3.4 and early Vue 3.5 releases. TypeScript can now check the adapter's public props on those versions without TS2707.
+
 ## 0.1.2
 
 ### Patch Changes

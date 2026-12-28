@@ -1,5 +1,12 @@
 # @gotipe/ai-ui
 
+## 0.1.7
+
+### Patch Changes
+
+- 92057c8: License the ready-made React editor, styles and AI controls under MIT. This release
+  includes the MIT notice and permits personal and commercial use without a GoTipe fee.
+
 ## 0.1.6
 
 ### Patch Changes

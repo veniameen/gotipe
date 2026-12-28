@@ -1,5 +1,19 @@
 # @gotipe/react
 
+## 0.1.7
+
+### Patch Changes
+
+- 94f4ae0: Keep all image tools on one row. On small images the row floats above or below
+  the picture so the resize handles stay reachable. The image options menu focuses
+  its search field when opened and returns focus to the trigger on Escape.
+- 5c2800a: Keep the ready editor's formatting toolbars on one stable row. Move displaced tools into
+  labelled More menus with announced toggle states, retain Link keyboard access in the selection toolbar, and replace
+  the fixed toolbar's wide Insert control with an accessible compact plus. Preserve host
+  width overrides and use intrinsic sizing for the generic floating bubble.
+- Updated dependencies
+  - @gotipe/i18n@0.1.4
+
 ## 0.1.5
 
 ### Patch Changes

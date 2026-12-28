@@ -1,6 +1,6 @@
 {
   "name": "@gotipe/svelte",
-  "version": "0.1.1",
+  "version": "0.1.7",
   "description": "MIT-licensed Svelte 5 store for the GoTipe block editor. Subscribe to document and selection changes and render the blocks in your app.",
   "keywords": [
     "gotipe",

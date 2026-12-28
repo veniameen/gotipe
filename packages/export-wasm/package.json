@@ -1,6 +1,6 @@
 {
   "name": "@gotipe/export-wasm",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Optional GoTipe PDF and DOCX exporter with bundled Unicode fonts",
   "keywords": [
     "gotipe",

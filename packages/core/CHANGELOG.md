@@ -1,5 +1,16 @@
 # @gotipe/core
 
+## 0.1.7
+
+### Patch Changes
+
+- 2164f54: Reduce the download size of the headless editor by keeping internal command, selection
+  and paste notes in the TypeScript source. Public declarations and behavior stay the same.
+- 68a5c8e: Preserve adjacent spaces and the first selected character's formatting when an
+  input method replaces a word. Keep nonbreaking spaces in the committed text.
+- Updated dependencies
+  - @gotipe/markdown@0.1.4
+
 ## 0.1.6
 
 ### Patch Changes

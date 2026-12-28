@@ -1,5 +1,19 @@
 # @gotipe/theme
 
+## 0.1.7
+
+### Patch Changes
+
+- 92057c8: License the ready-made React editor, styles and AI controls under MIT. This release
+  includes the MIT notice and permits personal and commercial use without a GoTipe fee.
+- 94f4ae0: Keep all image tools on one row. On small images the row floats above or below
+  the picture so the resize handles stay reachable. The image options menu focuses
+  its search field when opened and returns focus to the trigger on Escape.
+- 5c2800a: Keep the ready editor's formatting toolbars on one stable row. Move displaced tools into
+  labelled More menus with announced toggle states, retain Link keyboard access in the selection toolbar, and replace
+  the fixed toolbar's wide Insert control with an accessible compact plus. Preserve host
+  width overrides and use intrinsic sizing for the generic floating bubble.
+
 ## 0.1.5
 
 ### Patch Changes

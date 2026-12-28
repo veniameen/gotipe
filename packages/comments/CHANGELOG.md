@@ -1,5 +1,13 @@
 # @gotipe/comments
 
+## 0.1.4
+
+### Patch Changes
+
+- 92057c8: Refresh the npm README with current examples and package guidance for the MIT release.
+- Updated dependencies
+  - @gotipe/suggestions@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes

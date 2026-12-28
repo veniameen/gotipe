@@ -1,5 +1,20 @@
 # @gotipe/block-editor
 
+## 0.1.7
+
+### Patch Changes
+
+- 92057c8: License the ready-made React editor, styles and AI controls under MIT. This release
+  includes the MIT notice and permits personal and commercial use without a GoTipe fee.
+- 5c2800a: Keep the ready editor's formatting toolbars on one stable row. Move displaced tools into
+  labelled More menus with announced toggle states, retain Link keyboard access in the selection toolbar, and replace
+  the fixed toolbar's wide Insert control with an accessible compact plus. Preserve host
+  width overrides and use intrinsic sizing for the generic floating bubble.
+- Updated dependencies
+  - @gotipe/react@0.1.7
+  - @gotipe/i18n@0.1.4
+  - @gotipe/theme@0.1.7
+
 ## 0.1.6
 
 ### Patch Changes

@@ -1,5 +1,22 @@
 # @gotipe/markdown
 
+## 0.1.4
+
+### Patch Changes
+
+- 99f29c1: Keep bold and italic markers around an unchanged Markdown link when editing nearby
+  text with a source snapshot. For example, editing the date after `**[guide](guide.md)**`
+  can now leave the link intact on the same line or another line of the paragraph.
+- 60baf39: Keep the original underscores around unchanged bold and italic text before or after a
+  Markdown edit with a source snapshot. Fall back to asterisks when a new word boundary
+  would otherwise turn the formatting into literal text.
+- c7c5373: Keep literal labels such as `[03:12]` in a plain paragraph when editing a nearby
+  word with a source snapshot. Fall back to the usual escaping for new or changed
+  labels and when raw Markdown could supply a link definition.
+- 75ff799: Keep the original indentation and spelling of a Markdown checklist when toggling
+  tasks with a source snapshot. The writer checks the entire list before reusing
+  its source, including nested tasks and adjacent labels.
+
 ## 0.1.3
 
 ### Patch Changes

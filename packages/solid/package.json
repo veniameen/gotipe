@@ -1,6 +1,6 @@
 {
   "name": "@gotipe/solid",
-  "version": "0.1.1",
+  "version": "0.1.7",
   "description": "MIT-licensed SolidJS adapter for the GoTipe block editor. Hooks manage the editor lifecycle and state while your app renders the blocks.",
   "keywords": [
     "gotipe",
