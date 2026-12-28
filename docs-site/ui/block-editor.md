@@ -2,7 +2,7 @@
 title: Block editor
 description: BlockEditor is the ready React editing surface with the slash menu, block handle, formatting bubble, page head and four views.
 packages: ["@gotipe/block-editor", "@gotipe/theme", "@gotipe/react"]
-license: Commercial
+license: MIT
 ---
 
 `BlockEditor` draws a GoTipe editor with its whole interface: the `/` menu, the block handle
@@ -11,14 +11,10 @@ views. You create the editor with `useEditor` from `@gotipe/react` and pass it i
 document, extensions and host stay yours. For Markdown files use
 [PageEditor](/docs/ui/page-editor), which is built on `BlockEditor`.
 
-> [!IMPORTANT]
-> `@gotipe/block-editor` and `@gotipe/theme` are under the GoTipe Commercial License. See
-> [licensing](/docs/resources/licensing).
-
 [Try the React block editor in Vite](https://gotipe.com/examples/vite-react/)
 or [run the starter locally](/docs/getting-started/installation#starter-projects).
 To compare the Markdown of two notes after switching files, use the
-[MIT React file example](/docs/frameworks/react#run-a-react-markdown-editor-in-vite).
+[React file example](/docs/frameworks/react#run-a-react-markdown-editor-in-vite).
 
 ## Install
 

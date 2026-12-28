@@ -10,7 +10,7 @@ A table is a `table` block of `tableRow` blocks, each holding `tableHeader` or `
 tables
 ```
 
-The `Table` extension is in `DefaultPreset`, `FullPreset` and `PageEditor`. It comes from `@gotipe/core` (MIT); the column type helpers and the column and row menus belong to `@gotipe/block-editor`, which is commercial.
+The `Table` extension is in `DefaultPreset`, `FullPreset` and `PageEditor`. It comes from `@gotipe/core`. The column type helpers and the column and row menus belong to `@gotipe/block-editor`.
 
 ## Nodes
 

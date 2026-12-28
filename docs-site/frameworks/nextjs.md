@@ -2,7 +2,7 @@
 title: Next.js block editor
 description: Run a rich text editor in the Next.js App Router, keep onChange in a Client Component and restore a JSON draft when the tab reloads.
 packages: ["@gotipe/react", "@gotipe/block-editor", "@gotipe/theme"]
-license: Commercial
+license: MIT
 ---
 
 The [Next.js starter](https://github.com/veniameen/gotipe/tree/main/examples/nextjs)
@@ -38,9 +38,8 @@ Your local app and the hosted demo have separate storage.
 You can also [use the GitHub template](https://github.com/veniameen/gotipe-nextjs-editor-example)
 to start a repository with these two pages.
 
-The starter code is MIT. The ready UI and theme use the
-[GoTipe Commercial License](/docs/resources/licensing#commercial).
-For a Markdown file with your own controls, try the [MIT React adapter](/docs/frameworks/react#react-markdown-editor-with-autosave).
+The starter, editor and theme all use the [MIT License](/docs/resources/licensing).
+For a Markdown file with your own controls, try the [headless React adapter](/docs/frameworks/react#react-markdown-editor-with-autosave).
 
 ## Why next build fails with onChange
 

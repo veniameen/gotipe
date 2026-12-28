@@ -8,8 +8,8 @@ packages: ["@gotipe/versions", "@gotipe/block-editor"]
 You can compare two snapshots block by block and restore one; a restore is an ordinary edit
 that undo reverts. Snapshots live in memory: `exportState()` hands them to your storage and
 `loadState()` reads them back.
-`@gotipe/versions` is MIT and has no UI; the history panel, `VersionHistory`, is part of the
-commercial `@gotipe/block-editor`.
+`@gotipe/versions` manages snapshots. The history panel, `VersionHistory`, comes from
+`@gotipe/block-editor`.
 
 ```demo
 versions
@@ -27,7 +27,6 @@ npm install @gotipe/versions @gotipe/core
 
 For the [history panel](#history-panel), run this command in a Vite project with React
 and TypeScript. It includes the versions manager and the [BlockEditor dependencies](/docs/ui/block-editor#install).
-The editor UI and theme use the [GoTipe Commercial License](/docs/resources/licensing).
 
 ```sh
 npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom

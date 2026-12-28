@@ -97,8 +97,7 @@ again to get a fresh range.
 
 ### Continue writing in React
 
-For this example, use a Vite React project with TypeScript. The
-[ready editor and theme](/docs/resources/licensing) use the GoTipe Commercial License.
+For this example, use a Vite React project with TypeScript.
 The local provider below streams a fixed sentence so you can test the editor before
 connecting your own service.
 

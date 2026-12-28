@@ -50,5 +50,5 @@ selected by `aliases.components` in `components.json`. Check the path in the CLI
 The repository's `registry.json` describes the item. gotipe.com serves it at
 `https://gotipe.com/r/block-editor.json` for CLI versions that take only an address.
 
-The code here is MIT. The starters install `@gotipe/block-editor` and `@gotipe/theme`, which are
-under the [GoTipe Commercial License](../LICENSE-COMMERCIAL).
+The starters and the GoTipe packages they use, including the ready editor and theme,
+are [free under MIT](../LICENSE-MIT).

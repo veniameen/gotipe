@@ -4,7 +4,8 @@ description: Choose GoTipe npm packages for a Markdown or rich text editor, chec
 ---
 
 GoTipe is a block editor for web apps. Build your own interface with the
-headless packages or use the commercial [PageEditor](/docs/ui/page-editor) for React.
+headless packages or use [PageEditor](/docs/ui/page-editor) for React. Both options
+are free under the [MIT License](/docs/resources/licensing).
 
 **Check “Write the migration guide”** in the sample below. In the Markdown
 output, only `[ ]` should change to `[x]`. Look at the stars around `Tuesday`
@@ -102,9 +103,9 @@ for the other packages your app needs.
 | [`@gotipe/svelte`](/docs/frameworks/svelte-solid#share-one-svelte-store-between-two-views) | Adapter | MIT | Keep editing when one of two views closes. Supply your own renderer. |
 | [`@gotipe/solid`](/docs/frameworks/svelte-solid#run-a-solidjs-editor-in-vite-and-test-undo) | Adapter | MIT | Try a custom renderer in Vite and undo a change in bold text. |
 | [`@gotipe/i18n`](/docs/ui/i18n#choose-a-language) | UI support | MIT | Choose English or Russian and override interface strings. |
-| [`@gotipe/block-editor`](/docs/ui/block-editor) | UI | Commercial | Add a slash menu, drag handles and review panels to React. Use [PageEditor](/docs/ui/page-editor) for a Markdown file. |
-| [`@gotipe/theme`](/docs/ui/theming#light-and-dark) | UI | Commercial | Choose a view and switch between light and dark themes. |
-| [`@gotipe/ai-ui`](/docs/ai/ui#gotipeai-ui) | UI | Commercial | Add an AI command palette or toolbar to a React layout. |
+| [`@gotipe/block-editor`](/docs/ui/block-editor) | UI | MIT | Add a slash menu, drag handles and review panels to React. Use [PageEditor](/docs/ui/page-editor) for a Markdown file. |
+| [`@gotipe/theme`](/docs/ui/theming#light-and-dark) | UI | MIT | Choose a view and switch between light and dark themes. |
+| [`@gotipe/ai-ui`](/docs/ai/ui#gotipeai-ui) | UI | MIT | Add an AI command palette or toolbar to a React layout. |
 | [`@gotipe/comments`](/docs/review/comments#example) | Review | MIT | Attach a comment thread to a text range. |
 | [`@gotipe/suggestions`](/docs/review/suggestions#example) | Review | MIT | Track edits and accept or reject a suggestion. |
 | [`@gotipe/versions`](/docs/review/versions#example) | Review | MIT | Compare snapshots with `VersionsManager` and undo a restore. |
@@ -125,9 +126,8 @@ npm view @gotipe/versions version license peerDependencies
 The core and the Markdown codec have no third-party runtime dependencies.
 
 > [!NOTE]
-> The published commercial packages are `@gotipe/block-editor`, `@gotipe/theme` and
-> `@gotipe/ai-ui`. The Vue adapter is MIT. The separate Vue block editor is still
-> unpublished. See [licensing](/docs/resources/licensing#packages).
+> For Vue, install `@gotipe/vue`. The separate Vue block editor is still unpublished.
+> For an older installation, [check the versions in your lockfile](/docs/resources/licensing#check-an-existing-installation).
 
 ## How the pieces fit
 

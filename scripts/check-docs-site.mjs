@@ -1,7 +1,7 @@
 // `pnpm check:docs-site`: the public documentation (docs-site) against its own rules
 // (docs-site/README.md, scripts/docs-site/rules.mjs):
 // - nav.json and the pages on disk agree; no page is listed twice;
-// - front matter has a title and a one-sentence description; license is MIT or Commercial;
+// - front matter has a title and a one-sentence description. Any license must be MIT.
 // - the GoTipe Markdown codec reads every page with no raw (markdownRaw) blocks;
 // - the body starts at H2; alerts are GFM kinds; fenced code names its language;
 // - `demo` blocks name a demo of the README's list, at most one per page;

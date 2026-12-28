@@ -13,7 +13,7 @@ If you use a coding agent, you can [install the GoTipe skill](#install-the-gotip
 ### Install the React packages
 
 For the ready UI, install `BlockEditor` and `PageEditor` from the same package.
-The [GoTipe Commercial License](/docs/resources/licensing) covers the UI and theme.
+The editor, theme and all other GoTipe packages are [free under MIT](/docs/resources/licensing).
 [Try the React starter](https://gotipe.com/examples/vite-react/) and undo a change in the first paragraph.
 
 ```sh
@@ -39,7 +39,7 @@ The selected word should stay highlighted.
 npm install @gotipe/core @gotipe/vue vue@^3.5.2
 ```
 
-With `@gotipe/vue@0.1.2`, use Vue 3.5.2 or later in the 3.x line for strict TypeScript.
+The adapter supports Vue 3.4 in strict TypeScript from `@gotipe/vue@0.1.7`.
 See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
 
 ### Install the Svelte 5 adapter
@@ -127,7 +127,7 @@ both the TypeScript check and the app build.
 | `@gotipe/vue` | `@gotipe/core`, `vue` ≥ 3.4 |
 | `@gotipe/svelte` | `@gotipe/core`, `svelte` ≥ 5 |
 | `@gotipe/solid` | `@gotipe/core`, `solid-js@^1.8.0` (Solid 1.x) |
-| `@gotipe/block-editor` | `@gotipe/core`, `@gotipe/react`, `@gotipe/theme`, `@gotipe/i18n`, `@gotipe/markdown`, `@gotipe/suggestions`, `@gotipe/versions`, `react` ≥ 18, `react-dom` ≥ 18; `shiki` ^1.22 (optional, code highlighting) |
+| `@gotipe/block-editor` | `@gotipe/core`, `@gotipe/react`, `@gotipe/theme` ^0.1.7, `@gotipe/i18n`, `@gotipe/markdown`, `@gotipe/suggestions`, `@gotipe/versions`, `react` ≥ 18, `react-dom` ≥ 18; `shiki` ^1.22 (optional, code highlighting) |
 | `@gotipe/ai-ui` | `@gotipe/ai`, `@gotipe/core`, `@gotipe/react`, `react` ≥ 18, `react-dom` ≥ 18 |
 | `@gotipe/export` | `@gotipe/core`; `@gotipe/export-wasm` (optional, PDF and DOCX) |
 | `@gotipe/ai`, `@gotipe/collaboration`, `@gotipe/comments`, `@gotipe/suggestions`, `@gotipe/versions`, `@gotipe/migration`, `@gotipe/theme` | `@gotipe/core` |
@@ -155,8 +155,8 @@ The headless adapters ship no CSS. `EditorContent` renders semantic HTML (`p`, `
 `data-block-type` on every block, so you can style it yourself.
 
 > [!NOTE]
-> `@gotipe/theme` is a commercial package. If you use only MIT packages, write your own
-> styles for `.gotipe-content`. Colours and sizes are covered in [theming](/docs/ui/theming).
+> To reuse the theme’s colours and sizes in your own controls, import `@gotipe/theme/tokens.css`.
+> See [theming](/docs/ui/theming) for how to override them.
 
 ## The WASM engine
 
@@ -342,8 +342,7 @@ Both starters use published GoTipe packages. [Download the Vite and React projec
 or [the Next.js App Router project (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip). Extract one archive,
 open the folder containing `package.json` and run `npm install`, then `npm run dev`.
 Change the welcome text in `src/editor.tsx` for Vite or `components/editor.tsx` for Next.js
-and reload the page. The starter code is MIT. The ready UI and theme have a
-[commercial license](/docs/resources/licensing#commercial).
+and reload the page. The starter, UI and theme all use the [MIT License](/docs/resources/licensing).
 
 In the Next.js project, [open `/draft` to try autosave](/docs/frameworks/nextjs).
 The welcome editor at `/` still resets on reload.
@@ -438,7 +437,7 @@ Ask your coding assistant to inspect the component before installing it.
 
 `get_project_registries` should include `@gotipe`. The search returns `block-editor`
 as a `registry:component`. The item has one file and uses the
-[commercial React UI](/docs/resources/licensing). You can inspect the
+[ready React UI](/docs/ui/block-editor). You can inspect the
 [component source](https://gotipe.com/r/block-editor.json) before running the add
 command above. In `onChange`, call `editor.getMarkdown()` to read the current document.
 

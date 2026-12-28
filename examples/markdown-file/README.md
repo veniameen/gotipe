@@ -2,7 +2,7 @@
 
 [Try the two-note demo](https://veniameen.github.io/gotipe-react-markdown-example/).
 The component here uses the MIT editor, Markdown codec and React adapter. You supply
-the controls and the place to save the text. No theme or commercial UI is required.
+the controls and the place to save the text. The component needs no theme or ready UI.
 
 ## Add the component
 

@@ -38,20 +38,18 @@ the project. For an app integration, follow the steps below.
 | Export an existing editor or add collaboration, comments, suggestions, versions or AI | [Content and features](references/content-and-features.md#features) |
 | Check a package name, its peers or its license | [Packages and licensing](references/packages-and-licensing.md) |
 
-4. When you add `@gotipe/block-editor`, `@gotipe/theme` or `@gotipe/ai-ui`, tell the developer
-   in your reply that the package is under the GoTipe Commercial License (free for personal
-   projects, non-profits and education, OSI-licensed open-source projects, companies under
-   USD 1M yearly revenue, and evaluation), and link
-   https://gotipe.com/docs/resources/licensing/. Everything else is MIT.
+4. All GoTipe packages in this release are free under MIT, including the React UI, theme
+   and AI controls. For an existing installation, [check the locked versions](references/packages-and-licensing.md#licensing)
+   before describing their licenses.
 
 ## Choose the entry point
 
 | The developer wants | Use |
 | --- | --- |
 | A complete editor in React: `/` menu, block handle, formatting bubble, tables, media | `BlockEditor` from `@gotipe/block-editor`, with an editor from `useEditor` of `@gotipe/react` |
-| A React Markdown file with the app's own controls and MIT packages | [MarkdownFile](references/setup.md#headless-react) with `fileId`, loaded `source` and `onSave(fileId, text)` |
+| A React Markdown file with the app's own controls | [MarkdownFile](references/setup.md#headless-react) with `fileId`, loaded `source` and `onSave(fileId, text)` |
 | The ready React UI bound to a Markdown file (string in, string out) | `PageEditor` from `@gotipe/block-editor` |
-| Their own interface in React, MIT only | `@gotipe/core` + `@gotipe/react` (`useEditor`, `Editor` or `EditorContent`) |
+| Their own interface in React | `@gotipe/core` + `@gotipe/react` (`useEditor`, `Editor` or `EditorContent`) |
 | A Vue 3 app editing existing Markdown | [Vue file component](#edit-a-markdown-file-in-vue) with a source snapshot for each open file |
 | A Vue 3 rich text editor with a [custom toolbar](references/setup.md#headless-vue) | `@gotipe/core` + `@gotipe/vue` (`useEditor`, `EditorContent`); headless only |
 | An editor in Svelte or Solid | `@gotipe/core` + `@gotipe/svelte` or `@gotipe/solid`; lifecycle and state only, the app renders the blocks |
@@ -345,8 +343,8 @@ Headless React and Vue examples are in [Setup](references/setup.md).
 - Files go through the host: `saveAsset` stores an upload and returns its `src`,
   `resolveAsset` turns a stored `src` into a URL. Without `saveAsset`, files up to 10 MiB are
   embedded as `data:` URLs.
-- The headless adapters ship no CSS. `@gotipe/theme` styles are commercial; with MIT
-  packages alone, style `.gotipe-content` yourself.
+- The headless adapters ship no CSS. Import styles from `@gotipe/theme` or style
+  `.gotipe-content` yourself.
 
 ## Common mistakes
 

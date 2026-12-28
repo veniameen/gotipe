@@ -7,7 +7,7 @@ A Vite and React app with a GoTipe block editor.
 - `onChange` gets the editor: read the document with `editor.getJSON()`, `editor.getMarkdown()`
   or `editor.getHTML()`. The app stores it; GoTipe has no storage of its own.
 - For Markdown source text use `PageEditor` with `markdown` and save the result of `ref.current.flush()`.
-  For the two-note MIT example mount `App` in `src/main.tsx`. Adding `App.tsx` alone does not switch this starter.
+  For the two-note headless example mount `App` in `src/main.tsx`. Adding `App.tsx` alone does not switch this starter.
   See https://gotipe.com/docs/frameworks/react.md and https://gotipe.com/docs/ui/page-editor.md
 - `BlockEditor` props, views and the page head: https://gotipe.com/docs/ui/block-editor.md
 - Every docs page for agents: https://gotipe.com/llms.txt, or all of them in one file:
@@ -15,5 +15,5 @@ A Vite and React app with a GoTipe block editor.
 - The editor runs with `engine: "js"` and needs no WebAssembly. Collaboration needs the Rust
   engine: install `@gotipe/wasm`, use `engine: "wasm"` and exclude `@gotipe/wasm` from
   `optimizeDeps` in `vite.config.ts`.
-- `@gotipe/block-editor` and `@gotipe/theme` are under the GoTipe Commercial License; the other
-  GoTipe packages are MIT.
+- The starter and all its GoTipe packages are MIT licensed. Keep `@gotipe/block-editor` and
+  `@gotipe/theme` at 0.1.7 or later for the MIT releases.

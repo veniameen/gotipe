@@ -8,7 +8,7 @@ A model, a linter or another service often proposes changes to a text it read a 
 Character offsets go stale as soon as someone types. An anchored edit names its place by
 the text around it instead, so it still applies after unrelated edits and fails visibly
 when its own text changed. `@gotipe/suggestions` (MIT) locates and applies anchored edits in
-any string. `PageEditor` from the commercial `@gotipe/block-editor` shows them on the page
+any string. `PageEditor` from `@gotipe/block-editor` shows them on the page
 for a person to accept or reject.
 
 The [AI edit walkthrough](/docs/guides/apply-ai-edits-after-the-document-changes) runs a successful batch after a human edit, then reproduces ambiguous and missing quotes in Node.js.
@@ -19,7 +19,7 @@ The [AI edit walkthrough](/docs/guides/apply-ai-edits-after-the-document-changes
 npm install @gotipe/suggestions
 ```
 
-This command installs the MIT package for working with text. For the optional commercial
+This command installs the package for working with text. For the optional React
 review UI, follow the [PageEditor setup](/docs/ui/page-editor#install).
 
 ## Anchored edits

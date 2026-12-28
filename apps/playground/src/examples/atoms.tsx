@@ -105,8 +105,8 @@ export function AtomsExample() {
   return (
     <ExampleWrapper
       title="Mentions, emoji, formulas"
-      description="Atlas frames 22–24: atoms of a line, the “@” and “:” lists, the emoji picker of the slash menu and the formula popover. Commercial license."
-      tags={["Commercial"]}
+      description="Atlas frames 22–24: atoms of a line, the “@” and “:” lists, the emoji picker of the slash menu and the formula popover."
+      tags={["MIT"]}
     >
       <GoTipeI18nProvider locale="en">
         <BlockEditor editor={editor} mentions={mentions} emoji={emoji} showAiCommandBar={false} />

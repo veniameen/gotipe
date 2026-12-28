@@ -3,18 +3,21 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { optionalPeerProblems } from "./quality/optional-peers.mjs";
+import { checkPackageLicense } from "./quality/package-license.mjs";
 
 // Inspect the files npm would actually receive, then load every JS entry in a
 // fresh Node process. This deliberately does not publish or run package scripts.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const packages = readdirSync(path.join(root, "packages"))
+checkPackageLicense(root);
+const workspace = readdirSync(path.join(root, "packages"))
   .map((name) => path.join(root, "packages", name))
   .filter((dir) => existsSync(path.join(dir, "package.json")))
   .map((dir) => ({
     dir,
     manifest: JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8")),
-  }))
-  .filter(({ manifest }) => !manifest.private);
+  }));
+for (const { dir, manifest } of workspace) checkPackageLicense(dir, manifest);
+const packages = workspace.filter(({ manifest }) => !manifest.private);
 const failures = [];
 
 function targets(value, condition = "") {
@@ -37,18 +40,7 @@ for (const { dir, manifest } of packages) {
       }),
     );
     const files = new Set(packed.files.map((file) => file.path));
-    const license = manifest.license?.startsWith("SEE LICENSE IN ")
-      ? manifest.license.slice("SEE LICENSE IN ".length)
-      : "LICENSE";
-    if (!files.has(license)) fail(`license file is absent from tarball: ${license}`);
-    // a commercial package ships the repository's own license text, byte for byte
-    if (
-      license === "LICENSE-COMMERCIAL" &&
-      readFileSync(path.join(dir, license), "utf8") !==
-        readFileSync(path.join(root, "LICENSE-COMMERCIAL"), "utf8")
-    ) {
-      fail("LICENSE-COMMERCIAL differs from the repository's");
-    }
+    if (!files.has("LICENSE")) fail("LICENSE is absent from tarball");
     for (const file of files) {
       if (
         file.startsWith(".turbo/") ||

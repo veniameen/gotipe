@@ -101,8 +101,5 @@ npx shadcn@latest add @gotipe/block-editor
 
 ## License
 
-The code of this starter is MIT. It installs `@gotipe/block-editor` and `@gotipe/theme`, which
-are under the GoTipe Commercial License: free for personal projects, non-profits and education,
-OSI open-source projects, organisations with under USD 1M revenue in the last 12 months, and
-while you evaluate or develop before production. The other GoTipe packages are MIT. See
-[licensing](https://gotipe.com/docs/resources/licensing/).
+This starter and all the GoTipe packages it uses are [free under MIT](https://gotipe.com/docs/resources/licensing/).
+The starter requires `@gotipe/block-editor` and `@gotipe/theme` from 0.1.7, their first MIT release.

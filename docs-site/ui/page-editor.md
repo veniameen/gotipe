@@ -2,7 +2,7 @@
 title: Page editor
 description: PageEditor edits Markdown in React, preserves source bytes where the surrounding syntax allows it, and supports an optional review layer.
 packages: ["@gotipe/block-editor", "@gotipe/markdown", "@gotipe/suggestions"]
-license: Commercial
+license: MIT
 ---
 
 `PageEditor` adds a Markdown session to [BlockEditor](/docs/ui/block-editor). Pass it the

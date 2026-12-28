@@ -9,8 +9,9 @@ collaboration for the WASM engine, converts documents in background jobs, and pr
 requests so provider keys stay on your server. It is a Go service in `apps/cloud` of the
 GoTipe repository. GoTipe does not operate a hosted instance.
 
-Use it when you want those pieces without writing your own server. If you already have one,
-you can use the editor packages without Cloud: the editor never requires it.
+You can use the editor without Cloud. If you run Cloud, its optional Stripe integration
+lets you set plans for your own customers. GoTipe charges no license fee for the
+server or the editor. You cover any hosting and external provider costs.
 
 ## Components
 

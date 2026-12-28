@@ -22,7 +22,7 @@ editor with `engine: "wasm"`. The JS engine has no CRDT.
 [Open the MIT example](https://gotipe.com/examples/react-collaboration/). Append a time as Alice,
 add a word as Bob, then undo Alice's edit. Both editors keep Bob's word. Changes
 stay in memory until you reload the page.
-The [remote cursor demo](https://gotipe.com/docs/collaboration/overview/) uses the commercial
+The [remote cursor demo](https://gotipe.com/docs/collaboration/overview/) uses the React
 BlockEditor to show remote cursors.
 
 ## Usage

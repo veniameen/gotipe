@@ -108,10 +108,11 @@ describe("front matter", () => {
       splitFrontMatter(page("title: T\ndescription: D\npackages: [1]")).errors[0],
       /not a JSON list of strings/,
     );
-    assert.match(
-      splitFrontMatter(page("title: T\ndescription: D\nlicense: GPL")).errors[0],
-      /not MIT or Commercial/,
-    );
+    for (const license of ["GPL", "Commercial"])
+      assert.match(
+        splitFrontMatter(page(`title: T\ndescription: D\nlicense: ${license}`)).errors[0],
+        /license` must be MIT/,
+      );
     assert.deepEqual(splitFrontMatter(page("description: D")).errors, [
       "front matter has no title",
     ]);

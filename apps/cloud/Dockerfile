@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && useradd --system --create-home gotipe
 COPY --from=api /api /usr/local/bin/gotipe-cloud
 COPY --from=converter /source/target/release/gotipe-convert /usr/local/bin/gotipe-convert
-COPY LICENSE-MIT LICENSE-COMMERCIAL /usr/share/doc/gotipe/
+COPY LICENSE-MIT /usr/share/doc/gotipe/
 COPY packages/export-wasm/THIRD_PARTY_NOTICES.md /usr/share/doc/gotipe/export-NOTICES.md
 COPY packages/export-wasm/licenses /usr/share/doc/gotipe/licenses
 COPY crates/gotipe-export/licenses /usr/share/doc/gotipe/licenses

@@ -4,9 +4,8 @@ description: The slash menu, the block handle and block menu, the formatting bub
 packages: ["@gotipe/block-editor", "@gotipe/react", "@gotipe/core"]
 ---
 
-`BlockEditor` and `PageEditor` share one set of controls. Most come from the commercial
-`@gotipe/block-editor`; the table bars, media controls and menu primitives are part of the
-MIT packages.
+`BlockEditor` and `PageEditor` share one set of controls. You can also build your
+own menus with `@gotipe/react` or the framework-free helpers in `@gotipe/core/menus`.
 
 | Control | Package | Appears |
 |---|---|---|

@@ -44,9 +44,9 @@ test("a standalone Markdown install rejects extra packages, nested UI and stray 
     manifest({ "@gotipe/i18n": "^0.1.3" });
     assert.throws(() => checkMarkdownInstall(app, host), /must add exactly/);
     manifest();
-    for (const name of ["theme", "block-editor"]) {
+    for (const name of ["theme", "block-editor", "ai-ui"]) {
       lock({ [`node_modules/other/node_modules/@gotipe/${name}`]: {} });
-      assert.throws(() => checkMarkdownInstall(app, host), /unexpected commercial package/);
+      assert.throws(() => checkMarkdownInstall(app, host), /unexpected UI package/);
     }
     lock({});
     mkdirSync(path.join(app, "components"));

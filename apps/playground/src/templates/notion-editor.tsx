@@ -16,8 +16,8 @@ export function NotionEditor() {
   return (
     <ExampleWrapper
       title="Notion-like Editor"
-      description="Full-featured block editor with slash commands, bubble menu, drag handles, and light/dark theme toggle. Commercial license."
-      tags={["Commercial"]}
+      description="Full-featured block editor with slash commands, bubble menu, drag handles, and light/dark theme toggle."
+      tags={["MIT"]}
     >
       <BlockEditor
         editor={editor}

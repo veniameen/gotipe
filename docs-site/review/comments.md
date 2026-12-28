@@ -7,7 +7,7 @@ packages: ["@gotipe/comments", "@gotipe/block-editor"]
 `CommentsManager` keeps discussion threads next to a document. A comment quotes a range of
 text, collects replies and can be resolved. The quote follows the text while people edit.
 The manager keeps its records in memory; your app saves them and shares them between users.
-`@gotipe/comments` is MIT. The `CommentSidebar` component comes from the commercial
+The manager comes from `@gotipe/comments`. The `CommentSidebar` component comes from
 `@gotipe/block-editor`.
 
 ```demo
@@ -25,7 +25,6 @@ npm install @gotipe/comments @gotipe/core
 For the example below, run this command instead in a React and TypeScript project
 created with Vite. It installs the comments manager and the
 [BlockEditor dependencies](/docs/ui/block-editor#install).
-The editor UI and theme use the [GoTipe Commercial License](/docs/resources/licensing).
 
 ```sh
 npm install @gotipe/comments @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom

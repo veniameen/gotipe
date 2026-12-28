@@ -27,9 +27,9 @@ install a name that is not in this table.
 | `@gotipe/export-wasm` | MIT | none | The PDF and DOCX module for `@gotipe/export` |
 | `@gotipe/migration` | MIT | `@gotipe/core` | Converters from other editors' JSON documents |
 | `@gotipe/sdk` | MIT | none | HTTP client for GoTipe Cloud (`GoTipeClient`) |
-| `@gotipe/block-editor` | Commercial | `@gotipe/core`, `@gotipe/react`, `@gotipe/theme`, `@gotipe/i18n`, `@gotipe/markdown`, `@gotipe/suggestions`, `@gotipe/versions`, `react` ≥ 18, `react-dom` ≥ 18; `shiki` ^1.22 (optional) | `BlockEditor`, `PageEditor`, `PageHead`, menus, review UI; Shiki adapter in `/shiki`; both style sheets in `/styles` |
-| `@gotipe/theme` | Commercial | `@gotipe/core` | `base.css`, `theme.css`, `page.css`, `tokens.css`, theme API |
-| `@gotipe/ai-ui` | Commercial | `@gotipe/ai`, `@gotipe/core`, `@gotipe/react`, `react` ≥ 18, `react-dom` ≥ 18 | React components for AI commands and ghost text |
+| `@gotipe/block-editor` | MIT | `@gotipe/core`, `@gotipe/react`, `@gotipe/theme` ^0.1.7, `@gotipe/i18n`, `@gotipe/markdown`, `@gotipe/suggestions`, `@gotipe/versions`, `react` ≥ 18, `react-dom` ≥ 18; `shiki` ^1.22 (optional) | `BlockEditor`, `PageEditor`, `PageHead`, menus, review UI; Shiki adapter in `/shiki`; both style sheets in `/styles` |
+| `@gotipe/theme` | MIT | `@gotipe/core` | `base.css`, `theme.css`, `page.css`, `tokens.css`, theme API |
+| `@gotipe/ai-ui` | MIT | `@gotipe/ai`, `@gotipe/core`, `@gotipe/react`, `react` ≥ 18, `react-dom` ≥ 18 | React components for AI commands and ghost text |
 
 Not published: `@gotipe/block-editor-vue` is private in this release. Do not install it or
 suggest it; Vue has the headless `@gotipe/vue` only.
@@ -39,33 +39,14 @@ differs from this table, follow `node_modules/@gotipe/<name>/package.json`.
 
 ## Licensing
 
-GoTipe is split in two:
+All GoTipe packages in this release use the MIT License. This includes the ready UI,
+the theme, the AI controls, the Rust crates and the self-hosted Cloud server. Choose
+between the ready and headless editors based on the controls and styles the app needs.
+The host supplies any AI provider and infrastructure. Their own charges may apply.
 
-- **MIT**: the engine, the Markdown codec, the framework adapters and every headless feature
-  (every package above marked MIT). No MIT package depends on a commercial one, so a
-  headless setup never pulls in commercial code. GoTipe Cloud is MIT too.
-- **GoTipe Commercial License**: `@gotipe/block-editor`, `@gotipe/theme`, `@gotipe/ai-ui`
-  (and the unpublished `@gotipe/block-editor-vue`). Their `package.json` says
-  `"license": "SEE LICENSE IN LICENSE-COMMERCIAL"`.
-
-Use of the commercial packages is free for:
-
-- an individual on a personal project;
-- a non-profit, a school, a university or a public research institution;
-- a project published under an OSI-approved open-source license;
-- a company whose gross revenue with its affiliates was under USD 1,000,000 in the last 12
-  months;
-- evaluation, development and testing before production, for everyone.
-
-Other production use needs a commercial license per product (license@gotipe.com). A user who
-outgrows free use has 60 days to get one.
-
-### What the agent must do
-
-- When you add `@gotipe/block-editor`, `@gotipe/theme` or `@gotipe/ai-ui` to a project, say so
-  in your reply: name the package, state that it is under the GoTipe Commercial License with
-  the free-use cases above, and link https://gotipe.com/docs/resources/licensing/.
-- If the developer needs MIT only, use the headless setup (`@gotipe/core` with an adapter)
-  and write the styles for `.gotipe-content` yourself; do not import `@gotipe/theme`.
-- Do not decide for the developer whether their use is free; point them to the licensing
-  page.
+The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui`
+are 0.1.7. Earlier releases shipped under different terms. Check the lockfile and the
+license shipped with the installed version. To inspect an exact version on npm,
+run `npm view @gotipe/block-editor@0.1.7 license`, substituting the package and
+version you need. Preserve the MIT copyright notice and license text when distributing
+copies or substantial portions of GoTipe, along with the applicable third-party notices.

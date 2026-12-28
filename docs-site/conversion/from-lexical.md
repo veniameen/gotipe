@@ -77,9 +77,8 @@ npm install @gotipe/core @gotipe/react @gotipe/markdown @gotipe/migration react 
 ```
 
 `@gotipe/migration` is needed only by the conversion script. For the ready editor UI with the
-`/` menu and block handle, add the commercial `@gotipe/block-editor`; see
-[installation](/docs/getting-started/installation). For collaboration, add `@gotipe/wasm` and
-`@gotipe/collaboration` (step 7).
+`/` menu and block handle, [install `@gotipe/block-editor`](/docs/getting-started/installation).
+For collaboration, add `@gotipe/wasm` and `@gotipe/collaboration` (step 7).
 
 ## Step 2: Convert stored documents
 

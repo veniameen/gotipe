@@ -8,8 +8,7 @@ The Vue 3 adapter for GoTipe: composables that create and observe an editor, and
 [Try the live example](https://veniameen.github.io/gotipe-vue-headless-example/),
 [edit the toolbar in StackBlitz](https://veniameen.github.io/gotipe-vue-headless-example/stackblitz/)
 or [run the source locally](https://github.com/veniameen/gotipe-vue-headless-example).
-It uses the MIT core and Vue adapter with application-owned CSS; the separate commercial
-editor UI and themes are not included.
+The example uses the core and Vue adapter with your own CSS. It works without the React UI or theme.
 For an existing file, [try the local Markdown exercise](#edit-an-existing-markdown-file).
 
 ## Install

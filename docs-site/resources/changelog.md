@@ -3,6 +3,54 @@ title: Changelog
 description: Release notes of GoTipe, newest first, grouped by package.
 ---
 
+## 0.1.8
+
+All GoTipe packages in this release are [free under MIT](/docs/resources/licensing).
+The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui` are
+**0.1.7**. Update the editor and theme together. The editor now requires
+`@gotipe/theme@^0.1.7`. For an existing app, [check your lockfile](/docs/resources/licensing#check-an-existing-installation).
+
+| Package version | Packages in the `@gotipe` scope |
+|---|---|
+| 0.1.7 | `core`, `react`, `vue`, `svelte`, `solid`, `block-editor`, `theme`, `ai-ui` |
+| 0.1.4 | `markdown`, `i18n`, `comments`, `suggestions` |
+| 0.1.3 | `ai`, `wasm`, `export` |
+| 0.1.2 | `migration`, `export-wasm`, `collaboration`, `versions` |
+
+### React editor and theme
+
+- Formatting toolbars stay on one row. The [fixed toolbar](/docs/ui/fixed-toolbar) uses
+  a compact plus for inserts. On narrow screens, open More for the remaining commands.
+- Image controls stay in a single row. On small images the row floats above or below
+  the picture so you can still drag the resize handles. Escape closes the options menu
+  and restores focus to its trigger.
+
+### Markdown and migration
+
+- With a source snapshot, toggling a task preserves the original list indentation and
+  markers where possible. Edits near unchanged emphasis, links or literal labels such
+  as `[03:12]` keep more of their spelling when it is safe to reuse the source.
+- Tiptap and ProseMirror hard breaks retain link and formatting marks. Extra break
+  fields appear in `unmapped`.
+
+### Core, adapters and WebAssembly
+
+- Replacing a selection with an input method preserves surrounding spaces and the first
+  selected character's formatting. Nonbreaking spaces survive the committed edit.
+- The [Vue adapter](/docs/frameworks/vue#install) fixes TS2707 on `EditorContent` with
+  Vue 3.4 and early Vue 3.5. The Solid adapter declares its Solid 1.x dependency.
+- The editor and export WebAssembly modules use `serde_json` 1.0.157. The JavaScript APIs
+  and document format are unchanged.
+
+### Examples and guides
+
+- [Add a Markdown file component](/docs/frameworks/react#add-markdownfile-to-an-existing-app)
+  with shadcn or try the [React autosave example](/docs/frameworks/react#react-markdown-editor-with-autosave).
+  Both registry items respect your configured components directory.
+- [Check a task in your own Markdown file](/docs/getting-started/introduction#check-a-task-in-your-own-markdown-file)
+  without writing to disk or [audit a Tiptap document](/docs/guides/audit-tiptap-json-before-migration)
+  before importing it.
+
 ## 0.1.7
 
 Next.js builds an app that leaves out the optional WASM packages, with Turbopack and with

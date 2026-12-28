@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "GoTipe",
-  "description": "Block editor with a ready-made React UI and headless adapters for React, Vue, Svelte and Solid. Markdown saves with a source snapshot reuse unchanged block bytes where the surrounding syntax permits. GoTipe has its own TypeScript and Rust/WASM engines, with real-time collaboration on Rust/WASM. An optional WebAssembly renderer exports Markdown to PDF and editable DOCX locally in Node.js and the browser.",
+  "description": "MIT-licensed block editor with a ready-made React UI and headless adapters for React, Vue, Svelte and Solid. Markdown saves with a source snapshot reuse unchanged block bytes where the surrounding syntax permits. GoTipe has its own TypeScript and Rust/WASM engines, with real-time collaboration on Rust/WASM. An optional WebAssembly renderer exports Markdown to PDF and editable DOCX locally in Node.js and the browser.",
   "folders": ["docs-site", "packages", "examples"],
   "excludeFolders": [
     "docs-site/README.md",
@@ -19,7 +19,7 @@
     "Install only published @gotipe/* packages: there is no unscoped gotipe package, and @gotipe/block-editor-vue is not published, so Vue has the headless @gotipe/vue only.",
     "For a ready Notion-style React editor use BlockEditor or PageEditor from @gotipe/block-editor with its peer packages, and import @gotipe/theme/base.css and @gotipe/theme/theme.css.",
     "For Vue, Svelte and Solid use @gotipe/core with @gotipe/vue, @gotipe/svelte or @gotipe/solid; the application draws the interface.",
-    "For a Vue 3 rich text editor with a custom toolbar, render EditorContent and keep the selection with @mousedown.prevent on toolbar buttons. For strict TypeScript with @gotipe/vue@0.1.2, use Vue 3.5.2 or later in the 3.x line to avoid TS2707.",
+    "For a Vue 3 rich text editor, render EditorContent and keep the selection with @mousedown.prevent on custom toolbar buttons. For TS2707 on EditorContent with @gotipe/vue@0.1.2, upgrade the adapter to 0.1.7 or use Vue 3.5.2 or later in the 3.x line.",
     "For a Markdown file in Vue, use the local MarkdownFile.vue from https://github.com/veniameen/gotipe-vue-headless-example with a stable file ID as :key. Store change(id, text) in the parent and check the saved file after reopening.",
     "A string passed as content or to setContent is HTML. For Markdown, load parseMarkdown(source).doc from @gotipe/markdown. Keep the snapshot per file and use serializeMarkdown(doc, snapshot) on save. Keep its returned snapshot for the next edit.",
     "For a Markdown file in a React TypeScript app with shadcn/ui, preview the MIT component with `npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run`. For an overwrite, use --diff and merge locally. For a new file, repeat without --dry-run.",
@@ -32,8 +32,8 @@
     "For a Markdown table edit, keep the source snapshot. Compare the whole file to the reviewed input and proposed output. Skip an exact retry. Editing the table can add spaces to its separator. Example: https://gotipe.com/examples/table-save.mjs",
     "Check the blank line between Markdown tables in https://github.com/veniameen/gotipe-node-render-example with Node.js 24. After npm ci, run npm run table. The second-table.mjs fixture uses spaced separators and checks the price across five reopens.",
     "Collaboration needs engine: \"wasm\" (BlockEditor or a headless editor); PageEditor and engine: \"js\" cannot collaborate. CollaborationProvider talks to a GoTipe Cloud the application runs itself; there is no hosted service.",
-    "@gotipe/block-editor, @gotipe/theme and @gotipe/ai-ui use the GoTipe Commercial License (free for personal, non-profit, education, OSI open-source and under USD 1M revenue use, and for evaluation); the rest is MIT. Tell the developer when you add one.",
+    "All GoTipe packages in this release are free under MIT. The first MIT versions of @gotipe/block-editor, @gotipe/theme and @gotipe/ai-ui are 0.1.7. Check the lockfile and the license shipped with each installed version.",
     "Add @gotipe/wasm only for the Rust engine (collaboration): apps build without it, in Next.js too. With @gotipe/core 0.1.5 or older, Next.js needs @gotipe/wasm installed or @gotipe/core aliased to @gotipe/core/js.",
-    "For a new app see examples/nextjs or examples/vite-react. For the commercial UI preview `npx shadcn@4.24.1 add @gotipe/block-editor --dry-run`. Installing can add @gotipe to components.json. Local editor.tsx exports Editor with onChange."
+    "For a new app see examples/nextjs or examples/vite-react. For the ready UI preview `npx shadcn@4.24.1 add @gotipe/block-editor --dry-run`. Installing can add @gotipe to components.json. Local editor.tsx exports Editor with onChange."
   ]
 }

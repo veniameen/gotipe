@@ -12,6 +12,14 @@ const metadata = JSON.parse(
     stdio: ["ignore", "pipe", "inherit"],
   }),
 );
+// Only GoTipe's crates share the project license. Third-party notices are checked separately.
+const workspace = new Set(metadata.workspace_members);
+for (const pkg of metadata.packages) {
+  if (workspace.has(pkg.id) && pkg.license !== "MIT") {
+    console.error(`${pkg.name}@${pkg.version} must declare MIT, received ${pkg.license}`);
+    process.exitCode = 1;
+  }
+}
 const unpublished = metadata.packages.filter((pkg) => pkg.source?.startsWith("git+"));
 if (unpublished.length) {
   for (const pkg of unpublished) {

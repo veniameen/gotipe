@@ -28,7 +28,7 @@ Front matter keys:
 - `title` — required, the page title (the site prints it as H1; do not repeat it).
 - `description` — required, one sentence, no Markdown.
 - `packages` — optional, the npm packages the page is about.
-- `license` — optional, `MIT` or `Commercial` (the site shows a badge).
+- `license` — optional, `MIT` (the site shows a badge).
 
 The body starts at H2 (`##`). Headings H2–H3 form the outline beside the page.
 

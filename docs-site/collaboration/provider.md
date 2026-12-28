@@ -20,7 +20,7 @@ npm install @gotipe/collaboration @gotipe/core @gotipe/wasm
 ## Example
 
 For this example, also [install the React packages](/docs/getting-started/installation#install-the-react-packages)
-for the commercial `BlockEditor`. Replace the WebSocket URL with your sync endpoint.
+for `BlockEditor`. Replace the WebSocket URL with your sync endpoint.
 Pass the document's [collaboration state](/docs/collaboration/overview#connect-to-gotipe-cloud)
 as `state`. The same component can [switch shared documents](#switch-shared-documents-in-react).
 
@@ -373,8 +373,8 @@ and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-local-colla
 Extract it into a new directory. In `gotipe-local-collaboration`, use Node.js 24 and run
 `npm ci --ignore-scripts --no-audit --no-fund`, then `npm run dev`. Open the local URL Vite prints.
 
-The browser example and the ZIP use the same React component and MIT GoTipe packages.
-The [remote cursor demo](/docs/collaboration/overview) uses the commercial `BlockEditor`.
+The browser example and the ZIP use the same React component and headless GoTipe packages.
+The [remote cursor demo](/docs/collaboration/overview) uses `BlockEditor`.
 
 The hosted demo and the default app have one note and reset on reload.
 To switch notes, follow **Keep edits across note switches** in the ZIP's

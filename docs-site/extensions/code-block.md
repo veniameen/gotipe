@@ -10,7 +10,7 @@ packages: ["@gotipe/core", "@gotipe/block-editor"]
 code
 ```
 
-The `CodeBlock` extension is in `DefaultPreset`, `FullPreset` and `PageEditor`. It comes from `@gotipe/core` (MIT). The Shiki adapter belongs to `@gotipe/block-editor`, which is commercial.
+The `CodeBlock` extension is in `DefaultPreset`, `FullPreset` and `PageEditor`. It comes from `@gotipe/core`. The Shiki adapter belongs to `@gotipe/block-editor`.
 
 ## Node
 

@@ -105,15 +105,16 @@ describe("the correction of text the browser inserted after handled input", () =
     const blocks = Array.from({ length: 200 }, (_, index) => view(`p${index}`, `text ${index}`));
     const { correction, element, node } = open(blocks);
     expect(correction.correct()).toBe(false);
+    const target = node("p100");
     const walkers = vi.spyOn(document, "createTreeWalker");
     const search = vi.spyOn(element, "querySelector");
     const searchAll = vi.spyOn(element, "querySelectorAll");
     expect(correction.correct()).toBe(false);
     expect(walkers).toHaveBeenCalledTimes(0);
-    (node("p100").firstChild as Text).data = "text 100";
-    search.mockClear();
+    (target.firstChild as Text).data = "text 100";
     expect(correction.correct()).toBe(false);
     expect(walkers).toHaveBeenCalledTimes(1);
+    expect(walkers.mock.calls[0]?.[0]).toBe(target);
     expect(search).toHaveBeenCalledTimes(0);
     expect(searchAll).toHaveBeenCalledTimes(0);
     walkers.mockRestore();

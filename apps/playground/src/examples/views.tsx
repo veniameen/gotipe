@@ -126,7 +126,7 @@ export function ViewsExample() {
     <ExampleWrapper
       title="Views"
       description="The same document in the four views of the GoTipe Atlas. A view is a set of --gt-* tokens over one markup: the BlockEditor view prop sets data-gt-view."
-      tags={["Commercial"]}
+      tags={["MIT"]}
     >
       <fieldset className="gotipe-example-actions">
         <legend>View</legend>

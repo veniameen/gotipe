@@ -2,7 +2,7 @@
 title: Theming
 description: The four views, light and dark mode, the theme API, the CSS files of @gotipe/theme and how to pass your application's colours through --gt-* tokens.
 packages: ["@gotipe/theme"]
-license: Commercial
+license: MIT
 ---
 
 The colours, fonts, sizes and radii of the ready editors are `--gt-*` custom properties. A
@@ -30,7 +30,7 @@ import "@gotipe/theme/theme.css";
 
 The shortcut `@gotipe/block-editor/styles` loads both files. For Vite with TypeScript
 use the explicit imports above. [Vite's CSS declarations](/docs/getting-started/installation#react-with-typescript)
-match paths ending in `.css`. The headless MIT packages ship no CSS. You can style
+match paths ending in `.css`. The headless adapters ship no CSS. You can style
 `.gotipe-content` yourself or use the theme's `tokens.css` for your own UI.
 
 ## Views

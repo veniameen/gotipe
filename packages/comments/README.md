@@ -54,7 +54,7 @@ comments.resolveComment(thread.id, me.authorId);
 - The editor emits `commentAdded`, `commentUpdated`, `commentResolved` and `commentDeleted`.
 
 The library does not sync comments between users, and the collaboration provider does not
-carry them. The `CommentSidebar` component is part of the commercial `@gotipe/block-editor`.
+carry them. The `CommentSidebar` component is part of `@gotipe/block-editor` for React.
 
 ## License
 

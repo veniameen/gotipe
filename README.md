@@ -6,7 +6,8 @@
 
 <p align="center">
   A block editor for apps that store Markdown.<br>
-  Edit together. Keep the Markdown diff focused.
+  Edit together. Keep the Markdown diff focused.<br>
+  <a href="https://github.com/veniameen/gotipe/blob/main/LICENSE">MIT licensed</a> · Free for personal and commercial use, including the React UI.
 </p>
 
 <p align="center">
@@ -214,12 +215,14 @@ allows it. For example, moving indented code next to a list can require a code f
 `PageEditor` manages the snapshot for you. Headless integrations keep it alongside the
 document and use it when saving. [How Markdown preservation works](https://gotipe.com/docs/conversion/markdown/).
 
-Choose the integration that fits your app:
+Choose the integration that fits your app.
 
-- **MIT headless packages** — the editor core and adapters for React, Vue, Svelte and Solid;
-  you build and style the interface.
-- **Commercial ready-made UI** — React `PageEditor` and `BlockEditor`, with the `@gotipe/theme`
-  styles. [Package licenses](https://gotipe.com/docs/resources/licensing/).
+- **Ready-made React UI** — use `PageEditor` or `BlockEditor` with `@gotipe/theme` for the
+  toolbar, slash menu and document styles.
+- **Headless packages** — build your own interface with the editor core and an adapter for
+  React, Vue, Svelte or Solid.
+
+Both options are [MIT licensed](https://github.com/veniameen/gotipe/blob/main/LICENSE).
 
 [**Try the React starter**](https://gotipe.com/examples/vite-react/).
 Type a few words in a paragraph, then undo the edit. Did the original text come back?
@@ -322,8 +325,8 @@ For the ready-made editor with its own toolbar and slash menu, use this item ins
 npx shadcn@latest add @gotipe/block-editor
 ```
 
-The registry item installs the editor and its required packages. The ready-made UI and theme use
-commercial licenses. For headless packages or manual installation, follow the
+The registry item installs the editor and its required packages. For headless packages or
+manual installation, follow the
 [installation guide](https://gotipe.com/docs/getting-started/installation/) and
 [quick start](https://gotipe.com/docs/getting-started/quick-start/).
 
@@ -472,6 +475,12 @@ current tests.
 
 ## License
 
-The headless packages are licensed under MIT. The ready-made UI and theme packages keep their own
-commercial license, stated in their `package.json` and LICENSE files. License files and third-party
-compiler and font notices are included in the package archives.
+GoTipe is [MIT licensed](https://github.com/veniameen/gotipe/blob/main/LICENSE).
+You can ship it in a paid product or a closed-source app without a GoTipe license fee, seat
+limit or revenue threshold. Include the copyright and permission notice with copies or
+substantial portions of the software.
+
+**Upgrading an existing project?** Use version **0.1.7 or later** of each UI package you
+use (`@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui`). Check your lockfile.
+Earlier releases of those packages carry their original licenses. Third-party dependencies,
+fonts and compiler assets retain their own [licenses and notices](https://gotipe.com/docs/resources/licensing/).

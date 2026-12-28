@@ -53,7 +53,7 @@ the key. See [AI provider](https://gotipe.com/docs/ai/provider/) for a complete 
   `getAiReviewComments` work with proofreading and review results.
 - `detectPii(text)` finds email addresses, phone numbers and card numbers.
 
-The ready-made controls (command bar, Improve, ghost text) live in the commercial
+The ready-made controls (command bar, Improve, ghost text) live in the React package
 `@gotipe/block-editor`; `@gotipe/ai-ui` adds a command palette and a toolbar. See
 [AI UI](https://gotipe.com/docs/ai/ui/).
 

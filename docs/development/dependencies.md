@@ -117,8 +117,7 @@ the directory holds anything the graph does not produce. Only names in the
 script's `KEPT` set (today Finder's `.DS_Store`) are exempt; a file maintained by
 hand there would have to be listed in it. The Cloud image includes those
 notices alongside the optional native export compiler/font notices and the
-repository's original MIT/commercial license files; this does not change their
-terms or grant an alternative license.
+repository's MIT license. Third-party components keep their own terms.
 
 ## Toolchain security maintenance (2026-11-10 audit)
 

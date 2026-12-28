@@ -59,7 +59,7 @@ else console.warn(`Edit ${result.index} is ${result.reason}`);
   locate and apply anchored edits; see [Model edits](https://gotipe.com/docs/review/model-edits/).
 
 Records live in memory and are not synchronized between users. `SuggestionToolbar` and the
-`PageEditor` review layer are part of the commercial `@gotipe/block-editor`.
+`PageEditor` review layer are part of `@gotipe/block-editor` for React.
 
 ## License
 

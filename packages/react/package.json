@@ -39,7 +39,7 @@
     "@gotipe/core": "workspace:*",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "jsdom": "^26.1.0",
+    "jsdom": "^27.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsup": "^8.5.1",

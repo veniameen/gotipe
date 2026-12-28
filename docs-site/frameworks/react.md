@@ -16,11 +16,11 @@ with Node.js 22, 24 or 26 before installing React. The check leaves the original
 
 To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-react/)
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
-Both use the [commercial UI and theme](/docs/resources/licensing#commercial).
+The editor and theme use the [MIT License](/docs/resources/licensing).
 For the App Router, [restore a JSON draft in Next.js](/docs/frameworks/nextjs).
-The first example below uses the MIT adapter and a button you supply.
+The first example below uses the headless adapter and a button you supply.
 To edit a Markdown file, [add one component to your app](#add-markdownfile-to-an-existing-app)
-or [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the MIT packages.
+or [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the headless packages.
 
 ## Install
 

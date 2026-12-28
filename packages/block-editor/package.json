@@ -1,7 +1,7 @@
 {
   "name": "@gotipe/block-editor",
   "version": "0.1.6",
-  "description": "Ready-made React block editor with a Notion-style view, slash menu and Markdown PageEditor. Licensed under the GoTipe Commercial License.",
+  "description": "Ready-made React block editor with a Notion-style view, slash menu and Markdown PageEditor. Free under MIT.",
   "keywords": [
     "gotipe",
     "editor",
@@ -37,7 +37,7 @@
     "@gotipe/markdown": "^0.1.3",
     "@gotipe/react": "^0.1.5",
     "@gotipe/suggestions": "^0.1.3",
-    "@gotipe/theme": "^0.1.5",
+    "@gotipe/theme": "^0.1.7",
     "@gotipe/versions": "^0.1.1",
     "react": ">=18",
     "react-dom": ">=18",
@@ -70,7 +70,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check src/"
   },
-  "license": "SEE LICENSE IN LICENSE-COMMERCIAL",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/veniameen/gotipe.git",
@@ -83,7 +83,7 @@
   "files": [
     "dist",
     "styles.css",
-    "LICENSE-COMMERCIAL"
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"

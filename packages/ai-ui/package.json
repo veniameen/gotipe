@@ -46,7 +46,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check src/"
   },
-  "license": "SEE LICENSE IN LICENSE-COMMERCIAL",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/veniameen/gotipe.git",
@@ -58,7 +58,7 @@
   },
   "files": [
     "dist",
-    "LICENSE-COMMERCIAL"
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"

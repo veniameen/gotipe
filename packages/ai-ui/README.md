@@ -53,9 +53,7 @@ keys), English without one. `@gotipe/theme` has no styles for them: style
 
 ## License
 
-`@gotipe/ai-ui` is licensed under the
-[GoTipe Commercial License](https://github.com/veniameen/gotipe/blob/main/packages/ai-ui/LICENSE-COMMERCIAL):
-use is free for personal projects, non-profits and education, OSI-licensed open-source
-projects, organizations with less than USD 1,000,000 gross revenue in the last 12 months,
-and evaluation or development before production; other production use needs a commercial
-license. See [Licensing](https://gotipe.com/docs/resources/licensing/).
+[MIT](https://github.com/veniameen/gotipe/blob/main/packages/ai-ui/LICENSE) from version 0.1.7.
+Free for personal and commercial use. Keep the copyright and permission notice
+with copies or substantial portions of the software. For earlier versions, see
+the license in the installed package.

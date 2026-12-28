@@ -1,6 +1,6 @@
 # GoTipe
 
-> GoTipe is a block editor for applications that work with Markdown, rich text or document JSON. It has a TypeScript engine and a Rust/WebAssembly engine. The core, Markdown codec and headless adapters are MIT-licensed. The ready-made React interface, theme and AI UI use the GoTipe Commercial License.
+> GoTipe is a block editor for applications that work with Markdown, rich text or document JSON. It has a TypeScript engine and a Rust/WebAssembly engine. All GoTipe packages in this release are free under MIT, including the React editor, theme and AI controls.
 
 ## Edit a Markdown file without reformatting the rest
 
@@ -43,7 +43,7 @@ run `cd gotipe-nextjs`, `npm install` and `npm run dev` with Node.js 24. Repeat 
 at `/draft` and `/`.
 [Keep onChange inside a Client Component](https://gotipe.com/docs/frameworks/nextjs.md).
 The wrapper validates the stored JSON before opening the editor. The tab draft is temporary.
-The starter is MIT. The ready UI and theme use the GoTipe Commercial License.
+The starter, ready UI and theme are MIT licensed.
 
 ## Switch Markdown files in React and Vite
 
@@ -135,7 +135,7 @@ and LF line endings. Each file has its own source snapshot. Reloading clears the
 
 - [Installation](https://gotipe.com/docs/getting-started/installation.md) lists the peer packages and styles for each setup.
 - React with the ready interface uses [PageEditor](https://gotipe.com/docs/ui/page-editor.md) for a Markdown string or [BlockEditor](https://gotipe.com/docs/ui/block-editor.md) for an editor instance. The ready UI starter mounts `Editor` directly and reads strings as HTML. The MIT project above mounts `App` from `src/main.tsx`.
-- [Check for unsaved edits before a file watcher reload](https://gotipe.com/docs/ui/page-editor.md). In the commercial React `PageEditor`, compare `flush()` with the last saved Markdown and the incoming file. The example `checkDiskChange` keeps both versions on conflict.
+- [Check for unsaved edits before a file watcher reload](https://gotipe.com/docs/ui/page-editor.md). In the React `PageEditor`, compare `flush()` with the last saved Markdown and the incoming file. The example `checkDiskChange` keeps both versions on conflict.
 - [Vue 3](https://gotipe.com/docs/frameworks/vue.md) uses `useEditor` and `EditorContent` from `@gotipe/vue`. Keep the selection on toolbar mousedown. The guide covers TS2707 from `vue-tsc`. [Try the Vue toolbar](https://veniameen.github.io/gotipe-vue-headless-example/) with a text selection and check that Bold applies to the selected word.
 - To edit an existing Markdown file in Vue, [download the two-file project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip) and [verify SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256). The [Vue parent](https://github.com/veniameen/gotipe-vue-headless-example#edit-an-existing-markdown-file-in-vue) keeps drafts from `change(id, text)`. For a trial without the ZIP, [download one HTML file](https://veniameen.github.io/gotipe-vue-headless-example/#offline) and [check SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256). Open the saved `Open.html` on desktop. Choose a trusted UTF-8 `.md` file up to 1 MiB. Edit one word in `plan.md`, press Ctrl+S or Cmd+S and select `plan-copy.md` in the same tab. Check the line number and reopen the file to verify the edit. For a terminal preview without npm, extract the ZIP and use `node preview.mjs "../my-plan.md"` with Node.js 22, 24 or 26. Keep the path private.
 - [Try typing in a Svelte 5 rich text editor](https://veniameen.github.io/gotipe-svelte-store-example/typing.html). Type x after Sv in the bold word Svelte. Undo should restore Svxelte to Svelte in bold. Open the example in Svelte Playground or copy [Notes.svelte](https://github.com/veniameen/gotipe-svelte-store-example/blob/222b847ff7358e54b418c7b7d042ae5007c49c03/Notes.svelte) with its styles.
@@ -164,7 +164,7 @@ and LF line endings. Each file has its own source snapshot. Reloading clears the
 ## Reference
 
 - [Published npm packages and examples](https://gotipe.com/docs/getting-started/introduction.md) maps each package to its guide and license. Use `npm view @gotipe/versions version license peerDependencies` to check the current `VersionsManager` package without installing it.
-- [Package licenses](https://gotipe.com/docs/resources/licensing.md) covers `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui`.
+- [Check a package license](https://gotipe.com/docs/resources/licensing.md). The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui` are 0.1.7. For an older installation, check each locked version.
 - [All documentation pages](https://gotipe.com/llms.txt) links to the Markdown source of each guide.
 - [Install the GoTipe skill for Codex, GitHub Copilot or Cursor](https://gotipe.com/docs/getting-started/installation.md) and test a 41-byte Markdown edit. Preview the instructions directly with `gh skill preview veniameen/gotipe-skills gotipe`.
 - [GoTipe integration skill](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/SKILL.md) includes setup, troubleshooting and package references.

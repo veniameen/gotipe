@@ -73,7 +73,7 @@
   },
   "devDependencies": {
     "@gotipe/wasm": "workspace:*",
-    "jsdom": "^26.1.0",
+    "jsdom": "^27.4.0",
     "tsup": "^8.5.1",
     "vitest": "^4.1.12"
   },

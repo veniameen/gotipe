@@ -27,7 +27,7 @@ export function checkMarkdownInstall(project, host) {
     assert.doesNotMatch(
       location,
       /(?:^|\/)node_modules\/@gotipe\/(?:block-editor|theme|ai-ui)$/,
-      `unexpected commercial package at ${location}`,
+      `unexpected UI package at ${location}`,
     );
   }
 }

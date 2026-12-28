@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkPackageLicense } from "./quality/package-license.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, "output/package-consumer");
@@ -102,6 +103,9 @@ run(
   ["install", "--ignore-workspace", network, "--ignore-scripts", "--strict-peer-dependencies"],
   consumer,
 );
+for (const { manifest } of packages) {
+  checkPackageLicense(path.join(consumer, "node_modules", manifest.name));
+}
 writeFileSync(
   path.join(consumer, "types.ts"),
   specifiers

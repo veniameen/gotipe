@@ -7,8 +7,8 @@ packages: ["@gotipe/suggestions", "@gotipe/block-editor"]
 `SuggestionsManager` adds track changes to an editor. While tracking is on, every local edit
 becomes a pending suggestion. The edit is visible in the draft at once and marked; Accept
 keeps it, Reject restores the original. You can also propose an edit without applying it.
-`@gotipe/suggestions` is MIT. `SuggestionToolbar` and the `BlockEditor` props come from the
-commercial `@gotipe/block-editor`.
+The manager comes from `@gotipe/suggestions`. `SuggestionToolbar` and the `BlockEditor`
+props come from `@gotipe/block-editor`.
 
 ```demo
 suggestions
@@ -25,7 +25,6 @@ npm install @gotipe/suggestions @gotipe/core
 For the example below, run this command instead in a React and TypeScript project
 created with Vite. It installs the suggestions manager and the
 [BlockEditor dependencies](/docs/ui/block-editor#install).
-The editor UI and theme use the [GoTipe Commercial License](/docs/resources/licensing).
 
 ```sh
 npm install @gotipe/block-editor @gotipe/core @gotipe/react @gotipe/theme @gotipe/i18n @gotipe/markdown @gotipe/suggestions @gotipe/versions react react-dom

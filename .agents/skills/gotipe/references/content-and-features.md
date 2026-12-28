@@ -182,7 +182,7 @@ saves to a file and checks that two peers converge after one reopens it.
 
 ### Comments, suggestions, versions
 
-| Package (MIT) | Core API | Ready UI in `@gotipe/block-editor` (commercial) |
+| Package | Core API | Ready UI in `@gotipe/block-editor` |
 | --- | --- | --- |
 | `@gotipe/comments` | `CommentsManager`, `defineComments`, `getCommentsManager` | `CommentSidebar` |
 | `@gotipe/suggestions` | `SuggestionsManager`, `defineSuggestions`, `getSuggestionsManager`; anchored edits for model output | `SuggestionToolbar`, `BlockEditor` suggestion props, `PageEditor` `review` |
@@ -199,7 +199,7 @@ for the options and a full example of each.
 backend (or GoTipe Cloud's AI proxy); the package ships no vendor SDK. Add
 `defineAi.configure({ provider })`, `defineAiContext` and `defineAiAgent` to `extensions`.
 Without a provider every command fails. `BlockEditor` shows the AI controls when these
-extensions are present; `@gotipe/ai-ui` (commercial) has standalone React components. Read
+extensions are present; `@gotipe/ai-ui` has standalone React components. Read
 https://gotipe.com/docs/ai/provider.md before writing a provider.
 
 ### Export

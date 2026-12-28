@@ -141,7 +141,7 @@ export function AgentEditor() {
     <ExampleWrapper
       title="Agent Editor"
       description="AI-powered editor with proofread, review, text generation and streaming. Uses a mock AI provider for this demo."
-      tags={["Commercial", "AI"]}
+      tags={["MIT", "AI"]}
     >
       <div className="gotipe-agent-layout">
         {/* AI Actions sidebar */}

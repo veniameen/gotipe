@@ -119,8 +119,8 @@ To add these buttons to your own app, pass the same open editor to
 [`exportToDocx`](/docs/conversion/docx#export-a-document). Each call returns bytes.
 The browser examples at those links show how to download them as files.
 
-The [BlockEditor](/docs/ui/block-editor) component and its theme use the
-[GoTipe Commercial License](/docs/resources/licensing). The export packages are MIT.
+The [BlockEditor](/docs/ui/block-editor) component, theme and export packages all use
+the [MIT License](/docs/resources/licensing).
 To try the same change in [LiveCodes](#try-the-proposal-in-your-browser), enter
 **250** in the fee field and choose **Export PDF and DOCX** once.
 

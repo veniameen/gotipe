@@ -97,7 +97,7 @@ export function splitFrontMatter(source) {
 
 /**
  * What a page's front matter must hold: a title and a one-sentence description as text, packages
- * as a list of names, license MIT or Commercial.
+ * as a list of names, license MIT when supplied.
  * @param {Record<string, unknown>} data
  * @returns {string[]}
  */
@@ -114,10 +114,8 @@ export function frontMatterErrors(data) {
     (!Array.isArray(data.packages) || data.packages.some((name) => typeof name !== "string"))
   )
     errors.push("front matter `packages` is not a list of package names");
-  if (data.license !== undefined && data.license !== "MIT" && data.license !== "Commercial")
-    errors.push(
-      `front matter \`license\` is ${JSON.stringify(data.license)}, not MIT or Commercial`,
-    );
+  if (data.license !== undefined && data.license !== "MIT")
+    errors.push(`front matter \`license\` must be MIT, received ${JSON.stringify(data.license)}`);
   return errors;
 }
 

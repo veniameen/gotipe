@@ -56,9 +56,7 @@ Pass your application's colors by overriding tokens on a container around the ed
 
 ## License
 
-The GoTipe Commercial License, see
-[LICENSE-COMMERCIAL](https://github.com/veniameen/gotipe/blob/main/packages/theme/LICENSE-COMMERCIAL)
-and [licensing](https://gotipe.com/docs/resources/licensing/). It is free for personal,
-non-profit, educational and open-source projects, for organizations whose gross
-revenue was under USD 1,000,000 in the last 12 months, and for evaluation and development; other production use needs a commercial
-license per product.
+[MIT](https://github.com/veniameen/gotipe/blob/main/packages/theme/LICENSE) from version 0.1.7.
+Free for personal and commercial use. Keep the copyright and permission notice
+with copies or substantial portions of the software. For earlier versions, see
+the license in the installed package.

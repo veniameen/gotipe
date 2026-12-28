@@ -50,7 +50,7 @@ versions.restoreVersion(draft.id);
 - `defineVersions` creates the manager with the editor; `getVersionsManager(editor)`
   returns it.
 
-The package has no UI; the `VersionHistory` panel is part of the commercial
+The package has no UI; the `VersionHistory` panel is part of the React package
 `@gotipe/block-editor`.
 
 ## License

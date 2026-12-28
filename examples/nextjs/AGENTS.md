@@ -15,5 +15,5 @@ A Next.js App Router app with a GoTipe block editor.
   https://gotipe.com/llms-full.txt
 - The editor runs with `engine: "js"` and needs no WebAssembly. Collaboration needs the Rust
   engine: install `@gotipe/wasm` and use `engine: "wasm"`.
-- `@gotipe/block-editor` and `@gotipe/theme` are under the GoTipe Commercial License; the other
-  GoTipe packages are MIT.
+- The starter and all its GoTipe packages are MIT licensed. Keep `@gotipe/block-editor` and
+  `@gotipe/theme` at 0.1.7 or later for the MIT releases.

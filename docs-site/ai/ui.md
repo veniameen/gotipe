@@ -2,15 +2,15 @@
 title: AI UI
 description: Use the AI controls in BlockEditor for commands, ghost text and proofreading, or add AiCommandPalette and AiToolbar from @gotipe/ai-ui.
 packages: ["@gotipe/block-editor", "@gotipe/ai-ui"]
-license: Commercial
+license: MIT
 ---
 
 `BlockEditor` has AI controls built in: a command bar, an Improve button over selected
 text, ghost text at the caret, a proofreading toolbar and a status line. They emit and
 listen to the events of [`@gotipe/ai`](/docs/ai/overview), so they work once the AI
 extensions and a [provider](/docs/ai/provider) are installed. `@gotipe/ai-ui` adds a command
-palette and an action toolbar for your own layouts. `@gotipe/block-editor` and
-`@gotipe/ai-ui` are commercial; `@gotipe/ai` is MIT.
+palette and an action toolbar for your own layouts. The controls are MIT licensed.
+Your AI provider sets its own pricing.
 
 ```demo
 ai

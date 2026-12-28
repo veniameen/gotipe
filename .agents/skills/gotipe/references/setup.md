@@ -22,8 +22,8 @@ GoTipe packages include TypeScript declarations. Most publish ES modules and Com
 | Code highlighting in the ready UI | add `shiki` (^1.22), optional peer of `@gotipe/block-editor` | — |
 
 Use React 18 or newer, Svelte 5 or newer and Solid 1.x starting at 1.8.
-The Vue adapter declares Vue 3.4 or newer. For strict TypeScript with `@gotipe/vue@0.1.2`,
-use Vue 3.5.2 or later in the 3.x line. In an existing app, check the installed versions
+The Vue adapter supports Vue 3.4 in strict TypeScript from `@gotipe/vue@0.1.7`.
+With `@gotipe/vue@0.1.2`, use Vue 3.5.2 or later in the 3.x line. Check the installed versions
 before changing dependencies. See [Headless Vue](#headless-vue) for TS2707.
 
 For React with TypeScript, check for `@types/react` and `@types/react-dom` matching the
@@ -73,8 +73,8 @@ and sizes by overriding `--gt-*` tokens (https://gotipe.com/docs/ui/theming.md).
 `view="notion" | "docs" | "modern" | "minimal"` on `BlockEditor` and `PageEditor`.
 
 The headless adapters ship no CSS. `EditorContent` renders semantic HTML inside
-`.gotipe-content`, with `data-block-id` and `data-block-type` on every block. `@gotipe/theme`
-is commercial, so an MIT-only setup writes its own styles.
+`.gotipe-content`, with `data-block-id` and `data-block-type` on every block. Import styles from
+`@gotipe/theme` or use the app’s own CSS.
 
 ## Examples
 

@@ -5,8 +5,8 @@ packages: ["@gotipe/block-editor", "@gotipe/core", "@gotipe/react", "@gotipe/vue
 ---
 
 Four ways to get an editor running. The first two use the ready UI from
-`@gotipe/block-editor` (commercial); the last two use only MIT packages and your own
-controls. All four run on the JS engine, so they need no WebAssembly setup and build without
+`@gotipe/block-editor`. The last two use headless adapters and your own controls.
+All four run on the JS engine, so they need no WebAssembly setup and build without
 `@gotipe/wasm`, in Next.js too.
 
 Already have a Markdown file? [Try ticking one task offline](/docs/getting-started/introduction/#check-a-task-in-your-own-markdown-file)
@@ -46,7 +46,7 @@ For Vue:
 npm install @gotipe/core @gotipe/vue vue@^3.5.2
 ```
 
-With `@gotipe/vue@0.1.2`, use Vue 3.5.2 or later in the 3.x line for strict TypeScript.
+The adapter supports Vue 3.4 in strict TypeScript from `@gotipe/vue@0.1.7`.
 See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
 
 ## Create an editor

@@ -84,8 +84,4 @@ bash scripts/dev.sh
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under:
-- MIT License for core packages
-- Commercial License for block-editor packages
-
-See [LICENSE-MIT](LICENSE-MIT) and [LICENSE-COMMERCIAL](LICENSE-COMMERCIAL).
+Contributions to GoTipe are licensed under the [MIT License](LICENSE).

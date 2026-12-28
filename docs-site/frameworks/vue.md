@@ -23,10 +23,9 @@ output, without a source snapshot. For a plan or a note on disk,
 npm install @gotipe/core @gotipe/vue vue@^3.5.2
 ```
 
-The adapter targets Vue 3.4 or newer. If `vue-tsc` reports TS2707 for
-`EditorContent` with `@gotipe/vue@0.1.2`, use Vue 3.5.2 or newer in the 3.x line.
-That adapter release emits a component declaration with more type arguments
-than earlier Vue versions accept.
+The adapter supports Vue 3.4 and later in the 3.x line. If `vue-tsc` reports TS2707
+for `EditorContent` with `@gotipe/vue@0.1.2`, upgrade the adapter to 0.1.7 or later.
+If you need to keep that older adapter, use Vue 3.5.2 or newer in the 3.x line.
 
 ## Example
 

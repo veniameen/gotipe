@@ -2,7 +2,7 @@
 title: Fixed toolbar
 description: Use FixedToolbar in the modern view for text and block formatting, inserts and undo, with the More menu keeping extra tools available on narrow screens.
 packages: ["@gotipe/block-editor", "@gotipe/theme"]
-license: Commercial
+license: MIT
 ---
 
 `FixedToolbar` is the toolbar a form or a CMS field puts over its document: the bar the
@@ -10,10 +10,6 @@ license: Commercial
 to text colour, alignment and lists, Insert and the ¶ switch. A tool that is on stands on a
 fill. A tool that can't act now keeps its place, and its tooltip says why. When the bar is too
 narrow, the tools that do not fit move to More, a labelled menu under its button.
-
-> [!IMPORTANT]
-> `@gotipe/block-editor` and `@gotipe/theme` are under the GoTipe Commercial License. See
-> [licensing](/docs/resources/licensing).
 
 ## Example
 

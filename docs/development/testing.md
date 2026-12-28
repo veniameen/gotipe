@@ -106,6 +106,10 @@ Reports/traces/screenshots go to the ignored `output/`. Record the command, the 
 the tree/commit, and the result/limitations. An old CI run does not confirm the current code.
 Publishing is not part of local acceptance and is not run automatically.
 
+`check:packages` checks the MIT declaration and the `LICENSE` file of every GoTipe package,
+including the unpublished Vue UI. `check:consumer` verifies the MIT notices of installed
+packages. Bundled third-party files keep their own notices.
+
 `check:consumer` packs all public packages and installs the real tarballs
 into a separate directory with workspace links disabled and strict peer dependencies.
 Local overrides allow only internal versions that are not yet published;
@@ -137,7 +141,7 @@ class on `<html>` gives the dark palette; a console error or a failed request fa
 reloads the tab, undoes a second edit and verifies that a corrupt draft survives a failed read.
 The pinned shadcn CLI builds the registry. Install each item in a separate Next.js starter stripped of GoTipe
 and check the production build. The ready UI uses the default `@/components` alias and the
-same browser checks. The MIT file component must land in `@/widgets` with no copy in
+same browser checks. The headless file component must land in `@/widgets` with no copy in
 `components/`, build on its own and bring only three direct GoTipe dependencies. Verify
 its callback preserves the YAML header, CRLF and emphasis after typing. Every `@gotipe/*` range of a starter
 must take the latest release, and the Vite starter's editor must be the Next.js one without
