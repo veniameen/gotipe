@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Find checkbox lines in a private Markdown plan and check a task or subtask offline with GoTipe. Convert Markdown to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
+description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Find checkbox lines in a private Markdown plan and check a task or subtask offline with GoTipe. Export Markdown notes and proposals with a local logo to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -102,18 +102,37 @@ Keep paths and text local. Have the developer confirm both changes still make se
 
 Download the [Node.js project](https://gotipe.com/examples/gotipe-markdown-export.zip)
 and verify its [SHA-256 checksum](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256).
-Extract it into a new directory. From that directory, use Node.js 24 and run
-`cd markdown-to-pdf-docx`, `npm ci --ignore-scripts` and `npm start`.
-Look for Draft B2 in both `note.pdf` and `note.docx` in the new `review-*` directory.
+Extract it into a fresh private folder outside any Git checkout. In
+`markdown-to-pdf-docx` use Node.js 24 and run `npm ci --ignore-scripts --no-audit --no-fund`.
+After installation the export runs offline. Each run creates a new `review-*`
+folder. Keep the inputs and both outputs private.
 
-For a local UTF-8 note without images, run `npm start -- --input "../My note.md"`
-with the requested path. Check a line from that file in `document.pdf` and
-`document.docx` in the new `review-*` directory. Keep the original file.
+**Try the sample.** Run `npm start` and look for Draft B2 in both `note.pdf`
+and `note.docx`. For a table and an image, run `npm run proposal`. Change EUR 240
+to EUR 250 in the sample `proposal.md` and run it again. In the new `proposal.pdf`
+and `proposal.docx`, check the logo and all three fees (250, 120 and 90).
+The first pair should still show EUR 240.
 
-To check a table and an image, run `npm run proposal`. In the local `proposal.md`,
-change EUR 240 to EUR 250 and run it again. The first fee in both `proposal.pdf`
-and `proposal.docx` should change in the new directory. Check that EUR 120 and
-EUR 90 stayed the same and that the first pair still shows EUR 240.
+**Export an existing file.** Keep the original. For the ZIP above, place a UTF-8
+Markdown copy beside `markdown-to-pdf-docx`. Run the matching command from inside
+that directory. Calling Node directly avoids npm echoing the filename. Keep shell
+history private.
+
+- Without images, run `node export.mjs --input "../My note.md"`.
+- For a proposal with a [local logo](https://gotipe.com/docs/conversion/overview/#use-your-own-logo),
+  put `logo.png` next to the Markdown copy. Give `![Logo](./logo.png)` a line
+  of its own with a blank line on each side. Run
+  `node with-logo.mjs "../My proposal.md" "../logo.png"`. Only use a local
+  image the developer chose. Never fetch a URL from the proposal.
+
+Open `document.pdf` and `document.docx` in the same new folder. Check a line
+from the note or the logo and the revised fee in both files. Verify a second
+fee stayed the same if there is one. An edit in Word leaves the PDF unchanged.
+For a revision, apply the approved change to a Markdown copy, export again and
+keep the previous pair. Report which checks ran. If you could not open either
+output, say which one still needs review. Leave client details and prices out
+of public reports.
+
 Use the [headless API](references/content-and-features.md#markdown-to-pdf-and-docx-in-nodejs)
 for text supplied by an application.
 
