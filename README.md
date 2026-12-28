@@ -22,10 +22,18 @@ Tick **Cut the release note** and watch `[ ]` become `[x]` in **Markdown**.
 
 [Watch a 16-second demo](#how-gotipe-preserves-markdown) ·
 [Edit together](#edit-together-in-react) ·
-[Open a local file in React](#pageeditor) ·
+[Open a local file in React](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) ·
 [Add GoTipe to React](#get-started)
 
 ## Edit your own Markdown file
+
+**In your browser** · [Open the React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) on desktop.
+Press **Ctrl+O** to open a trusted UTF-8 `.md` file up to 1 MiB. Tick a task and press
+**Ctrl+S** to download a copy. Use **⌘** on Mac. Open `note-copy.md` with the same shortcut
+you used to open the original. Did the right task stay checked?
+[Run the same React starter locally](#pageeditor).
+
+**Offline** · To see the byte count and line number, download the single-file editor.
 
 1. [Open the download page](https://veniameen.github.io/gotipe-vue-headless-example/#offline).
    Click **Download the offline Markdown editor (one HTML file)**.
@@ -366,7 +374,8 @@ ready-made React editor and the published packages.
 
 ## PageEditor
 
-Try the ready React editor with a real Markdown file. In an empty parent directory, run
+[Try the React editor in your browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) or run the same
+starter locally. To install it, start in an empty parent directory and run
 
 ```sh
 npx degit veniameen/gotipe/examples/vite-react my-editor
