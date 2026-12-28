@@ -13,11 +13,8 @@ Leave out your document text.
 
 ## Start
 
-[Download the Vite project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip) and extract it.
-Open the folder containing `package.json`, run `npm install`, then `npm run dev`.
-To change the welcome document, edit `src/editor.tsx` and reload the page.
-
-To fetch the source from GitHub instead, start in an empty parent directory.
+Start in an empty parent directory. Use the GitHub version for the [file example](#open-a-markdown-file).
+The [website ZIP](https://gotipe.com/examples/starters/gotipe-vite-react.zip) can lag the repository.
 
 ```bash
 npx degit veniameen/gotipe/examples/vite-react my-editor
@@ -27,6 +24,7 @@ npm run dev
 ```
 
 Open the address Vite prints and type `/` on an empty line.
+To change the welcome document, edit `src/editor.tsx` and reload the page.
 
 If installation or integration gets stuck, [ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 Include the step you reached and any error; you do not need to build the GoTipe workspace.
@@ -36,7 +34,8 @@ Include the step you reached and any error; you do not need to build the GoTipe 
 | File | Contents |
 |---|---|
 | `src/editor.tsx` | The editor, with the welcome document |
-| `src/main.tsx` | Renders `<Editor />` |
+| `src/main.tsx` | Renders the welcome editor by default and the file example at `/?markdown` |
+| [`src/markdown-file.tsx`](src/markdown-file.tsx) | Opens a local file in `PageEditor` and downloads a separate Markdown copy |
 | `src/styles.css` | Gives the page the editor's background and text colours |
 
 ## Keep the document
@@ -56,18 +55,38 @@ once, when the editor is created. See [content formats](https://gotipe.com/docs/
 
 ## Open a Markdown file
 
-Already have a Markdown plan? [Check a copy offline](https://github.com/veniameen/gotipe#check-your-file-offline)
-before wiring up storage. Tick one task and check which line changed after saving.
+Run `npm run markdown` in the installed GitHub starter. Already running `npm run dev`?
+Append `?markdown` to the local URL. You should see **Release plan** and **Ship Friday.**
 
-For the ready UI, give [PageEditor](https://gotipe.com/docs/ui/page-editor/)
-the file text in `markdown`. Use the value returned by `ref.current.flush()` when
-saving. Your application reads and writes the file. Passing Markdown to this
-starter’s `initialContent` would parse it as HTML.
+1. In a desktop browser, press **Ctrl+O** (**⌘O** on Mac) and choose a trusted UTF-8
+   `.md` file up to 1 MiB. Keep your original outside the Vite project.
+2. Change one word in a paragraph. Press **Ctrl+S** (**⌘S** on Mac). The browser
+   downloads `note-copy.md`. Choose a different name if that file already exists.
+3. Open the downloaded copy with the same shortcut you used in step 1. Check the word.
+   To see what else changed, compare the two files in your IDE.
+
+**Did only the intended word change?** [Reply in the GitHub thread](https://github.com/veniameen/gotipe/issues/2)
+with “Vite”, whether you used a sample or your own file, and what survived reopening.
+Replies are public. Leave out paths, filenames and document text.
+
+The starter reads the selected file in the tab and disables remote asset previews.
+Image references stay in the Markdown. Following a link can still open another site.
+There is no autosave. The browser can cancel a download, so opening a different
+document may still prompt you to discard edits. Cancel if you need to save first.
+
+[The file handler](src/markdown-file.tsx) gives [PageEditor](https://gotipe.com/docs/ui/page-editor/)
+the source as `markdown`. It reads `ref.current.flush()` at save time so a keystroke
+still waiting for the next frame reaches the copy. Each open starts a new undo history.
+Passing Markdown to the welcome editor’s `initialContent` would parse it as HTML.
+
+[Check a copy offline](https://github.com/veniameen/gotipe#check-your-file-offline)
+to compare a single task or word without installing the starter.
 
 For a custom UI, [edit two notes with the MIT React adapter](https://gotipe.com/docs/frameworks/react/#switch-markdown-files-without-losing-front-matter).
 If you copy that example here, put `App.tsx` and `MarkdownFile.tsx` in `src/`.
-In `src/main.tsx`, import `App` from `"./App"` instead of importing `Editor`, and
-replace the entire `<main>` element inside `StrictMode` with `<App />`.
+In `src/main.tsx`, replace the `Editor` and `MarkdownFile` imports with
+`import App from "./App";` and remove the `openMarkdown` constant.
+Replace the entire `<main>` element inside `StrictMode` with `<App />`.
 The two file buttons should replace the welcome document. This example keeps edits in memory.
 
 ## Light and dark
@@ -101,5 +120,5 @@ npx shadcn@latest add @gotipe/block-editor
 
 ## License
 
-This starter and all the GoTipe packages it uses are [free under MIT](https://gotipe.com/docs/resources/licensing/).
+This starter and all the GoTipe packages it uses are [free under MIT](https://github.com/veniameen/gotipe/blob/main/docs-site/resources/licensing.md).
 The starter requires `@gotipe/block-editor` and `@gotipe/theme` from 0.1.7, their first MIT release.

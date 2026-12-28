@@ -22,6 +22,7 @@ Tick **Cut the release note** and watch `[ ]` become `[x]` in **Markdown**.
 
 [Watch a 16-second demo](#how-gotipe-preserves-markdown) ·
 [Edit together](#edit-together-in-react) ·
+[Open a local file in React](#pageeditor) ·
 [Add GoTipe to React](#get-started)
 
 ## Edit your own Markdown file
@@ -232,9 +233,9 @@ Type a few words in a paragraph, then undo the edit. Did the original text come 
 or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
 Both replies are public. Leave out your document text.
 
-To run it locally, [download the Vite project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip).
-After extraction, run `npm install` and `npm run dev` in the folder containing `package.json`.
-[View the source and setup instructions](https://github.com/veniameen/gotipe/tree/main/examples/vite-react).
+To edit your own Markdown file with the ready UI, [run the React starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
+Open a file, change one word and download a copy. The [website ZIP](https://gotipe.com/examples/starters/gotipe-vite-react.zip)
+can lag the GitHub version.
 
 [Try autosave in Next.js](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/).
 Type `1` after **Draft A** and reload the same tab. Look for **Draft A1**.
@@ -365,6 +366,21 @@ ready-made React editor and the published packages.
 
 ## PageEditor
 
+Try the ready React editor with a real Markdown file. In an empty parent directory, run
+
+```sh
+npx degit veniameen/gotipe/examples/vite-react my-editor
+cd my-editor
+npm install
+npm run markdown
+```
+
+Open a trusted UTF-8 `.md` file up to 1 MiB with **Ctrl+O** (**⌘O** on Mac).
+Change a word and press **Ctrl+S** (**⌘S** on Mac). Reopen the downloaded
+`note-copy.md` and check the change. [See the file handler](https://github.com/veniameen/gotipe/blob/main/examples/vite-react/src/markdown-file.tsx).
+
+For an in-memory document, keep the current Markdown in React state.
+
 ```tsx
 import { useState } from 'react';
 import { PageEditor } from '@gotipe/block-editor';
@@ -378,7 +394,8 @@ export function Document() {
 ```
 
 PageEditor renders with a shared view: `view` is `notion` (the default), `docs`, `modern` or
-`minimal`. To store files, provide `host.saveAsset` and `host.resolveAsset`. Without a host, small
+`minimal`. Your app saves the document. Read `ref.current.flush()` for the latest Markdown.
+For images and attachments, provide `host.saveAsset` and `host.resolveAsset`. Without a host, small
 files are embedded in the document as data URLs; callbacks and limits are described in the
 [media contract](https://github.com/veniameen/gotipe/blob/main/docs/development/assets.md).
 Use `getJSON()` for the full rich-document structure; Markdown preserves the syntax and semantics of

@@ -56,6 +56,29 @@ a `light` or `dark` class on `<html>`.
 To inspect the item before installing, run `npx shadcn@4.24.1 view veniameen/gotipe/block-editor`.
 If a registry description differs, check the [locked package versions and license files](packages-and-licensing.md#licensing).
 
+### Open and save a Markdown file in the ready React editor
+
+Use the [Vite starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
+The website ZIP may predate this command. In an empty parent directory, run
+
+```sh
+npx degit veniameen/gotipe/examples/vite-react my-editor
+cd my-editor
+npm install
+npm run markdown
+```
+
+With Vite already running, append `?markdown` to the local URL. Look for **Release plan**.
+Open a trusted UTF-8 `.md` file up to 1 MiB with Ctrl+O (⌘O on Mac), change one word and
+press Ctrl+S (⌘S on Mac). Reopen the downloaded `note-copy.md` and compare it locally.
+Keep private files outside the project. Test with disposable text before asking a reader
+whether the intended change survived. Never ask for their file.
+
+The [file handler](https://github.com/veniameen/gotipe/blob/main/examples/vite-react/src/markdown-file.tsx)
+calls `page.current.flush()` at save time. It keeps the UTF-8 BOM outside the editor,
+starts fresh undo history per open and disables asset previews. `host.saveAsset`
+handles attachments. The application stores the document.
+
 ### Styles of the ready UI
 
 Import both files once, before the application's own CSS:
@@ -178,8 +201,9 @@ keeps the active file's source snapshot. The React key is the file ID. Switching
 mounts a new editor and starts a fresh undo history. Use the original source and the
 latest snapshot when [saving Markdown](content-and-features.md#saving-markdown-files).
 
-The ready Vite starter mounts `Editor` directly. Adding `App.tsx` alone leaves that editor
-on screen.
+The Vite starter mounts `Editor` by default and the [ready file example](#open-and-save-a-markdown-file-in-the-ready-react-editor)
+at `/?markdown`. For the two-note example, replace the contents of `src/main.tsx` with
+the guide's `main.tsx`. Adding `App.tsx` alone leaves the starter on screen.
 
 #### The first edit in an empty file
 

@@ -7,6 +7,7 @@ import {
   checkMarkdownFilePage,
   checkNextStarterPage,
   checkStarterPage,
+  checkViteStarterPage,
 } from "./examples/browser.mjs";
 import { checkMarkdownInstall, markdownPage } from "./examples/markdown-file.mjs";
 import { registryProblems } from "./examples/registry.mjs";
@@ -34,7 +35,7 @@ const STARTERS = [
   {
     name: "vite-react",
     component: "src/editor.tsx",
-    checkPage: checkStarterPage,
+    checkPage: checkViteStarterPage,
     production: ["vite", "preview", "--strictPort"],
     development: ["vite", "--strictPort"],
   },

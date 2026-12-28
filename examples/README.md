@@ -18,6 +18,9 @@ You can also download the [Vite app (ZIP)](https://gotipe.com/examples/starters/
 with `package.json`, run `npm install` and then `npm run dev`. The ZIPs include the example
 code and MIT notice. The commands in the table fetch the latest source from GitHub.
 
+In the GitHub Vite starter, run `npm run markdown` after installing the dependencies.
+[Open your own Markdown file](vite-react#open-a-markdown-file), change a word and reopen the saved copy.
+
 In the Next.js draft, type `1` after **Draft A** and reload the same tab. Look for **Draft A1**.
 Use sample text only. [How the tab stores a draft](nextjs#keep-a-draft-across-reloads).
 

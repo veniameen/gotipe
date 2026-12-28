@@ -75,6 +75,11 @@ export function Page() {
 }
 ```
 
+The example above holds the text in memory. To [open a local file and download a copy](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file),
+run `npm run markdown` in the installed GitHub starter. [The save handler](https://github.com/veniameen/gotipe/blob/main/examples/vite-react/src/markdown-file.tsx)
+reads `ref.current.flush()` before the next frame. The host writes the Markdown.
+`host.saveAsset` stores attachments separately.
+
 - `BlockEditor`: `editor`, `view` (`"notion"`, `"docs"`, `"modern"`, `"minimal"`), `header`,
   `highlight`, `showSlashMenu`, `showBlockToolbar`, `showBubbleMenu`, `showThemeToggle` and more.
 - `PageEditor`: `markdown`, `onChange`, `locale`, `titlePlaceholder`, `view`, and a review layer

@@ -1,4 +1,5 @@
 import { chromium, expect } from "@playwright/test";
+import { checkMarkdownCopy } from "./markdown-copy.mjs";
 import { header, note, reminder, tasks } from "./markdown-file.mjs";
 
 const TYPED = " Typed by the starter check.";
@@ -30,6 +31,11 @@ export async function checkStarterPage(url, { channel } = {}) {
     await page.evaluate(() => document.documentElement.classList.add("dark"));
     await page.locator('[data-theme="dark"] > .gotipe-block-editor').waitFor({ timeout: 5_000 });
   });
+}
+
+export async function checkViteStarterPage(url, { channel } = {}) {
+  await checkStarterPage(url, { channel });
+  await visit(new URL("?markdown", url).href, channel, checkMarkdownCopy);
 }
 
 export async function checkNextStarterPage(url, { channel } = {}) {

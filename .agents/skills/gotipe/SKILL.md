@@ -49,7 +49,7 @@ the project. For an app integration, follow the steps below.
 | --- | --- |
 | A complete editor in React: `/` menu, block handle, formatting bubble, tables, media | `BlockEditor` from `@gotipe/block-editor`, with an editor from `useEditor` of `@gotipe/react` |
 | A React Markdown file with the app's own controls | [MarkdownFile](references/setup.md#headless-react) with `fileId`, loaded `source` and `onSave(fileId, text)` |
-| The ready React UI bound to a Markdown file (string in, string out) | `PageEditor` from `@gotipe/block-editor` |
+| Open, edit and save a local Markdown copy in the ready React UI | [Vite file example](references/setup.md#open-and-save-a-markdown-file-in-the-ready-react-editor) with `PageEditor` from `@gotipe/block-editor` and `flush()` at save time |
 | Their own interface in React | `@gotipe/core` + `@gotipe/react` (`useEditor`, `Editor` or `EditorContent`) |
 | A Vue 3 app editing existing Markdown | [Vue file component](#edit-a-markdown-file-in-vue) with a source snapshot for each open file |
 | A Vue 3 rich text editor with a [custom toolbar](references/setup.md#headless-vue) | `@gotipe/core` + `@gotipe/vue` (`useEditor`, `EditorContent`); headless only |

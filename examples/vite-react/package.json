@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "markdown": "vite --open \"/?markdown\"",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
