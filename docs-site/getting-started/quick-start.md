@@ -47,7 +47,8 @@ npm install @gotipe/core @gotipe/vue vue@^3.5.2
 ```
 
 The adapter supports Vue 3.4 in strict TypeScript from `@gotipe/vue@0.1.7`.
-See the [Vue guide](/docs/frameworks/vue/#install) if `vue-tsc` reports TS2707.
+If your lockfile still has `@gotipe/vue@0.1.2` and `vue-tsc` reports TS2707,
+see the [Vue upgrade instructions](/docs/frameworks/vue/#install).
 
 ## Create an editor
 

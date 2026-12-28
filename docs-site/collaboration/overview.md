@@ -94,7 +94,7 @@ in an empty directory and run the following commands.
 
 ```sh
 npm init -y
-npm install --save-exact @gotipe/core@0.1.6 @gotipe/markdown@0.1.3 @gotipe/wasm@0.1.2 @gotipe/collaboration@0.1.1
+npm install --save-exact @gotipe/core@0.1.7 @gotipe/markdown@0.1.4 @gotipe/wasm@0.1.3 @gotipe/collaboration@0.1.2
 node reopen-collaborative-markdown.mjs
 ```
 
