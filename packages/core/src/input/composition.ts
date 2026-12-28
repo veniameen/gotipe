@@ -258,14 +258,18 @@ export function installComposition(
             from: change.from,
             to: change.to,
           });
-        // Use the first selected character’s marks for a replacement, like ordinary typing.
+        // Only an exact replacement takes the first selected character’s marks.
         if (change.text)
           steps.push({
             type: "insertText",
             blockId,
             offset: change.from,
             text: change.text,
-            marks: port.getMarks(blockId, change.from, from === to || change.from === change.to),
+            marks: port.getMarks(
+              blockId,
+              change.from,
+              from === to || change.from !== from || change.to !== to,
+            ),
           });
         if (!steps.length) return;
         try {
