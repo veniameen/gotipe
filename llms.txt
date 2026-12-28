@@ -4,7 +4,7 @@
 
 ## Edit a Markdown file without reformatting the rest
 
-In an empty directory with Node.js, run `npm init -y` and then `npm install --save-exact @gotipe/markdown@0.1.3`. Save this as `check.mjs` and run `node check.mjs`. The assertion checks the entire string, including the CRLF line endings and the spaces after the list marker.
+In an empty directory with Node.js, run `npm init -y` and then `npm install --save-exact @gotipe/markdown@0.1.4`. Save this as `check.mjs` and run `node check.mjs`. The assertion checks the entire string, including the CRLF line endings and the spaces after the list marker.
 
 ```js
 import assert from "node:assert/strict";
@@ -95,6 +95,14 @@ For a wrapped paragraph, change one plain word on one source line and keep the l
 Keep everything else unchanged. On SKIP report the hint and leave the requested edit unverified.
 Report unexpected differences without sharing file contents or paths. See the [React guide](https://gotipe.com/docs/frameworks/react.md) for eligible lines.
 
+[Check a one-word edit after a rebuild](https://veniameen.github.io/gotipe-react-markdown-example/#check-a-rebuild).
+In the offline checker, use three separate files. The approved draft replaces one word
+in a plain paragraph. The build output goes after `--saved`.
+`node scripts/check-plan.mjs "../ORIGINAL.md" --expect "../DRAFT.md" --one-word --saved "../BUILD.md" --summary`
+Three passes cover the draft in memory. Require a fourth, `PASS saved file`, for the output.
+Read stderr too. A changed timestamp alone can cause `REVIEW saved file`. Check the local
+diff to confirm the intended word changed. Keep file contents and paths private.
+
 If only the YAML front matter changed on disk, replay the developer's body edit in memory.
 Use the original, the draft with the original header and the current disk copy in that order.
 `node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --latest "../LATEST.md" --summary`
@@ -164,7 +172,7 @@ and LF line endings. Each file has its own source snapshot. Reloading clears the
 ## Reference
 
 - [Published npm packages and examples](https://gotipe.com/docs/getting-started/introduction.md) maps each package to its guide and license. Use `npm view @gotipe/versions version license peerDependencies` to check the current `VersionsManager` package without installing it.
-- [Check a package license](https://gotipe.com/docs/resources/licensing.md). The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui` are 0.1.7. For an older installation, check each locked version.
+- [Check a package license](https://gotipe.com/docs/resources/licensing.md). The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui` are 0.1.7. If sources disagree, consult the [versioned guide](https://github.com/veniameen/gotipe/blob/v0.1.9/docs-site/resources/licensing.md) and the license shipped with each locked version.
 - [All documentation pages](https://gotipe.com/llms.txt) links to the Markdown source of each guide.
 - [Install the GoTipe skill for Codex, GitHub Copilot or Cursor](https://gotipe.com/docs/getting-started/installation.md) and test a 41-byte Markdown edit. Preview the instructions directly with `gh skill preview veniameen/gotipe-skills gotipe`.
 - [GoTipe integration skill](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/SKILL.md) includes setup, troubleshooting and package references.

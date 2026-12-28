@@ -1,7 +1,10 @@
 # Packages and licensing
 
-Sources: https://gotipe.com/docs/getting-started/installation.md (peer dependencies),
-https://gotipe.com/docs/resources/licensing.md and each package's `package.json`.
+See the [installation guide](https://gotipe.com/docs/getting-started/installation.md)
+for peers and the [v0.1.9 licensing guide](https://github.com/veniameen/gotipe/blob/v0.1.9/docs-site/resources/licensing.md)
+for the MIT transition. If a catalog shows older terms, check the installed package's
+`package.json` and `LICENSE` together. The repository tag and individual package
+versions can differ.
 
 ## Published packages
 

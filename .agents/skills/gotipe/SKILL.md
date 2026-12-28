@@ -16,7 +16,8 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 ## Workflow
 
 To [check a task or replay an edit in a local Markdown file](#check-your-own-markdown-plan),
-use the plan checker. For two independent edits to the same original,
+use the plan checker. If a build ran after the edit, [verify the file it wrote](#check-a-rebuilt-file).
+For two independent edits to the same original,
 [check both drafts](#check-two-markdown-drafts). You can explain the command without opening
 the project. For an app integration, follow the steps below.
 
@@ -275,7 +276,7 @@ survived reopening with the newer header in memory. All files stay untouched.
 Confirm the edit still makes sense with the new metadata. For any save, the
 host must check the revision as part of the write and stop if it changed.
 
-For an edit, require all three passes (original save, edit, reopened save).
+For an in-memory edit, require all three passes (original save, edit, reopened save).
 `PASS open and save` alone says nothing about the edit. On REVIEW, give the first unexpected
 location if requested and available. On SKIP, share the hint and leave the requested edit
 unverified. A different paragraph or a save without edits tests a different operation.
@@ -286,6 +287,28 @@ the [public feedback thread](https://github.com/veniameen/gotipe/issues/2). They
 or their own file and what survived reopening or where they stopped. Leave
 posting to them. Do not include file contents, names, paths, logs or credentials.
 For security issues use [private reporting](https://github.com/veniameen/gotipe/security/advisories/new).
+
+### Check a rebuilt file
+
+For a one-word replacement in a plain paragraph, keep the original, approved draft
+and output from the build in three separate files. Use the verified offline checker
+above. If the files are private, give the developer the command with placeholders.
+They can run it locally without sending any of the files.
+
+```sh
+node scripts/check-plan.mjs "../ORIGINAL.md" --expect "../DRAFT.md" --one-word --saved "../BUILD.md" --summary
+```
+
+Read both output streams. Require all three replay passes **and** `PASS saved file`
+before saying the build matches the draft. A single substitution of the wrong word
+can pass. Check which word changed in the local diff.
+
+In the [three-file example](https://veniameen.github.io/gotipe-react-markdown-example/#check-a-rebuild),
+the draft moves a deadline to Monday. The build also advances a timestamp by one second.
+`REVIEW saved file` (exit 1) flags the header difference. If the draft already contains
+both changes, expect `SKIP edit` (exit 2). Keep the original and report which step stopped.
+Without the output file, leave the build unverified. Use `--latest` only for a newer
+input revision. It cannot verify the output on disk.
 
 ## Minimal ready React editor
 
