@@ -1,5 +1,5 @@
 import { chromium, expect } from "@playwright/test";
-import { header, note } from "./markdown-file.mjs";
+import { header, note, reminder, tasks } from "./markdown-file.mjs";
 
 const TYPED = " Typed by the starter check.";
 /**
@@ -68,7 +68,13 @@ export async function checkMarkdownFilePage(url, { channel } = {}) {
     const content = page.getByRole("textbox", { name: "Markdown file", exact: true });
     await content.waitFor({ timeout: 60_000 });
     const saved = page.locator("pre[data-saved]");
-    const files = { "a.md": note, "blank.md": "", "header.md": header };
+    const files = {
+      "a.md": note,
+      "blank.md": "",
+      "header.md": header,
+      "reminder.md": reminder,
+      "tasks.md": tasks,
+    };
     const checkSaved = () => expect(saved).toHaveJSProperty("textContent", JSON.stringify(files));
     const open = async (name) => {
       await page.getByRole("button", { name, exact: true }).click();
@@ -125,6 +131,41 @@ export async function checkMarkdownFilePage(url, { channel } = {}) {
       await content.getByText("First", { exact: true }).waitFor();
       await checkSaved();
     }
+
+    // Replacing a word must keep the emphasis and trailing space in that same paragraph.
+    await open("Reminder");
+    await content.getByText("Send", { exact: true }).click();
+    await page.keyboard.press("Home");
+    for (const _ of "Send ") await page.keyboard.press("ArrowRight");
+    for (const _ of "Friday") await page.keyboard.press("Shift+ArrowRight");
+    expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("Friday");
+    await page.keyboard.insertText("Sunday");
+    files["reminder.md"] = reminder.replace("Friday", "Sunday");
+    await checkSaved();
+    await page.keyboard.press("ControlOrMeta+z");
+    files["reminder.md"] = reminder;
+    await checkSaved();
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    files["reminder.md"] = reminder.replace("Friday", "Sunday");
+    await checkSaved();
+
+    // Only the second marker changes. Both tasks have the same visible label.
+    await open("Tasks");
+    const boxes = content.getByRole("checkbox");
+    await expect(content.getByText("Publish", { exact: true })).toHaveCount(2);
+    await expect(boxes).toHaveCount(2);
+    await expect(boxes.first()).toBeChecked();
+    await expect(boxes.nth(1)).not.toBeChecked();
+    await boxes.nth(1).click();
+    files["tasks.md"] = tasks.replace("[ ]", "[x]");
+    await checkSaved();
+    await open("Reminder");
+    await expect(content).toContainText("Send Sunday.");
+    await checkSaved();
+    await open("Tasks");
+    await expect(boxes.first()).toBeChecked();
+    await expect(boxes.nth(1)).toBeChecked();
+    await checkSaved();
   });
 }
 

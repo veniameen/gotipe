@@ -65,6 +65,18 @@ For the YAML note, compare the entire string after undo with the original.
 Redo the edit, wait for the write and reopen the note. If the callback had the
 right text but the word is gone, check the saved file below.
 
+## Check one edit inside a formatted paragraph
+
+Use the Markdown source `__Send__ Friday. ` with a space after the period.
+Replace **Friday** with **Sunday** in the editor. Check that `onSave` receives
+`__Send__ Sunday. ` with the original underscores and trailing space. When
+two tasks share a label, tick the second one and check which line changed.
+
+The component tries a single replacement at the source position of the edited
+word or checkbox. It keeps that spelling only if parsing the result reproduces
+the whole document, including nested block IDs, marks and attributes. Edits
+that cross formatting boundaries can still rewrite the surrounding block.
+
 ## Undo changes the Markdown spelling
 
 Open a disposable note containing `Plan __today__` with no final newline.

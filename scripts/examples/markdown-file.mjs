@@ -36,6 +36,9 @@ export const note = "---\r\ntitle: Alpha\r\n---\r\n\r\n__Keep this__\r\n\r\nDraf
 
 export const header = "---\r\ntitle: Empty\r\n---\r\n\r\n";
 
+export const reminder = "__Send__ Friday. \r\n";
+export const tasks = "*   [X] __Publish__  \r\n*   [ ] __Publish__  \r\n";
+
 /** JSON escapes CRLF so browser text normalization cannot hide a change on save. */
 export const markdownPage = `"use client";
 
@@ -47,6 +50,8 @@ export default function Home() {
     "a.md": ${JSON.stringify(note)},
     "blank.md": "",
     "header.md": ${JSON.stringify(header)},
+    "reminder.md": ${JSON.stringify(reminder)},
+    "tasks.md": ${JSON.stringify(tasks)},
   });
   const [active, setActive] = useState<keyof typeof files>("a.md");
   const [writes, setWrites] = useState(0);
@@ -55,6 +60,8 @@ export default function Home() {
       <button type="button" onClick={() => setActive("a.md")}>Note</button>
       <button type="button" onClick={() => setActive("blank.md")}>Blank</button>
       <button type="button" onClick={() => setActive("header.md")}>Header</button>
+      <button type="button" onClick={() => setActive("reminder.md")}>Reminder</button>
+      <button type="button" onClick={() => setActive("tasks.md")}>Tasks</button>
       <MarkdownFile
         fileId={active}
         source={files[active]}
