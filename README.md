@@ -16,28 +16,40 @@
   <a href="https://gotipe.com/docs/resources/changelog/">Changelog</a>
 </p>
 
-[Try the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown).
-Check **Cut the release note**. Only `[ ]` should change to `[x]` in **Markdown**.
-On a phone, use the **Document** and **Markdown** tabs to switch panes.
+[Try the editor with a sample](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown).
+Tick **Cut the release note** and watch `[ ]` become `[x]` in **Markdown**.
 
-**Editing your own Markdown file?** [Get the offline editor](https://veniameen.github.io/gotipe-vue-headless-example/#offline) as a single HTML file
-([HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256)). The [Vue source ZIP](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
-([ZIP checksum](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)) contains the same editor.
+[Watch a 16-second demo](#how-gotipe-preserves-markdown) ·
+[Edit together](#edit-together-in-react) ·
+[Add GoTipe to React](#get-started)
 
-1. Open the saved `Open.html` in a desktop browser. Choose a trusted UTF-8 `.md`
-   file up to 1 MiB. It opens in the `plan.md` tab, whatever its original name.
-2. Tick one task. If your file has no tasks, change one word instead.
-   Press **Ctrl+S** (**⌘S** on Mac) and save a separate copy.
-3. In the same tab, select the downloaded `plan-copy.md` with the file picker.
-   **Copy matches** means the file matches your draft at download. For a single
-   tick, look for **One byte changed** and check the line number against the
-   task you meant to tick. For a word edit, check the whole line.
+## Edit your own Markdown file
 
-Reload the tab to open another file. Reloading discards unsaved edits.
+1. [Open the download page](https://veniameen.github.io/gotipe-vue-headless-example/#offline).
+   Click **Download the offline Markdown editor (one HTML file)**.
+   You can disconnect now.
+2. Open the downloaded `Open.html` in a desktop browser. Under **Edit a Markdown copy**,
+   choose a trusted UTF-8 `.md` file up to 1 MiB. It opens as `plan.md`.
+   Your original stays on disk.
+3. Tick one task or change one word. Press **Ctrl+S** (**⌘S** on Mac) to save a
+   separate copy. Keep the tab open.
+4. Use the same file picker to select the copy you just saved (`plan-copy.md`).
+   **Copy matches** means it matches the draft at download. For a checkbox,
+   look for **One byte changed** and check the line number against the task
+   you meant to tick. For a word edit, check the whole line.
 
-**Tried your own file?** [Reply in the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
-with what changed after reopening or where you got stuck. One sentence is enough.
-Replies are public. Leave out document text, file names and paths.
+To open another file, reload the tab. Reloading discards unsaved edits.
+
+**Did the right line change?** [Reply on GitHub](https://github.com/veniameen/gotipe/issues/2)
+or [Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+A sentence about what worked or where you got stuck is enough. Replies are public.
+Leave out file names, paths, private text and credentials.
+
+[HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256) ·
+[Vue source ZIP with the same editor](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip) ·
+[ZIP checksum](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)
+
+## Edit together in React
 
 [Try collaborative editing in React](https://gotipe.com/examples/react-collaboration/).
 Two editors share a note in one tab. As Alice, type a space and `at six` after `doors open`.
@@ -45,33 +57,17 @@ As Bob, type `Main` and a space at the start. Click back in Alice’s editor and
 **Ctrl+Z** (**⌘Z** on Mac). Both editors should now read `Main doors open`.
 [Run the MIT example locally](https://gotipe.com/docs/collaboration/provider/#sync-two-react-editors-without-a-server).
 
-**Try a sentence in the web demo.** Once you see **Synced**, replace the text in
+## Try a sample in your browser
+
+[Open the web demo](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#try-markdown).
+On a phone, switch between the **Document** and **Markdown** tabs to see both views.
+
+To try a sentence, wait for **Synced**, then replace the text in
 **Markdown** with a short, non-sensitive sentence. Change a word in **Document**.
 Look for **1 rewritten**, then undo to get back to **0**. Redo and copy the Markdown
-to keep the edit. Prefer a terminal? [Check the diff with Node.js](#check-your-file-offline).
+to keep the edit.
 
-**Did an agent change the file while you were editing?** Keep the original, your draft
-and the latest copy from disk. Compare each copy with the original.
-
-- **The agent changed only the YAML header.** Use `--latest` with the Markdown checker
-  below to replay your edit on the new header.
-- **Each copy changed a different paragraph.** [Check both edits offline](https://gotipe.com/docs/collaboration/overview/#merge-two-markdown-drafts-offline)
-  with `--merge` and Node.js 24. Each edit must fit in one plain, single-line paragraph.
-
-If the agent changed both the header and the body, review the differences locally.
-
-**What needs to survive an edit?** [Ask on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
-or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
-We can suggest a check before you install GoTipe. One sentence is enough.
-
-> Can I tick a task in an AI-generated plan without changing the YAML header?
-
-If you’ve tried it, say whether you used a sample or your own file and what
-changed after reopening. Both replies are public. Leave out file names, paths,
-private text and credentials.
-
-**Try a four-line plan.** Copy these lines, then [open the editor](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#try-markdown).
-In **Markdown**, select all the sample text and paste.
+**Try a four-line plan.** In **Markdown**, select all the sample text and paste this plan.
 
 ```md
 Ship Friday.
@@ -83,6 +79,23 @@ Ship Friday.
 In **Document**, change `Friday` to `Monday`. Look for **1 rewritten**.
 Check **Markdown** again. The link, both checkboxes and the stars around
 `0042` should still be there. Undo in **Document** to get back to zero.
+
+## Check an agent’s edit
+
+[Check the diff with Node.js](#check-your-file-offline) if an agent edited a copy of your plan.
+If the file changed on disk while you were editing, keep all three versions.
+Compare your draft and the latest copy from disk with the original.
+
+- **The agent changed only the YAML header.** Use `--latest` with the Markdown checker
+  below to replay your edit on the new header.
+- **Each copy changed a different paragraph.** [Check both edits offline](https://gotipe.com/docs/collaboration/overview/#merge-two-markdown-drafts-offline)
+  with `--merge` and Node.js 24. Each edit must fit in one plain, single-line paragraph.
+
+If the agent changed both the header and the body, review the differences locally.
+
+[Ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check)
+if you need to preserve something specific, such as a YAML title.
+The issue is public. Describe the edit without sharing the document.
 
 ## Check your file offline
 
@@ -150,6 +163,11 @@ node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --one-word --su
 Suppose your note says `Ship Friday with Sam.` Changing both the day and the
 name returns `SKIP`. Changing just the name passes even if you meant to change
 the day. Check the diff to confirm which word changed.
+
+**Did the edit survive a rebuild?** If the generator runs again, it can put
+`Friday` back. [Compare the rebuilt file with your approved edit](https://github.com/veniameen/gotipe-react-markdown-example#did-the-edit-survive-a-rebuild)
+using `--saved`. A changed timestamp can trigger a warning even when the
+paragraph still says `Monday`.
 
 **New YAML on disk?** Keep the original header in your draft. Use the latest
 copy from disk as the third file. Only its YAML header may differ from the original.
