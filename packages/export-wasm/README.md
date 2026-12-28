@@ -78,5 +78,11 @@ stable `code` instead of producing an incomplete document. Embedded PNG/JPEG/GIF
 images are decoded with bounded dimensions and memory. URL images require an explicit
 `resolveImage` host callback in PDF/DOCX options; the renderer itself never fetches
 them. Absolute web and mail addresses become links; relative file paths stay text.
-The format guides cover links within a document. Font and dependency licenses ship in
-`licenses/` and `THIRD_PARTY_NOTICES.md`.
+The format guides cover links within a document.
+
+## License
+
+GoTipe's renderer is free for personal and commercial use under the
+[MIT license](https://github.com/veniameen/gotipe/blob/main/packages/export-wasm/LICENSE).
+The bundled fonts and dependencies keep their own licenses. The package includes
+`licenses/` and [THIRD_PARTY_NOTICES.md](https://github.com/veniameen/gotipe/blob/main/packages/export-wasm/THIRD_PARTY_NOTICES.md).

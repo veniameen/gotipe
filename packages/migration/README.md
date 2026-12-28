@@ -112,3 +112,8 @@ The checked-in fixtures follow the public serialized contracts documented by
 and [Slate's node model](https://docs.slatejs.org/concepts/02-nodes).
 Slate permits application-defined schemas; the built-in names are conventions,
 not a claim that every custom Slate application shares one schema.
+
+## License
+
+The GoTipe converter is free for personal and commercial use under the
+[MIT license](https://github.com/veniameen/gotipe/blob/main/packages/migration/LICENSE).
