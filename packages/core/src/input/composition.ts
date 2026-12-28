@@ -31,7 +31,11 @@ export interface CompositionPort {
   getBlock(id: string): ComposingBlock | null;
   getDocument(): Document;
   restoreSelection(): void;
-  getMarks(id: string, offset: number): { type: string; attrs: Record<string, unknown> }[];
+  getMarks(
+    id: string,
+    offset: number,
+    inherit: boolean,
+  ): { type: string; attrs: Record<string, unknown> }[];
   commit(steps: unknown[], caret: Position): void;
   reportError(error: GoTipeError): void;
 }
@@ -76,6 +80,23 @@ export function compositionChange(
   return { from: prefix, to: model.length - suffix, text: dom.slice(prefix, dom.length - suffix) };
 }
 
+/**
+ * Firefox can turn a space next to a replaced selection into an NBSP. Keep the
+ * original boundaries only when the DOM confirms the exact committed text and
+ * all other characters. Never normalize spaces inside the composition.
+ */
+function confirmsReplacement(model: string, dom: string, from: number, to: number, text: string) {
+  if (from === to || !text || !dom.startsWith(text, from)) return false;
+  const before = model.slice(0, from);
+  const after = model.slice(to);
+  const left = dom.slice(0, from);
+  const right = dom.slice(from + text.length);
+  return (
+    (before === left || before.replace(/ $/, "\u00a0") === left) &&
+    (after === right || after.replace(/^ /, "\u00a0") === right)
+  );
+}
+
 /** Native IME owns the DOM between start/end; one transaction owns its final change. */
 export function installComposition(
   element: HTMLElement,
@@ -86,6 +107,10 @@ export function installComposition(
   interrupt(reason: string): void;
   deferPresentation(key: string, apply: () => void): boolean;
 } {
+  const blockElement = (id: string) =>
+    Array.from(element.querySelectorAll("[data-block-id]")).find(
+      (node) => node.getAttribute("data-block-id") === id,
+    );
   let active: {
     blockId: string;
     selection: Selection;
@@ -175,7 +200,7 @@ export function installComposition(
                   {
                     text: event.data,
                     marks: port
-                      .getMarks(start.blockId, start.offset)
+                      .getMarks(start.blockId, start.offset, false)
                       .map((mark) => ({ type: mark.type, attrs: cloneAttributes(mark.attrs) })),
                   },
                 ],
@@ -197,46 +222,33 @@ export function installComposition(
           }
           return;
         }
-        const blockElement = Array.from(element.querySelectorAll("[data-block-id]")).find(
-          (node) => node.getAttribute("data-block-id") === blockId,
-        );
+        const target = blockElement(blockId);
         const block = port.getBlock(blockId);
-        if (!blockElement || !block) return;
+        if (!target || !block) return;
         const model = Array.isArray(block.content)
           ? block.content.map((span) => span.text).join("")
           : (block.content ?? "");
-        let change = compositionChange(model, ownText(blockElement, blockId));
+        const dom = ownText(target, blockId);
         snapshot.restoreDOM();
-        // The browser composed where its caret was, maybe inside an inline atom. The model
-        // caret was moved off the atom at compositionstart: the text goes there instead.
+        const from = Math.min(selection.anchor.offset, selection.head.offset);
+        const to = Math.max(selection.anchor.offset, selection.head.offset);
+        let change = compositionChange(model, dom);
+        const unchanged = !change.text && change.from === change.to;
+        if (unchanged && !event.data) {
+          port.restoreSelection();
+          return;
+        }
+        // The model selection is already outside atomic marks at compositionstart.
         const atoms = Array.isArray(block.content)
           ? viewAtoms(block.content.map((span) => ({ text: span.text, marks: span.marks ?? [] })))
           : [];
         if (
-          (change.text || change.from !== change.to) &&
-          (atomAt(atoms, change.from) || atomAt(atoms, change.to)) &&
-          selection.anchor.blockId === blockId &&
-          selection.head.blockId === blockId
-        )
-          change = {
-            from: Math.min(selection.anchor.offset, selection.head.offset),
-            to: Math.max(selection.anchor.offset, selection.head.offset),
-            text: event.data || change.text,
-          };
-        if (!change.text && change.from === change.to) {
-          if (
-            !event.data ||
-            selection.anchor.blockId !== blockId ||
-            selection.head.blockId !== blockId
-          ) {
-            port.restoreSelection();
-            return;
-          }
-          change = {
-            from: Math.min(selection.anchor.offset, selection.head.offset),
-            to: Math.max(selection.anchor.offset, selection.head.offset),
-            text: event.data,
-          };
+          unchanged ||
+          atomAt(atoms, change.from) ||
+          atomAt(atoms, change.to) ||
+          confirmsReplacement(model, dom, from, to, event.data)
+        ) {
+          change = { from, to, text: event.data || change.text };
         }
         const steps: unknown[] = [];
         if (change.to > change.from)
@@ -246,13 +258,14 @@ export function installComposition(
             from: change.from,
             to: change.to,
           });
+        // Use the first selected character’s marks for a replacement, like ordinary typing.
         if (change.text)
           steps.push({
             type: "insertText",
             blockId,
             offset: change.from,
             text: change.text,
-            marks: port.getMarks(blockId, change.from),
+            marks: port.getMarks(blockId, change.from, from === to || change.from === change.to),
           });
         if (!steps.length) return;
         try {
@@ -299,9 +312,7 @@ export function installComposition(
             ? content
             : (content ?? []).map((span) => span.text).join("");
         };
-        const block = Array.from(element.querySelectorAll("[data-block-id]")).find(
-          (node) => node.getAttribute("data-block-id") === start.blockId,
-        );
+        const block = blockElement(start.blockId);
         const dom = block ? ownText(block, start.blockId) : "";
         if (start.blockId === end.blockId)
           text = compositionChange(blockText(start.blockId), dom).text;

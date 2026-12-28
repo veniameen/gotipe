@@ -27,9 +27,9 @@ const initial: Document = {
   version: 1,
   blocks: [paragraph("a", "Before"), paragraph("b", "After"), paragraph("tail", "Tail")],
 };
-async function fixture(engine: "js" | "wasm", crossBlock = false) {
+async function fixture(engine: "js" | "wasm", crossBlock = false, content = initial) {
   const editor = await createEditorWithLoader(
-    { engine, extensions: [], content: initial },
+    { engine, extensions: [], content },
     async () => wasm,
   );
   editors.push(editor);
@@ -258,4 +258,84 @@ it("restores renderer ownership before a real CRDT update and preserves the peer
   expect(f.editor.getJSON()).toEqual(current);
   expect(f.root.textContent).toBe("REMOTEBeforeAfterTail");
   expect(f.errors[0]?.details).toMatchObject({ reason: "receiveCollaborationUpdate", text: "Ж😀" });
+});
+
+describe.each(["js", "wasm"] as const)("%s native replacement of selected text", (engine) => {
+  const bold = [{ type: "bold", attrs: {} }];
+  const marked = (text: string) => ({ text, marks: bold });
+  const plain = (text: string) => ({ text, marks: [] });
+  const composed = "Текст 😀 e\u0301";
+  it.each([
+    {
+      label: "a leading space next to bold",
+      spans: [marked("Send"), plain(" Friday.")],
+      anchor: 5,
+      head: 11,
+      dom: `Send\u00a0${composed}.`,
+      result: [marked("Send"), plain(` ${composed}.`)],
+    },
+    {
+      label: "a trailing space after a backwards selection",
+      spans: [marked("Friday"), plain(" before")],
+      anchor: 6,
+      head: 0,
+      dom: `${composed}\u00a0before`,
+      result: [marked(composed), plain(" before")],
+    },
+    {
+      label: "a marked selection with untouched surrounding text",
+      spans: [plain("Due "), marked("Friday"), plain(".")],
+      anchor: 4,
+      head: 10,
+      dom: `Due ${composed}.`,
+      result: [plain("Due "), marked(composed), plain(".")],
+    },
+    {
+      label: "a deliberate nonbreaking space within the committed text",
+      spans: [plain("Due Friday")],
+      anchor: 4,
+      head: 10,
+      inserted: "next\u00a0week",
+      dom: "Due\u00a0next\u00a0week",
+      result: [plain("Due next\u00a0week")],
+    },
+    {
+      label: "a wider native edit when it includes punctuation outside the selection",
+      spans: [plain("Due Friday.")],
+      anchor: 4,
+      head: 10,
+      inserted: "Monday",
+      dom: "Due Monday!",
+      result: [plain("Due Monday!")],
+      caret: 11,
+    },
+  ])(
+    "preserves $label",
+    async ({ spans, anchor, head, dom, result, inserted = composed, caret }) => {
+      const doc = { version: 1, blocks: [{ ...paragraph("a", ""), content: spans }] };
+      const f = await fixture(engine, false, doc);
+      f.editor.setSelection({
+        anchor: { blockId: "a", offset: anchor },
+        head: { blockId: "a", offset: head },
+      });
+      f.editor.focus();
+      f.root.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
+      f.root.dispatchEvent(
+        new CompositionEvent("compositionupdate", { bubbles: true, data: inserted }),
+      );
+      f.root.firstChild!.textContent = dom;
+      f.root.dispatchEvent(
+        new CompositionEvent("compositionend", { bubbles: true, data: inserted }),
+      );
+      expect(f.errors).toEqual([]);
+      expect(f.editor.getJSON().blocks[0]?.content).toEqual(result);
+      expect(f.editor.getViewState().selection.head.offset).toBe(
+        caret ?? Math.min(anchor, head) + inserted.length,
+      );
+      expect(f.editor.undo()).toBe(true);
+      expect(f.editor.getJSON()).toEqual(doc);
+      expect(f.editor.redo()).toBe(true);
+      expect(f.editor.getJSON().blocks[0]?.content).toEqual(result);
+    },
+  );
 });

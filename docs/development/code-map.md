@@ -208,8 +208,10 @@ writers share JavaScript attribute conversions in `markup/js.rs` and URL and col
 checks in `markup/safety.rs`. Markdown uses these for inline markup and merged cells
 even when the HTML renderer and its sanitizer are disabled.
 
-Native IME: `core/src/input/composition.ts` plans one input transaction, with its own undo
-step; it does not continue the typing step;
+`core/src/input/composition.ts` plans one transaction for native IME input. For a selected range,
+it verifies the committed text against the surrounding DOM before retaining the original boundary
+spaces. The replacement uses the first selected character's marks. A caret can inherit marks from
+the character on its left. The typing group uses the composition start time.
 `composition-dom.ts` temporarily preserves the identity of the affected DOM nodes until the document
 is handed back to the renderer. A browser's DOM rebuild is not the document model.
 `composition-interruption.ts` owns recoverable `COMPOSITION_CONFLICT` and suppression of

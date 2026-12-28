@@ -135,8 +135,8 @@ export function mountSurface(element: HTMLElement, signal: AbortSignal, port: Mo
     getBlock: (id) => findBlockInTree(port.getViewState().blocks, id),
     getDocument: () => port.getDocument(),
     restoreSelection: scheduleSelectionRestore,
-    getMarks: (id, offset) =>
-      port.storedMarks ?? getMarksAt(port.getViewState().blocks, id, offset),
+    getMarks: (id, offset, inherit) =>
+      port.storedMarks ?? getMarksAt(port.getViewState().blocks, id, offset, inherit),
     commit: (steps, caret) => {
       inputHandledByWasm = true;
       // A composition goes on with the typing step from its start (D-131).
