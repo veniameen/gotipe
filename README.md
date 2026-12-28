@@ -480,7 +480,9 @@ You can ship it in a paid product or a closed-source app without a GoTipe licens
 limit or revenue threshold. Include the copyright and permission notice with copies or
 substantial portions of the software.
 
-**Upgrading an existing project?** Use version **0.1.7 or later** of each UI package you
-use (`@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui`). Check your lockfile.
-Earlier releases of those packages carry their original licenses. Third-party dependencies,
-fonts and compiler assets retain their own [licenses and notices](https://gotipe.com/docs/resources/licensing/).
+**Upgrading an existing project?** The first MIT versions of `@gotipe/block-editor`,
+`@gotipe/theme` and `@gotipe/ai-ui` are **0.1.7**. Earlier versions retain their original
+licenses. [Check the versions and license in your app](https://github.com/veniameen/gotipe/blob/main/docs-site/resources/licensing.md#check-an-existing-installation).
+
+Third-party dependencies, fonts and compiler assets retain their own
+[licenses and notices](https://github.com/veniameen/gotipe/blob/main/docs-site/resources/licensing.md#third-party-notices).
