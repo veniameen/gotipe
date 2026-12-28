@@ -24,11 +24,16 @@ On a phone, use the **Document** and **Markdown** tabs to switch panes.
 ([HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256)). The [Vue source ZIP](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
 ([ZIP checksum](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)) contains the same editor.
 
-Open the saved `Open.html` in a desktop browser. Choose a trusted UTF-8 `.md` file
-up to 1 MiB and change a word in `plan.md`. Press **Ctrl+S** (**⌘S** on Mac).
-Use the same file picker to select `plan-copy.md`. **Copy matches** means the
-file matches your draft at download. Check which line changed. Reload the tab
-to open another file. Reloading discards unsaved edits.
+1. Open the saved `Open.html` in a desktop browser. Choose a trusted UTF-8 `.md`
+   file up to 1 MiB. It opens in the `plan.md` tab, whatever its original name.
+2. Tick one task. If your file has no tasks, change one word instead.
+   Press **Ctrl+S** (**⌘S** on Mac) and save a separate copy.
+3. In the same tab, select the downloaded `plan-copy.md` with the file picker.
+   **Copy matches** means the file matches your draft at download. For a single
+   tick, look for **One byte changed** and check the line number against the
+   task you meant to tick. For a word edit, check the whole line.
+
+Reload the tab to open another file. Reloading discards unsaved edits.
 
 **Tried your own file?** [Reply in the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
 with what changed after reopening or where you got stuck. One sentence is enough.
