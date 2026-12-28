@@ -377,16 +377,23 @@ npm run dev
 Open the local URL printed by the dev server. Type `/` on an empty line in the
 editor to open the block menu.
 
-In a project that uses shadcn/ui, this command installs the packages and writes
-`editor.tsx` in the directory that `aliases.components` selects in `components.json`.
-Import the named export `Editor` from the path shown by the CLI.
+In an existing React TypeScript project with shadcn/ui, inspect the ready
+editor on GitHub and preview where the CLI would write `editor.tsx`.
+The destination depends on `aliases.components` in `components.json`.
 
 ```sh
-npx shadcn@latest add @gotipe/block-editor
+npx shadcn@4.24.1 view veniameen/gotipe/block-editor
+npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run
 ```
 
-The same item is served at `https://gotipe.com/r/block-editor.json`, an address older versions of
-the shadcn CLI install from too; `https://gotipe.com/r/registry.json` lists the items.
+For a new file, repeat the second command without `--dry-run` to install the
+packages and add the component. If the file exists, substitute `--diff` for
+`--dry-run` and merge the changes locally. Import the named export `Editor`
+from the path shown by the CLI. Use `onChange(editor)` to read `editor.getMarkdown()`.
+
+The [website registry](https://gotipe.com/r/registry.json) also lists
+`@gotipe/block-editor`. If a cached description differs, check the version
+in your lockfile and the [license in that package](/docs/resources/licensing#check-an-existing-installation).
 
 The starters and the component are in
 [examples](https://github.com/veniameen/gotipe/tree/main/examples) of the repository.

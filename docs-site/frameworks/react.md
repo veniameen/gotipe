@@ -679,6 +679,26 @@ If you see **REVIEW**, check the first difference before accepting the save.
 A checked box can look right even when another line has changed. **SKIP** means
 the edit is still unverified. You can add `--summary` here too.
 
+**Did the build change anything else?** The draft moves a deadline from Friday
+to Monday. The rebuilt page still says Monday. Compare the two checks in the
+[offline example](https://veniameen.github.io/gotipe-react-markdown-example/#check-a-rebuild)
+from the extracted folder.
+
+```sh
+node scripts/check-plan.mjs samples/BEFORE.md --expect samples/DRAFT.md --one-word --summary
+node scripts/check-plan.mjs samples/BEFORE.md --expect samples/DRAFT.md --one-word --saved samples/BUILD.md --summary
+```
+
+The first command passes. The second reports `REVIEW saved file` on stderr
+and exits with code 1. The build advanced a timestamp in the YAML header by
+one second. Leave the original alone and inspect the build step that wrote it.
+
+To check your own work, use three distinct files in the same order. Look for
+four passes, including `PASS saved file`. The checker reads the copies without
+writing to them. A change to the wrong word can pass too, so inspect the diff.
+If you only have the original and draft, the first command verifies the replay
+in memory. You still need the output to check the build.
+
 **Did an agent change the meeting time?** In the ZIP, you changed “Update the
 schedule” to “Confirm the schedule”. An agent moved the meeting from 16:30 to
 17:00 in the YAML front matter and added a status. Try the three copies together.
