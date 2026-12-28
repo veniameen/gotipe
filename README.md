@@ -165,10 +165,10 @@ Suppose your note says `Ship Friday with Sam.` Changing both the day and the
 name returns `SKIP`. Changing just the name passes even if you meant to change
 the day. Check the diff to confirm which word changed.
 
-**Did the edit survive a rebuild?** If the generator runs again, it can put
-`Friday` back. [Compare the rebuilt file with your approved edit](https://github.com/veniameen/gotipe-react-markdown-example#did-the-edit-survive-a-rebuild)
-using `--saved`. A changed timestamp can trigger a warning even when the
-paragraph still says `Monday`.
+**Did the edit survive a rebuild?** The paragraph still says `Monday`, but the
+generator moved the YAML timestamp forward by one second. The draft passes.
+Adding `--saved` flags the extra change in the rebuilt file.
+[Try both checks on the same three files](https://veniameen.github.io/gotipe-react-markdown-example/#check-a-rebuild).
 
 **New YAML on disk?** Keep the original header in your draft. Use the latest
 copy from disk as the third file. Only its YAML header may differ from the original.
@@ -192,8 +192,10 @@ The first `PASS` only checks the unchanged file. Read the next line, too.
 - **Three `PASS` lines** mean the edit matched byte for byte, even after reopening.
 - **`REVIEW`** means the editor declined the edit or the saved bytes differed
   from what you expected. Keep the original. If the checker reports a difference,
-  rerun without `--summary` to find the first affected line. For example,
-  `--toggle 2` on `samples/INDENTED.md` also changes the indentation on line 1.
+  rerun without `--summary` to find the first affected line. With
+  `@gotipe/markdown` 0.1.4, `--toggle 2` on `samples/INDENTED.md` preserves
+  both bullets’ indentation. A list with a reference link such as `[Ship][ref]`
+  and a separate `[ref]: guide.md` definition can still change indentation.
 - **`SKIP`** means the edit is unverified. If the checker suggests a line,
   confirm it’s the one you meant before trying again.
 
