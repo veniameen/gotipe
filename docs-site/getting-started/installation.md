@@ -339,11 +339,15 @@ The issue is public. Omit file names, paths, document text and terminal output.
 
 ## Starter projects
 
-Both starters use published GoTipe packages. [Download the Vite and React project (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip)
-or [the Next.js App Router project (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip). Extract one archive,
+Both starters use published GoTipe packages. [Download the Vite and React project (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip)
+or [the Next.js App Router project (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip). Extract one archive,
 open the folder containing `package.json` and run `npm install`, then `npm run dev`.
 Change the welcome text in `src/editor.tsx` for Vite or `components/editor.tsx` for Next.js
 and reload the page. The starter, UI and theme all use the [MIT License](/docs/resources/licensing).
+
+In the Vite project, run `npm run markdown` instead of `npm run dev` to open your own file.
+Press Ctrl+O (⌘O on Mac), change a word and save a copy with Ctrl+S (⌘S on Mac).
+Reopen the copy to check the edit.
 
 In the Next.js project, [open `/draft` to try autosave](/docs/frameworks/nextjs).
 The welcome editor at `/` still resets on reload.

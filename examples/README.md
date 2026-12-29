@@ -13,12 +13,14 @@ where you are stuck; you do not need to build the GoTipe workspace.
 | [Next.js](nextjs) (App Router) | `npx create-next-app@latest my-editor --example https://github.com/veniameen/gotipe/tree/main/examples/nextjs` | [Edit a draft](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/) or [deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fveniameen%2Fgotipe%2Ftree%2Fmain%2Fexamples%2Fnextjs&project-name=gotipe-editor&repository-name=gotipe-editor) (sign-in required) |
 | [Vite and React](vite-react) | `npx degit veniameen/gotipe/examples/vite-react my-editor` | [Open the live editor](https://gotipe.com/examples/vite-react/) |
 
-You can also download the [Vite app (ZIP)](https://gotipe.com/examples/starters/gotipe-vite-react.zip) or
-[Next.js app (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip). Extract one archive. In the folder
+You can also download the [Vite app (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip)
+([SHA-256](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip.sha256)) or
+[Next.js app (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip)
+([SHA-256](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip.sha256)). Extract one archive. In the folder
 with `package.json`, run `npm install` and then `npm run dev`. The ZIPs include the example
 code and MIT notice. The commands in the table fetch the latest source from GitHub.
 
-In the GitHub Vite starter, run `npm run markdown` after installing the dependencies.
+In the Vite starter, run `npm run markdown` after installing the dependencies.
 [Open your own Markdown file](vite-react#open-a-markdown-file), change a word and reopen the saved copy.
 
 In the Next.js draft, type `1` after **Draft A** and reload the same tab. Look for **Draft A1**.

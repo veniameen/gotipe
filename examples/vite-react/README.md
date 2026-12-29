@@ -13,8 +13,11 @@ Leave out your document text.
 
 ## Start
 
-Start in an empty parent directory. Use the GitHub version for the [file example](#open-a-markdown-file).
-The [website ZIP](https://gotipe.com/examples/starters/gotipe-vite-react.zip) can lag the repository.
+[Download the project (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip) and its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip.sha256).
+Extract the ZIP and run `npm install` in `gotipe-vite-react`. Use `npm run markdown` to
+[open your own file](#open-a-markdown-file) or `npm run dev` for the welcome document.
+
+To get the source directly from GitHub, start in an empty parent directory.
 
 ```bash
 npx degit veniameen/gotipe/examples/vite-react my-editor

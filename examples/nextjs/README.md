@@ -13,7 +13,8 @@ Use sample text only. A draft lives in the tab and can be read by scripts on the
 
 ## Start
 
-[Download the Next.js project (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip) and extract it.
+[Download the Next.js project (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip) and its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip.sha256).
+Extract the ZIP.
 Open the folder containing `package.json`, run `npm install`, then `npm run dev`.
 To change the welcome document, edit `components/editor.tsx` and reload the page.
 

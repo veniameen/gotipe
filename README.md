@@ -255,9 +255,10 @@ Type a few words in a paragraph, then undo the edit. Did the original text come 
 or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
 Both replies are public. Leave out your document text.
 
-To edit your own Markdown file with the ready UI, [run the React starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
-Open a file, change one word and download a copy. The [website ZIP](https://gotipe.com/examples/starters/gotipe-vite-react.zip)
-can lag the GitHub version.
+**Use your own Markdown file locally.** [Download the Vite and React starter](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip)
+([SHA-256](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip.sha256)) or [get the source](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
+Extract the ZIP, open `gotipe-vite-react` and run `npm install` followed by `npm run markdown`.
+Change one word, save a copy and reopen it to check the edit.
 
 [Try autosave in Next.js](https://veniameen.github.io/gotipe-nextjs-editor-example/draft/).
 Type `1` after **Draft A** and reload the same tab. Look for **Draft A1**.
