@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Share a Markdown edit or export result
+    url: https://github.com/veniameen/gotipe/issues/2
+    about: Leave one public comment about what worked or where you got stuck. Omit files and private details.
   - name: Documentation
     url: https://gotipe.com/docs/
     about: Guides, API reference and examples.

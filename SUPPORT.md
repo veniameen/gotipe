@@ -26,13 +26,14 @@ the optional box. It covers one question in that issue 3–7 days after you shar
 
 ## Share a result
 
-For a Markdown plan, [leave a comment on the existing thread](https://github.com/veniameen/gotipe/issues/2)
-or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
-What did you need to preserve, and what happened? Mention whether you tried
-the sample or your own file. Both GitHub and Bluesky replies are public.
-Leave out document text, file names and paths.
+[Comment on the existing GitHub thread](https://github.com/veniameen/gotipe/issues/2)
+about a Markdown edit or a PDF and Word export. For a Markdown plan you can also
+[reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+Mention whether you tried the sample or your own file. Did the edit survive reopening?
+Did both downloads show the revised fee and logo? Replies are public. Leave out
+documents, file names, paths, prices and client details.
 
-- [Your own file or project](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+- [Get help with your own file or project](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
   Tell us what you needed to preserve and what happened when you reopened the file.
 - [Markdown, Tiptap and export examples with sample data](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml).
   Put the example in the title. Tell us what you tried and what happened, even if it worked.

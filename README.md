@@ -222,9 +222,10 @@ The first `PASS` only checks the unchanged file. Read the next line, too.
 - **`SKIP`** means the edit is unverified. If the checker suggests a line,
   confirm it’s the one you meant before trying again.
 
-[Share your Markdown result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check).
-Was it a sample or your own file? What did you need to preserve, and did it
-survive reopening? The issue is public. Omit private text, paths and credentials.
+[Comment on the Markdown thread](https://github.com/veniameen/gotipe/issues/2)
+or [ask for help with a file check](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Markdown%20file%20check).
+Was it a sample or your own file? What survived reopening? Both routes are public.
+Leave out document text, file names, paths and credentials.
 
 ## How GoTipe preserves Markdown
 
@@ -300,8 +301,10 @@ For a script, [export the Markdown and a local logo with Node.js](https://gotipe
 If a reviewer changes a fee in Word, the PDF still shows the old price.
 Apply the agreed change to a Markdown copy and export again. Check the fee in both
 new files and keep the first pair.
-[Did both files work for you?](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export)
-One sentence is enough. Replies are public. Leave out attachments, client details and prices.
+
+Did both files show the revised fee and logo? [Comment on the existing thread](https://github.com/veniameen/gotipe/issues/2)
+or [ask for export help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export).
+Say whether you used the sample or your own draft. Replies are public. Omit files, client details and prices.
 
 [Watch the sample price change in a React editor (14 seconds)](https://gotipe.com/examples/editor-export.mp4).
 The app adds [PDF and Word buttons](https://gotipe.com/docs/conversion/overview/#export-pdf-and-docx-from-a-react-editor)

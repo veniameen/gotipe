@@ -4,6 +4,9 @@ body:
   - type: markdown
     attributes:
       value: |
+        Just sharing how a Markdown edit or export went? [Leave one public comment](https://github.com/veniameen/gotipe/issues/2).
+        Omit documents and private details.
+
         You can ask before installing GoTipe. A title and one sentence about your task are enough.
         This issue is public. Omit private text, file names, paths, credentials and customer data.
         If you include an example, use invented content.

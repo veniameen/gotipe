@@ -4,7 +4,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Used your own file? [Share your result or ask for help with your project](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+        Used your own file? [Leave a public comment about the edit or export](https://github.com/veniameen/gotipe/issues/2)
+        or [ask for help with your project](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 
         Name the example in the title. This report will be public. Use only the sample data.
         Leave out private files, paths, URLs and credentials. For security concerns, use
