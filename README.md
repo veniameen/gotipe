@@ -320,6 +320,10 @@ Compare a 203-character string with the Markdown source, then check the two rows
 The MIT example uses `@gotipe/core/server`. On Node.js 24, run `node render-file.mjs document.json`
 after installing the example's dependencies.
 
+[Check a link after moving from Draft.js to Tiptap](https://github.com/veniameen/gotipe-draftjs-migration-example#when-a-link-crosses-a-line-break).
+A street address spans two lines. Check whether both words and the line break still
+point to the same URL after import. The offline example runs on Node.js 24.
+
 [Merge two offline edits in Rust](https://github.com/veniameen/gotipe-collaboration-restore-example/tree/main/rust).
 Two peers type into the same paragraph. Deliver an update twice and check that each word appears once.
 

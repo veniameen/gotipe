@@ -12,7 +12,9 @@ it on a copy of your data without starting an editor or connecting to a database
 
 ## Start with one saved document
 
-Download the [offline Tiptap audit (ZIP)](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip)
+Use the [Tiptap audit with migration 0.1.2](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/0ea0715d75f4873907841310f2ee863a568b7558/gotipe-tiptap-audit.zip)
+([SHA-256](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/0ea0715d75f4873907841310f2ee863a568b7558/gotipe-tiptap-audit.zip.sha256)) to check documents with marked line breaks.
+You can also download the [site ZIP](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip)
 and compare its [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip.sha256).
 Extract it and open a terminal in the `gotipe-tiptap-audit` folder. With Node.js 24 installed
 you can run both samples offline, without installing npm packages.
@@ -47,7 +49,7 @@ and uses the ProseMirror converter because Tiptap stores documents in that forma
 
 ```sh
 npm init -y
-npm install --save-exact @gotipe/migration@0.1.1 @gotipe/core@0.1.6
+npm install --save-exact @gotipe/migration@0.1.2 @gotipe/core@0.1.7
 ```
 
 Save this fixture as `release-note.json`. The paragraph uses a built-in mark. The heading
