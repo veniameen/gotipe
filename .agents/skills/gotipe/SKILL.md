@@ -312,7 +312,27 @@ For security issues use [private reporting](https://github.com/veniameen/gotipe/
 
 ### Check a rebuilt file
 
-For a one-word replacement in a plain paragraph, keep the original, approved draft
+If the developer specifies the word to change, record that decision **before** editing.
+For example, the first line reads `[03:12] Due __Friday__ at noon.` and the new deadline is
+Monday. Keep `1 Friday Monday` on one line in a separate local UTF-8 file named `CHANGE.txt`.
+Use the original line number, counting from 1 including YAML and blank lines. Match the old
+word exactly once on that line, including case. Never infer the instruction from the draft.
+
+From the extracted checker directory, use separate files for the original, the draft and
+the actual output. Give the developer the command with placeholders for private files.
+
+```sh
+node scripts/check-plan.mjs "../ORIGINAL.md" --expect "../DRAFT.md" --word-plan "../CHANGE.txt" --saved "../BUILD.md" --summary
+```
+
+Look for four passes including `PASS planned word` (possibly with emphasis) and
+`PASS saved file`. A changed name instead of a deadline or an ambiguous old word
+can produce `SKIP edit` (exit 2). A later timestamp in the build alone can produce
+`REVIEW saved file` (exit 1). Read stderr too. Stop and review locally in either case.
+If the build is missing, omit `--saved` and its path. Only the draft can be checked.
+[Try the included files](https://github.com/veniameen/gotipe-react-markdown-example#check-one-word-in-your-draft).
+
+If the task calls for any one-word substitution in a plain paragraph, keep the original, approved draft
 and output from the build in three separate files. Use the verified offline checker
 above. If the files are private, give the developer the command with placeholders.
 They can run it locally without sending any of the files.

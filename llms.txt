@@ -118,7 +118,15 @@ Keep everything else unchanged. On SKIP report the hint and leave the requested 
 Report unexpected differences without sharing file contents or paths. See the [React guide](https://gotipe.com/docs/frameworks/react.md) for eligible lines.
 
 [Check a one-word edit after a rebuild](https://veniameen.github.io/gotipe-react-markdown-example/#check-a-rebuild).
-In the offline checker, use three separate files. The approved draft replaces one word
+To verify a specific replacement, first put the original line number, old word and new word
+in an independent local UTF-8 file. For example, `1 Friday Monday` checks a deadline
+on the first line even in `Due __Friday__ at noon.` Count YAML and blank lines from 1.
+The original word must occur exactly once on that line with matching case.
+`node scripts/check-plan.mjs "../ORIGINAL.md" --expect "../DRAFT.md" --word-plan "../CHANGE.txt" --saved "../BUILD.md" --summary`
+Require four passes including `PASS planned word` and `PASS saved file`.
+On SKIP or REVIEW, stop and check the local diff. Never derive the plan from the draft.
+
+For any single substitution, use three separate files. The approved draft replaces one word
 in a plain paragraph. The build output goes after `--saved`.
 `node scripts/check-plan.mjs "../ORIGINAL.md" --expect "../DRAFT.md" --one-word --saved "../BUILD.md" --summary`
 Three passes cover the draft in memory. Require a fourth, `PASS saved file`, for the output.

@@ -48,6 +48,15 @@ the alias under [Bundlers](#bundlers), for Next.js to build. With `@gotipe/wasm`
 | Existing shadcn/ui app editing Markdown files | [Inspect the item and choose an install method](#headless-react) |
 | Existing shadcn/ui project that wants the ready UI | Preview the GitHub item with `npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run`. Replace `--dry-run` with `--diff` for an existing file or remove it to add a new file. |
 
+For a new project from a ZIP, choose [Vite and React](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip)
+([SHA-256](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-vite-react.zip.sha256)) or
+[Next.js](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip)
+([SHA-256](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip.sha256)).
+Verify the checksum before extracting into a new directory. Use Node.js 24.
+Run `npm install` in the folder containing `package.json`. In `gotipe-vite-react`,
+run `npm run markdown` for the file editor. In `gotipe-nextjs`, run `npm run dev`,
+open `/draft`, append `1` to **Draft A** and reload the tab. Expect **Draft A1**.
+
 The block editor item installs the eight packages of the ready UI and writes
 `editor.tsx` in the configured components directory. The named export `Editor` accepts
 `initialContent` (GoTipe JSON or HTML) and `onChange(editor)`. Its theme follows
@@ -60,7 +69,8 @@ If a registry description differs, check the [locked package versions and licens
 
 [Open the file editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
 to try a local copy without installing packages. For the source, use the [Vite starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
-The website ZIP may predate this command. In an empty parent directory, run
+If an older copy lacks the `markdown` script, use the [Vite ZIP above](#starter-projects-and-shadcnui)
+or fetch the starter in an empty parent directory.
 
 ```sh
 npx degit veniameen/gotipe/examples/vite-react my-editor
