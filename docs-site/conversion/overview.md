@@ -30,6 +30,17 @@ The server column is the native converter and GoTipe Cloud export jobs, describe
 > GoTipe does not import DOCX, PDF or Notion exports, and it does not export to other
 > editors' JSON. A string passed to `setContent` is always parsed as HTML, not Markdown.
 
+## Export a local Markdown file in the browser
+
+[Open the exporter](https://veniameen.github.io/gotipe-node-render-example/). Wait for **Open file** to become
+available. You can now disconnect and choose a trusted UTF-8 Markdown file up to 64 KiB.
+For a [local PNG logo](https://github.com/veniameen/gotipe-node-render-example/tree/main/browser#export-a-local-markdown-file-to-pdf-and-word),
+put `![Logo](./logo.png)` in its own paragraph and select `logo.png` with **Add PNG logo**.
+
+Choose **Create both files**, download the PDF and DOCX, then reopen them. For a
+proposal, check the revised fee and logo in both files. Edits in the tab clear
+the download links and leave the original Markdown file untouched.
+
 ## Convert Markdown to PDF and DOCX in Node.js
 
 Convert your own Markdown file to PDF and an editable Word document (DOCX).

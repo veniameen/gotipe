@@ -215,6 +215,18 @@ export function readmeLinkErrors(links, fileExists) {
   return errors;
 }
 
+const browserExamples = {
+  editor: "https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown",
+  exporter: "https://veniameen.github.io/gotipe-node-render-example/",
+};
+
+/** The starter's default view has no local file commands. Keep the query string. */
+export function browserExampleErrors(links, examples) {
+  return examples
+    .filter((name) => !links.includes(browserExamples[name]))
+    .map((name) => `missing browser ${name} link: ${browserExamples[name]}`);
+}
+
 const agentProjects = {
   vue: "https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip",
   react: "https://gotipe.com/examples/gotipe-react-markdown.zip",

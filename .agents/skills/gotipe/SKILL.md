@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Find checkbox lines in a private Markdown plan and check a task or subtask offline with GoTipe. Export Markdown notes and proposals with a local logo to PDF and editable Word documents (DOCX) in Node.js with GoTipe. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
+description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Find checkbox lines in a private Markdown plan and check a task or subtask offline with GoTipe. Edit a local Markdown file in React or convert it to PDF and editable Word (DOCX) in the browser without installation. Automate exports with a local logo in Node.js. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
 metadata:
   author: gotipe
   version: '1.0'
@@ -14,6 +14,10 @@ collaboration. When saving a Markdown file with its source snapshot, GoTipe reus
 original bytes of unchanged blocks where the surrounding syntax permits.
 
 ## Workflow
+
+For someone who wants to work on a file without installing packages, offer
+[the browser examples](#work-on-a-file-in-the-browser). Leave file selection to
+them. Keep the document, paths and customer details out of the conversation.
 
 To [check a task or replay an edit in a local Markdown file](#check-your-own-markdown-plan),
 use the plan checker. If a build ran after the edit, [verify the file it wrote](#check-a-rebuilt-file).
@@ -60,6 +64,24 @@ the project. For an app integration, follow the steps below.
 A ready UI exists only for React in this release. `@gotipe/block-editor-vue` is private and not
 published: never install it or offer it. For Vue, Svelte and Solid, build controls on the core
 commands, or use the framework-free menus (https://gotipe.com/docs/ui/menus.md).
+
+## Work on a file in the browser
+
+**Edit a plan.** [Open the desktop React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+Press Ctrl+O to open a trusted UTF-8 `.md` file up to 1 MiB. Tick a task and
+press Ctrl+S to download `note-copy.md`. Use ⌘ on Mac. Open the copy with Ctrl+O
+and compare it with the original locally. If an agent moved a date before the
+edit, check both the new date and the task. For a build that rewrites the file,
+[check the final save](#check-a-rebuilt-file).
+
+**Make a PDF and a Word document.** [Open the exporter](https://veniameen.github.io/gotipe-node-render-example/).
+Once **Open file** is enabled, the tab can work offline. Select the saved Markdown
+copy (UTF-8, up to 64 KiB) or choose **Load example**. For a local logo, follow
+[the PNG limits](https://github.com/veniameen/gotipe-node-render-example/tree/main/browser#export-a-local-markdown-file-to-pdf-and-word).
+Choose **Create both files**, download both and reopen them. In the sample,
+change EUR 240 to EUR 250 in Markdown and export again. Check the new fee and
+logo in the PDF and the editable Word table. Editing the DOCX alone leaves the
+PDF unchanged. Save the downloads before closing the tab.
 
 ## Sync two React editors on one page
 

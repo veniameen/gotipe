@@ -19,6 +19,7 @@ import {
   agentIndexErrors,
   agentMarkdownErrors,
   agentProjectErrors,
+  browserExampleErrors,
   context7Errors,
   createSlugger,
   internalTarget,
@@ -172,16 +173,23 @@ if (rootArg < 0) {
   const index = repositoryLinks("llms.txt");
   for (const message of agentIndexErrors(index, pages)) errors.push(`llms.txt: ${message}`);
   const skill = ".agents/skills/gotipe/SKILL.md";
+  const skillLinks = repositoryLinks(skill);
+  const both = ["editor", "exporter"];
+  for (const [name, links, examples] of [
+    ["README.md", readme, both],
+    ["llms.txt", index, both],
+    [skill, skillLinks, both],
+    ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["editor"]],
+    ["conversion/overview", pages.get("conversion/overview")?.links ?? [], ["exporter"]],
+  ]) {
+    for (const message of browserExampleErrors(links, examples)) errors.push(`${name}: ${message}`);
+  }
   for (const [name, links, projects] of [
     ["README.md", readme, ["plan"]],
     ["packages/vue/README.md", repositoryLinks("packages/vue/README.md"), ["vue"]],
     ["frameworks/vue", pages.get("frameworks/vue")?.links ?? [], ["vue"]],
     ["llms.txt", index, ["react", "vue", "autosave", "plan", "export", "collaboration", "drafts"]],
-    [
-      skill,
-      repositoryLinks(skill),
-      ["react", "vue", "autosave", "plan", "export", "collaboration", "drafts"],
-    ],
+    [skill, skillLinks, ["react", "vue", "autosave", "plan", "export", "collaboration", "drafts"]],
     [
       "getting-started/installation",
       pages.get("getting-started/installation")?.links ?? [],

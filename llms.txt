@@ -2,6 +2,13 @@
 
 > GoTipe is a block editor for applications that work with Markdown, rich text or document JSON. It has a TypeScript engine and a Rust/WebAssembly engine. All GoTipe packages in this release are free under MIT, including the React editor, theme and AI controls.
 
+## Work on a local Markdown file without installing packages
+
+- [Open the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown). Press Ctrl+O to select a trusted UTF-8 `.md` file up to 1 MiB. Tick a task, download a copy with Ctrl+S and reopen `note-copy.md`. Use ⌘ on Mac. If an agent updated the deadline, check the date alongside the task.
+- [Convert Markdown to PDF and editable Word (DOCX)](https://veniameen.github.io/gotipe-node-render-example/). Once **Open file** is enabled, the tab works offline. Choose a saved UTF-8 copy up to 64 KiB or **Load example**. Select **Create both files**. Download and reopen both outputs to check the revised fee and logo. The page keeps edits in memory.
+
+Let the developer choose the files locally. Keep document contents and paths out of chat.
+
 ## Edit a Markdown file without reformatting the rest
 
 In an empty directory with Node.js, run `npm init -y` and then `npm install --save-exact @gotipe/markdown@0.1.4`. Save this as `check.mjs` and run `node check.mjs`. The assertion checks the entire string, including the CRLF line endings and the spaces after the list marker.

@@ -6,6 +6,7 @@ import {
   agentIndexErrors,
   agentMarkdownErrors,
   agentProjectErrors,
+  browserExampleErrors,
   context7Errors,
   createSlugger,
   headingSlug,
@@ -207,6 +208,23 @@ describe("links in copies of the repository README", () => {
 
 describe("repository guide for agents", () => {
   const pages = new Set(["frameworks/vue"]);
+
+  it("distinguishes the local file mode from the ordinary editor and the exporter source", () => {
+    const editor = "https://veniameen.github.io/gotipe-react-markdown-example/editor/";
+    const exporter = "https://veniameen.github.io/gotipe-node-render-example/";
+    const both = ["editor", "exporter"];
+    assert.deepEqual(browserExampleErrors([`${editor}?markdown`, exporter], both), []);
+    assert.deepEqual(browserExampleErrors([editor, exporter], both), [
+      `missing browser editor link: ${editor}?markdown`,
+    ]);
+    assert.equal(
+      browserExampleErrors(
+        ["https://github.com/veniameen/gotipe-node-render-example"],
+        ["exporter"],
+      ).length,
+      1,
+    );
+  });
 
   it("keeps the downloadable React example paired with its checksum", () => {
     const zip = "https://gotipe.com/examples/gotipe-react-markdown.zip";

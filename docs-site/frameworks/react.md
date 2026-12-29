@@ -18,7 +18,8 @@ To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-r
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 The editor and theme use the [MIT License](/docs/resources/licensing).
 
-For an existing file, run `npm run markdown` in the installed
+For an existing file, [open the file editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
+or run `npm run markdown` in the installed
 [GitHub Vite starter](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
 Use Ctrl+O (⌘O on Mac) to open a trusted UTF-8 `.md` file up to 1 MiB.
 Edit one word, download a copy with Ctrl+S (⌘S on Mac) and reopen it.

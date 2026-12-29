@@ -48,7 +48,8 @@ between the ready and headless editors based on the controls and styles the app 
 The host supplies any AI provider and infrastructure. Their own charges may apply.
 
 The first MIT versions of `@gotipe/block-editor`, `@gotipe/theme` and `@gotipe/ai-ui`
-are 0.1.7. Earlier releases shipped under different terms. Check the lockfile and the
+are 0.1.7. The [release guide](https://github.com/veniameen/gotipe/blob/v0.1.9/docs-site/resources/licensing.md)
+records the switch. Earlier releases shipped under different terms. Check the lockfile and the
 license shipped with the installed version. To inspect an exact version on npm,
 run `npm view @gotipe/block-editor@0.1.7 license`, substituting the package and
 version you need. Preserve the MIT copyright notice and license text when distributing

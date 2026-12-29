@@ -58,7 +58,8 @@ If a registry description differs, check the [locked package versions and licens
 
 ### Open and save a Markdown file in the ready React editor
 
-Use the [Vite starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
+[Open the file editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
+to try a local copy without installing packages. For the source, use the [Vite starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
 The website ZIP may predate this command. In an empty parent directory, run
 
 ```sh
