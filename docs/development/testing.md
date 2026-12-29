@@ -140,7 +140,8 @@ Chromium: the welcome document shows, typed text lands in it, the `/` menu opens
 class on `<html>` gives the dark palette; a console error or a failed request fails it. The Next.js check also types at `/draft`,
 reloads the tab, undoes a second edit and verifies that a corrupt draft survives a failed read.
 The pinned shadcn CLI builds the registry. Install each item in a separate Next.js starter stripped of GoTipe
-and check the production build. The ready UI uses the default `@/components` alias and the
+and check the production build. Each installed TSX must retain the full notice from
+`LICENSE-MIT` after the client directive. The ready UI uses the default `@/components` alias and the
 same browser checks. The headless file component must land in `@/widgets` with no copy in
 `components/`, build on its own and bring only three direct GoTipe dependencies. Verify
 its callback preserves the YAML header, CRLF and emphasis after typing. Every `@gotipe/*` range of a starter

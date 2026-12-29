@@ -115,4 +115,5 @@ check which revision you passed as `source` when you reopened it.
 Say what you tried in your app and what you saw after reopening. The issue is public.
 Keep file contents, paths and names private.
 
-This example is [MIT licensed](../../LICENSE-MIT).
+This example is [MIT licensed](../../LICENSE-MIT). The component includes the full notice.
+Keep it with the file when copying it into your project.

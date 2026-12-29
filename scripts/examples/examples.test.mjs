@@ -57,6 +57,19 @@ import path from "node:path";
   ]);
 });
 
+test("each standalone shadcn component keeps the MIT notice after its client directive", () => {
+  const root = path.resolve(import.meta.dirname, "../..");
+  const registry = JSON.parse(readFileSync(path.join(root, "registry.json"), "utf8"));
+  const license = readFileSync(path.join(root, "LICENSE-MIT"), "utf8").trimEnd();
+  for (const item of registry.items) {
+    for (const file of item.files) {
+      if (file.type !== "registry:component") continue;
+      const source = readFileSync(path.join(root, file.path), "utf8");
+      assert.ok(source.startsWith(`"use client";\n\n/*!\n${license}\n*/\n`), file.path);
+    }
+  }
+});
+
 test("registry instructions name the installed files without assuming a components alias", () => {
   const file = path.resolve(import.meta.dirname, "../../registry.json");
   const registry = JSON.parse(readFileSync(file, "utf8"));
