@@ -76,6 +76,9 @@ For a quick check, save this line in a Markdown file.
 
 Select just **Friday** and type **Monday**. Reopen the copy in your IDE. Look for
 `[03:12] Due __Monday__ at noon.` with the brackets and double underscores intact.
+In the same tab, undo the edit before opening another file. Save a second copy.
+Compare it with the original. The timestamp and the double underscores around
+`Friday` should match byte for byte.
 
 **Did only the intended word change?** [Reply in the GitHub thread](https://github.com/veniameen/gotipe/issues/2)
 with “Vite”, whether you used a sample or your own file, and what survived reopening.

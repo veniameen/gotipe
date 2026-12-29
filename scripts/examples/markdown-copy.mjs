@@ -5,6 +5,10 @@ const note =
   "\uFEFF---\r\ntitle: Проверка\r\n---\r\n\r\nShip Friday.\r\n\r\n" +
   "- [ ] Read the [guide](./guide.md) 📝\r\n\r\n![Map](https://images.invalid/map.png)\r\n";
 
+const datedNote =
+  "\uFEFF---\r\nid: 0042\r\n---\r\n\r\n[03:12] Due __Friday__ at noon.\r\n\r\n" +
+  "See [Friday](./Friday.md).\r\n";
+
 async function open(page, data, name = "plan.md") {
   const chooser = page.waitForEvent("filechooser", { timeout: 5000 });
   await page.keyboard.press("ControlOrMeta+o");
@@ -17,6 +21,24 @@ async function save(page) {
   const download = await downloading;
   expect(download.suggestedFilename()).toBe("note-copy.md");
   return readFile(await download.path());
+}
+
+async function replaceDay(page, content) {
+  // The target repeats in a link, its URL and a second block. Change only the selected run.
+  await open(page, datedNote);
+  const target = content.locator("strong").getByText("Friday", { exact: true });
+  await target.waitFor({ timeout: 5000 });
+  await content.focus();
+  await target.evaluate((node) => {
+    const selection = getSelection();
+    selection.selectAllChildren(node);
+  });
+  const replacement = "月曜日";
+  await page.keyboard.insertText(replacement);
+  await content.getByText(replacement, { exact: true }).waitFor({ timeout: 5000 });
+  const changed = await save(page);
+  expect(changed).toEqual(Buffer.from(datedNote.replace("Friday", replacement)));
+  return { target, replacement, changed };
 }
 
 export async function checkMarkdownCopy(page) {
@@ -69,23 +91,7 @@ export async function checkMarkdownCopy(page) {
   expect(external).toEqual([]);
   expect(shortcuts).toEqual(["open", "save", "save", "open", "open", "save", "open", "save"]);
 
-  // The target repeats in a link, its URL and a second block. Change only the selected run.
-  const source =
-    "\uFEFF---\r\nid: 0042\r\n---\r\n\r\n[03:12] Due __Friday__ at noon.\r\n\r\n" +
-    "See [Friday](./Friday.md).\r\n";
-  await open(page, source);
-  const target = content.locator("strong").getByText("Friday", { exact: true });
-  await target.waitFor({ timeout: 5000 });
-  await content.focus();
-  await target.evaluate((node) => {
-    const selection = getSelection();
-    selection.selectAllChildren(node);
-  });
-  const replacement = "月曜日";
-  await page.keyboard.insertText(replacement);
-  await content.getByText(replacement, { exact: true }).waitFor({ timeout: 5000 });
-  const changed = await save(page);
-  expect(changed).toEqual(Buffer.from(source.replace("Friday", replacement)));
+  const { changed, replacement } = await replaceDay(page, content);
 
   const edited = await content.elementHandle();
   await open(page, changed, "note-copy.md");
@@ -105,7 +111,7 @@ export async function checkMarkdownCopy(page) {
     });
   await page.keyboard.insertText("среда😀e\u0301");
   const second = await save(page);
-  expect(second).toEqual(Buffer.from(source.replace("Friday", "среда😀e\u0301")));
+  expect(second).toEqual(Buffer.from(datedNote.replace("Friday", "среда😀e\u0301")));
   await content.getByText("See", { exact: false }).last().click();
   await page.keyboard.press("Home");
   await page.keyboard.type("Now ");
@@ -113,4 +119,59 @@ export async function checkMarkdownCopy(page) {
   expect(both).toContain("среда😀e\u0301");
   expect(both).toContain("Now See [Friday](./Friday.md).");
   expect(messages).toHaveLength(2);
+}
+
+export async function checkRevertedMarkdown(page) {
+  const content = page.getByRole("textbox", { name: "Page", exact: true });
+  await content.getByText("Ship Friday.", { exact: true }).waitFor();
+  const messages = [];
+  page.on("dialog", async (dialog) => {
+    messages.push(dialog.message());
+    await dialog.dismiss();
+  });
+  let opens = 0;
+  page.on("filechooser", () => opens++);
+  const { changed, target, replacement } = await replaceDay(page, content);
+
+  // Saving flushes the edit and advances PageEditor's serialization snapshot.
+  // Undo must recover the opening spelling, even after the edited paragraph was normalized.
+  const warns = () =>
+    page.evaluate(() => !window.dispatchEvent(new Event("beforeunload", { cancelable: true })));
+  expect(await warns()).toBe(true);
+  await page.keyboard.press("ControlOrMeta+z");
+  await target.waitFor({ timeout: 5000 });
+  expect(await save(page)).toEqual(Buffer.from(datedNote));
+  expect(await warns()).toBe(false);
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await content.getByText(replacement, { exact: true }).waitFor({ timeout: 5000 });
+  expect(await save(page)).toEqual(changed);
+  expect(await warns()).toBe(true);
+
+  // Undo the second edit only. The first replacement must remain in the file.
+  await content.getByText("See", { exact: false }).last().click();
+  await page.keyboard.press("Home");
+  await page.keyboard.insertText("Now ");
+  expect((await save(page)).toString("utf8")).toContain("Now See [Friday](./Friday.md).");
+  await page.keyboard.press("ControlOrMeta+z");
+  expect(await save(page)).toEqual(changed);
+  expect(await warns()).toBe(true);
+  await page.keyboard.press("ControlOrMeta+z");
+  await target.waitFor({ timeout: 5000 });
+  expect(await warns()).toBe(false);
+
+  // The task has the same text in both states. Compare the checkbox and its spelling too.
+  const task = "*   [X] __Publish__  \r\n";
+  await open(page, task);
+  const checkbox = content.getByRole("checkbox");
+  await expect(checkbox).toBeChecked();
+  await checkbox.click();
+  await expect(checkbox).not.toBeChecked();
+  expect(await save(page)).toEqual(Buffer.from(task.replace("[X]", "[ ]")));
+  await content.focus();
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect(checkbox).toBeChecked();
+  expect(await save(page)).toEqual(Buffer.from(task));
+  expect(await warns()).toBe(false);
+  expect(opens).toBe(2);
+  expect(messages).toEqual([]);
 }

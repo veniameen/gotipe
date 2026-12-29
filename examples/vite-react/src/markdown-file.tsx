@@ -1,5 +1,5 @@
 import { PageEditor, type PageEditorHandle } from "@gotipe/block-editor";
-import { type Block, type SnapshotBlock, parseMarkdown } from "@gotipe/markdown";
+import { type Block, type ParseResult, type SnapshotBlock, parseMarkdown } from "@gotipe/markdown";
 import { useEffect, useRef, useState } from "react";
 
 const sample = `# Release plan
@@ -60,8 +60,16 @@ function changedRun(
   }
 }
 
-// PageEditor can normalize the changed paragraph. Try a smaller diff at save
-// time only. The flushed draft remains authoritative for every other edit.
+// Compare the entire document, including nested IDs, marks, links and attributes.
+function sameDocument(left: ParseResult, right: ParseResult) {
+  return (
+    left.snapshot.frontMatter === right.snapshot.frontMatter &&
+    JSON.stringify(left.doc) === JSON.stringify(right.doc)
+  );
+}
+
+// PageEditor can normalize the changed paragraph. Use the same spelling for
+// downloads and unsaved edits. Keep the draft if a smaller diff is uncertain.
 function fileCopy(opening: string, draft: string): string {
   if (opening === draft) return draft;
   const before = parseMarkdown(opening);
@@ -92,14 +100,11 @@ function fileCopy(opening: string, draft: string): string {
       return draft;
     const candidate = opening.slice(0, start) + text + opening.slice(start + old.length);
     if (candidate === draft) return draft;
-    // Check marks, links, attributes, nested blocks and IDs against the same source.
-    const parsed = parseMarkdown(candidate, { previous });
-    return parsed.snapshot.frontMatter === after.snapshot.frontMatter &&
-      JSON.stringify(parsed.doc) === JSON.stringify(after.doc)
-      ? candidate
-      : draft;
+    return sameDocument(parseMarkdown(candidate, { previous }), after) ? candidate : draft;
   }
-  return draft;
+  // Undo can restore the document after a save has normalized its Markdown.
+  // A matching fingerprint alone would ignore IDs and the YAML header.
+  return sameDocument(before, after) ? opening : draft;
 }
 
 function download(text: string) {
@@ -181,7 +186,10 @@ export function MarkdownFile() {
     }
     function warn(event: BeforeUnloadEvent) {
       // A download can be cancelled. Only reopening a copy confirms its contents.
-      if (page.current?.editor && page.current.getMarkdown() !== file.markdown)
+      if (
+        page.current?.editor &&
+        fileCopy(file.markdown, page.current.getMarkdown()) !== file.markdown
+      )
         event.preventDefault();
     }
     window.addEventListener("keydown", shortcut);

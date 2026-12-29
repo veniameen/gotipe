@@ -1,5 +1,5 @@
 import { chromium, expect } from "@playwright/test";
-import { checkMarkdownCopy } from "./markdown-copy.mjs";
+import { checkMarkdownCopy, checkRevertedMarkdown } from "./markdown-copy.mjs";
 import { header, note, reminder, tasks } from "./markdown-file.mjs";
 
 const TYPED = " Typed by the starter check.";
@@ -36,6 +36,7 @@ export async function checkStarterPage(url, { channel } = {}) {
 export async function checkViteStarterPage(url, { channel } = {}) {
   await checkStarterPage(url, { channel });
   await visit(new URL("?markdown", url).href, channel, checkMarkdownCopy);
+  await visit(new URL("?markdown", url).href, channel, checkRevertedMarkdown);
 }
 
 export async function checkNextStarterPage(url, { channel } = {}) {
