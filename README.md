@@ -22,16 +22,26 @@ Tick **Cut the release note** and watch `[ ]` become `[x]` in **Markdown**.
 
 [Watch a 16-second demo](#how-gotipe-preserves-markdown) ·
 [Edit together](#edit-together-in-react) ·
-[Open a local file in React](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) ·
+[Edit your own file on desktop](#edit-your-own-markdown-file) ·
 [Add GoTipe to React](#get-started)
 
 ## Edit your own Markdown file
 
-**In your browser** · [Open the React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) on desktop.
-Press **Ctrl+O** to open a trusted UTF-8 `.md` file up to 1 MiB. Tick a task and press
-**Ctrl+S** to download a copy. Use **⌘** on Mac. Open `note-copy.md` with the same shortcut
-you used to open the original. Did the right task stay checked?
-[Run the same React starter locally](#pageeditor).
+[Open the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+You need a keyboard. No installation or account is required. On Mac, use **⌘** in place of **Ctrl**.
+
+1. Press **Ctrl+O** and choose a trusted UTF-8 `.md` file up to 1 MiB.
+2. Tick one task or change one word. Press **Ctrl+S** to download `note-copy.md`.
+3. Press **Ctrl+O** again and open the downloaded copy. Compare it with the original.
+   Did anything else change, such as a date in the YAML header?
+
+**How did it go?** [Reply on GitHub](https://github.com/veniameen/gotipe/issues/2)
+or [Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
+A sentence is enough. Say whether you used a sample or your own file and what worked
+or where you stopped. Both sites require sign-in for public replies. Omit file names,
+paths, document text and credentials.
+
+[Run the React starter locally](#pageeditor) · [Check an agent’s edit](#check-an-agents-edit)
 
 **Offline** · To see the byte count and line number, download the single-file editor.
 
@@ -49,11 +59,6 @@ you used to open the original. Did the right task stay checked?
    you meant to tick. For a word edit, check the whole line.
 
 To open another file, reload the tab. Reloading discards unsaved edits.
-
-**Did the right line change?** [Reply on GitHub](https://github.com/veniameen/gotipe/issues/2)
-or [Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
-A sentence about what worked or where you got stuck is enough. Replies are public.
-Leave out file names, paths, private text and credentials.
 
 [HTML checksum](https://veniameen.github.io/gotipe-vue-headless-example/Open.html.sha256) ·
 [Vue source ZIP with the same editor](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip) ·
@@ -170,9 +175,18 @@ with the original and the second with your edited copy.
 node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --one-word --summary
 ```
 
-Suppose your note says `Ship Friday with Sam.` Changing both the day and the
-name returns `SKIP`. Changing just the name passes even if you meant to change
-the day. Check the diff to confirm which word changed.
+If the first line says `Ship Friday with Sam.`, changing only the name also
+passes. To check the deadline, write `1 Friday Monday` in a separate local
+`CHANGE.txt` before the edit. The number is the original line, counting blank
+lines and YAML. The old word must appear exactly once on that line.
+
+```sh
+node scripts/check-plan.mjs "../PLAN.md" --expect "../EDITED.md" --word-plan "../CHANGE.txt" --summary
+```
+
+Look for `PASS planned word`. A draft that only changes Sam to Jo now gets
+`SKIP edit`. [Try the included files](https://github.com/veniameen/gotipe-react-markdown-example#check-one-word-in-your-draft).
+Review the diff before accepting the change.
 
 **Did the edit survive a rebuild?** The paragraph still says `Monday`, but the
 generator moved the YAML timestamp forward by one second. The draft passes.
@@ -379,7 +393,7 @@ ready-made React editor and the published packages.
 
 ## PageEditor
 
-[Try the React editor in your browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) or run the same
+[Try the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) or run the same
 starter locally. To install it, start in an empty parent directory and run
 
 ```sh
