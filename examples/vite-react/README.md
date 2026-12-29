@@ -65,6 +65,15 @@ Append `?markdown` to the local URL. You should see **Release plan** and **Ship 
 3. Open the downloaded copy with the same shortcut you used in step 1. Check the word.
    To see what else changed, compare the two files in your IDE.
 
+For a quick check, save this line in a Markdown file.
+
+```md
+[03:12] Due __Friday__ at noon.
+```
+
+Select just **Friday** and type **Monday**. Reopen the copy in your IDE. Look for
+`[03:12] Due __Monday__ at noon.` with the brackets and double underscores intact.
+
 **Did only the intended word change?** [Reply in the GitHub thread](https://github.com/veniameen/gotipe/issues/2)
 with “Vite”, whether you used a sample or your own file, and what survived reopening.
 Replies are public. Leave out paths, filenames and document text.
@@ -76,7 +85,11 @@ document may still prompt you to discard edits. Cancel if you need to save first
 
 [The file handler](src/markdown-file.tsx) gives [PageEditor](https://gotipe.com/docs/ui/page-editor/)
 the source as `markdown`. It reads `ref.current.flush()` at save time so a keystroke
-still waiting for the next frame reaches the copy. Each open starts a new undo history.
+still waiting for the next frame reaches the copy. For a single literal text edit the
+starter tries the original Markdown spelling. It keeps that version only if parsing
+it gives the same document as the flushed draft. Other changes, including edits to
+multiple paragraphs, can reformat those paragraphs. Review the diff before replacing
+your file. Each open starts a new undo history.
 Passing Markdown to the welcome editor’s `initialContent` would parse it as HTML.
 
 [Check a copy offline](https://github.com/veniameen/gotipe#check-your-file-offline)

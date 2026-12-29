@@ -8,7 +8,9 @@ A Vite and React app with a GoTipe block editor.
   or `editor.getHTML()`. The app stores it; GoTipe has no storage of its own.
 - Run `npm run markdown` or visit `/?markdown` for `src/markdown-file.tsx`. Ctrl/⌘+O opens a trusted
   UTF-8 .md file up to 1 MiB. Ctrl/⌘+S downloads a copy. Reopen it and check the intended edit.
-  For Markdown source text use `PageEditor` with `markdown` and save the result of `ref.current.flush()`.
+  For Markdown source text use `PageEditor` with `markdown`. Flush pending edits before saving.
+  The file example checks a single literal edit against the flushed document to keep the original markup.
+  Use the same comparison before reopening the copy. Keep the full draft for other changes.
   For the two-note headless example mount `App` in `src/main.tsx`. Adding `App.tsx` alone does not switch this starter.
   See https://gotipe.com/docs/frameworks/react.md and https://gotipe.com/docs/ui/page-editor.md
 - `BlockEditor` props, views and the page head: https://gotipe.com/docs/ui/block-editor.md
