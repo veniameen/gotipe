@@ -273,10 +273,15 @@ to run the same `Notes.tsx` component in Vite. Try typing inside the bold word a
 
 **Export a proposal to Word and PDF**
 
-[Try the sample proposal in your browser](https://gotipe.com/docs/conversion/overview/#try-the-proposal-in-your-browser).
-Change the site visit fee from EUR 240 to EUR 250 and check the first row in both files.
+[Open your Markdown file in the browser](https://veniameen.github.io/gotipe-node-render-example/).
+Choose **Open file** or paste a draft. For a logo, place `![Logo](./logo.png)` on its
+own line and choose **Add PNG logo**. Once the page loads you can go offline.
+Choose **Create both files** to download an A4 PDF and an editable Word document.
 
-For your own proposal, [export the Markdown and a local logo with Node.js](https://gotipe.com/docs/conversion/overview/#use-your-own-logo).
+To try the [sample proposal](https://gotipe.com/docs/conversion/overview/#try-the-proposal-in-your-browser),
+change the site visit fee from EUR 240 to EUR 250 and check the first row in both files.
+For a script, [export the Markdown and a local logo with Node.js](https://gotipe.com/docs/conversion/overview/#use-your-own-logo).
+
 If a reviewer changes a fee in Word, the PDF still shows the old price.
 Apply the agreed change to a Markdown copy and export again. Check the fee in both
 new files and keep the first pair.
@@ -285,7 +290,7 @@ One sentence is enough. Replies are public. Leave out attachments, client detail
 
 [Watch the sample price change in a React editor (14 seconds)](https://gotipe.com/examples/editor-export.mp4).
 The app adds [PDF and Word buttons](https://gotipe.com/docs/conversion/overview/#export-pdf-and-docx-from-a-react-editor)
-above the table. The browser sample above uses one fee field and one export button.
+above the table.
 
 [Convert a Markdown file to PDF and editable Word in Node.js](https://gotipe.com/docs/conversion/overview/#convert-markdown-to-pdf-and-docx-in-nodejs).
 Change one digit in the sample note. Check that it appears in both new files and the first pair stays intact.
