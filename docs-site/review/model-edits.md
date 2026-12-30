@@ -4,12 +4,16 @@ description: Apply anchored edits with @gotipe/suggestions and review proposals 
 packages: ["@gotipe/suggestions", "@gotipe/block-editor"]
 ---
 
-A model, a linter or another service often proposes changes to a text it read a while ago.
-Character offsets go stale as soon as someone types. An anchored edit names its place by
-the text around it instead, so it still applies after unrelated edits and fails visibly
-when its own text changed. `@gotipe/suggestions` (MIT) locates and applies anchored edits in
-any string. `PageEditor` from `@gotipe/block-editor` shows them on the page
-for a person to accept or reject.
+A model or a linter can propose a change while someone is still typing. Inserting a
+paragraph above the target moves its character offsets. An anchored edit can still
+find the target by matching a quote and its surrounding text.
+
+Check which section matched before saving. If Mobile's status changes to `blocked`
+while Web still says `queued`, an edit that looks only for `queued` will change Web.
+Including the Mobile heading in the anchor makes that proposal fail with `missing`.
+
+`@gotipe/suggestions` (MIT) locates and applies anchored edits in any string.
+`PageEditor` from `@gotipe/block-editor` shows them for a person to accept or reject.
 
 The [AI edit walkthrough](/docs/guides/apply-ai-edits-after-the-document-changes) runs a successful batch after a human edit, then reproduces ambiguous and missing quotes in Node.js.
 
