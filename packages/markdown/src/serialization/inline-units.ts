@@ -295,6 +295,13 @@ function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
       emit(child);
     }
   };
+  // At either end of a label, skip nested emphasis including mixed runs such as **~~.
+  const markLabelEdge = (start: number, step: 1 | -1): void => {
+    let i = start;
+    while (units[i]?.k === "emo") i += step;
+    const unit = units[i];
+    if (i !== start && unit?.k === "t") unit.emphasizedLabelEdge = true;
+  };
   const emitLink = (node: MarkNode): void => {
     const { href, title } = linkAttrs(node.mark);
     const only = node.children.length === 1 ? node.children[0] : undefined;
@@ -332,19 +339,17 @@ function buildUnits(root: MarkNode, o: InlineOptions): Unit[] {
     if (pair) units.push({ k: "emo", pair, open: true });
     const bracket: Unit = { k: "syn", s: "[" };
     units.push(bracket);
+    const labelStart = units.length;
     emit(pair ? wrapper : node);
+    if (o.tier < 2) {
+      markLabelEdge(labelStart, 1);
+      markLabelEdge(units.length - 1, -1);
+    }
     // The reader disables bare autolinks inside a label. Keep a restored
     // [https://…](…) label literal without bypassing other character escapes.
     if (pair) bracket.labelEnd = units.length;
-    let dest = linkDestination(href);
-    if (o.kind === "cell") dest = dest.replace(/\|/g, "\\|");
-    let tail = `](${dest}`;
-    if (title !== undefined) {
-      let t = linkTitle(title);
-      if (o.kind === "cell") t = t.replace(/\|/g, "\\|");
-      tail += ` ${t}`;
-    }
-    units.push({ k: "syn", s: `${tail})` });
+    const suffix = title === undefined ? "" : ` ${linkTitle(title)}`;
+    units.push({ k: "syn", s: cell(`](${linkDestination(href)}${suffix})`) });
     if (pair) units.push({ k: "emo", pair, open: false });
   };
   emit(root);

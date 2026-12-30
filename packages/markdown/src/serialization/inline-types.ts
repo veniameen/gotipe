@@ -52,7 +52,7 @@ export interface EmoPair {
 }
 
 export type Unit =
-  | { k: "t"; ch: string; ti: number }
+  | { k: "t"; ch: string; ti: number; emphasizedLabelEdge?: true }
   /** A line break ("\n"), or a space that the source wrote as a line ending (`soft`). */
   | { k: "nl"; ti: number; soft?: true }
   /** Syntax; `math` marks the `$` that opens (1) or closes (2) an inline formula. */

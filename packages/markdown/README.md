@@ -102,6 +102,10 @@ For each top-level block of `doc`:
    For example, changing Friday to Monday in `See **[guide](guide.md)** on Friday.`
    keeps `**[guide](guide.md)**`. The current link supplies its destination and title.
    A changed label or a new word boundary can still require different syntax.
+   When a selection includes the space at the edge of a link label, the writer can
+   keep the space in the formatting with a character reference. Applying bold to
+   all four characters in `[kit ](u)` gives `[**kit&#32;**](u)`. This works in
+   Markdown readers that disable inline HTML. Selecting just `kit` gives `[**kit** ](u)`.
    In a plain paragraph, editing `five` in `[03:12] Wait five minutes.` can leave
    the timestamp exactly as written. The writer only keeps literal, standalone labels
    in an unchanged prefix or suffix. It still escapes newly typed brackets. Raw Markdown

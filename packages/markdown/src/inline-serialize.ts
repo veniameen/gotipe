@@ -99,7 +99,9 @@ export function writeInline(
   for (let k = 0; k < n; k++) {
     const u = units[k]!;
     if (u.k !== "t" || (u.ch !== " " && u.ch !== "\t")) continue;
-    if (stripsLeading(k)) wsEnt[k] = true;
+    // At a link bracket a reference can flank the delimiter without changing
+    // which characters are in the link or requiring inline HTML.
+    if (u.emphasizedLabelEdge || stripsLeading(k)) wsEnt[k] = true;
     else if (o.kind !== "alt" && (k === n - 1 || isBreak(k + 1))) wsEnt[k] = true;
   }
 

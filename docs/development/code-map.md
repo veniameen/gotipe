@@ -165,7 +165,8 @@ can still request another bullet when previously separate lists become neighbour
 Markdown emphasis with a source snapshot: `markdown/src/inline-parse.ts` records underscore
 pairs and emphasis around a single explicit link. `serialization/emphasis.ts` matches unchanged
 UTF-16 ranges by mark type. `serialization/inline-units.ts` applies each hint at most once
-and writes the current link attributes. `inline-serialize.ts` checks word boundaries and
+and writes the current link attributes. `inline-serialize.ts` encodes spaces and tabs
+inside emphasis at link label edges before checking delimiter boundaries, and
 `renderVerified` retries canonical nesting and markers if a preserved spelling changes the parse.
 The snapshot format stays the same.
 

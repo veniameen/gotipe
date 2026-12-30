@@ -37,6 +37,23 @@ function checkMap(doc: Doc, text: string, map: MarkdownMap): void {
 }
 
 describe("markdown <-> text mapping", () => {
+  it("maps a trailing space selected with a bold link label to its full reference", () => {
+    const source = "\uFEFF---\r\nstart: 09:30\r\n---\r\n\r\nsee [kit ](u)next\r\n\r\n#   Keep this";
+    const { doc, snapshot } = parseMarkdown(source);
+    expect(serializeMarkdown(doc, snapshot).text).toBe(source);
+    const block = doc.blocks[0]!;
+    if (!Array.isArray(block.content)) throw new Error("expected a paragraph");
+    block.content[1]!.marks.push({ type: "bold" });
+    const { text, map } = serializeMarkdown(doc, snapshot);
+    expect(text).toBe(source.replace("[kit ]", "[**kit&#32;**]"));
+    checkMap(doc, text, map);
+    const pos = (offset: number) => ({ blockId: block.id, offset });
+    const start = text.indexOf("&#32;");
+    expect(textRangeToMd(map, pos(7), pos(8))).toEqual({ start, end: start + 5 });
+    const reopened = parseMarkdown(text);
+    expect(serializeMarkdown(reopened.doc, reopened.snapshot).text).toBe(text);
+  });
+
   it("puts a selection's edges inside a mark's delimiters (bias, textRangeToMd)", () => {
     const md = "# Т\n\nЭто **жирный** и _наклонный_ текст\n";
     const { doc, snapshot } = parseMarkdown(md);

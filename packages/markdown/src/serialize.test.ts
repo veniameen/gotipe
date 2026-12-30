@@ -82,6 +82,52 @@ describe("blockToMarkdown", () => {
     expect(md(para(plain("\nlead")))).toBe("&#10;lead");
   });
 
+  it.each([
+    ["bold", "kit ", "**kit&#32;**"],
+    ["italic", " kit", "*&#32;kit*"],
+    ["bold", " Ж🧭e\u0301 ", "**&#32;Ж🧭e\u0301&#32;**"],
+    ["italic", "\tkit\t", "*&#9;kit&#9;*"],
+    ["strikethrough", "kit ", "~~kit&#32;~~"],
+  ])("keeps %s on a link label %j without inline HTML", (type, text, label) => {
+    const link = { type: "link", attrs: { href: "./kit", title: "Tools" } };
+    const block = para([
+      { text: "see", marks: [] },
+      { text, marks: [link, { type }] },
+      { text: "next", marks: [] },
+    ]);
+    expect(md(block)).toBe(`see[${label}](./kit "Tools")next`);
+  });
+
+  it("handles mixed delimiters on both sides of the label", () => {
+    const marks = [
+      { type: "link", attrs: { href: "u" } },
+      { type: "bold" },
+      { type: "strikethrough" },
+    ];
+    expect(
+      md(
+        para([
+          { text: "see ", marks: [] },
+          { text: " kit ", marks },
+        ]),
+      ),
+    ).toBe("see [**~~&#32;kit&#32;~~**](u)");
+  });
+
+  it("only encodes whitespace included in the emphasis", () => {
+    const link = { type: "link", attrs: { href: "u" } };
+    expect(
+      md(
+        para([
+          { text: "see ", marks: [] },
+          { text: "kit", marks: [link, { type: "bold" }] },
+          { text: " ", marks: [link] },
+          { text: "next", marks: [] },
+        ]),
+      ),
+    ).toBe("see [**kit** ](u)next");
+  });
+
   it("falls back to HTML tags when emphasis delimiters cannot flank", () => {
     expect(
       md(
@@ -212,6 +258,13 @@ describe("blockToMarkdown", () => {
     expect(md(table)).toBe(
       "| Имя | a\\|b | &#32; |\n| :--- | --- | :---: |\n| `x\\|y` | 1<br>2 |  |",
     );
+  });
+
+  it("escapes pipes in both the URL and title of a formatted table link", () => {
+    const link = { type: "link", attrs: { href: "a|b", title: "x|y" } };
+    const header = b("tableHeader", {}, [{ text: "kit ", marks: [link, { type: "bold" }] }]);
+    const table = b("table", { align: [null] }, null, [b("tableRow", {}, null, [header])]);
+    expect(md(table)).toBe('| [**kit&#32;**](a\\|b "x\\|y") |\n| --- |');
   });
 
   it("serializes code blocks, dividers, images and files", () => {
