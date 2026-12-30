@@ -35,6 +35,25 @@ The Markdown byte check at the top of the output compares all 60 bytes of a sepa
 
 If the output differs, [report the sample result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Markdown%20byte%20check). Include your browser or Node.js version and the first unexpected line from the sample. The report is public. Leave out private documents.
 
+## When one match is in the wrong section
+
+[Try both proposals in LiveCodes](https://livecodes.io/?config=https%3A%2F%2Fveniameen.github.io%2Fgotipe-react-markdown-example%2Fagent-edit.json).
+Use the sample plan only. LiveCodes loads GoTipe from esm.sh. The example uses
+recorded proposals and runs without a model key.
+
+The goal is to mark Mobile ready. In the new draft, Mobile is blocked.
+`queued` appears just once, under Web. In Console the example labels that
+successful edit `WRONG ROW`. The proposal that includes the Mobile heading
+returns `missing` and leaves the plan alone.
+
+Change `const mobile = "blocked"` to `const mobile = "queued"`. Both sections
+now contain the word. The short proposal returns `ambiguous`. Only the proposal
+with the heading changes Mobile. The example checks the full result against
+the expected plan before printing `MATCH`.
+
+Show the reviewer the heading and the changed line together. If another save
+changes the revision after review, reload the current text and check again.
+
 Already have a proposed change to your own file?
 [Check one edit against the latest copy on disk](/docs/guides/edit-markdown-without-reformatting#compare-a-one-word-edit-with-the-latest-draft).
 Start with the version that includes the other writer’s changes. This checks

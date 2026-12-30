@@ -234,9 +234,8 @@ validation. If you have the original Draft.js raw export and the Tiptap JSON,
 you can check where the destination changed. The checker compares existing
 exports. It cannot convert Draft.js to Tiptap.
 
-With Node.js 24, download the [offline link checker](https://gotipe.com/examples/tiptap-audit/gotipe-link-check.zip),
-verify its [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-link-check.zip.sha256)
-and extract it. Run these commands inside `gotipe-link-check`. The demo uses
+With Node.js 24, download the [offline link checker with migration 0.1.2](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/0ea0715d75f4873907841310f2ee863a568b7558/gotipe-link-check.zip)
+and verify its [SHA-256 checksum](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/0ea0715d75f4873907841310f2ee863a568b7558/gotipe-link-check.zip.sha256). Extract the archive. Run these commands inside `gotipe-link-check`. The demo uses
 samples only. Use `check.mjs` for files you choose.
 
 ```sh
@@ -249,16 +248,28 @@ paragraph 1 at the `Draft.js to Tiptap` step. GoTipe received the wrong URL.
 The [example repository](https://github.com/veniameen/gotipe-draftjs-migration-example)
 also includes tests. In a clone, run `npm ci --ignore-scripts` before using it.
 
+If you downloaded the [site ZIP](https://gotipe.com/examples/tiptap-audit/gotipe-link-check.zip)
+instead, check it against [its own checksum](https://gotipe.com/examples/tiptap-audit/gotipe-link-check.zip.sha256).
+Earlier copies cannot compare paragraphs with hard breaks.
+
 ### Does a link span a line break?
 
 In Tiptap JSON, look at the `hardBreak` between the two runs of text. A link mark
 on the break means the newline belongs to the link. Without that mark, the two
 runs are separate even if their URLs match. ProseMirror uses `hard_break`.
 
-The published `@gotipe/migration@0.1.1` drops marks on the break. A clean warning
-list alone cannot confirm the range. For a paragraph with a hard break, use the
-[GitHub checker](https://github.com/veniameen/gotipe-draftjs-migration-example)
-and compare the two stages separately. Older offline copies can stop at that node.
+The importer in `@gotipe/migration@0.1.1` dropped marks on the break.
+Version 0.1.2 preserves them. If your copy lacks `fixtures/draft-lines.json`,
+get the offline checker above. In the extracted folder, run
+
+```sh
+node check.mjs fixtures/draft-lines.json fixtures/tiptap-lines.json
+```
+
+Expect `MATCH`. Now remove only the `marks` array from the `hardBreak` in a
+copy of the second file and pass that copy instead. The checker should flag
+`[11, 12)` at the Draft.js to Tiptap step. The link was already split when
+GoTipe received the file.
 
 ### What if both exports contain the same wrong URL?
 

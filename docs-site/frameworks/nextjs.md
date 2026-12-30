@@ -21,8 +21,8 @@ Use sample text only. Scripts on the same origin can read it. Closing the tab ca
 
 ## Run the starter locally
 
-Download the [Next.js App Router project (ZIP)](https://gotipe.com/examples/starters/gotipe-nextjs.zip)
-and its [SHA-256 checksum](https://gotipe.com/examples/starters/gotipe-nextjs.zip.sha256).
+Download the [Next.js App Router project (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip)
+and its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/starters/gotipe-nextjs.zip.sha256).
 Extract the archive. From the directory containing the extracted `gotipe-nextjs` folder, run
 these commands with Node.js 24.
 
