@@ -17,33 +17,39 @@
   <a href="https://gotipe.com/docs/resources/changelog/">Changelog</a>
 </p>
 
-[Try the editor with a sample](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown).
-Tick **Cut the release note** and watch `[ ]` become `[x]` in **Markdown**.
+[Open the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+Press **Ctrl+O** to open your own Markdown file, or tick **Review the release notes**
+in the built-in **Release plan**. Press **Ctrl+S** to download a copy.
+On Mac, use **⌘** instead of **Ctrl**. No installation or account required.
 
+[Check your saved copy](#edit-your-own-markdown-file) ·
+[Try the web demo](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown) ·
 [Watch a 16-second demo](#how-gotipe-preserves-markdown) ·
 [Edit together](#edit-together-in-react) ·
-[Edit your own file on desktop](#edit-your-own-markdown-file) ·
 [Add GoTipe to React](#get-started)
 
 ## Edit your own Markdown file
 
-[Watch the 32-second demo](https://veniameen.github.io/gotipe-react-markdown-example/one-byte.mp4).
-The [sample file](https://veniameen.github.io/gotipe-react-markdown-example/release.md) has two tasks named **Check the links**.
-Tick the one under **Mobile**. In the demo, one byte changes on line 14 and the **Website** task stays unchecked.
-
-[Open the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
-You need a keyboard. No installation or account is required. On Mac, use **⌘** in place of **Ctrl**.
-
-1. Press **Ctrl+O** and choose a trusted UTF-8 `.md` file up to 1 MiB.
-2. Tick one task or change one word. Press **Ctrl+S** to download `note-copy.md`.
-3. Press **Ctrl+O** again and open the downloaded copy. Compare it with the original.
-   Did anything else change, such as a date in the YAML header?
+1. In the [desktop editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown),
+   press **Ctrl+O** (**⌘O** on Mac) and choose a trusted UTF-8 `.md` file up to 1 MiB.
+2. Tick one task or change one word. Press **Ctrl+S** (**⌘S**) to download `note-copy.md`.
+3. Wait for the download to finish. Press **Ctrl+O** (**⌘O**) and select the newest copy.
+   If you see **Replace your edits?**, choose **Cancel** to keep your draft.
+   The file you picked differs from the text in the editor. Check which copy you opened.
+4. Compare the saved copy with the original. Did anything else change, such as a date
+   in the YAML header?
 
 **How did it go?** [Reply on GitHub](https://github.com/veniameen/gotipe/issues/2)
 or [Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
 A sentence is enough. Say whether you used a sample or your own file and what worked
 or where you stopped. Both sites require sign-in for public replies. Omit file names,
 paths, document text and credentials.
+
+**Follow the [32-second demo](https://veniameen.github.io/gotipe-react-markdown-example/one-byte.mp4).**
+The video uses a separate file. Save [release.md](https://veniameen.github.io/gotipe-react-markdown-example/release.md)
+to your computer and open it with **Ctrl+O** (**⌘O**). Both tasks say **Check the links**.
+Tick the one under **Mobile**. In the saved copy, one byte changes on line 14
+and the **Website** task stays unchecked.
 
 [Run the React starter locally](#pageeditor) · [Check an agent’s edit](#check-an-agents-edit)
 
@@ -79,6 +85,7 @@ As Bob, type `Main` and a space at the start. Click back in Alice’s editor and
 ## Try a sample in your browser
 
 [Open the web demo](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_plan_yaml#try-markdown).
+Tick **Cut the release note** in **Document** and watch `[ ]` become `[x]` in **Markdown**.
 On a phone, switch between the **Document** and **Markdown** tabs to see both views.
 
 To try a sentence, wait for **Synced**, then replace the text in
