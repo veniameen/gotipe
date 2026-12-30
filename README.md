@@ -27,6 +27,10 @@ Tick **Cut the release note** and watch `[ ]` become `[x]` in **Markdown**.
 
 ## Edit your own Markdown file
 
+[Watch the 32-second demo](https://veniameen.github.io/gotipe-react-markdown-example/one-byte.mp4).
+The [sample file](https://veniameen.github.io/gotipe-react-markdown-example/release.md) has two tasks named **Check the links**.
+Tick the one under **Mobile**. In the demo, one byte changes on line 14 and the **Website** task stays unchecked.
+
 [Open the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
 You need a keyboard. No installation or account is required. On Mac, use **⌘** in place of **Ctrl**.
 
