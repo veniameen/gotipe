@@ -131,11 +131,15 @@ which needs the Rust engine, install `@gotipe/wasm` and use `engine: "wasm"`; se
 
 ## Also with shadcn
 
-The same component installs into an existing project with the shadcn CLI:
+In an existing app with shadcn/ui configured, preview the [editor component](https://github.com/veniameen/gotipe/blob/main/examples/nextjs/components/editor.tsx) from GitHub.
 
-```bash
-npx shadcn@latest add @gotipe/block-editor
+```sh
+npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run
 ```
+
+Check the path to `editor.tsx` in the preview. If the file is new, rerun without
+`--dry-run` to install it and its dependencies. If it exists, replace `--dry-run`
+with `--diff` to compare the two versions before changing your file.
 
 ## Learn more
 

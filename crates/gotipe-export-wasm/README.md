@@ -41,7 +41,7 @@ Importing an HTML string requires a DOM parser.
 
 For a native Rust application, see the
 [Cargo export example](https://gotipe.com/docs/resources/rust/#use-a-crate-from-rust).
-Bundled fonts carry [their own licenses](https://gotipe.com/docs/resources/licensing/).
+Bundled fonts carry [their own licenses](https://github.com/veniameen/gotipe/blob/main/docs-site/resources/licensing.md#third-party-notices).
 
 [Build the bindings from source](https://gotipe.com/docs/resources/rust/#build-from-source).
 The Rust crate is MIT licensed.

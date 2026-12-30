@@ -44,16 +44,15 @@ you can install it straight from this repository.
 npx shadcn@latest add veniameen/gotipe/markdown-file
 ```
 
-For the ready UI from the starters, use the block editor item.
+For the ready UI, preview the [block editor](nextjs/components/editor.tsx) from this repository.
 
-```bash
-npx shadcn@latest add @gotipe/block-editor
+```sh
+npx shadcn@4.24.1 add veniameen/gotipe/block-editor --dry-run
 ```
 
-It installs the packages and writes the Next.js starter's `editor.tsx` to the directory
-selected by `aliases.components` in `components.json`. Check the path in the CLI output.
-The repository's `registry.json` describes the item. gotipe.com serves it at
-`https://gotipe.com/r/block-editor.json` for CLI versions that take only an address.
+Check the path to `editor.tsx` in the preview. If the file is new, rerun without
+`--dry-run` to install it and its dependencies. If it exists, replace `--dry-run`
+with `--diff` to compare the two versions before changing your file.
 
 The starters and the GoTipe packages they use, including the ready editor and theme,
 are [free under MIT](../LICENSE-MIT).

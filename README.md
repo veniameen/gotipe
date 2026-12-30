@@ -14,7 +14,7 @@
   <a href="https://gotipe.com">Website</a> ·
   <a href="https://gotipe.com/docs/">Docs</a> ·
   <a href="https://crates.io/search?q=gotipe">Crates</a> ·
-  <a href="https://gotipe.com/docs/resources/changelog/">Changelog</a>
+  <a href="https://github.com/veniameen/gotipe/releases">Releases</a>
 </p>
 
 [Open the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
@@ -107,6 +107,13 @@ Check **Markdown** again. The link, both checkboxes and the stars around
 `0042` should still be there. Undo in **Document** to get back to zero.
 
 ## Check an agent’s edit
+
+[Try two proposed edits in LiveCodes](https://livecodes.io/?config=https%3A%2F%2Fveniameen.github.io%2Fgotipe-react-markdown-example%2Fagent-edit.json).
+An agent wants to mark **Mobile** ready. Mobile is blocked, so the only task
+that still says `queued` belongs to **Web**. Compare the two results in Console.
+Change `const mobile = "blocked"` to `const mobile = "queued"`. Which edit
+now changes only Mobile? Use sample text only. LiveCodes loads GoTipe from
+esm.sh and runs the example without an AI service.
 
 [Check the diff with Node.js](#check-your-file-offline) if an agent edited a copy of your plan.
 If the file changed on disk while you were editing, keep all three versions.
@@ -507,8 +514,8 @@ GoTipe Cloud is the source of the backend you deploy yourself: API, WebSocket, P
 background exports and AI adapters. There is no hosted GoTipe Cloud. Your application owns saving,
 permissions and its page structure.
 
-Each version's changes are in the [changelog](https://gotipe.com/docs/resources/changelog/); the
-required checks are in the [test matrix](https://github.com/veniameen/gotipe/blob/main/docs/development/testing.md).
+See [release notes](https://github.com/veniameen/gotipe/releases) for version changes
+and the [test matrix](https://github.com/veniameen/gotipe/blob/main/docs/development/testing.md) for required checks.
 
 ## Local setup
 
