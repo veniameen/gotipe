@@ -546,6 +546,12 @@ endings, [run the check offline](#check-your-own-markdown-plan).
 
 ### Check your own Markdown plan
 
+To try one edit without installing anything, [open the file editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+Choose **Open .md**, pick a trusted UTF-8 Markdown file up to 1 MiB and tick one task.
+If the file has no tasks, change a word in a heading. Choose **Save a copy**,
+then reopen `note-copy.md` and compare it with the original.
+[Did any other lines change?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) You can answer without sharing the file.
+
 How can I check if my Markdown file changed on save? Use `--roundtrip` to test
 saving your plan twice without edits. GoTipe compares both results with the
 original bytes in memory. You can check a private file without uploading it.
