@@ -381,6 +381,8 @@ npm run dev
 Open the local URL printed by the dev server. Type `/` on an empty line in the
 editor to open the block menu.
 
+### Preview a shadcn component
+
 In an existing React TypeScript project with shadcn/ui, inspect the ready
 editor on GitHub and preview where the CLI would write `editor.tsx`.
 The destination depends on `aliases.components` in `components.json`.
@@ -406,8 +408,12 @@ For a React app with its own controls, use the [MIT Markdown file component](/do
 It gives your app `onSave(fileId, text)` and keeps the original Markdown snapshot while you edit.
 
 ```sh
-npx shadcn@latest add veniameen/gotipe/markdown-file
+npx shadcn@4.24.1 add veniameen/gotipe/markdown-file --dry-run
 ```
+
+Expect `markdown-file.tsx` under the configured components directory. If the
+destination is free, remove `--dry-run` to install. If you already have that
+file, use `--diff` to review the changes first.
 
 ## Find the editor with shadcn MCP
 
