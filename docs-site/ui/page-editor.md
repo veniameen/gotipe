@@ -5,6 +5,11 @@ packages: ["@gotipe/block-editor", "@gotipe/markdown", "@gotipe/suggestions"]
 license: MIT
 ---
 
+[Try PageEditor with your own Markdown](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+Use **Open .md** to open a trusted UTF-8 file up to 1 MiB. Tick one task,
+choose **Save a copy** and reopen `note-copy.md`. Check the task and the
+surrounding text. The example app supplies the file buttons.
+
 `PageEditor` adds a Markdown session to [BlockEditor](/docs/ui/block-editor). Pass it the
 file's text to get Markdown back after each edit. It can also show anchored suggestions,
 comments and cursors from a model or a reviewer.
