@@ -466,8 +466,19 @@ the supported Markdown constructs, not arbitrary JSON.
 ## AI coding agents
 
 The [GoTipe skill](https://github.com/veniameen/gotipe/blob/main/.agents/skills/gotipe/SKILL.md)
-helps your agent set up the editor and debug an integration. Choose one
-installer and run it in your application's repository.
+helps your agent set up the editor and check a saved file. Choose one installer.
+
+**VS Code desktop**
+
+[Open the GoTipe plugin installer](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3Dveniameen%252Fgotipe-skills%26plugin%3Dgotipe).
+Review the [plugin and its source](https://github.com/veniameen/gotipe-skills#vs-code)
+before you confirm. This route needs Copilot Agent Host and plugin support.
+If you already installed the skill in your project, keep that copy.
+
+Try asking how to check a table after ticking a task. In
+[these two Markdown files](https://github.com/veniameen/gotipe-react-markdown-example#check-a-table-after-a-task-edit),
+a misplaced backslash moves part of a service name into the owner column.
+Both files still have 118 bytes.
 
 **GitHub CLI (tested with 2.107.0)**
 
