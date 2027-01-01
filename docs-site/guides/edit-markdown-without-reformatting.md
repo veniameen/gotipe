@@ -5,6 +5,12 @@ packages: ["@gotipe/markdown"]
 license: MIT
 ---
 
+[Check one word in your own file](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+Choose **Open .md** and pick a trusted UTF-8 Markdown file up to 1 MiB.
+Change one word in a plain paragraph and select **Save a copy**.
+Reopen `note-copy.md` and compare it with the original. Did another line change?
+You can report the result through **Answer one question** without sharing the file.
+
 A release note in Git needs one word changed from `queued` to `ready`. Its author used a Setext heading, spaced list markers and Windows line endings. The reviewer should see one changed line. GoTipe's Markdown snapshot records the original source alongside the parsed blocks so a save can reuse the author's spelling and spacing.
 
 [Run a 60-byte check in your browser](https://livecodes.io/?mode=result&config=https%3A%2F%2Fgotipe.com%2Fexamples%2Fai-markdown-byte-check.json). In this smaller note a second writer has already changed the owner to Casey. Look for `Owner: Casey.` and `Status: ready.` in the saved text. The check compares all 60 bytes, including the line endings. [Run the same check in Node.js and try two identical status lines](/docs/guides/apply-ai-edits-after-the-document-changes#change-one-of-two-identical-lines-in-markdown).
