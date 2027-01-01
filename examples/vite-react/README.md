@@ -4,7 +4,10 @@ A Notion-style block editor in a Vite and React project, built with
 [GoTipe](https://gotipe.com): the `/` menu, a drag handle, a formatting bubble, tables, to-do
 lists, callouts and code, in light and dark.
 
-[Try the running editor](https://gotipe.com/examples/vite-react/). Type a few words in a
+[Edit a Markdown file in your browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
+without installing the starter. [Check the saved copy](#open-a-markdown-file) before replacing your original.
+
+[Try the welcome document](https://gotipe.com/examples/vite-react/). Type a few words in a
 paragraph, then press Ctrl+Z (⌘Z on Mac). Did the paragraph return to its original text?
 [Report the result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=React%20starter%20undo)
 or [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n3hh7umzmk2t).
@@ -58,7 +61,14 @@ once, when the editor is created. See [content formats](https://gotipe.com/docs/
 
 ## Open a Markdown file
 
-Run `npm run markdown` in the installed GitHub starter. Already running `npm run dev`?
+In the [hosted editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown),
+choose **Open .md** and select a trusted UTF-8 `.md` file up to 1 MiB. Change one word,
+choose **Save a copy**, then use **Open .md** to reopen the download. Did the word
+change in the right place? If opening or saving failed, use the optional question link
+beside the buttons to describe what happened. Leave out the file and its contents.
+
+The local starter uses keyboard shortcuts for file actions.
+Run `npm run markdown` in the installed starter. Already running `npm run dev`?
 Append `?markdown` to the local URL. You should see **Release plan** and **Ship Friday.**
 
 1. In a desktop browser, press **Ctrl+O** (**⌘O** on Mac) and choose a trusted UTF-8
