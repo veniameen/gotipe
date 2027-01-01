@@ -26,6 +26,9 @@ the optional box. It covers one question in that issue 3–7 days after you shar
 
 ## Share a result
 
+[Choose one answer in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) to tell us how far you got.
+No sign-in, email address or file required. For a question that needs a reply, use a public thread below.
+
 [Comment on the existing GitHub thread](https://github.com/veniameen/gotipe/issues/2)
 about a Markdown edit or a PDF and Word export. For a Markdown plan you can also
 [reply on Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).

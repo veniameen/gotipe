@@ -18,11 +18,14 @@ To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-r
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 The editor and theme use the [MIT License](/docs/resources/licensing).
 
-For an existing file, [open the file editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
-or run `npm run markdown` in the installed
+[Try your own file in the browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+Choose **Open .md** and select a trusted UTF-8 `.md` file up to 1 MiB.
+Edit one word, choose **Save a copy** and reopen `note-copy.md` with **Open .md**.
+[Did anything else change?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) You can answer without signing in.
+
+To try the same edit locally, run `npm run markdown` in the installed
 [GitHub Vite starter](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
-Use Ctrl+O (⌘O on Mac) to open a trusted UTF-8 `.md` file up to 1 MiB.
-Edit one word, download a copy with Ctrl+S (⌘S on Mac) and reopen it.
+Use Ctrl+O to open a file and Ctrl+S to save a copy (⌘O and ⌘S on Mac).
 The [save handler](https://github.com/veniameen/gotipe/blob/main/examples/vite-react/src/markdown-file.tsx) reads `PageEditor` with `flush()` to include the last edit.
 
 For the App Router, [restore a JSON draft in Next.js](/docs/frameworks/nextjs).

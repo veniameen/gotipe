@@ -17,10 +17,9 @@
   <a href="https://github.com/veniameen/gotipe/releases">Releases</a>
 </p>
 
-[Open the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
-Press **Ctrl+O** to open your own Markdown file, or tick **Review the release notes**
-in the built-in **Release plan**. Press **Ctrl+S** to download a copy.
-On Mac, use **⌘** instead of **Ctrl**. No installation or account required.
+[Try GoTipe with your own Markdown file](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown). No installation or account required.
+Choose **Open .md**, tick one task and select **Save a copy**. Reopen the download and
+check what changed. To try the sample instead, tick **Review the release notes** in **Release plan**.
 
 [Check your saved copy](#edit-your-own-markdown-file) ·
 [Try the web demo](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown) ·
@@ -30,16 +29,21 @@ On Mac, use **⌘** instead of **Ctrl**. No installation or account required.
 
 ## Edit your own Markdown file
 
-1. In the [desktop editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown),
-   press **Ctrl+O** (**⌘O** on Mac) and choose a trusted UTF-8 `.md` file up to 1 MiB.
-2. Tick one task or change one word. Press **Ctrl+S** (**⌘S**) to download `note-copy.md`.
-3. Wait for the download to finish. Press **Ctrl+O** (**⌘O**) and select the newest copy.
+1. In the [React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown),
+   choose **Open .md** and select a trusted UTF-8 `.md` file up to 1 MiB.
+2. Tick one task or change one word. Choose **Save a copy** to download `note-copy.md`.
+3. Wait for the download to finish. Choose **Open .md** again and select the newest copy.
    If you see **Replace your edits?**, choose **Cancel** to keep your draft.
    The file you picked differs from the text in the editor. Check which copy you opened.
 4. Compare the saved copy with the original. Did anything else change, such as a date
    in the YAML header?
 
-**How did it go?** [Reply on GitHub](https://github.com/veniameen/gotipe/issues/2)
+On desktop, **Ctrl+O** opens a file and **Ctrl+S** saves a copy. Use **⌘** on Mac.
+
+**How did it go?** [Choose one answer in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform).
+No sign-in, email address or file required.
+
+For a public reply, [comment on GitHub](https://github.com/veniameen/gotipe/issues/2)
 or [Bluesky](https://bsky.app/profile/veniameen.bsky.social/post/3n4qpw3dhqk2i).
 A sentence is enough. Say whether you used a sample or your own file and what worked
 or where you stopped. Both sites require sign-in for public replies. Omit file names,
@@ -47,7 +51,7 @@ paths, document text and credentials.
 
 **Follow the [32-second demo](https://veniameen.github.io/gotipe-react-markdown-example/one-byte.mp4).**
 The video uses a separate file. Save [release.md](https://veniameen.github.io/gotipe-react-markdown-example/release.md)
-to your computer and open it with **Ctrl+O** (**⌘O**). Both tasks say **Check the links**.
+to your device and select it with **Open .md**. Both tasks say **Check the links**.
 Tick the one under **Mobile**. In the saved copy, one byte changes on line 14
 and the **Website** task stays unchecked.
 
@@ -419,8 +423,8 @@ ready-made React editor and the published packages.
 
 ## PageEditor
 
-[Try the React editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) or run the same
-starter locally. To install it, start in an empty parent directory and run
+[Try the hosted editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) with **Open .md** and **Save a copy**.
+To run the keyboard-driven Vite starter locally, start in an empty parent directory and run
 
 ```sh
 npx degit veniameen/gotipe/examples/vite-react my-editor

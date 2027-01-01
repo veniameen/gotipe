@@ -179,6 +179,11 @@ if (rootArg < 0) {
     ["README.md", readme, both],
     ["llms.txt", index, both],
     [skill, skillLinks, both],
+    [
+      "getting-started/introduction",
+      pages.get("getting-started/introduction")?.links ?? [],
+      ["editor"],
+    ],
     ["frameworks/react", pages.get("frameworks/react")?.links ?? [], ["editor"]],
     ["conversion/overview", pages.get("conversion/overview")?.links ?? [], ["exporter"]],
   ]) {

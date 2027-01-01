@@ -67,8 +67,11 @@ If a registry description differs, check the [locked package versions and licens
 
 ### Open and save a Markdown file in the ready React editor
 
-[Open the file editor on desktop](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
-to try a local copy without installing packages. For the source, use the [Vite starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
+[Open the file editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
+without installing packages. Choose **Open .md** for a trusted UTF-8 file up to 1 MiB,
+edit a word and select **Save a copy**. Reopen `note-copy.md` with **Open .md**.
+
+For the keyboard shortcuts in a local project, use the [Vite starter from GitHub](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
 If an older copy lacks the `markdown` script, use the [Vite ZIP above](#starter-projects-and-shadcnui)
 or fetch the starter in an empty parent directory.
 
