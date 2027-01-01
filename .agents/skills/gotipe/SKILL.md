@@ -68,10 +68,10 @@ commands, or use the framework-free menus (https://gotipe.com/docs/ui/menus.md).
 ## Work on a file in the browser
 
 **Edit a plan.** [Open the React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
-Choose **Open .md** to select a trusted UTF-8 `.md` file up to 1 MiB. Tick a task
-and choose **Save a copy** to download `note-copy.md`. Reopen it with **Open .md**
-and compare it with the original locally. If an agent moved a date before the
-edit, check both the new date and the task. For a build that rewrites the file,
+Choose **Open .md** to select a trusted UTF-8 `.md` file up to 1 MiB. Change
+one word or tick a task. Choose **Save a copy** at the top to download `note-copy.md`.
+Reopen it with **Open .md** and compare it with the original locally. If an agent
+moved a date before the edit, check that date too. For a build that rewrites the file,
 [check the final save](#check-a-rebuilt-file).
 
 **Make a PDF and a Word document.** [Open the exporter](https://veniameen.github.io/gotipe-node-render-example/).

@@ -18,8 +18,9 @@
 </p>
 
 [Try GoTipe with your own Markdown file](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown). No installation or account required.
-Choose **Open .md**, tick one task and select **Save a copy**. Reopen the download and
-check what changed. To try the sample instead, tick **Review the release notes** in **Release plan**.
+Choose **Open .md**, change a word in a heading and select **Save a copy**.
+Reopen the download. Did anything else change?
+For the built-in sample, tick **Review the release notes** in **Release plan**.
 
 [Check your saved copy](#edit-your-own-markdown-file) ·
 [Try the web demo](https://gotipe.com/?utm_source=github&utm_medium=referral&utm_campaign=readme_markdown_demo#try-markdown) ·
@@ -31,14 +32,17 @@ check what changed. To try the sample instead, tick **Review the release notes**
 
 1. In the [React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown),
    choose **Open .md** and select a trusted UTF-8 `.md` file up to 1 MiB.
-2. Tick one task or change one word. Choose **Save a copy** to download `note-copy.md`.
+2. Change a word in a heading or tick a task. Scroll back to the top and
+   choose **Save a copy** to download `note-copy.md`.
 3. Wait for the download to finish. Choose **Open .md** again and select the newest copy.
    If you see **Replace your edits?**, choose **Cancel** to keep your draft.
    The file you picked differs from the text in the editor. Check which copy you opened.
 4. Compare the saved copy with the original. Did anything else change, such as a date
    in the YAML header?
 
-On desktop, **Ctrl+O** opens a file and **Ctrl+S** saves a copy. Use **⌘** on Mac.
+Working near the end of a long file? **Ctrl+S** saves a copy without scrolling.
+**Ctrl+O** opens the file picker. On Mac, use **⌘S** and **⌘O**.
+The optional feedback link sits next to the file buttons at the top.
 
 **How did it go?** [Choose one answer in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform).
 No sign-in, email address or file required.

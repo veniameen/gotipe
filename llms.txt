@@ -4,7 +4,7 @@
 
 ## Work on a local Markdown file without installing packages
 
-- [Edit a Markdown file in React](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown). Choose Open .md to select a trusted UTF-8 `.md` file up to 1 MiB. Tick a task, choose Save a copy and reopen `note-copy.md` with Open .md. If an agent updated the deadline, check the date alongside the task.
+- [Edit a Markdown file in React](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown). Choose Open .md to select a trusted UTF-8 `.md` file up to 1 MiB. Change one word or tick a task. Choose Save a copy at the top and reopen `note-copy.md` with Open .md. If an agent updated the deadline, check that date too.
 - [Open a saved Markdown file from the terminal](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-local-note.zip) ([SHA-256](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-local-note.zip.sha256)). With Node.js 24.2+ in 24.x, extract the ZIP and run `node gotipe-local-note/open-note.mjs -- "docs/plan.md"` on a trusted UTF-8 .md file up to 1 MiB. Open the private address locally within one minute and save a copy. Never share the address or file.
 - [Convert Markdown to PDF and editable Word (DOCX)](https://veniameen.github.io/gotipe-node-render-example/). Once **Open file** is enabled, the tab works offline. Choose a saved UTF-8 copy up to 64 KiB or **Load example**. Select **Create both files**. Download and reopen both outputs to check the revised fee and logo. The page keeps edits in memory.
 

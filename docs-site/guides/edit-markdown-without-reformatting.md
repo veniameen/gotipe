@@ -11,7 +11,7 @@ A release note in Git needs one word changed from `queued` to `ready`. Its autho
 
 [Open a local draft in the browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
 Choose **Open .md** and pick a trusted UTF-8 `.md` file up to 1 MiB.
-Change one word in a sentence and select **Save a copy**.
+Change one word in a sentence and select **Save a copy** at the top.
 Reopen `note-copy.md` and compare it with the original. Did another line change?
 You can report the result through **Answer one question** without sharing the file.
 

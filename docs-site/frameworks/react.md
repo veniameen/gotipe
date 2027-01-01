@@ -7,7 +7,7 @@ license: MIT
 
 [Try your own file in the browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
 Choose **Open .md** and select a trusted UTF-8 `.md` file up to 1 MiB.
-Edit one word, choose **Save a copy** and reopen `note-copy.md` with **Open .md**.
+Change one word and choose **Save a copy** at the top. Reopen `note-copy.md` with **Open .md**.
 [Did anything else change?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) You can answer without signing in.
 
 `@gotipe/react` creates and destroys the editor with your component, subscribes to its
