@@ -1,6 +1,6 @@
 ---
 name: gotipe
-description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Find checkbox lines in a private Markdown plan and check a task or subtask offline with GoTipe. Edit a local Markdown file in React or convert it to PDF and editable Word (DOCX) in the browser without installation. Automate exports with a local logo in Node.js. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
+description: Use when the developer asks about GoTipe or the project uses @gotipe packages. Integrate or debug GoTipe in React, Vue, Svelte or Solid, including BlockEditor, PageEditor, Markdown snapshots, collaboration and GoTipe exports. Skip general file comparisons, Markdown edits and document conversions without a GoTipe connection.
 metadata:
   author: veniameen
   version: '1.0'
@@ -15,15 +15,24 @@ original bytes of unchanged blocks where the surrounding syntax permits.
 
 ## Workflow
 
-For someone who wants to work on a file without installing packages, offer
-[the browser examples](#work-on-a-file-in-the-browser). Leave file selection to
-them. Keep the document, paths and customer details out of the conversation.
+Start with the GoTipe integration the developer named or the package their code
+imports. If the task is simply to see what changed between two files, use a
+local diff and stop. No plugin, editor or download is needed.
 
-To [check a task or replay an edit in a local Markdown file](#check-your-own-markdown-plan),
-use the plan checker. If a build ran after the edit, [verify the file it wrote](#check-a-rebuilt-file).
-For two independent edits to the same original,
-[check both drafts](#check-two-markdown-drafts). You can explain the command without opening
-the project. For an app integration, follow the steps below.
+```sh
+diff -u "./original.md" "./saved.md"
+```
+
+A status of 0 means the files match, 1 means they differ and anything higher
+means the comparison failed. The output includes document text. For private
+files, give the developer the command with placeholders and keep the output local.
+
+If saving through GoTipe changed unrelated lines, [isolate the Markdown
+serializer](references/content-and-features.md#isolate-a-save-without-editing)
+before changing the editor. For a requested GoTipe demo, offer [the browser
+examples](#work-on-a-file-in-the-browser). Use the [offline replay](#check-your-own-markdown-plan)
+only to test a specific GoTipe edit, [a rebuilt file](#check-a-rebuilt-file) or
+[two drafts](#check-two-markdown-drafts). Leave file selection to the developer.
 
 1. Identify the application's framework and bundler, the `@gotipe/*` versions already in its
    `package.json` or lockfile, and the feature the developer asked for.
@@ -236,7 +245,7 @@ Use sample data. Disk or server writes belong to the host.
 
 ## Check your own Markdown plan
 
-For a command-only request, give a quoted placeholder path. Leave the file and
+For a GoTipe replay, give a quoted placeholder path. Leave the file and
 commands to the developer. Include the download, checksum and working directory
 below. If the task line is unknown, start with `--task-lines`.
 

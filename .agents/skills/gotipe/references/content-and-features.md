@@ -29,6 +29,38 @@ truth is a Markdown file, keep the file's source snapshot alongside the document
   `renderToMarkdown(doc)`, `renderToText(doc)` and `createHeadlessEditor({ extensions })`;
   they take a document object, not a string.
 
+### Isolate a save without editing
+
+A GoTipe app rewrites a whole file when the user ticks one box. First check
+whether the same thing happens with the editor and storage layer out of the way.
+From a trusted project with `@gotipe/markdown` installed, run this in a POSIX
+shell on a small UTF-8 copy. The command reads the file and prints one result.
+It writes nothing and keeps any leading UTF-8 byte order mark.
+
+```sh
+node --input-type=module -e '
+import { readFileSync } from "node:fs";
+import { parseMarkdown, serializeMarkdown } from "@gotipe/markdown";
+const bytes = readFileSync(0);
+const text = bytes.toString("utf8");
+if (!Buffer.from(text).equals(bytes)) throw new Error("Expected UTF-8");
+const { doc, snapshot } = parseMarkdown(text);
+const saved = serializeMarkdown(doc, snapshot).text;
+console.log(Buffer.from(saved).equals(bytes) ? "unchanged" : "changed");
+' < "./original.md"
+```
+
+- **unchanged** covers only a save with no edits. In the app, compare the text
+  passed to the save callback with the bytes read back from disk. If the callback
+  already shows extra changes, check the selected file ID and snapshot, then
+  repeat the smallest edit. If only the disk copy differs, inspect the host's
+  encoding and line ending conversion.
+- **changed** means the difference already appears in the parser and serializer
+  pair. Record the installed package version. Reproduce it with a small synthetic
+  file before sharing anything. Preserve the list markers and line endings.
+- A thrown error leaves the comparison unresolved. Check the encoding, package
+  and working directory before drawing a conclusion.
+
 ### Saving Markdown files
 
 For files kept in Git, React's `PageEditor` manages the snapshot and passes updated file text

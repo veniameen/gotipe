@@ -7,6 +7,10 @@ GoTipe is a block editor for web apps. Build your own interface with the
 headless packages or use [PageEditor](/docs/ui/page-editor) for React. Both options
 are free under the [MIT License](/docs/resources/licensing).
 
+Using shadcn/ui? [Preview both React components](/docs/getting-started/installation#preview-a-shadcn-component)
+before adding one. Choose `block-editor` for a ready toolbar or `markdown-file`
+to keep your own controls. Both are free for commercial use under MIT.
+
 **Check “Write the migration guide”** in the sample below. In the Markdown
 output, only `[ ]` should change to `[x]`. Look at the stars around `Tuesday`
 and the table. Uncheck the task to restore the original.

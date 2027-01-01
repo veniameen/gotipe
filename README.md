@@ -475,7 +475,7 @@ Review the [plugin and its source](https://github.com/veniameen/gotipe-skills#vs
 before you confirm. This route needs Copilot Agent Host and plugin support.
 If you already installed the skill in your project, keep that copy.
 
-Try asking how to check a table after ticking a task. In
+Try asking why a GoTipe save changed a table after ticking a task. In
 [these two Markdown files](https://github.com/veniameen/gotipe-react-markdown-example#check-a-table-after-a-task-edit),
 a misplaced backslash moves part of a service name into the owner column.
 Both files still have 118 bytes.
