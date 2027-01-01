@@ -17,6 +17,18 @@ page-editor
 
 ## Check a task in your own Markdown file
 
+[Open the React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) in your browser. No installation or account required.
+
+1. Choose **Open .md** and pick a trusted UTF-8 Markdown file up to 1 MiB.
+2. Tick a task and choose **Save a copy**. Your original stays on disk.
+3. Choose **Open .md** again and select the newest download (`note-copy.md`).
+   Check that the right task is marked. If two tasks have the same name, check the heading too.
+
+[Did the edit survive reopening?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) Choose one answer in Google Forms.
+No sign-in, email address or file required.
+
+**Check the exact bytes offline.**
+
 [Download the MIT offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
 Extract it and open a terminal in `gotipe-markdown-check`. Use Node.js 22, 24 or 26.
