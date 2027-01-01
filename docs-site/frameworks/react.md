@@ -33,7 +33,9 @@ The first example below uses the headless adapter and a button you supply.
 To edit a Markdown file, [add one component to your app](#add-markdownfile-to-an-existing-app)
 or [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the headless packages.
 
-**Open one saved file from a terminal.** To try the editor without a starter project,
+## Open a saved Markdown file from the terminal
+
+To try the editor without a starter project,
 [download the local editor](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-local-note.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-local-note.zip.sha256).
 Extract it and use Node.js 24.2 or newer in the 24.x line. From the directory
