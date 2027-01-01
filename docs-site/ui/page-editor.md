@@ -6,9 +6,10 @@ license: MIT
 ---
 
 [Try PageEditor with your own Markdown](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
-Use **Open .md** to open a trusted UTF-8 file up to 1 MiB. Tick one task,
-choose **Save a copy** and reopen `note-copy.md`. Check the task and the
-surrounding text. The example app supplies the file buttons.
+Choose **Open .md** and select a trusted UTF-8 file up to 1 MiB.
+Change a word in a heading or tick a task. Choose **Save a copy** at the top
+and reopen `note-copy.md`. Did any other lines change?
+The example app supplies the file buttons.
 
 `PageEditor` adds a Markdown session to [BlockEditor](/docs/ui/block-editor). Pass it the
 file's text to get Markdown back after each edit. It can also show anchored suggestions,

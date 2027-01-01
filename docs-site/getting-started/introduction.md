@@ -20,9 +20,13 @@ page-editor
 [Open the React editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown) in your browser. No installation or account required.
 
 1. Choose **Open .md** and pick a trusted UTF-8 Markdown file up to 1 MiB.
-2. Tick a task and choose **Save a copy**. Your original stays on disk.
+2. Tick a task or change a word in a heading. Choose **Save a copy** at the top.
+   Your original stays on disk.
 3. Choose **Open .md** again and select the newest download (`note-copy.md`).
-   Check that the right task is marked. If two tasks have the same name, check the heading too.
+   Find your edit. If two tasks have the same name, check which heading it falls under.
+
+In a long file, **Ctrl+S** saves a copy and **Ctrl+O** opens the file picker
+without scrolling back up. On Mac, use **⌘S** and **⌘O**.
 
 [Did the edit survive reopening?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) Choose one answer in Google Forms.
 No sign-in, email address or file required.
