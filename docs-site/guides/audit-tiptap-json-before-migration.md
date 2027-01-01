@@ -12,10 +12,11 @@ it on a copy of your data without starting an editor or connecting to a database
 
 ## Start with one saved document
 
-Use the [Tiptap audit with migration 0.1.2](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/0ea0715d75f4873907841310f2ee863a568b7558/gotipe-tiptap-audit.zip)
-([SHA-256](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/0ea0715d75f4873907841310f2ee863a568b7558/gotipe-tiptap-audit.zip.sha256)) to check documents with marked line breaks.
-You can also download the [site ZIP](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip)
-and compare its [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip.sha256).
+For custom nodes and fields, [download the offline Tiptap audit (ZIP)](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip)
+and verify its [SHA-256 checksum](https://gotipe.com/examples/tiptap-audit/gotipe-tiptap-audit.zip.sha256).
+It includes `@gotipe/migration@0.1.2`. For a link that crosses Shift+Enter,
+[check the link in one export](#check-a-link-across-shiftenter) instead.
+
 Extract it and open a terminal in the `gotipe-tiptap-audit` folder. With Node.js 24 installed
 you can run both samples offline, without installing npm packages.
 
@@ -36,6 +37,36 @@ The issue is public. Leave out private files, paths and logs.
 
 For your own exports, run `node audit.mjs` with paths to copies of your JSON files.
 Keep the output local. Only `check.mjs` exercises the two sample schemas.
+
+## Check a link across Shift+Enter
+
+Two lines can point to the same URL while the break between them has no link.
+To see whether the gap was already in Tiptap, use one saved JSON file.
+[Download the link checker](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/cf0d64f199c5dbda70c6d317eb6a117747bdf7c9/gotipe-tiptap-breaks.zip)
+and verify the [SHA-256 checksum](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/cf0d64f199c5dbda70c6d317eb6a117747bdf7c9/gotipe-tiptap-breaks.zip.sha256).
+Extract it and run these commands inside `gotipe-tiptap-breaks` with Node.js 24.
+You can disconnect before opening a file.
+
+```sh
+node check-breaks.mjs fixtures/tiptap-lines.json
+node check-breaks.mjs fixtures/tiptap-gap.json
+```
+
+The first file gives `MATCH`. The link still covers the break after import.
+The second gives `REVIEW` and exits with code 1. Its source already has a
+`gap between matching links`. The importer left it `unchanged`.
+
+For your own file, run `node check-breaks.mjs ../tiptap.json` with a copy of
+your export. Use UTF-8 JSON up to 1 MiB with flat paragraphs and explicit
+`hardBreak` or `hard_break` nodes between text nodes. See the
+[supported marks and fields](https://github.com/veniameen/gotipe-draftjs-migration-example#does-a-link-survive-shiftenter).
+The checker compares text, link ranges and destinations. Check styling separately.
+A report with no link crossing a break also needs review. Exit code 2 means
+the check could not run.
+
+[Share the result or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml) on GitHub.
+Say whether you used a sample or your own file and where the link first broke.
+The issue is public. Omit your export, text, paths and URLs.
 
 ## Run the audit from source
 

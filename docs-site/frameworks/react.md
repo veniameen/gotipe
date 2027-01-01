@@ -5,6 +5,11 @@ packages: ["@gotipe/react"]
 license: MIT
 ---
 
+[Try your own file in the browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
+Choose **Open .md** and select a trusted UTF-8 `.md` file up to 1 MiB.
+Edit one word, choose **Save a copy** and reopen `note-copy.md` with **Open .md**.
+[Did anything else change?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) You can answer without signing in.
+
 `@gotipe/react` creates and destroys the editor with your component, subscribes to its
 state and renders the document as React elements, including the table controls. Images
 and files are shown read-only; their editing UI is the separate `@gotipe/react/media`
@@ -18,12 +23,7 @@ To try the ready UI, [open the React starter](https://gotipe.com/examples/vite-r
 or [run the Vite or Next.js project locally](/docs/getting-started/installation#starter-projects).
 The editor and theme use the [MIT License](/docs/resources/licensing).
 
-[Try your own file in the browser](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown).
-Choose **Open .md** and select a trusted UTF-8 `.md` file up to 1 MiB.
-Edit one word, choose **Save a copy** and reopen `note-copy.md` with **Open .md**.
-[Did anything else change?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) You can answer without signing in.
-
-To try the same edit locally, run `npm run markdown` in the installed
+To open your own file with the starter, run `npm run markdown` in the installed
 [GitHub Vite starter](https://github.com/veniameen/gotipe/tree/main/examples/vite-react#open-a-markdown-file).
 Use Ctrl+O to open a file and Ctrl+S to save a copy (⌘O and ⌘S on Mac).
 The [save handler](https://github.com/veniameen/gotipe/blob/main/examples/vite-react/src/markdown-file.tsx) reads `PageEditor` with `flush()` to include the last edit.
@@ -32,6 +32,23 @@ For the App Router, [restore a JSON draft in Next.js](/docs/frameworks/nextjs).
 The first example below uses the headless adapter and a button you supply.
 To edit a Markdown file, [add one component to your app](#add-markdownfile-to-an-existing-app)
 or [try a two-file round trip](#switch-markdown-files-without-losing-front-matter) with the headless packages.
+
+**Open one saved file from a terminal.** To try the editor without a starter project,
+[download the local editor](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-local-note.zip)
+and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-local-note.zip.sha256).
+Extract it and use Node.js 24.2 or newer in the 24.x line. From the directory
+containing `gotipe-local-note`, replace the path with your saved Markdown file.
+
+```sh
+node gotipe-local-note/open-note.mjs -- "docs/plan.md"
+```
+
+Open the address in your browser on the same machine within a minute. Keep it private.
+The command serves one snapshot on `127.0.0.1` and exits after the page loads.
+The tab stays editable. **Save a copy** downloads a separate file.
+Compare it with the original before replacing anything. Run the command again to reload.
+The [optional VS Code task](https://github.com/veniameen/gotipe-react-markdown-example/tree/main/local-note)
+uses the saved file on disk. Save pending edits in the IDE first.
 
 ## Install
 
