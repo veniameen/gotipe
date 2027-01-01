@@ -42,8 +42,8 @@ Keep the output local. Only `check.mjs` exercises the two sample schemas.
 
 Two lines can point to the same URL while the break between them has no link.
 To see whether the gap was already in Tiptap, use one saved JSON file.
-[Download the link checker](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/cf0d64f199c5dbda70c6d317eb6a117747bdf7c9/gotipe-tiptap-breaks.zip)
-and verify the [SHA-256 checksum](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/cf0d64f199c5dbda70c6d317eb6a117747bdf7c9/gotipe-tiptap-breaks.zip.sha256).
+[Download the link checker](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/848988a5b7b1ba7a9707039c6a6faacfd3cbdea7/gotipe-tiptap-breaks.zip)
+and verify the [SHA-256 checksum](https://raw.githubusercontent.com/veniameen/gotipe-draftjs-migration-example/848988a5b7b1ba7a9707039c6a6faacfd3cbdea7/gotipe-tiptap-breaks.zip.sha256).
 Extract it and run these commands inside `gotipe-tiptap-breaks` with Node.js 24.
 You can disconnect before opening a file.
 
@@ -63,6 +63,26 @@ your export. Use UTF-8 JSON up to 1 MiB with flat paragraphs and explicit
 The checker compares text, link ranges and destinations. Check styling separately.
 A report with no link crossing a break also needs review. Exit code 2 means
 the check could not run.
+
+### If your export includes headings or lists
+
+You can check one paragraph without copying it out of the document. In
+`fixtures/tiptap-article.json` a heading comes first, then two paragraphs
+with the same words. Use the same commands with a local copy of your file.
+
+```sh
+node check-breaks.mjs fixtures/tiptap-article.json --list
+node check-breaks.mjs fixtures/tiptap-article.json --block 2
+node check-breaks.mjs fixtures/tiptap-article.json --block 3
+```
+
+The list counts all top-level blocks from 1 and shows paragraphs with direct
+line breaks. It skips nested paragraphs. Listing candidates does not run an
+import. Choose a block number from the list for your own check.
+
+In this example block 2 gives `MATCH`. Block 3 gives `REVIEW` because its break
+already lacked a link in Tiptap. Each report covers only the selected paragraph.
+The rest of the document stays outside the import.
 
 [Share the result or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml) on GitHub.
 Say whether you used a sample or your own file and where the link first broke.
