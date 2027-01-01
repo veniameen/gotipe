@@ -13,7 +13,9 @@ editor code, not as a swap of imports.
 Start with the [read-only audit of saved Tiptap JSON](/docs/guides/audit-tiptap-json-before-migration) to identify custom nodes and fields that need a mapping before the switch.
 
 If a link spans two lines, use `@gotipe/migration@0.1.2` or later.
-Version 0.1.1 dropped the link mark on the line break. If you also have
+Version 0.1.1 dropped the link mark on the line break.
+With only Tiptap JSON, [compare the link before and after import](/docs/guides/audit-tiptap-json-before-migration#check-a-link-across-shiftenter).
+If you also have
 the original Draft.js export, [check where the link split](/docs/conversion/migration#does-a-link-span-a-line-break).
 
 To see how a document can pass schema validation and still lose a field, download the
