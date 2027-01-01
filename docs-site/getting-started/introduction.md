@@ -27,7 +27,7 @@ page-editor
 [Did the edit survive reopening?](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform) Choose one answer in Google Forms.
 No sign-in, email address or file required.
 
-### Check the exact bytes offline
+**Check the exact bytes offline.**
 
 [Download the MIT offline plan check (ZIP)](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip)
 and verify its [SHA-256 checksum](https://veniameen.github.io/gotipe-react-markdown-example/gotipe-markdown-check.zip.sha256).
