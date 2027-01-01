@@ -2,7 +2,7 @@
 name: gotipe
 description: Integrate and debug GoTipe editors in React, Vue 3, Svelte or Solid. Find checkbox lines in a private Markdown plan and check a task or subtask offline with GoTipe. Edit a local Markdown file in React or convert it to PDF and editable Word (DOCX) in the browser without installation. Automate exports with a local logo in Node.js. Use for BlockEditor or PageEditor in React, headless adapters, custom Vue toolbars and TS2707 in EditorContent. Covers React Markdown autosave, source snapshots and byte checks, JSON and HTML, host-managed uploads, real-time collaboration, undo in two React editors on one page, comments, suggestions, versions and AI. Excludes contributing to GoTipe itself and unrelated application work.
 metadata:
-  author: gotipe
+  author: veniameen
   version: '1.0'
 ---
 
