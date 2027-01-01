@@ -64,6 +64,10 @@ and verify its [SHA-256](https://veniameen.github.io/gotipe-vue-headless-example
 The file picker works offline. Choose a trusted UTF-8 `.md` file up to 1 MiB.
 You can disconnect before opening it. This option needs no Node.js or npm.
 
+Use the keyboard shortcut below to save from `Open.html`. If you need a touch
+control, the [React file editor](https://veniameen.github.io/gotipe-react-markdown-example/editor/?markdown)
+has a **Save a copy** button.
+
 Reloading discards edits. The preview holds a snapshot in memory. If an
 agent changed the original, compare revisions before using your copy.
 
@@ -72,10 +76,14 @@ In `plan.md`, change one word, switch to `notes.md` and back. Press
 Keep the original. In the same browser tab, choose the saved plan to compare
 it with the last download.
 **Copy matches** means the bytes agree. Check the line number and reopen the
-copy in a text editor to confirm the intended change. The optional GitHub
-reply is public. Leave out file names, paths and text.
+copy in a text editor to confirm the intended change.
 
 When `notes.md` is active, the same shortcut downloads `notes-copy.md`.
+
+Want to share what happened? [Answer one question](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform)
+online without signing in, even if you couldn't open the file or download a copy.
+The form needs no email address or file. The optional GitHub reply is public.
+Leave out file names, paths and text.
 
 [Download the Vue Markdown project](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip)
 ([SHA-256](https://veniameen.github.io/gotipe-vue-headless-example/gotipe-vue-markdown.zip.sha256)).
